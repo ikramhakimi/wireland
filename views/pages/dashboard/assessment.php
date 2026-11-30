@@ -3,9 +3,7 @@
 /**
  * Page: Dashboard assessment review
  * Purpose: One assessment: what the patient answered, their photos and history, and the doctor's decision.
- * Structure: Back link, header (IDs), status badges, flash, then the case summary: a headline saying
- *            what the case needs now, and the timeline (dashboard/assessment-timeline: each step's date and gap,
- *            the open step's wait toned by the clinic's waiting days). Below, two columns from lg:
+ * Structure: Back link, header (IDs), status badges, flash. Below, two columns from lg:
  *            Main: Renewal (renewals only), then one card: Conversation (dashboard/assessment-thread as a chat, only
  *            when asked), a dashed divider, and Case Details (dashboard/assessment-story: the answers as one paragraph,
  *            each phrase ticks into Ask the Patient; flags as alerts; then Photos, with the earlier assessment's
@@ -18,6 +16,8 @@
  *            by the signed-in doctor (Care Plan / Ask Patient / Not Suitable; Patient Sees opens from Preview in
  *            the plan footer), decided (summary, then Consultation Outcome while it is pending). Release sits in
  *            the pad's actions for the claiming doctor's undecided case (confirm modal, dashboard/assessment-release).
+ *            Case summary at the bottom of the pad: a headline saying what the case needs now, and a compact
+ *            timeline (done steps checked; date and meta; days between steps on the line; the open step last).
  *            Summary: a ready or active prescription has Stop Prescription (modal with a reason, any doctor);
  *            a stopped one shows the date, doctor and reason.
  *            Prototype: ?state= (includes/preview-states.php 'assessment') overlays sample workflow fields on GET
@@ -129,6 +129,7 @@ $notes_card     = [];
 $stop_modal     = null;
 $headline       = ['title' => '', 'text' => ''];
 $timeline_steps = [];
+$timeline_items = [];
 
 // Answers as one paragraph (dashboard/assessment-story): text around each answer, by quiz question ID.
 // Profile answers have no template; they show in the header.
@@ -911,9 +912,18 @@ if ($record !== null) {
   if ($open_step !== null) {
     $timeline_steps[] = $open_step + ['date' => 'Today', 'gap' => '', 'open' => true];
   }
+  // Compact timeline in the pad: each step's date and meta; the gap to the next step sits on the line.
+  foreach ($timeline_steps as $step) {
+    $timeline_items[] = [
+      'title' => $step['label'],
+      'text'  => implode(' · ', array_filter([$step['date'], $step['meta'] ?? ''], 'strlen')),
+      'gap'   => $step['gap'],
+      'done'  => empty($step['open']),
+    ];
+  }
 }
 ?>
-<section class="assessment assessment-review lg:grid lg:grid-cols-[minmax(0,1fr)_26rem] lg:grid-rows-[repeat(4,auto)_1fr]
+<section class="assessment assessment-review lg:grid lg:grid-cols-[minmax(0,1fr)_26rem] lg:grid-rows-[repeat(3,auto)_1fr]
   lg:gap-x-6 lg:min-h-dvh lg:-my-6" aria-labelledby="assessment-title">
   <div class="assessment-top lg:col-start-1 lg:pt-6">
     <?php if ($record !== null): ?>
@@ -961,7 +971,7 @@ if ($record !== null) {
       <?php component('card', $story_card); ?>
     </div>
 
-    <aside class="assessment-pad mt-3 lg:col-start-2 lg:row-start-1 lg:row-span-5 lg:mt-0 lg:py-6 lg:pl-6
+    <aside class="assessment-pad mt-3 lg:col-start-2 lg:row-start-1 lg:row-span-4 lg:mt-0 lg:py-6 lg:pl-6
       lg:border-l lg:border-zinc-200" aria-labelledby="assessment-pad-title">
       <h2 id="assessment-pad-title" class="assessment-pad-title text-base font-medium color-strong">
         <?= e($decision_pad['title']); ?>
@@ -972,9 +982,19 @@ if ($record !== null) {
           <?php $decision_pad['actions'](); ?>
         </div>
       <?php endif; ?>
+
+      <div class="assessment-summary mt-8 pt-6 border-t border-zinc-200">
+        <p class="assessment-headline text-base font-medium text-balance color-strong"><?= e($headline['title']); ?></p>
+        <p class="assessment-headline-text mt-1 text-sm text-pretty color-default"><?= e($headline['text']); ?></p>
+        <?php component('timeline', [
+          'items' => $timeline_items,
+          'size'  => 'compact',
+          'class' => 'assessment-timeline mt-6',
+        ]); ?>
+      </div>
     </aside>
 
-    <div class="assessment-details grid gap-3 mt-3 lg:col-start-1">
+    <div class="assessment-details grid gap-3 mt-3 lg:col-start-1 lg:pb-6">
       <?php component('card', $history_card); ?>
       <?php if ($checkins_card !== []): ?>
         <?php component('card', $checkins_card); ?>
@@ -983,14 +1003,6 @@ if ($record !== null) {
         <?php component('card', $notes_card); ?>
       <?php endif; ?>
       <?php component('card', $answers_card); ?>
-    </div>
-
-    <div class="assessment-summary mt-8 lg:col-start-1 lg:pb-6">
-      <p class="assessment-headline max-w-2xl text-title-sm font-semibold text-balance color-strong">
-        <?= e($headline['title']); ?>
-      </p>
-      <p class="assessment-headline-text mt-1 text-sm text-pretty color-default"><?= e($headline['text']); ?></p>
-      <?php component('dashboard/assessment-timeline', ['steps' => $timeline_steps, 'class' => 'mt-6']); ?>
     </div>
 
     <?php if ($stop_modal !== null): ?>

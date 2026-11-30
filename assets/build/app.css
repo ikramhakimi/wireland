@@ -404,6 +404,9 @@
   .right-6 {
     right: calc(var(--spacing) * 6);
   }
+  .-bottom-2\.5 {
+    bottom: calc(var(--spacing) * -2.5);
+  }
   .bottom-0 {
     bottom: calc(var(--spacing) * 0);
   }
@@ -1400,6 +1403,10 @@
     --tw-translate-y: calc(var(--spacing) * 1);
     translate: var(--tw-translate-x) var(--tw-translate-y);
   }
+  .translate-y-1\/2 {
+    --tw-translate-y: calc(1 / 2 * 100%);
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
   .translate-y-\[calc\(100\%\+1\.5rem\)\] {
     --tw-translate-y: calc(100% + 1.5rem);
     translate: var(--tw-translate-x) var(--tw-translate-y);
@@ -2225,6 +2232,9 @@
   .px-1 {
     padding-inline: calc(var(--spacing) * 1);
   }
+  .px-1\.5 {
+    padding-inline: calc(var(--spacing) * 1.5);
+  }
   .px-2 {
     padding-inline: calc(var(--spacing) * 2);
   }
@@ -2533,6 +2543,10 @@
   .text-xs {
     font-size: var(--text-xs);
     line-height: var(--tw-leading, var(--text-xs--line-height));
+  }
+  .text-xs\/4 {
+    font-size: var(--text-xs);
+    line-height: calc(var(--spacing) * 4);
   }
   .text-\[10px\] {
     font-size: 10px;
@@ -5045,6 +5059,11 @@
       grid-row: span 2 / span 2;
     }
   }
+  .lg\:row-span-4 {
+    @media (width >= 64rem) {
+      grid-row: span 4 / span 4;
+    }
+  }
   .lg\:row-span-5 {
     @media (width >= 64rem) {
       grid-row: span 5 / span 5;
@@ -5294,6 +5313,11 @@
   .lg\:grid-cols-\[minmax\(0\,1fr\)_26rem\] {
     @media (width >= 64rem) {
       grid-template-columns: minmax(0,1fr) 26rem;
+    }
+  }
+  .lg\:grid-rows-\[repeat\(3\,auto\)_1fr\] {
+    @media (width >= 64rem) {
+      grid-template-rows: repeat(3,auto) 1fr;
     }
   }
   .lg\:grid-rows-\[repeat\(4\,auto\)_1fr\] {

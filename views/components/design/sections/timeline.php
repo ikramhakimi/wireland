@@ -92,6 +92,18 @@ $design_timeline_examples = [
     ],
   ],
   [
+    'title' => 'Compact With Gaps',
+    'note'  => 'Set gap on a step to show the time to the next step on the connector line. Example: case timeline.',
+    'data'  => [
+      'size'  => 'compact',
+      'items' => [
+        ['title' => 'Submitted', 'text' => '18 Nov', 'gap' => '+2d', 'done' => true],
+        ['title' => 'Claimed', 'text' => '20 Nov · Dr. Aina', 'gap' => 'Same day', 'done' => true],
+        ['title' => 'Decision', 'text' => 'Today · Open 3d'],
+      ],
+    ],
+  ],
+  [
     'title' => 'Compact With Start',
     'note'  => 'Use start to keep numbering when a list only shows the remaining steps. Example: store setup.',
     'data'  => [

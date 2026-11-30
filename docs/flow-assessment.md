@@ -173,14 +173,14 @@ The dashboard and `/account` share one session store (`includes/assessments-stat
 
 ### Review page (`/dashboard/assessment?id=`) ✅
 
-A case summary, then two columns from `lg` (main and the pad: a right sidebar, top to bottom of the screen with a
-left border and no card; on mobile the pad sits between the Conversation / Case Details card and Patient History):
+Two columns from `lg` (main and the pad: a right sidebar, top to bottom of the screen with a left border and no
+card; on mobile the pad sits between the Conversation / Case Details card and Patient History):
 
-- **Summary**: a headline saying what the case needs now (e.g. “Clinic Visit pending. Record what you found once
-  Ikram is seen.”), then the timeline (`dashboard/assessment-timeline`): Submitted, Claimed, Released, each
-  Asked Patient / Patient Replied, Care Plan or Not Suitable, the consultation outcome and Prescription Stopped,
-  with the days between steps, ending with the step the case waits for now (Claim, Decision, Patient Reply or
-  the consultation outcome). That open step is toned by `rules.waiting_days` (warm → attention, late → negative).
+- **Summary** (bottom of the pad): a headline saying what the case needs now (e.g. “Clinic Visit pending. Record
+  what you found once Ikram is seen.”), then a compact `timeline`: Submitted, Claimed, Released, each
+  Asked Patient / Patient Replied, Care Plan or Not Suitable, the consultation outcome and Prescription Stopped
+  (done steps with a check; each shows its date and meta, with the days between steps on the line), ending with the step
+  the case waits for now (Claim, Decision, Patient Reply or the consultation outcome; numbered, with its wait).
   Profile answers (sex, age) open the `dashboard/assessment-story` paragraph ("Female, 25–34.").
 - **Main**: Renewal (renewals only), then one card with Conversation (`dashboard/assessment-thread`, a chat: doctor
   bubbles right, patient replies left; only when asked), a dashed divider, and Case Details

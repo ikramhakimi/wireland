@@ -8,7 +8,9 @@
  *            every width, smaller dots and body-size titles, for steps inside content (cards, panels, pages).
  * Data: items (title, text, done (optional bool: filled dot with a check),
  *       icon (optional svg name shown in the dot instead of the number),
- *       meta (optional short text above the title, e.g. a timeframe; replaces the visible step label)); size ('default' | 'compact');
+ *       meta (optional short text above the title, e.g. a timeframe; replaces the visible step label),
+ *       gap (optional, compact only: short time to the next step, e.g. "+2d", shown on the connector line));
+ *       size ('default' | 'compact');
  *       start (first step number, default 1; continues numbering in a shortened list);
  *       alignment ('left' | 'center', default size on desktop only; default 'left');
  *       label (screen-reader prefix, default 'Step'); show_label (bool: show "<label> <number>" above the title);
@@ -72,6 +74,7 @@ if ($items === []) {
       $is_done = !empty($item['done']);
       $icon    = $item['icon'] ?? '';
       $meta    = $item['meta'] ?? '';
+      $gap     = $size === 'compact' && $index < count($items) - 1 ? ($item['gap'] ?? '') : '';
       ?>
       <li class="timeline-step relative flex <?= $style['step']; ?>
         not-last:after:absolute not-last:after:border-l not-last:after:border-dashed not-last:after:border-zinc-300
@@ -110,6 +113,12 @@ if ($items === []) {
             <p class="timeline-text <?= $style['text']; ?> text-sm text-pretty color-muted"><?= e($item['text']); ?></p>
           <?php endif; ?>
         </div>
+        <?php if ($gap !== ''): ?>
+          <span class="timeline-gap absolute z-1 left-4 -bottom-2.5 -translate-x-1/2 translate-y-1/2 px-1.5 rounded-full
+            font-mono text-xs/4 tabular-nums whitespace-nowrap bg-white ring-1 ring-zinc-200 color-muted">
+            <span class="sr-only">Next step after </span><?= e($gap); ?>
+          </span>
+        <?php endif; ?>
       </li>
     <?php endforeach; ?>
   </ol>
