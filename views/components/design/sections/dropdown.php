@@ -31,6 +31,11 @@ $design_dropdown_examples = [
   ['id' => 'design-dropdown-end', 'label' => 'Align Right', 'align' => 'end', 'groups' => [
     ['items' => $design_dropdown_items],
   ]],
+  ['id' => 'design-dropdown-modal', 'label' => 'Opens Modal', 'groups' => [
+    ['items' => [
+      ['label' => 'Review Changes', 'icon' => 'eye-line', 'modal' => 'design-review-modal'],
+    ]],
+  ]],
 ];
 
 ?>

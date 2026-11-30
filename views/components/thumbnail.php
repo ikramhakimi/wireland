@@ -11,6 +11,8 @@
  *       src (asset path or absolute/data URL, optional; empty shows the placeholder icon),
  *       label (accessible name, optional), class (extra classes, e.g. shrink-0),
  *       hover (bool; default false): darkens to bg-zinc-300 while the parent link/card with `group` is hovered.
+ *       icon (registered svg name, optional; replaces the placeholder icon, e.g. 'men-line'),
+ *       icon_class (extra icon classes, optional, e.g. a text color).
  *       Sizes: xs 32px, sm 48px, md 64px, lg 96px, full fills the parent width (grid cards).
  */
 $type  = ($type ?? 'product') === 'avatar' ? 'avatar' : 'product';
@@ -28,6 +30,8 @@ $icons = [
   'avatar'  => 'user-line',
   'product' => 'image-line',
 ];
+$icon       = ($icon ?? '') !== '' ? $icon : $icons[$type];
+$icon_class = ($icon_class ?? '') !== '' ? ' ' . $icon_class : '';
 $sizes = [
   'xs'   => ['box' => 'size-8',  'icon' => 'size-4', 'radius' => 'rounded-sm'],
   'sm'   => ['box' => 'size-12', 'icon' => 'size-5', 'radius' => 'rounded-md'],
@@ -44,6 +48,6 @@ $a11y  = $label !== '' ? 'role="img" aria-label="' . e($label) . '"' : 'aria-hid
     <img src="<?= e($src); ?>" alt="" width="96" height="96" loading="lazy"
       class="thumbnail-image absolute inset-0 size-full <?= $fits[$type]; ?>">
   <?php else: ?>
-    <?php svg($icons[$type], 'thumbnail-icon ' . $sizes[$size]['icon']); ?>
+    <?php svg($icon, 'thumbnail-icon ' . $sizes[$size]['icon'] . $icon_class); ?>
   <?php endif; ?>
 </span>

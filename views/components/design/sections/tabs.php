@@ -113,7 +113,8 @@ $design_tabs_form = [
                    . '32px tall). Tabs stay on one horizontally scrolling row. Use arrow keys, Home, and End '
                    . 'to move between tabs. Set icon_before, icon_after, or count per item in either mode. '
                    . 'Set count_variant to plain for muted counts without a background. In panels mode, '
-                   . 'set split_at_divider with one divider_before item to align the second group to the end.',
+                   . 'set split_at_divider with one divider_before item to align the second group to the end. '
+                   . 'Set full_width to stretch the row and give every tab the same width.',
     'sources'     => ['views/components/tabs.php'],
   ]); ?>
   <div class="section-content grid gap-10 mt-6 text-sm leading-relaxed">

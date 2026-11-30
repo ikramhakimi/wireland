@@ -4,18 +4,21 @@
  * Component: Dropdown
  * Purpose: Action menu with automatic viewport fallback, including dropup placement.
  * Structure: Shared button trigger and native popover containing grouped menu items.
- * Data: id, label, groups (label, items: label, icon, href, disabled, destructive), placement (down/up), align (start/end), trigger (button/text/icon), size (shared button size), aria_label (optional trigger name).
+ * Data: id, label, groups (label, items: label, icon, href, disabled, destructive, modal), placement (down/up), align (start/end), trigger (button/text/icon), size (shared button size), aria_label (optional trigger name).
  *       Items without href emit dropdown:select with detail.label for application handlers.
+ *       modal (optional dialog ID) makes the item open that modal (needs assets/js/modal.js).
+ *       trigger_color (optional button color for button and icon triggers; default 'default', 'ghost' for row menus).
  *       Load assets/js/overlays.js once. Requires browser support for the Popover API.
  */
-$id        = $id ?? '';
-$label     = $label ?? 'Actions';
-$groups    = $groups ?? [];
-$placement = ($placement ?? 'down') === 'up' ? 'up' : 'down';
-$trigger   = in_array($trigger ?? '', ['button', 'text', 'icon'], true) ? $trigger : 'button';
-$size      = $size ?? 'medium';
-$aria_label = $aria_label ?? '';
-$align     = ($align ?? 'start') === 'end' ? 'end' : 'start';
+$id            = $id ?? '';
+$label         = $label ?? 'Actions';
+$groups        = $groups ?? [];
+$placement     = ($placement ?? 'down') === 'up' ? 'up' : 'down';
+$trigger       = in_array($trigger ?? '', ['button', 'text', 'icon'], true) ? $trigger : 'button';
+$trigger_color = $trigger_color ?? 'default';
+$size          = $size ?? 'medium';
+$aria_label    = $aria_label ?? '';
+$align         = ($align ?? 'start') === 'end' ? 'end' : 'start';
 
 if ($id === '' || $groups === []) {
   return;
@@ -35,7 +38,7 @@ if ($id === '' || $groups === []) {
   <?php component('button', [
     'label'         => $label,
     'element'       => 'button',
-    'color'         => 'default',
+    'color'         => $trigger_color,
     'size'          => $size,
     'variant'       => $trigger === 'icon' ? 'icon-only' : '',
     'aria_label'    => $aria_label,
@@ -76,7 +79,8 @@ if ($id === '' || $groups === []) {
             </a>
           <?php else: ?>
             <button type="button" role="menuitem" tabindex="-1" <?= !empty($item['disabled']) ? 'disabled' : ''; ?>
-              class="<?= e($item_class); ?>">
+              <?php if (!empty($item['modal'])): ?>aria-controls="<?= e($item['modal']); ?>"<?php endif; ?>
+              class="<?= e($item_class . (!empty($item['modal']) ? ' js-component-modal-open' : '')); ?>">
               <?php if (!empty($item['icon'])): ?><?php svg($item['icon'], 'dropdown-icon size-5 shrink-0'); ?><?php endif; ?>
               <span class="dropdown-label min-w-0 wrap-anywhere"><?= e($item['label']); ?></span>
             </button>

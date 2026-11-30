@@ -6,11 +6,21 @@
  * Structure: Ordered list; each round shows the question with its date, then the reply or "No reply yet".
  * Data: thread (list of question, items (about, text, photo), about (question IDs), asked_on, reply, reply_photos,
  *       replied_on), doctor_name,
- *       answers (question ID => short, value; the answers a question is about show as badges).
+ *       answers (question ID => short, value; the answers a question is about show as badges),
+ *       reply_anchor (optional id for the latest reply, the target of a "Read reply" link).
  */
-$thread      = $thread ?? [];
-$doctor_name = $doctor_name ?? '';
-$answers     = $answers ?? [];
+$thread       = $thread ?? [];
+$doctor_name  = $doctor_name ?? '';
+$answers      = $answers ?? [];
+$reply_anchor = $reply_anchor ?? '';
+
+// Latest round with a reply; its list item carries reply_anchor.
+$latest_reply = null;
+foreach ($thread as $index => $entry) {
+  if ($entry['reply'] !== '') {
+    $latest_reply = $index;
+  }
+}
 
 // Questions in one round. Rounds saved before items existed have one question; about may be one ID or a list.
 $round_items = static fn (array $entry): array => $entry['items'] ?? [[
@@ -24,7 +34,9 @@ if ($thread === []) {
 ?>
 <ol class="assessment-thread grid gap-4" role="list">
   <?php foreach ($thread as $index => $entry): ?>
-    <li class="assessment-thread-item grid gap-2">
+    <?php // The anchor wraps the whole round, so the question shows above its reply. ?>
+    <li<?= $reply_anchor !== '' && $index === $latest_reply ? ' id="' . e($reply_anchor) . '"' : ''; ?>
+      class="assessment-thread-item scroll-mt-6 grid gap-2">
       <div class="assessment-thread-question p-3 rounded-lg bg-zinc-50">
         <p class="assessment-thread-meta text-xs color-muted">
           Question <?= e($index + 1); ?> · <?= e($doctor_name); ?> · <?= e(assessment_label_date($entry['asked_on'])); ?>

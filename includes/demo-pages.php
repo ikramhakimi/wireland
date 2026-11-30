@@ -93,10 +93,8 @@ return [
       ['path' => 'dashboard/ui-overview',           'label' => 'UI Overview'],
       ['path' => 'dashboard/datatable-base',       'label' => 'Datatable Base'],
       ['path' => 'dashboard/datatable-thumbnail',  'label' => 'Datatable Thumbnail'],
-      ['path' => 'dashboard/workflow-board',       'label' => 'Workflow Board'],
       ['path' => 'dashboard/workflow-list',        'label' => 'Workflow List'],
-      ['path' => 'dashboard/workflow-list-2',      'label' => 'Workflow List 2'],
-      ['path' => 'dashboard/workflow-desk',        'label' => 'Workflow Desk'],
+      ['path' => 'dashboard/workflow-brief',       'label' => 'Workflow Brief'],
     ],
   ],
 ];

@@ -42,24 +42,14 @@ $nav_groups   = [
         'current' => ['datatable-thumbnail'],
       ],
       [
-        'label'   => t('dashboard.nav.system.workflow_board'),
-        'href'    => asset_url('dashboard/workflow-board/'),
-        'current' => ['workflow-board'],
-      ],
-      [
         'label'   => t('dashboard.nav.system.workflow_list'),
         'href'    => asset_url('dashboard/workflow-list/'),
         'current' => ['workflow-list'],
       ],
       [
-        'label'   => t('dashboard.nav.system.workflow_list_2'),
-        'href'    => asset_url('dashboard/workflow-list-2/'),
-        'current' => ['workflow-list-2'],
-      ],
-      [
-        'label'   => t('dashboard.nav.system.workflow_desk'),
-        'href'    => asset_url('dashboard/workflow-desk/'),
-        'current' => ['workflow-desk'],
+        'label'   => t('dashboard.nav.system.workflow_brief'),
+        'href'    => asset_url('dashboard/workflow-brief/'),
+        'current' => ['workflow-brief'],
       ],
     ],
   ],
@@ -70,7 +60,7 @@ $render_link = static function (array $link) use ($page_current): void {
   $is_current = in_array($page_current, $link['current'], true);
   ?>
   <a href="<?= e($link['href']); ?>" <?= $is_current ? 'aria-current="page"' : ''; ?>
-    class="sidebar-link flex items-center gap-2 min-h-8 px-3 rounded-md color-default
+    class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
       hover:bg-zinc-100 hover:color-strong
       focus-visible:outline-2 focus-visible:outline-blue-800
       aria-[current=page]:bg-zinc-100 aria-[current=page]:color-strong">

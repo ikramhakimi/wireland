@@ -70,6 +70,16 @@
     @apply border border-zinc-300 bg-white color-strong;
   }
 
+  /* Ghost: no border or fill at rest, for quiet secondary actions repeated on list rows (the row ⋯ menu).
+     The translucent hover fill works on white and tinted rows; an open menu keeps the fill. */
+  .button-ghost {
+    @apply bg-transparent color-muted;
+  }
+
+  .button-ghost[aria-expanded="true"] {
+    @apply bg-zinc-950/10 color-strong;
+  }
+
   .button-gradient-default {
     @apply border border-zinc-300 inset-ring-1 inset-ring-white/20 bg-white bg-linear-to-br from-zinc-50 via-zinc-50 to-zinc-200 color-strong;
   }
@@ -101,6 +111,9 @@
     .button-default:not(:disabled):hover {
       @apply bg-zinc-100;
     }
+    .button-ghost:not(:disabled):hover {
+      @apply bg-zinc-950/5 color-strong;
+    }
     .button-gradient-default:not(:disabled):hover {
       @apply from-white via-white to-zinc-200;
     }
@@ -122,6 +135,10 @@
 
   .button-default:not(:disabled):active {
     @apply bg-zinc-200;
+  }
+
+  .button-ghost:not(:disabled):active {
+    @apply bg-zinc-950/10;
   }
 
   .button-gradient-default:not(:disabled):active {

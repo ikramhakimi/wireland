@@ -84,4 +84,22 @@ return [
       'empty' => ['label' => 'Empty cart', 'text' => 'Nothing to check out'],
     ],
   ],
+  // Dashboard assessment review. 'live' is the session record; the others overlay sample data on GET only
+  // (includes/assessment-preview-data.php). Forms still post to the live record.
+  'assessment' => [
+    'routes'  => ['/dashboard/assessment'],
+    'title'   => 'Assessment state',
+    'default' => 'live',
+    'states'  => [
+      'live'         => ['label' => 'Live', 'text' => 'The case as saved in this session'],
+      'new'          => ['label' => 'New', 'text' => 'Not claimed yet'],
+      'in_review'    => ['label' => 'In Review', 'text' => 'Claimed by you, no questions'],
+      'awaiting'     => ['label' => 'Awaiting Patient', 'text' => 'You asked, no reply yet'],
+      'replied'      => ['label' => 'Patient Replied', 'text' => 'Back with you after the reply'],
+      'other_doctor' => ['label' => 'Claimed by Another Doctor', 'text' => 'Read only'],
+      'pending'      => ['label' => 'Consultation Pending', 'text' => 'Plan with a clinic visit'],
+      'done'         => ['label' => 'Outcome Saved', 'text' => 'Visit done, prescription issued'],
+      'not_suitable' => ['label' => 'Not Suitable', 'text' => 'Referred to the clinic'],
+    ],
+  ],
 ];

@@ -88,7 +88,7 @@ Patient ─┬─ Assessment (submit → review → decision)
 |---|---|---|---|
 | New | Submitted, nobody has claimed it | Any doctor | Claim → In Review |
 | In Review | Claimed; the doctor is reviewing | Claiming doctor | Ask Patient, Record Care Plan or Not Suitable |
-| Awaiting Patient | The doctor asked a question | Patient | Reply → In Review (same doctor) |
+| Awaiting Patient | The doctor asked a question | Patient | Reply → In Review (same doctor); after a release, reply → New |
 | Reviewed | Care plan recorded | — | Patient orders → Follow-ups |
 | Not Suitable | Not suitable for online care | — | Patient books a clinic visit or uses WhatsApp |
 
@@ -131,6 +131,7 @@ The dashboard and `/account` share one session store (`includes/assessments-stat
 |---|---|
 | Claiming | Self-claim. A doctor claims a New case from the queue; the case is then theirs |
 | One owner | Only the claiming doctor can ask, record a plan or mark Not Suitable |
+| Release | The claiming doctor can release a case before a decision (confirm modal). In Review → New; Awaiting Patient stays Awaiting, unclaimed, in Open. Notes and questions stay. "Released by <doctor> · <date>" shows on the review page until someone claims it |
 | Questions | No limit. Each Ask Patient → reply round is kept in the case thread |
 | Patient reply | Returns the case to In Review with the same doctor |
 | Decision | One final decision per assessment: Record Care Plan or Not Suitable |
@@ -154,49 +155,72 @@ The dashboard and `/account` share one session store (`includes/assessments-stat
 - Order: Unclaimed oldest first. Mine: patient replies (Patient Replied badge), then In Review oldest first, then
   Awaiting Patient, then pending consultations. Reviewed newest first.
 - Actions: Claim (Unclaimed, posts and moves the case to Mine), Review (Mine, including pending consultations),
-  View (Reviewed).
+  View (Reviewed, and any active case claimed by another doctor).
+- Workflow List (`/dashboard/workflow-list`): tabs Mine, Open, Reviewed and All Active. All Active lists every
+  active case from all doctors (New, In Review, Awaiting Patient, Pending Consult), grouped by status, oldest
+  first, with the claiming doctor's name ("You" for your own) before the action. Opens on Mine while it has cases,
+  otherwise on Open. Mine rows In Review or Awaiting Patient have a ⋯ menu with Release. Open lists New and released
+  Awaiting Patient cases. Group headings show their row count. Update icons only mark a patient reply or a pending
+  consultation; the group heading gives the status. A claim from the list confirms with the patient's name and a
+  Review button. A claim that loses to another doctor names that doctor and points back to Open. The review page
+  opened from the list returns to it (`?queue=workflow-list`, breadcrumb, Back and sidebar).
+  Review and View are text links; Claim is the only button. On phones the ⋯ menu is hidden: Release from the review
+  page. On phones the update labels (Replied, … Pending) start the row footer; age and the action stay at its end.
+  In All Active on phones, the claiming doctor shows under the concern.
+  All Active opens with a workload line: active cases per doctor (You first), then Open.
 - Demo: Mine belongs to the `signed_in` doctor in `includes/assessments-data.php`. Reset Demo (`?reset=1`)
   reseeds the session.
 
 ### Review page (`/dashboard/assessment?id=`) ✅
 
-One column of tabs, one task per tab, each with its own form and a lead line saying what the tab is for:
+A case summary, then two columns from `lg` (main and the pad; on mobile the pad sits between Answers and
+Questions):
 
-- **Review**: Renewal (renewals only), Answers (health flags as badges, then every quiz answer), Questions, Photos
-  (placeholders in the demo). Ends with **Continue to Outcome** (link to `?tab=outcome`) while the signed-in
-  doctor's assessment is In Review.
-- **Outcome**: Decision.
-- **Patient**: Patient History (contact, last purchase, clinic visits, treatment), Check-ins, Internal Notes.
-- Open tab: `?tab=` when set (the PRG redirect adds it: ask and demo reply → Review, note → Patient, other actions
-  → Outcome), otherwise Outcome when decided or New, Review otherwise.
-- Questions (the conversation, not a decision): the thread, then **Ask the Patient** while In Review, or the wait
-  for a reply with Add Demo Reply (demo only) while Awaiting Patient.
+- **Summary**: a headline saying what the case needs now (e.g. “Clinic Visit pending. Record what you found once
+  Ikram is seen.”), then the timeline (`dashboard/assessment-timeline`): Submitted, Claimed, Released, each
+  Asked Patient / Patient Replied, Care Plan or Not Suitable, the consultation outcome and Prescription Stopped,
+  with the days between steps, ending with the step the case waits for now (Claim, Decision, Patient Reply or
+  the consultation outcome). That open step is toned by `rules.waiting_days` (warm → attention, late → negative).
+  Profile answers (sex, age) sit in the header description.
+- **Main**: Renewal (renewals only), Answers (`dashboard/assessment-story`: the answers as one paragraph; flagged
+  options underlined, with an attention alert; then Photos), Questions (the thread), Patient History, Check-ins,
+  Internal Notes, All Answers (every question in full, no checkboxes).
+- **Pad**: the one task the state allows: Claim (unclaimed), read only (another doctor), the open question with
+  Add Demo Reply (Awaiting Patient, mine), **Care Plan / Ask Patient / Not Suitable** (In Review, mine; Ask
+  Patient is `dashboard/assessment-decision` `ask`), or the summary with Consultation Outcome (decided). The care
+  plan and outcome forms end with a footer: a live summary of the plan parts, **Preview** (a modal with
+  **Patient Sees**, a live preview of the message, items and booking button) and Save
+  (`assets/js/assessment-preview.js`). Release Case sits in the pad's actions.
+- `?tab=` from the PRG redirect is ignored; there are no page tabs.
+- Ask the Patient: tick phrases in the story (checkboxes `form="assessment-ask"`); ticking opens the Ask Patient
+  tab. While New or Awaiting Patient the story hint says why asking is not available.
+- Preview (prototype): `?state=` (`assessment` in `includes/preview-states.php`) overlays sample workflow fields
+  from `includes/assessment-preview-data.php` on GET: New, In Review, Awaiting Patient, Patient Replied, Claimed
+  by Another Doctor, Consultation Pending, Outcome Saved, Not Suitable. Forms still post to the live record.
 - Answers: grouped (Profile, Hair, Health and Goal) with short labels from `answer_labels` in
-  `includes/assessments-data.php`; the full quiz question is in a tooltip. A flag icon hangs left of the option
+  `includes/assessments-data.php`, under All Answers; the full quiz question is in a tooltip. A flag icon hangs left of the option
   (text stays aligned) for options listed in `flags` in `includes/assessments-data.php` (`<question ID>:<option>`
   => tooltip text; every health condition except “None of these” for now), and `Q<n>` markers (monospace) sit
   before its checkbox, both with
-  tooltips. Each row ends with a 40px checkbox
-  (`forms/choice` `size: large`) while asking is possible. A multiple-choice answer keeps one label and stacks
+  tooltips. Ticking happens in the story (one phrase per option), not in these rows. A multiple-choice answer keeps one label and stacks
   its chosen options in the answer column, split by dashed dividers, so each option can be asked about on its own: `about[]` holds
   `<question ID>:<option>`. A plain question ID (older rounds) means the whole answer and marks every row of it.
 - Ask the Patient is one question per round. Ticked answers become removable chips (`chip` component) above the
   question; a chip’s × unticks its answer. With no chips it is a general question. **Request Photo** asks for a
   photo; **Send Question** posts `question`, `about[]` and `photo`. The thread shows the referenced answers as
   badges and “Photo requested”; on `/account` the patient sees “About your answers: …” and “Please add a photo
-  when you reply.” While New or Awaiting Patient, the Answers card says why asking is not available. Chips need
+  when you reply.” Chips need
   `assets/js/assessment-ask.js`; without it, chips from a rejected submit still post.
 - Check-ins: the patient’s self check-ins from `/account/treatment/checkin` (follow-ups session, `source = self`),
   newest first: product, order, date, outcome, refill and the answers. Read only.
-- Outcome tab: Decision (final decisions only). Patient tab: Internal Notes (list + Add Note for the claiming
-  doctor, any status).
+- Internal Notes: list + Add Note for the claiming doctor, any status.
 
-| State | Decision card |
+| State | Pad |
 |---|---|
 | New | Claim Assessment |
 | Claimed by another doctor | Read only: who owns it |
-| Awaiting Patient (mine) | Waiting for the reply in Questions |
-| In Review (mine) | Tabs: **Care Plan** (switches for Prescription, Recommended Products, Consultation; message → Save Care Plan), **Not Suitable** (message → Mark as Not Suitable) |
+| Awaiting Patient (mine) | The open question, Add Demo Reply (demo only) |
+| In Review (mine) | Tabs: **Care Plan** (switches for Prescription, Recommended Products, Consultation; message; footer with summary, Preview (Patient Sees) and Save Care Plan), **Ask Patient** (chips, question, Request Photo → Send Question), **Not Suitable** (message → Mark as Not Suitable) |
 | Reviewed / Not Suitable | Outcome, plan label (e.g. Prescription + Products + Video Call), consultation (Pending or Done date), date, doctor, prescription (items, status, refills, valid until), recommended products, message for patient, consultation outcome |
 | Reviewed, consultation pending (mine) | The summary, then **Consultation Outcome**: the Care Plan form without Consultation (Prescription only if none was issued), message → Save Outcome |
 
@@ -206,8 +230,8 @@ order, 1–12 refills and a validity of 3, 6 or 12 months. Recommended Products 
 Consultation on: Clinic Visit or Video Call. The consultation outcome needs a message; its parts are optional,
 and it can’t add a second prescription. Not Suitable needs a message. A note needs text. Only the claiming doctor can ask, decide or add notes;
 asking and deciding only while In Review. After a rejected submit the same form (and tab) opens with its input.
-`layout-dashboard.php` loads `assets/js/tabs.js`, `assets/js/assessment-ask.js` and `assets/js/overlays.js`
-(tooltips) for the Assessments pages.
+`layout-dashboard.php` loads `assets/js/tabs.js`, `assets/js/assessment-ask.js`, `assets/js/assessment-preview.js`
+and `assets/js/overlays.js` (tooltips) for the Assessments pages.
 
 
 ### Patient record (`/dashboard/patient?id=`) ⚠️
@@ -248,7 +272,8 @@ flowchart TD
 
 ### Care Plan form ✅
 
-One form with three switched sections, divided by dashed lines (`views/components/dashboard/assessment-decision.php`):
+One form with three switched parts in one bordered group (`views/components/dashboard/assessment-decision.php`); each
+part is a row with its title, a meta line and a switch on the right:
 **Prescription**, **Recommended Products** and **Consultation** (Clinic Visit or Video Call). Any mix is valid;
 at least one must be on. A section’s fields show only while its switch is on, and a product’s dosage and supply
 only while it is ticked: CSS `:has()` through Tailwind variants, no JS. Hidden fields still post, so the server
@@ -262,12 +287,13 @@ The Prescription section:
 | Items (one or more) | Product: only products with `requirement` Prescription Required (`includes/dashboard-products-data.php`) |
 | Dosage | Per item. Prefilled from the product’s `rx_dosage`; the doctor can change it. Shown to the patient |
 | Supply | Per item: days per order. Prefilled from the product’s `rx_supply_days`; the doctor can change it |
-| Refills | Orders allowed, including the first (1–12, default 5). One count per prescription, not per item |
-| Valid for | 3, 6 or 12 months from issue (default 6) |
+| Refills | Label Orders Allowed. Orders allowed, including the first (1–12, default 5). One count per prescription, not per item |
+| Valid for | Select: 3, 6 or 12 months from issue (default 6) |
 | Message for Patient | Existing field |
 
-Recommended Products: active basic products, no dosage, supply, refills or validity; the patient can buy them
-any time. Consultation: Clinic Visit or Video Call; the patient books on WhatsApp.
+Recommended Products: active basic products with prices in a scrolling list, narrowed by Find a Product
+(`assets/js/assessment-preview.js`); no dosage, supply, refills or validity; the patient can buy them any time.
+Consultation: Consultation Type select (Clinic Visit or Video Call); the patient books on WhatsApp.
 
 The plan label joins the parts that are on, e.g. “Prescription + Products + Video Call”
 (`assessment_plan_label()`). The stored `decision` stays one of prescription, basic or consultation, derived from
@@ -364,6 +390,8 @@ The Decision summary (Reviewed), the patient record and the `/account` plan (liv
 
 ## Changelog
 
+- 2026-11-30: Review page redesigned from the Chart prototype: headline, timeline, answers as a story,
+  decision pad with Ask Patient and Patient Sees; `?state=` preview states.
 - 2026-11-25: Stop Prescription on the review page (reason required, any doctor). Stopped blocks refills,
   opens a renewal and shows on the review page, patient record, Follow-ups and live `/account`.
 - 2026-11-25: Renewal: `/account/renewal` (3 photos, check-in, Health) creates a Renewal assessment in

@@ -6,7 +6,8 @@
  * Required DOM hooks: form.js-component-assessment-ask (id, data-answers: JSON question ID => chip label,
  *   data-hint-general), .js-assessment-ask-hint, .js-assessment-ask-chips, .js-assessment-ask-template (one
  *   .js-assessment-ask-chip with __ABOUT__ and __LABEL__), chip buttons .js-assessment-ask-chip-remove;
- *   checkboxes .js-assessment-ask-about with form="<form id>" and value = question ID.
+ *   checkboxes .js-assessment-ask-about with form="<form id>" and value = question ID. If the form is inside a
+ *   hidden [role="tabpanel"], ticking an answer clicks its [role="tab"] (assets/js/tabs.js).
  */
 (() => {
   const escapeHtml = (value) => value
@@ -56,10 +57,21 @@
       chips.insertBefore(chip, next || null);
     };
 
+    // When the form sits in a closed tab (Ask Patient beside the decisions), ticking an answer opens that tab.
+    const openPanel = () => {
+      const panel = form.closest('[role="tabpanel"]');
+      if (!panel || !panel.hidden) return;
+      document.querySelector(`[role="tab"][aria-controls="${panel.id}"]`)?.click();
+    };
+
     boxes.forEach((box) => {
       box.addEventListener('change', () => {
-        if (box.checked) addChip(box.value);
-        else chipOf(box.value)?.remove();
+        if (box.checked) {
+          addChip(box.value);
+          openPanel();
+        } else {
+          chipOf(box.value)?.remove();
+        }
         updateHint();
       });
     });

@@ -10,6 +10,7 @@ $button_colors = [
   'default'            => 'Button Default',
   'primary'            => 'Button Primary',
   'secondary'          => 'Button Secondary',
+  'ghost'              => 'Button Ghost',
   'gradient-default'   => 'Button Gradient Default',
   'gradient-primary'   => 'Button Gradient Primary',
   'gradient-secondary' => 'Button Gradient Secondary',
