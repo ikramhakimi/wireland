@@ -22,35 +22,35 @@ $hero_headline = [
     </div>
     <div class="hero-widgets-2 grid grid-cols-1 sm:grid-cols-12 gap-2 mt-10 sm:mt-15">
       <div class="col-span-6">
-        <div class="bg-zinc-300 rounded-lg min-h-100 pt-8 flex flex-col justify-between text-center overflow-hidden">
+        <div class="bg-slate-300 rounded-lg min-h-100 pt-8 flex flex-col justify-between text-center overflow-hidden">
           <header>
             <?php component('google-review', ['variant' => 'seal']); ?>
           </header>
         </div>
       </div>
       <div class="col-span-3">
-        <div class="bg-zinc-300 p-8 pb-5 rounded-lg h-full text-center flex flex-col justify-between overflow-hidden">
+        <div class="bg-slate-300 p-8 pb-5 rounded-lg h-full text-center flex flex-col justify-between overflow-hidden">
           <header>
             <h3 class="font-semibold text-lg color-strong">Our Products</h3>
             <div class="text-sm mt-2">Personalize hair loss treatments. Every detail considered.</div>
           </header>
           
           <footer class="mt-15">
-            <a href="" class="bg-zinc-200 rounded-full py-3 px-6 font-medium text-sm color-strong inline-flex-center gap-4">
+            <a href="" class="bg-slate-200 rounded-full py-3 px-6 font-medium text-sm color-strong inline-flex-center gap-4">
               <span>Browse Products</span>
             </a>
           </footer>
         </div>
       </div>
       <div class="col-span-3">
-        <div class="bg-zinc-300 p-8 pb-5 rounded-lg h-full text-center flex flex-col justify-between overflow-hidden">
+        <div class="bg-slate-300 p-8 pb-5 rounded-lg h-full text-center flex flex-col justify-between overflow-hidden">
           <header>
             <h3 class="font-semibold text-lg color-strong">Our Treatments</h3>
             <div class="text-sm mt-2">Personalize hair loss treatments. Every detail considered.</div>
           </header>
           
           <footer class="mt-15">
-            <a href="" class="bg-zinc-200 rounded-full py-3 px-6 font-medium text-sm color-strong inline-flex-center gap-4">
+            <a href="" class="bg-slate-200 rounded-full py-3 px-6 font-medium text-sm color-strong inline-flex-center gap-4">
               <span>Explore Treatment</span>
             </a>
           </footer>

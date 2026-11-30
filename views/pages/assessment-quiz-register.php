@@ -79,7 +79,7 @@ $gate_privacy_note = 'Your answers stay private, are seen only by our clinical t
   . 'We’ll only contact you about your assessment, and you can update or delete your details at any time. '
   . 'Protected under Malaysia’s PDPA.';
 ?>
-<div class="quiz flex flex-col min-h-dvh bg-zinc-100 js-component-quiz" data-quiz-page="register"
+<div class="quiz flex flex-col min-h-dvh bg-slate-100 js-component-quiz" data-quiz-page="register"
   data-quiz-config="<?= e(json_encode($quiz_config)); ?>">
   <?php component('navbar-quiz', $quiz_header); ?>
 
@@ -98,9 +98,9 @@ $gate_privacy_note = 'Your answers stay private, are seen only by our clinical t
         <?php component('button', $google_button); ?>
       </div>
       <div class="quiz-gate-divider flex items-center gap-3.5 my-6 text-xs color-muted">
-        <span class="quiz-gate-divider-line flex-1 h-px bg-zinc-200" aria-hidden="true"></span>
+        <span class="quiz-gate-divider-line flex-1 h-px bg-slate-200" aria-hidden="true"></span>
         <span class="quiz-gate-divider-label">or sign up with email</span>
-        <span class="quiz-gate-divider-line flex-1 h-px bg-zinc-200" aria-hidden="true"></span>
+        <span class="quiz-gate-divider-line flex-1 h-px bg-slate-200" aria-hidden="true"></span>
       </div>
       <form action="<?= e($quiz_routes['account']); ?>" method="get" class="quiz-gate-form grid gap-5 js-quiz-gate-form">
         <?php foreach ($gate_fields as $gate_field): ?>
@@ -112,7 +112,7 @@ $gate_privacy_note = 'Your answers stay private, are seen only by our clinical t
         Already have an account?
         <a href="<?= asset_url('login'); ?>" class="link font-medium">Log In</a>
       </p>
-      <p class="quiz-gate-privacy mt-6 pt-5 text-xs text-pretty border-t border-zinc-200 color-muted">
+      <p class="quiz-gate-privacy mt-6 pt-5 text-xs text-pretty border-t border-slate-200 color-muted">
         <?= e($gate_privacy_note); ?>
       </p>
     </section>

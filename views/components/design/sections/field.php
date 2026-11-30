@@ -30,7 +30,7 @@ $design_select_sizes = [
 ];
 
 ?>
-<section id="design-form-states" aria-labelledby="design-form-states-title" class="section border-t border-zinc-200">
+<section id="design-form-states" aria-labelledby="design-form-states-title" class="section border-t border-slate-200">
   <?php component('components/design/section-header', [
     'id'          => 'design-form-states',
     'title'       => 'Fields',
@@ -39,7 +39,7 @@ $design_select_sizes = [
     'sources'     => ['views/components/forms/field.php'],
   ]); ?>
   <div class="section-content grid gap-10 mt-6 text-sm leading-relaxed">
-    <div class="section-demo p-10 text-base rounded-md border border-zinc-200 bg-white">
+    <div class="section-demo p-10 text-base rounded-md border border-slate-200 bg-white">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Field Structure</h3>
       <div class="form-examples grid gap-6 md:grid-cols-2">
         <div class="form-example">
@@ -56,7 +56,7 @@ $design_select_sizes = [
         validation and backend integration are not implemented on this reference page.
       </p>
     </div>
-    <div class="section-demo p-10 text-base rounded-md border border-zinc-200 bg-white">
+    <div class="section-demo p-10 text-base rounded-md border border-slate-200 bg-white">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-4 text-title-sm font-semibold color-strong">Select Sizes</h3>
       <p class="section-demo-note mb-6 text-sm color-default">
         Pass <code>'size' => 'small'</code> for selects in compact toolbars.

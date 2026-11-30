@@ -19,10 +19,10 @@ if ($title === '') {
   return;
 }
 ?>
-<section class="empty-state px-5 py-10 rounded-xl border border-dashed border-zinc-300 text-center sm:px-10<?= $class !== '' ? ' ' . e($class) : ''; ?>"
+<section class="empty-state px-5 py-10 rounded-xl border border-dashed border-slate-300 text-center sm:px-10<?= $class !== '' ? ' ' . e($class) : ''; ?>"
   <?= $id !== '' ? 'aria-labelledby="' . e($id) . '"' : ''; ?>>
   <?php if ($icon !== ''): ?>
-    <span class="empty-state-icon flex-center size-12 mx-auto mb-4 rounded-full bg-zinc-100 color-muted" aria-hidden="true">
+    <span class="empty-state-icon flex-center size-12 mx-auto mb-4 rounded-full bg-slate-100 color-muted" aria-hidden="true">
       <?php svg($icon, 'size-6'); ?>
     </span>
   <?php endif; ?>

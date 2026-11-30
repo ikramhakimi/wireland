@@ -22,22 +22,22 @@ $after    = array_merge(['src' => '', 'alt' => '', 'label' => 'After'], $after);
 ?>
 <div class="media-comparison relative isolate <?= $aspect; ?> overflow-hidden rounded-lg select-none uppercase
   <?= e($class); ?> js-component-media-comparison" style="--position: <?= e($position); ?>%;">
-  <div class="layer-after absolute inset-0 bg-zinc-200 rounded-lg js-component-media-comparison-after">
+  <div class="layer-after absolute inset-0 bg-slate-200 rounded-lg js-component-media-comparison-after">
     <?php if ($after['src'] !== ''): ?>
       <img src="<?= e($after['src']); ?>" alt="<?= e($after['alt']); ?>"
         class="absolute inset-0 h-full w-full object-cover" loading="lazy" decoding="async" draggable="false">
     <?php endif; ?>
-    <span class="pointer-events-none absolute right-4 top-4 bg-zinc-800/50 px-3 py-2 font-medium text-xs color-invert-strong rounded-full js-component-media-comparison-after-label">
+    <span class="pointer-events-none absolute right-4 top-4 bg-slate-800/50 px-3 py-2 font-medium text-xs color-invert-strong rounded-full js-component-media-comparison-after-label">
       <?= e($after['label']); ?>
     </span>
   </div>
-  <div class="layer-before absolute inset-0 bg-zinc-300 rounded-lg
+  <div class="layer-before absolute inset-0 bg-slate-300 rounded-lg
     [clip-path:inset(0_calc(100%_-_var(--position))_0_0)]">
     <?php if ($before['src'] !== ''): ?>
       <img src="<?= e($before['src']); ?>" alt="<?= e($before['alt']); ?>"
         class="absolute inset-0 h-full w-full object-cover" loading="lazy" decoding="async" draggable="false">
     <?php endif; ?>
-    <span class="pointer-events-none absolute left-4 top-4 bg-zinc-800/50 px-3 py-2 font-medium text-xs color-invert-strong rounded-full">
+    <span class="pointer-events-none absolute left-4 top-4 bg-slate-800/50 px-3 py-2 font-medium text-xs color-invert-strong rounded-full">
       <?= e($before['label']); ?>
     </span>
   </div>
@@ -49,13 +49,13 @@ $after    = array_merge(['src' => '', 'alt' => '', 'label' => 'After'], $after);
       cursor-ew-resize touch-pan-y appearance-none border-0 bg-transparent p-0 outline-none
       js-component-media-comparison-range">
   <div class="pointer-events-none absolute inset-y-0 left-[var(--position)] z-10 w-px -translate-x-1/2
-    bg-zinc-900/10" aria-hidden="true">
+    bg-slate-900/10" aria-hidden="true">
     <span class="absolute left-1/2 top-1/2 flex-center size-11 -translate-x-1/2 -translate-y-1/2
  rounded-full bg-white   color-strong
-      shadow-lg shadow-zinc-900/50 ring-4 ring-zinc-900/50">
+      shadow-lg shadow-slate-900/50 ring-4 ring-slate-900/50">
       <?php svg('expand-left-right-fill', 'size-6'); ?>
     </span>
   </div>
-  <div class="pointer-events-none absolute inset-0 z-30 hidden rounded-lg border-2 border-zinc-800
+  <div class="pointer-events-none absolute inset-0 z-30 hidden rounded-lg border-2 border-slate-800
     peer-focus-visible:block" aria-hidden="true"></div>
 </div>

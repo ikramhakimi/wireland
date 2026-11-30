@@ -94,7 +94,7 @@ return [
       ['path' => 'dashboard/datatable-base',       'label' => 'Datatable Base'],
       ['path' => 'dashboard/datatable-thumbnail',  'label' => 'Datatable Thumbnail'],
       ['path' => 'dashboard/workflow-list',        'label' => 'Workflow List'],
-      ['path' => 'dashboard/workflow-brief',       'label' => 'Workflow Brief'],
+      ['path' => 'dashboard/assessments',           'label' => 'Assessments'],
     ],
   ],
 ];

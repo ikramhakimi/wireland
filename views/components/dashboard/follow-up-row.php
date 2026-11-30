@@ -6,7 +6,7 @@
  * Structure: Patient, product with order and attempt, due date or recorded outcome, actions.
  *            Stacks on small containers; four columns from @3xl. Record/View opens the follow-up drawer.
  * Data: item (row view data from views/pages/dashboard/follow-ups.php: record, patient, product, team, outcome,
- *       refill, due_label, due_hint, due_color, handover_note, handover_label, is_self, whatsapp_href, refill_href,
+ *       refill, due_label, due_hint, due_color, handover_note, handover_label, is_self, whatsapp_href, refill_href, renewal_href,
  *       drawer_id, approval (Needs Approval badge for an open prescription refill request, or [])).
  */
 $item    = $item ?? [];
@@ -22,14 +22,15 @@ $whatsapp_button = [
   'icon_position' => 'start',
   'aria_label'    => 'WhatsApp ' . $item['patient']['name'],
 ];
+$is_renewal    = $item['renewal_href'] !== '';
 $refill_button = [
-  'label'         => 'Send Refill Link',
-  'href'          => $item['refill_href'],
+  'label'         => $is_renewal ? 'Send Renewal Link' : 'Send Refill Link',
+  'href'          => $is_renewal ? $item['renewal_href'] : $item['refill_href'],
   'size'          => 'small',
   'color'         => 'default',
   'icon'          => 'whatsapp-line',
   'icon_position' => 'start',
-  'aria_label'    => 'Send refill link to ' . $item['patient']['name'],
+  'aria_label'    => ($is_renewal ? 'Send renewal link to ' : 'Send refill link to ') . $item['patient']['name'],
 ];
 $drawer_button = [
   'label'         => $is_open ? 'Record' : 'View',
@@ -41,7 +42,7 @@ $drawer_button = [
   'js_hook'       => 'js-component-drawer-open',
 ];
 ?>
-<li class="follow-up-row border-t border-dashed border-zinc-200 first:border-t-0">
+<li class="follow-up-row border-t border-dashed border-slate-200 first:border-t-0">
   <div class="follow-up-content grid gap-4 min-w-0 p-4
     @3xl:flex @3xl:items-start">
     <div class="follow-up-patient min-w-0 @3xl:flex-1">
@@ -100,7 +101,7 @@ $drawer_button = [
     <div class="follow-up-actions flex flex-wrap items-center gap-2 @3xl:justify-end @3xl:w-52 @3xl:shrink-0">
       <?php if ($is_open): ?>
         <?php component('button', $whatsapp_button); ?>
-      <?php elseif ($item['refill_href'] !== ''): ?>
+      <?php elseif ($refill_button['href'] !== ''): ?>
         <?php component('button', $refill_button); ?>
       <?php endif; ?>
       <?php component('button', $drawer_button); ?>

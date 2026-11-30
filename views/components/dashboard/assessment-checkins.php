@@ -18,7 +18,7 @@ $checkins = $checkins ?? [];
 <?php else: ?>
   <ol class="assessment-checkins grid gap-4" role="list">
     <?php foreach ($checkins as $checkin): ?>
-      <li class="assessment-checkin p-4 rounded-lg bg-zinc-50">
+      <li class="assessment-checkin p-4 rounded-lg bg-slate-50">
         <div class="assessment-checkin-header flex flex-wrap items-start justify-between gap-2">
           <div class="assessment-checkin-heading min-w-0">
             <h4 class="assessment-checkin-product text-sm font-medium color-strong"><?= e($checkin['product']); ?></h4>

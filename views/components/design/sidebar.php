@@ -24,7 +24,7 @@ $navigation_groups = require __DIR__ . '/../../../includes/design-sections.php';
             <li class="sidebar-item">
               <?php if ($item['target'] !== null): ?>
                 <a href="#<?= e($item['target']); ?>" class="sidebar-link flex items-center px-3 py-1 rounded-md color-default
-                  hover:bg-zinc-200 hover:color-strong
+                  hover:bg-slate-200 hover:color-strong
                   focus-visible:outline-2 focus-visible:outline-blue-800"><?= e($item['label']); ?></a>
               <?php else: ?>
                 <span class="sidebar-unavailable flex items-center px-3 py-1 color-muted line-through">

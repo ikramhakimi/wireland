@@ -81,11 +81,11 @@ $remove_button = [
     <input id="<?= e($id); ?>" name="<?= e($name); ?>" type="file" accept="<?= e($accept); ?>" multiple
       aria-describedby="<?= e($id); ?>-help" class="uploader-input sr-only js-component-file-upload-upload">
     <ul aria-label="Selected files" class="uploader-gallery flex flex-wrap gap-3 js-component-file-upload-gallery"></ul>
-    <div class="uploader-empty grid rounded-md bg-zinc-50 js-component-file-upload-empty">
+    <div class="uploader-empty grid rounded-md bg-slate-50 js-component-file-upload-empty">
       <ul aria-hidden="true" inert
         class="uploader-spacer col-start-1 row-start-1 invisible pointer-events-none js-component-file-upload-spacer"></ul>
       <div class="uploader-prompt col-start-1 row-start-1 flex flex-col items-center justify-center gap-3 p-5
-        rounded-md border border-dashed border-zinc-300">
+        rounded-md border border-dashed border-slate-300">
         <p class="uploader-message text-xs color-muted">No files selected. Drop files here or choose below.</p>
         <div class="uploader-empty-action js-component-file-upload-empty-action"></div>
       </div>
@@ -101,9 +101,9 @@ $remove_button = [
   <p id="<?= e($id); ?>-help" class="uploader-help mt-3 text-xs color-muted">Drop files in this panel. Drag selected files to reorder, or use the arrow buttons.</p>
   <p role="status" class="uploader-status mt-3 text-sm color-muted js-component-file-upload-image-status"></p>
   <template class="js-component-file-upload-image-template">
-    <li draggable="true" class="uploader-item relative w-48 rounded-lg border border-zinc-200 bg-white overflow-hidden
+    <li draggable="true" class="uploader-item relative w-48 rounded-lg border border-slate-200 bg-white overflow-hidden
       js-component-file-upload-item">
-      <div class="uploader-preview h-40 m-1 rounded-md border-overlay bg-zinc-50 overflow-hidden js-component-file-upload-preview">
+      <div class="uploader-preview h-40 m-1 rounded-md border-overlay bg-slate-50 overflow-hidden js-component-file-upload-preview">
         <img alt="" draggable="false" class="uploader-image size-full object-cover js-component-file-upload-image">
       </div>
       <div class="uploader-details flex items-center gap-3 p-3">

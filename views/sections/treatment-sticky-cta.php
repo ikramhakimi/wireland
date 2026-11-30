@@ -12,7 +12,7 @@ if (empty($action)) {
 }
 ?>
 <div class="sticky-cta-spacer h-24 md:hidden" aria-hidden="true"></div>
-<div class="sticky-cta fixed inset-x-0 bottom-0 z-30 flex gap-2 px-5 py-4 border-t border-zinc-200 bg-white md:hidden">
+<div class="sticky-cta fixed inset-x-0 bottom-0 z-30 flex gap-2 px-5 py-4 border-t border-slate-200 bg-white md:hidden">
   <?php component('button', array_merge($action, ['class' => trim(($action['class'] ?? '') . ' flex-1')])); ?>
   <?php component('button', [
     'label'      => 'WhatsApp',

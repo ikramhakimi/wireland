@@ -543,7 +543,7 @@
   modal.querySelectorAll('.js-component-modal-assesment-promo-option').forEach((option) => {
     option.addEventListener('change', () => {
       summary.textContent = option.closest('label').querySelector('span').textContent;
-      summary.classList.remove('text-gray-400');
+      summary.classList.remove('text-slate-400');
       action.setAttribute('aria-disabled', 'false');
       action.removeAttribute('tabindex');
     });

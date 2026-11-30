@@ -11,7 +11,7 @@
  *            labels and ends with age and action.
  *            Text aligns with the avatar and action button on its first line.
  *            Unclaimed rows post a self-claim form.
- * Data: item (row view data from views/pages/dashboard/assessments.php: record, patient, status, changes,
+ * Data: item (row view data from views/pages/dashboard/workflow-list.php: record, patient, status, changes,
  *       duration, context (e.g. 'Onset <6m', 'Since last plan better'), flags, age, heat, asked_age, asked_heat, date_label, date_value, date_hint, action ('claim', 'review', 'view'), review_href,
  *       doctor (claiming doctor, 'You' for the signed-in doctor, '' when unclaimed),
  *       consult (badge text for a pending consultation, or ''), renewal (Renewal label, or '')),
@@ -31,8 +31,8 @@ $renewal    = $item['renewal'] ?? '';
 $changes    = $renewal === '' ? $item['changes'] : $renewal . ' : ' . $item['changes'];
 $context    = trim($item['context'] ?? '');
 $row_style  = ($datatable ?? false)
-  ? 'group/row bg-zinc-100 hover:bg-zinc-50 rounded-md my-1'
-  : 'border-t border-dashed border-zinc-200 first:border-t-0 first:rounded-t-md last:rounded-b-md';
+  ? 'group/row bg-slate-100 hover:bg-slate-50 rounded-md my-1'
+  : 'border-t border-dashed border-slate-200 first:border-t-0 first:rounded-t-md last:rounded-b-md';
 // Update icons mark what changed (patient reply, pending consultation); the group heading already gives the status.
 // Replied uses the Workflow Brief sidebar icon (Patient Replies).
 $update_icons = [
@@ -152,7 +152,7 @@ $action = [
                 <span><?= e($changes); ?><?= $context !== '' ? '.' : ''; ?></span><?php if ($context !== ''): ?>
                   <span class="assessment-context color-muted"><?= e($context); ?></span><?php endif; ?><span
                   class="assessment-chevron-wrap inline-flex-center gap-0.5 h-5 ml-1
-                  pl-0.5 pr-1.5 align-top rounded-full hover:bg-zinc-200 color-muted js-component-tooltip-anchor">
+                  pl-0.5 pr-1.5 align-top rounded-full hover:bg-slate-200 color-muted js-component-tooltip-anchor">
                   <?php svg('arrow-right-s-line', 'assessment-chevron size-4 group-aria-[expanded=true]:rotate-90'); ?>
                   <span class="assessment-flags-count text-xs tabular-nums">+<?= $flags_count; ?></span>
                 </span>
@@ -169,7 +169,7 @@ $action = [
         <?php endif; ?>
         <?php if ($item['flags'] !== []): ?>
           <ul <?php if ($has_flags_toggle): ?>id="<?= e($flags_id); ?>" hidden<?php endif; ?>
-            class="assessment-flags my-1 pl-8 leading-5 list-[square] color-default border-l border-zinc-300"
+            class="assessment-flags my-1 pl-8 leading-5 list-[square] color-default border-l border-slate-300"
             role="list">
             <?php foreach ($item['flags'] as $flag): ?>
               <li><?= e($flag); ?></li>

@@ -31,13 +31,13 @@ $padding_y   = $size === 'large' ? 'py-5' : 'py-3';
 $label_class = $label_sizes[is_string($label_size ?? null) ? $label_size : ''] ?? '';
 $label_class = trim($label_class . ($icon === 'chevron-box' ? ' flex-1 min-w-0' : ''));
 $appearance  = $variant === 'filled'
-  ? 'px-4 ' . $padding_y . ' rounded-lg bg-zinc-200'
+  ? 'px-4 ' . $padding_y . ' rounded-lg bg-slate-200'
   : $padding_y;
 
 ?>
 <button type="button" aria-expanded="<?= $expanded ? 'true' : 'false'; ?>" aria-controls="<?= e($controls); ?>"
   class="toggle-collapse toggle-collapse-<?= e($variant); ?> group flex flex-wrap items-center justify-between gap-x-3 gap-y-1 w-full text-left <?= e($appearance); ?> color-strong cursor-pointer
-    <?= $variant === 'filled' ? 'aria-[expanded=false]:bg-zinc-800 aria-[expanded=false]:color-invert-strong' : ''; ?>
+    <?= $variant === 'filled' ? 'aria-[expanded=false]:bg-slate-800 aria-[expanded=false]:color-invert-strong' : ''; ?>
     focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800
     <?= e($toggle_hook); ?> js-component-toggle-collapse">
   <span class="toggle-collapse-label<?= $label_class !== '' ? ' ' . $label_class : ''; ?> font-medium">
@@ -45,7 +45,7 @@ $appearance  = $variant === 'filled'
   </span>
   <?php if ($icon === 'chevron-box'): ?>
     <span
-      class="toggle-collapse-details flex-center shrink-0 size-7 rounded-sm bg-zinc-200
+      class="toggle-collapse-details flex-center shrink-0 size-7 rounded-sm bg-slate-200
         group-aria-[expanded=false]:-rotate-90"
     >
       <?php svg('arrow-down-s-line', 'toggle-collapse-icon size-4'); ?>
@@ -59,7 +59,7 @@ $appearance  = $variant === 'filled'
         <?php svg('add-line', 'toggle-collapse-icon size-4 group-aria-[expanded=true]:hidden'); ?>
         <?php svg('subtract-line', 'toggle-collapse-icon size-4 group-aria-[expanded=false]:hidden'); ?>
       <?php elseif ($icon === 'chevron-circle'): ?>
-        <span class="toggle-collapse-icon-circle flex-center size-7 rounded-md bg-zinc-200">
+        <span class="toggle-collapse-icon-circle flex-center size-7 rounded-md bg-slate-200">
           <?php svg('arrow-right-s-line', 'toggle-collapse-icon size-4 group-aria-[expanded=true]:rotate-90'); ?>
         </span>
       <?php else: ?>

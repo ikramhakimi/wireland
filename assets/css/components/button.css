@@ -59,7 +59,7 @@
   }
 
   .button-secondary {
-    @apply bg-zinc-800 color-invert-strong;
+    @apply bg-slate-800 color-invert-strong;
   }
 
   .button-primary {
@@ -67,7 +67,7 @@
   }
 
   .button-default {
-    @apply border border-zinc-300 bg-white color-strong;
+    @apply border border-slate-300 bg-white color-strong;
   }
 
   /* Ghost: no border or fill at rest, for quiet secondary actions repeated on list rows (the row ⋯ menu).
@@ -77,11 +77,11 @@
   }
 
   .button-ghost[aria-expanded="true"] {
-    @apply bg-zinc-950/10 color-strong;
+    @apply bg-slate-950/10 color-strong;
   }
 
   .button-gradient-default {
-    @apply border border-zinc-300 inset-ring-1 inset-ring-white/20 bg-white bg-linear-to-br from-zinc-50 via-zinc-50 to-zinc-200 color-strong;
+    @apply border border-slate-300 inset-ring-1 inset-ring-white/20 bg-white bg-linear-to-br from-slate-50 via-slate-50 to-slate-200 color-strong;
   }
 
   .button-gradient-primary {
@@ -89,12 +89,12 @@
   }
 
   .button-gradient-secondary {
-    @apply border border-zinc-800 inset-ring-1 inset-ring-white/5
-      bg-zinc-800 bg-linear-to-br from-zinc-600 via-zinc-700 to-zinc-800 color-invert-strong;
+    @apply border border-slate-800 inset-ring-1 inset-ring-white/5
+      bg-slate-800 bg-linear-to-br from-slate-600 via-slate-700 to-slate-800 color-invert-strong;
   }
 
   .button:focus-visible {
-    @apply outline-2 outline-offset-2 outline-zinc-800;
+    @apply outline-2 outline-offset-2 outline-slate-800;
   }
 
   :is(.button-primary, .button-gradient-primary):focus-visible {
@@ -103,30 +103,30 @@
 
   @media (hover: hover) {
     .button-secondary:not(:disabled):hover {
-      @apply bg-zinc-700;
+      @apply bg-slate-700;
     }
     .button-primary:not(:disabled):hover {
       @apply bg-blue-700;
     }
     .button-default:not(:disabled):hover {
-      @apply bg-zinc-100;
+      @apply bg-slate-100;
     }
     .button-ghost:not(:disabled):hover {
-      @apply bg-zinc-950/5 color-strong;
+      @apply bg-slate-950/5 color-strong;
     }
     .button-gradient-default:not(:disabled):hover {
-      @apply from-white via-white to-zinc-200;
+      @apply from-white via-white to-slate-200;
     }
     .button-gradient-primary:not(:disabled):hover {
       @apply from-blue-500 via-blue-500 to-blue-700;
     }
     .button-gradient-secondary:not(:disabled):hover {
-      @apply from-zinc-700 via-zinc-700;
+      @apply from-slate-700 via-slate-700;
     }
   }
 
   .button-secondary:not(:disabled):active {
-    @apply bg-zinc-900;
+    @apply bg-slate-900;
   }
 
   .button-primary:not(:disabled):active {
@@ -134,15 +134,15 @@
   }
 
   .button-default:not(:disabled):active {
-    @apply bg-zinc-200;
+    @apply bg-slate-200;
   }
 
   .button-ghost:not(:disabled):active {
-    @apply bg-zinc-950/10;
+    @apply bg-slate-950/10;
   }
 
   .button-gradient-default:not(:disabled):active {
-    @apply from-zinc-100 to-zinc-200;
+    @apply from-slate-100 to-slate-200;
   }
 
   .button-gradient-primary:not(:disabled):active {
@@ -150,7 +150,7 @@
   }
 
   .button-gradient-secondary:not(:disabled):active {
-    @apply from-zinc-800 via-zinc-900 to-zinc-950;
+    @apply from-slate-800 via-slate-900 to-slate-950;
   }
 
   .button-disabled {
@@ -201,7 +201,7 @@
   }
 
   .button-pill:is(.button-default, .button-gradient-default) .button-icon {
-    @apply bg-zinc-100 color-strong;
+    @apply bg-slate-100 color-strong;
   }
 
   .button-icon-only {

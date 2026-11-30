@@ -17,12 +17,12 @@ $hair_loss_options = [
 ?>
 <dialog aria-labelledby="assessment-promo-title" aria-describedby="assessment-promo-description"
   class="modal-assesment-promo fixed inset-0 m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)]
-    max-w-[500px] overflow-y-auto rounded-3xl border-0 bg-zinc-100 p-0 color-strong
-    backdrop:bg-zinc-950/50 backdrop:backdrop-blur-xs js-component-modal-assesment-promo">
+    max-w-[500px] overflow-y-auto rounded-3xl border-0 bg-slate-100 p-0 color-strong
+    backdrop:bg-slate-950/50 backdrop:backdrop-blur-xs js-component-modal-assesment-promo">
   <div class="relative px-5 pb-4 pt-8 sm:px-11">
     <button type="button" aria-label="Close promotion"
       class="absolute right-5 top-5 flex size-10 items-center justify-center rounded-full bg-white
-        focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-700
+        focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-700
         js-component-modal-assesment-promo-close">
       <?php svg('close-line', 'size-6'); ?>
     </button>
@@ -51,15 +51,15 @@ $hair_loss_options = [
       </div>
     </fieldset>
     <p aria-live="polite" aria-atomic="true"
-      class="mt-4 flex min-h-14 items-center rounded-xl border border-zinc-200 bg-zinc-50 px-4 text-sm
+      class="mt-4 flex min-h-14 items-center rounded-xl border border-slate-200 bg-slate-50 px-4 text-sm
         color-muted js-component-modal-assesment-promo-summary">
       Please select an option above first
     </p>
     <a href="#" aria-disabled="true" tabindex="-1"
       class="mx-auto mt-4 flex min-h-16 w-full max-w-90 items-center justify-center rounded-full
-        bg-zinc-700 px-6 py-4 text-center font-semibold text-white
+        bg-slate-700 px-6 py-4 text-center font-semibold text-white
         aria-disabled:pointer-events-none aria-disabled:opacity-45
-        focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-700
+        focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-700
         js-component-modal-assesment-promo-action">
       Check if I qualify
     </a>

@@ -52,6 +52,7 @@ return [
       'done'       => ['label' => 'Done, prescription', 'text' => 'Refill needs a check-in'],
       'done_care'  => ['label' => 'Done, care product', 'text' => 'Order the refill directly'],
       'closed'     => ['label' => 'Closed', 'text' => 'No reply after 3 attempts'],
+      'renewal'    => ['label' => 'Needs renewal', 'text' => 'Refill closed, renew the prescription'],
       'stopped'    => ['label' => 'Stopped', 'text' => 'Patient stopped, card archived'],
       'care_shipped'    => ['label' => 'No assessment: on the way', 'text' => 'Bought a care product'],
       'care_upcoming'   => ['label' => 'No assessment: follow-up soon', 'text' => 'Assessment offer on top'],

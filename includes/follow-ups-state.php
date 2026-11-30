@@ -3,8 +3,7 @@
 /**
  * State: Follow-ups (demo)
  * Purpose: Follow-up records for the current browser session, the rules that close one record and open the
- *          next, and the lists the dashboard queue (/dashboard/follow-ups) and patient account
- *          (/account) read. Both pages share the session, so a recorded outcome shows on both.
+ *          next, and the lists the dashboard queues and patient account read. They share the session.
  * Structure: helpers (dates, WhatsApp, rules), session store seeded from includes/follow-ups-data.php,
  *            POST handler (Post/Redirect/Get), lookups.
  * Rules: Going Well closes the chain. Needs Doctor from Operations opens a doctor follow-up due today; from the
@@ -13,10 +12,13 @@
  * Self check-in: the patient's answers close the due record (or follow Going Well on a prescription). Stopped,
  *        worse or side effects hand over to the doctor; a prescription refill also goes to the doctor to approve
  *        (request 'refill'). Approve Refill needs the patient's prescription for the product with orders left;
- *        it uses one order of the prescription (session store of includes/assessments-state.php).
+ *        it uses one order of the prescription (session store of includes/assessments-state.php). When the
+ *        prescription is stopped, expired or used up, Needs Renewal closes the request instead (note required;
+ *        the patient summary defaults to the renewal text). Stopping a prescription closes its open requests.
  * Data: returns config, products, today, records (id => record), queue (team filter, groups, completed),
  *       token, flash, treatment_flash, chains (patient id => latest record per product, newest first),
  *       prescription_of (callable: patient ID, product ID => prescription view data or null).
+ *       Dashboard variants can supply $follow_up_queue_path and $follow_up_queue_params for form redirects.
  */
 
 if (session_status() === PHP_SESSION_NONE) {
@@ -133,6 +135,48 @@ if (!function_exists('follow_up_refill_message')) {
 
     return 'Hi ' . $first_name . ', here is the link to reorder your ' . $product['name'] . ': '
       . follow_up_absolute_url(asset_url('product/?id=' . rawurlencode($product['id'])));
+  }
+}
+
+if (!function_exists('follow_up_renewal_message')) {
+  /**
+   * Prefilled WhatsApp text with the renewal link, for a refill request closed as Needs Renewal.
+   */
+  function follow_up_renewal_message(string $first_name, array $product): string
+  {
+    return 'Hi ' . $first_name . ', your doctor can’t approve another ' . $product['name'] . ' on your current '
+      . 'prescription. Please renew it here, so your doctor can review your treatment: '
+      . follow_up_absolute_url(asset_url('account/renewal'));
+  }
+}
+
+if (!function_exists('follow_up_close_requests')) {
+  /**
+   * Closes a patient's open refill requests for the given products as Needs Renewal. Used when a doctor stops
+   * the prescription that covers them. Returns how many were closed.
+   */
+  function follow_up_close_requests(
+    array &$records,
+    string $patient_id,
+    array $product_ids,
+    array $entry,
+    string $today
+  ): int {
+    $closed = 0;
+
+    foreach ($records as $id => $record) {
+      $is_match = $record['patient_id'] === $patient_id && $record['outcome'] === ''
+        && ($record['request'] ?? '') === 'refill' && in_array($record['product_id'], $product_ids, true);
+
+      if (!$is_match) {
+        continue;
+      }
+
+      $records[$id] = array_merge($record, $entry, ['outcome' => 'renewal', 'refill' => '', 'done_on' => $today]);
+      $closed++;
+    }
+
+    return $closed;
   }
 }
 
@@ -290,7 +334,9 @@ if (!isset($_SESSION['follow_ups_token'])) {
 
 $records        = &$_SESSION['follow_ups'];
 $team           = in_array($_GET['team'] ?? '', ['ops', 'doctor'], true) ? $_GET['team'] : '';
-$queue_url      = asset_url('dashboard/follow-ups/') . ($team !== '' ? '?team=' . $team : '');
+$queue_params   = ($follow_up_queue_params ?? []) + ($team !== '' ? ['team' => $team] : []);
+$queue_url      = asset_url($follow_up_queue_path ?? 'dashboard/follow-ups/')
+  . ($queue_params !== [] ? '?' . http_build_query($queue_params) : '');
 $team_names     = ['ops' => 'Operations team', 'doctor' => $follow_up_doctor];
 $next_record_id = static fn (array $records, int $offset = 1): string => 'FU-'
   . (max(array_map(static fn (string $id): int => (int) substr($id, 3), array_keys($records))) + $offset);
@@ -361,13 +407,18 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['follow_up_
     $error = 'This form has expired. Reload the page and try again.';
   } elseif ($record === null || $record['outcome'] !== '') {
     $error = 'This follow-up is already recorded. Check Completed for the result.';
-  } elseif (!isset($follow_up_config['outcomes'][$input['outcome']])) {
+  } elseif (!isset($follow_up_config['outcomes'][$input['outcome']])
+    || ($record['request'] !== 'refill' && $input['outcome'] === 'renewal')) {
     $error = 'The outcome is missing. Choose an outcome.';
-  } elseif ($record['request'] === 'refill' && !in_array($input['outcome'], ['ok', 'issue'], true)) {
-    $error = 'The decision is missing. Approve the refill or review again.';
+  } elseif ($record['request'] === 'refill' && !in_array($input['outcome'], ['ok', 'issue', 'renewal'], true)) {
+    $error = 'The decision is missing. Approve the refill, review again or mark it Needs Renewal.';
   } elseif ($record['request'] === 'refill' && $input['outcome'] === 'ok'
     && ($rx_error = $refill_error($record)) !== '') {
     $error = $rx_error;
+  } elseif ($input['outcome'] === 'renewal' && $refill_error($record) === '') {
+    $error = 'The prescription still covers this refill. Approve it or review again.';
+  } elseif ($input['outcome'] === 'renewal' && $input['note'] === '') {
+    $error = 'The note is missing. Say why the patient needs a renewal.';
   } elseif ($input['outcome'] === 'ok' && !isset($follow_up_config['refills'][$input['refill']])) {
     $error = 'The refill choice is missing. Choose one when the follow-up is going well.';
   } elseif ($input['outcome'] === 'issue' && $input['note'] === '') {
@@ -380,6 +431,9 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['follow_up_
   if ($error === '') {
     $input['done_by'] = $team_names[$record['team']];
     $input['summary'] = $record['team'] === 'doctor' && $input['outcome'] !== 'no_response' ? $input['summary'] : '';
+    if ($input['outcome'] === 'renewal' && $input['summary'] === '') {
+      $input['summary'] = $follow_up_config['outcomes']['renewal']['summary'];
+    }
     $next_id          = $next_record_id($records);
 
     [$closed, $next] = follow_up_close($record, $input, $today, $follow_up_config['rules'], $next_id);
@@ -401,6 +455,8 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['follow_up_
       $message = 'Refill approved. ' . $approved['prescription']['id'] . ': '
         . (($approved['prescription']['used'] ?? 0) + 1) . ' of ' . $approved['prescription']['refills']
         . ' orders used.';
+    } elseif ($input['outcome'] === 'renewal') {
+      $message = 'Marked Needs Renewal. Send the renewal link from Completed.';
     } elseif ($next === null) {
       $message = $input['outcome'] === 'no_response'
         ? 'No reply after ' . $record['attempt'] . ' attempts. Follow-up closed.'

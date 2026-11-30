@@ -39,7 +39,7 @@ if ($questions === []) {
 }
 ?>
 <div class="assessment-story grid gap-4">
-  <p class="assessment-story-text text-lg/8 text-pretty color-strong">
+  <p class="assessment-story-text text-base/7 text-pretty color-strong max-w-2xl">
     <?php if ($profile !== ''): ?>
       <span class="assessment-story-profile"><?= e($profile); ?>.</span>
     <?php endif; ?>
@@ -55,9 +55,9 @@ if ($questions === []) {
         $flag  = $option['flag'] !== ''
           ? ' underline decoration-wavy decoration-amber-600 decoration-1 underline-offset-[6px]' : '';
         ?><?php if ($ask_form !== ''): ?><label
-          class="assessment-story-phrase relative inline px-1 py-0.5 border-b border-dotted
-            border-zinc-400 cursor-pointer transition-colors duration-150 ease-out<?= $flag; ?>
-            hover:bg-zinc-100
+          class="assessment-story-phrase relative inline px-1 py-0.5 bg-slate-50 border-b border-dashed
+            border-slate-300 cursor-pointer transition-colors duration-150 ease-out<?= $flag; ?>
+            hover:bg-slate-100
             has-checked:border-solid has-checked:border-blue-600 has-checked:bg-blue-50 has-checked:text-blue-700
             has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-blue-600"
           title="<?= e($option['short'] . ': ' . $option['label']); ?>"><input

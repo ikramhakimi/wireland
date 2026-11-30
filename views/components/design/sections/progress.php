@@ -25,7 +25,7 @@ $design_progress_examples = [
 ];
 
 ?>
-<section id="design-progress" aria-labelledby="design-progress-title" class="section border-t border-zinc-200">
+<section id="design-progress" aria-labelledby="design-progress-title" class="section border-t border-slate-200">
   <?php component('components/design/section-header', [
     'id'          => 'design-progress',
     'title'       => 'Progress',
@@ -36,7 +36,7 @@ $design_progress_examples = [
   ]); ?>
   <div class="section-content grid gap-10 mt-6 text-sm leading-relaxed">
     <?php foreach ($design_progress_examples as $design_example): ?>
-      <div class="section-demo p-10 text-base rounded-md border border-zinc-200 bg-white">
+      <div class="section-demo p-10 text-base rounded-md border border-slate-200 bg-white">
         <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">
           <?= e($design_example['title']); ?>
         </h3>

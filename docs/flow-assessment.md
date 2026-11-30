@@ -4,10 +4,11 @@ How doctors work through submitted assessments in the dashboard, from the patien
 covers the staff side before follow-ups. Patient-side states: `docs/patient-journey.md`. Follow-ups after the
 order: `docs/patient-journey-simple.md`.
 
-- Queue: `/dashboard/assessments` (`views/pages/dashboard/assessments.php`)
+- Default queue: `/dashboard/assessments/` (`views/pages/dashboard/assessments.php`), under Clinical → Assessments.
+- Legacy queue URL: `/dashboard/workflow-brief/` redirects to the default queue with its query string.
 - Review page: `/dashboard/assessment?id=<assessment id>` (`views/pages/dashboard/assessment.php`)
-- Components: `views/components/dashboard/assessment-row.php`, `assessment-answers.php`, `assessment-decision.php`,
-  `assessment-thread.php`, `assessment-checkins.php`
+- Components in `views/components/dashboard/`: `assessment-card.php`, `assessment-row.php`,
+  `assessment-answers.php`, `assessment-decision.php`, `assessment-thread.php`, `assessment-checkins.php`
 - Statuses, decisions and seed data: `includes/assessments-data.php`
 - Session store, actions and queue groups: `includes/assessments-state.php`
 - Quiz questions: `includes/assessment-quiz-data.php`
@@ -145,17 +146,16 @@ The dashboard and `/account` share one session store (`includes/assessments-stat
 
 ## Screens
 
-### Queue (`/dashboard/assessments`) ✅
+### Assessments queue (`/dashboard/assessments/`) ✅
 
-- Collapsible groups, as on Follow-ups: Unclaimed (New), Mine (In Review, Awaiting Patient, and Reviewed with a
-  pending consultation), Reviewed (Reviewed and Not Suitable, last 14 days, all doctors).
-- Row: assessment and patient ID, name, photo count, reported changes, when first noticed, health flags, status,
-  date (Submitted, Asked or Decided) and a hint (waiting time, question round, or plan label and doctor). A
-  pending consultation adds a Clinic Visit Pending or Video Call Pending badge.
-- Order: Unclaimed oldest first. Mine: patient replies (Patient Replied badge), then In Review oldest first, then
-  Awaiting Patient, then pending consultations. Reviewed newest first.
-- Actions: Claim (Unclaimed, posts and moves the case to Mine), Review (Mine, including pending consultations),
-  View (Reviewed, and any active case claimed by another doctor).
+- Mine views: Patient Replies, In Review, Awaiting Patient and Pending Consult. The queue opens on Patient
+  Replies when there are replies, then In Review. Doctors without assigned cases open on Open when cases
+  are available.
+- Team views: Open (new and released cases), All Active (filterable by owner) and Reviewed (recent decisions
+  from all doctors). Search covers active cases and decisions by name, assessment ID or patient ID.
+- The queue navigation sits beside the cards on desktop and inside Browse Queue on mobile.
+- Claim takes the doctor to the view containing the claimed case. Case detail returns to Assessments by default.
+  Release is available on eligible cards in Mine and on the review page.
 - Workflow List (`/dashboard/workflow-list`): tabs Mine, Open, Reviewed and All Active. All Active lists every
   active case from all doctors (New, In Review, Awaiting Patient, Pending Consult), grouped by status, oldest
   first, with the claiming doctor's name ("You" for your own) before the action. Opens on Mine while it has cases,
@@ -163,7 +163,7 @@ The dashboard and `/account` share one session store (`includes/assessments-stat
   Awaiting Patient cases. Group headings show their row count. Update icons only mark a patient reply or a pending
   consultation; the group heading gives the status. A claim from the list confirms with the patient's name and a
   Review button. A claim that loses to another doctor names that doctor and points back to Open. The review page
-  opened from the list returns to it (`?queue=workflow-list`, breadcrumb, Back and sidebar).
+  opened from the list returns to it (`?queue=workflow-list`, Back and sidebar).
   Review and View are text links; Claim is the only button. On phones the ⋯ menu is hidden: Release from the review
   page. On phones the update labels (Replied, … Pending) start the row footer; age and the action stay at its end.
   In All Active on phones, the claiming doctor shows under the concern.
@@ -318,7 +318,7 @@ The Decision summary (Reviewed), the patient record and the `/account` plan (liv
 | Limit | Refill count and valid until. The prescription expires at whichever comes first |
 | Ordering | One order covers every item. Each order uses one refill |
 | Refill | Needs a patient check-in and a doctor’s approval for every refill |
-| Refill approver | Any doctor. Approved in Follow-ups (`/dashboard/follow-ups`): the prescription refill row shows Needs Approval; a doctor reviews the check-in, then Approves or Reviews Again; to stop, View AS-… opens the review page. No claim step: the first save wins ✅ |
+| Refill approver | Any doctor. Approved in Follow-ups (`/dashboard/follow-ups`): the prescription refill row shows Needs Approval; a doctor reviews the check-in, then Approves or Reviews Again; when the prescription is stopped, expired or used up, Approve is disabled and **Needs Renewal** closes the request (note required; Send Renewal Link on the closed card); to stop, View AS-… opens the review page. No claim step: the first save wins ✅ |
 | Change | No edits after issue. To change a dose or stop treatment, the doctor stops the prescription with a reason and issues a new one |
 | Expiry | The patient submits a short renewal; no full quiz. It enters the Assessments queue (Unclaimed) as Renewal, for any doctor |
 | Renewal form | The 4 check-in questions (`includes/checkin-data.php`) plus the quiz Health question, and Top, Front and Crown photos (required) |
@@ -347,6 +347,8 @@ The Decision summary (Reviewed), the patient record and the `/account` plan (liv
 - Review page Decision summary: a Ready or Active prescription has **Stop Prescription**. A modal asks for the
   reason (required, shown to the patient). Any doctor can stop it, like refill approval.
 - Stopped blocks refill approval in Follow-ups (Approve Refill disabled, “was stopped” notice) and opens a renewal.
+- Open refill requests for the stopped prescription's products close as Needs Renewal (stop reason as the note,
+  done by the stopping doctor). The stop modal warns how many are waiting; the flash says how many closed.
 - Shown as Stopped with date, doctor and reason on the review page and the patient record. Live `/account`: the
   prescription items leave the plan and an alert shows the reason with Renew Prescription.
 - To change a dose, the doctor stops the prescription, then issues a new plan on the renewal (or a new assessment).
@@ -392,6 +394,8 @@ The Decision summary (Reviewed), the patient record and the `/account` plan (liv
 
 ## Changelog
 
+- 2026-11-30: Needs Renewal closes a refill request the prescription can't cover; Stop Prescription closes open
+  requests. Assessments sidebar links doctor follow-ups; the review pad lists the care plan's follow-ups.
 - 2026-11-30: Review page redesigned from the Chart prototype: headline, timeline, answers as a story,
   decision pad with Ask Patient and Patient Sees; `?state=` preview states.
 - 2026-11-25: Stop Prescription on the review page (reason required, any doctor). Stopped blocks refills,

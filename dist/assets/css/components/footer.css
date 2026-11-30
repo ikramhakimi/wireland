@@ -7,12 +7,12 @@
 .section-footer .footer-brand-text {
   letter-spacing: -0.07em;
   text-shadow:
-    1px 0 0 var(--color-gray-500),
-    -1px 0 0 var(--color-gray-500),
-    0 1px 0 var(--color-gray-500),
-    0 -1px 0 var(--color-gray-500),
-    1px 1px 0 var(--color-gray-500),
-    -1px -1px 0 var(--color-gray-500),
-    1px -1px 0 var(--color-gray-500),
-    -1px 1px 0 var(--color-gray-500);
+    1px 0 0 var(--color-slate-500),
+    -1px 0 0 var(--color-slate-500),
+    0 1px 0 var(--color-slate-500),
+    0 -1px 0 var(--color-slate-500),
+    1px 1px 0 var(--color-slate-500),
+    -1px -1px 0 var(--color-slate-500),
+    1px -1px 0 var(--color-slate-500),
+    -1px 1px 0 var(--color-slate-500);
 }

@@ -24,7 +24,7 @@
   }
 
   .drawer .drawer-close:not(:disabled):active {
-    @apply bg-zinc-200;
+    @apply bg-slate-200;
   }
 
   /* Let translated action labels grow without overflowing the panel. */

@@ -17,14 +17,14 @@ $variant = ($variant ?? 'outline') === 'solid' ? 'solid' : 'outline';
 // Solid tones use shades that keep white text at 4.5:1 or more.
 $tones   = [
   'outline' => [
-    'neutral'   => 'border-zinc-200 bg-zinc-50 color-default',
+    'neutral'   => 'border-slate-200 bg-slate-50 color-default',
     'info'      => 'border-blue-200 bg-blue-50 text-blue-600',
     'attention' => 'border-amber-200 bg-amber-50 text-amber-600',
     'positive'  => 'border-emerald-200 bg-emerald-50 text-emerald-600',
     'negative'  => 'border-red-200 bg-red-50 text-red-600',
   ],
   'solid'   => [
-    'neutral'   => 'border-transparent bg-zinc-600 text-white',
+    'neutral'   => 'border-transparent bg-slate-600 text-white',
     'info'      => 'border-transparent bg-blue-600 text-white',
     'attention' => 'border-transparent bg-amber-600 text-white',
     'positive'  => 'border-transparent bg-emerald-600 text-white',

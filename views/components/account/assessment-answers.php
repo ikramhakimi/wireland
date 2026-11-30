@@ -31,18 +31,18 @@ $styles       = $is_plain
   ? [
     'wrapper'   => '',
     'summary'   => '',
-    'list'      => 'mt-2 divide-y divide-dashed divide-zinc-200',
+    'list'      => 'mt-2 divide-y divide-dashed divide-slate-200',
     'row'       => 'py-3',
-    'follow_up' => 'my-1 px-4 py-3 rounded-lg bg-zinc-50',
-    'restart'   => 'pt-4 border-t border-dashed border-zinc-200',
+    'follow_up' => 'my-1 px-4 py-3 rounded-lg bg-slate-50',
+    'restart'   => 'pt-4 border-t border-dashed border-slate-200',
   ]
   : [
-    'wrapper'   => 'rounded-xl border border-zinc-200 bg-white',
+    'wrapper'   => 'rounded-xl border border-slate-200 bg-white',
     'summary'   => 'm-3',
-    'list'      => 'divide-y divide-zinc-100 border-t border-zinc-100',
+    'list'      => 'divide-y divide-slate-100 border-t border-slate-100',
     'row'       => 'px-5 py-4',
-    'follow_up' => 'px-5 py-4 bg-zinc-50',
-    'restart'   => 'px-5 py-4 border-t border-zinc-100',
+    'follow_up' => 'px-5 py-4 bg-slate-50',
+    'restart'   => 'px-5 py-4 border-t border-slate-100',
   ];
 
 if ($questions === []) {
@@ -52,7 +52,7 @@ if ($questions === []) {
 <details class="account-answers group<?= e(rtrim(' ' . $styles['wrapper'])); ?><?= $class !== '' ? ' ' . e($class) : ''; ?>">
   <?php // Toggle matches account/section-heading: zinc-100 bar, px-5, leading-12, text-base medium. ?>
   <summary class="account-answers-toggle flex items-center justify-between gap-3<?= e(rtrim(' ' . $styles['summary'])); ?>
-    px-5 rounded-lg bg-zinc-100 list-none cursor-pointer [&::-webkit-details-marker]:hidden">
+    px-5 rounded-lg bg-slate-100 list-none cursor-pointer [&::-webkit-details-marker]:hidden">
     <?php // leading-12 sits on the h2 (as in section-heading) so text-base doesn't reset the line height. ?>
     <h2 class="account-answers-title text-base leading-12 font-medium color-strong"><?= e($title); ?></h2>
     <?php svg('arrow-down-s-line', 'size-5 color-muted transition-transform group-open:rotate-180'); ?>

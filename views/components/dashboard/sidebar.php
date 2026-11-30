@@ -13,7 +13,11 @@ $nav_groups   = [
   [
     'title' => t('dashboard.nav.clinical.title'),
     'links' => [
-      ['label' => t('dashboard.nav.clinical.assessments'), 'href' => asset_url('dashboard/assessments/'), 'current' => ['assessments']],
+      [
+        'label'   => t('dashboard.nav.clinical.assessments'),
+        'href'    => asset_url('dashboard/assessments/'),
+        'current' => ['assessments', 'workflow-brief'],
+      ],
       ['label' => t('dashboard.nav.clinical.patients'), 'href' => asset_url('dashboard/patients/'), 'current' => ['patients']],
       ['label' => t('dashboard.nav.clinical.follow_ups'), 'href' => asset_url('dashboard/follow-ups/'), 'current' => ['follow-ups']],
       ['label' => t('dashboard.nav.clinical.doctors'), 'href' => asset_url('dashboard/doctors/'), 'current' => ['doctors']],
@@ -47,9 +51,9 @@ $nav_groups   = [
         'current' => ['workflow-list'],
       ],
       [
-        'label'   => t('dashboard.nav.system.workflow_brief'),
-        'href'    => asset_url('dashboard/workflow-brief/'),
-        'current' => ['workflow-brief'],
+        'label'   => t('dashboard.nav.system.follow_ups_alt'),
+        'href'    => asset_url('dashboard/follow-ups-alt/'),
+        'current' => ['follow-ups-alt'],
       ],
     ],
   ],
@@ -61,10 +65,10 @@ $render_link = static function (array $link) use ($page_current): void {
   ?>
   <a href="<?= e($link['href']); ?>" <?= $is_current ? 'aria-current="page"' : ''; ?>
     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-invert-default
-      hover:bg-zinc-800 hover:color-invert-strong
+      hover:bg-slate-800 hover:color-invert-strong
       focus-visible:outline-2 focus-visible:outline-blue-400
-      aria-[current=page]:bg-zinc-800 aria-[current=page]:color-invert-strong">
-    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-zinc-600"></span>
+      aria-[current=page]:bg-slate-800 aria-[current=page]:color-invert-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-slate-600"></span>
     <?= e($link['label']); ?>
   </a>
   <?php
@@ -75,7 +79,7 @@ $render_link = static function (array $link) use ($page_current): void {
   <a href="<?= asset_url('dashboard/'); ?>" aria-label="<?= e(t('dashboard.brand.home_label')); ?>"
     class="sidebar-brand inline-flex items-center self-start min-h-11 mx-3 text-lg color-invert-strong
       focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400">
-    <span class="sidebar-brand-mark flex-center w-10 aspect-square rounded-md font-semibold bg-zinc-700 text-white"><?= e(t('dashboard.brand.mark')); ?></span>
+    <span class="sidebar-brand-mark flex-center w-10 aspect-square rounded-md font-semibold bg-slate-700 text-white"><?= e(t('dashboard.brand.mark')); ?></span>
   </a>
   <nav aria-label="<?= e(t('dashboard.nav.label')); ?>" class="sidebar-navigation flex flex-col flex-1 gap-5">
     <?php $render_link($nav_overview); ?>
@@ -94,7 +98,7 @@ $render_link = static function (array $link) use ($page_current): void {
   <div class="sidebar-account pt-4">
     <details class="account-menu relative js-component-dashboard-account">
       <summary class="account-trigger flex items-center gap-3 min-h-11 p-2 rounded-lg color-invert-strong cursor-pointer list-none
-        hover:bg-zinc-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 [&::-webkit-details-marker]:hidden">
+        hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 [&::-webkit-details-marker]:hidden">
         <?php component('thumbnail', [
           'type'  => 'avatar',
           'size'  => 'xs',
@@ -107,12 +111,12 @@ $render_link = static function (array $link) use ($page_current): void {
         </span>
         <?php svg('arrow-down-s-line', 'account-indicator size-4 shrink-0 rotate-180'); ?>
       </summary>
-      <div class="account-panel absolute inset-x-0 bottom-full z-20 mb-2 p-1 rounded-lg border border-zinc-700 bg-zinc-800 shadow-sm">
+      <div class="account-panel absolute inset-x-0 bottom-full z-20 mb-2 p-1 rounded-lg border border-slate-700 bg-slate-800 shadow-sm">
         <a href="#" class="account-action flex items-center w-full min-h-11 px-3 text-left text-sm rounded-md color-invert-default
-          hover:bg-zinc-700 hover:color-invert-strong focus-visible:outline-2 focus-visible:outline-blue-400"><?= e(t('dashboard.account.profile')); ?></a>
-        <div class="account-divider my-1 border-t border-zinc-700"></div>
+          hover:bg-slate-700 hover:color-invert-strong focus-visible:outline-2 focus-visible:outline-blue-400"><?= e(t('dashboard.account.profile')); ?></a>
+        <div class="account-divider my-1 border-t border-slate-700"></div>
         <a href="#" class="account-action flex items-center w-full min-h-11 px-3 text-left text-sm rounded-md color-invert-default
-          hover:bg-zinc-700 hover:color-invert-strong focus-visible:outline-2 focus-visible:outline-blue-400"><?= e(t('dashboard.account.sign_out')); ?></a>
+          hover:bg-slate-700 hover:color-invert-strong focus-visible:outline-2 focus-visible:outline-blue-400"><?= e(t('dashboard.account.sign_out')); ?></a>
       </div>
     </details>
   </div>

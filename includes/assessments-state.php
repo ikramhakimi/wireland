@@ -3,7 +3,7 @@
 /**
  * State: Assessments (session demo)
  * Purpose: Assessment records for the current browser session, the doctor actions and the queue groups for
- *          /dashboard/assessments and /dashboard/assessment.
+ *          /dashboard/assessments, /dashboard/workflow-list and /dashboard/assessment.
  * Structure: helpers (dates, answer labels), session store seeded from includes/assessments-data.php,
  *            POST actions (PRG redirect; back to the review page adds ?tab= for its tab): claim, release (claiming
  *            doctor, before a decision: In Review → New, Awaiting Patient stays Awaiting; unclaimed), decide (ask; plan: any of prescription items, recommended
@@ -69,16 +69,7 @@ if (!function_exists('assessment_date')) {
   // an unknown answer keeps the default avatar icon.
   function assessment_avatar(array $record, string $size, string $class = ''): array
   {
-    $icons = [
-      'male'   => ['icon' => 'men-line', 'icon_class' => 'text-blue-600'],
-      'female' => ['icon' => 'women-line', 'icon_class' => 'text-pink-500'],
-    ];
-
-    return [
-      'type'  => 'avatar',
-      'size'  => $size,
-      'class' => $class,
-    ] + ($icons[$record['answers']['sex'] ?? ''] ?? []);
+    return patient_avatar($record['answers']['sex'] ?? '', $size, $class);
   }
 
   // One prescription per assessment, issued with its Prescription care plan. ID follows the assessment number.
@@ -162,6 +153,31 @@ if (!function_exists('assessment_date')) {
 
     return $found;
   }
+
+  // After a stop: closes the patient's open refill requests (follow-ups session, seeded on first use) for the
+  // products this prescription covers as their latest prescription, as Needs Renewal with the stop reason.
+  // $records already holds the stopped record. Returns how many were closed.
+  function assessment_close_refill_requests(array $records, array $record, string $doctor, string $today): int
+  {
+    $prescription = $record['prescription'];
+    $product_ids  = array_values(array_filter(
+      array_column($prescription['items'], 'product_id'),
+      static fn (string $product_id): bool
+        => (assessment_prescription_for($records, $record['patient_id'], $product_id)[0] ?? '') === $record['id'],
+    ));
+
+    if ($product_ids === []) {
+      return 0;
+    }
+
+    $follow_ups = (static fn (): array => require __DIR__ . '/follow-ups-state.php')();
+
+    return follow_up_close_requests($_SESSION['follow_ups'], $record['patient_id'], $product_ids, [
+      'note'    => 'Prescription ' . $prescription['id'] . ' stopped: ' . $prescription['stop_reason'],
+      'summary' => $follow_ups['config']['outcomes']['renewal']['summary'],
+      'done_by' => $doctor,
+    ], $today);
+  }
 }
 
 $assessment_config = require __DIR__ . '/assessments-data.php';
@@ -169,14 +185,10 @@ require __DIR__ . '/assessment-quiz-data.php';
 
 $today       = (new DateTimeImmutable('today', new DateTimeZone('Asia/Kuala_Lumpur')))->format('Y-m-d');
 $signed_in   = $assessment_config['signed_in'];
-$queue_url   = asset_url($assessment_queue_path ?? 'dashboard/assessments/');
-// Queues the review page returns to (?queue=<key>); the default queue is Assessments.
-$queue_keys  = [
-  'dashboard/workflow-list/' => 'workflow-list',
-  'dashboard/workflow-brief/' => 'workflow-brief',
-];
-$queue_key   = $queue_keys[$assessment_queue_path ?? ''] ?? '';
-$queue_query = $queue_key !== '' ? '&queue=' . $queue_key : '';
+$queue_path  = $assessment_queue_path ?? 'dashboard/assessments/';
+$queue_url   = asset_url($queue_path);
+// The alternate queue carries its origin through review links and forms.
+$queue_query = $queue_path === 'dashboard/workflow-list/' ? '&queue=workflow-list' : '';
 $review_url  = static fn (string $id): string => asset_url('dashboard/assessment/')
   . '?id=' . rawurlencode($id) . $queue_query;
 $doctors     = require __DIR__ . '/doctors-data.php';
@@ -501,15 +513,14 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['assessment
   } elseif ($action === 'claim') {
     // Unclaimed: New, or Awaiting Patient after a release (it stays Awaiting until the patient replies).
     if ($record['doctor'] !== null || !in_array($record['status'], ['new', 'awaiting'], true)) {
-      // Name the doctor who got there first, and the tab to pick another case from (Open on Workflow List).
+      // Name the doctor who got there first and point back to Open.
       $claimed_by = $doctors[$record['doctor'] ?? '']['name'] ?? '';
-      $open_label = in_array($queue_key, ['workflow-list', 'workflow-brief'], true) ? 'Open' : 'Unclaimed';
       $taken_by   = $claimed_by !== ''
         ? $claimed_by . ' claimed this assessment first.'
         : 'Another doctor has already claimed this assessment.';
       $error      = $record['doctor'] === $signed_in
         ? 'You already claimed this assessment. It’s in Mine.'
-        : $taken_by . ' Choose another from ' . $open_label . '.';
+        : $taken_by . ' Choose another from Open.';
     } else {
       $record  = array_merge($record, [
         'status'      => $record['status'] === 'new' ? 'in_review' : $record['status'],
@@ -697,6 +708,18 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['assessment
         'stop_reason' => $input['stop_reason'],
       ]);
       $message = 'Prescription ' . $record['prescription']['id'] . ' stopped. No more refills can be ordered.';
+
+      // Open refill requests this prescription covered close as Needs Renewal, with the stop reason as the note.
+      $closed_requests = assessment_close_refill_requests(
+        array_merge($records, [$record['id'] => $record]),
+        $record,
+        $doctors[$signed_in]['name'] ?? $signed_in,
+        $today,
+      );
+      if ($closed_requests > 0) {
+        $message .= ' ' . $closed_requests . ($closed_requests === 1 ? ' refill request' : ' refill requests')
+          . ' closed as Needs Renewal.';
+      }
     }
   } else {
     $error = 'This action isn’t available. Reload the page and try again.';
@@ -722,7 +745,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['assessment
   $return     = $post('return') === 'review' && $record !== null
     ? $review_url($record['id']) . '&tab=' . $review_tab
     : ($return_urls[$post('return')] ?? $queue_url);
-  // Claimed from a queue: ?case= lets the queue select the claimed case (used by Workflow Desk).
+  // Claimed from a queue: ?case= lets Assessments select the view containing the claimed case.
   if ($action === 'claim' && $error === '' && $return === $queue_url) {
     $return .= '?case=' . rawurlencode($record['id']);
   }

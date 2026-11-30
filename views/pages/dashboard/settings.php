@@ -206,7 +206,7 @@ $render_field = static function (array $field): void {
       'content_flush' => true,
       'content'       => static function () use ($team_members): void {
         ?>
-        <ul class="settings-team divide-y divide-zinc-100">
+        <ul class="settings-team divide-y divide-slate-100">
           <?php foreach ($team_members as $member): ?>
             <li class="settings-member flex flex-wrap items-center justify-between gap-3 px-5 py-4">
               <div class="settings-member-identity min-w-0">

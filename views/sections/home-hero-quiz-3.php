@@ -194,7 +194,7 @@ $hq3_continue     = [
       </aside>
 
       <!-- Question box -->
-      <div class="hc-quiz-stage flex flex-col order-1 p-5 rounded-lg bg-zinc-100 lg:order-none lg:col-span-2">
+      <div class="hc-quiz-stage flex flex-col order-1 p-5 rounded-lg bg-slate-100 lg:order-none lg:col-span-2">
         <div class="hq-status flex items-baseline justify-between gap-4 text-sm">
           <p class="hq-status-step font-medium color-muted">
             <span class="js-component-hq3-step-label">Question 1 of <?= $hq3_total; ?></span>
@@ -203,7 +203,7 @@ $hq3_continue     = [
             class="hq-status-back inline-flex items-center gap-1 -my-3 py-3 font-medium color-strong cursor-pointer
               hover:underline
               disabled:invisible
-              focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900
+              focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900
               js-component-hq3-back"
             disabled>
             <?php svg('arrow-left-line', 'size-4'); ?>
@@ -225,10 +225,10 @@ $hq3_continue     = [
                 <?php foreach ($question['options'] as $value => $option): ?>
                   <a href="<?= e($hq3_assessment([$name => $value])); ?>"
                     class="quiz-option flex <?= $is_grid ? $hq3_option_grid : $hq3_option_row; ?> font-medium
-                      rounded-md border border-zinc-200 bg-white color-strong transition-colors
-                      hover:border-zinc-300 hover:bg-zinc-50
-                      aria-[current=true]:border-zinc-800 aria-[current=true]:bg-zinc-50
-                      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900
+                      rounded-md border border-slate-200 bg-white color-strong transition-colors
+                      hover:border-slate-300 hover:bg-slate-50
+                      aria-[current=true]:border-slate-800 aria-[current=true]:bg-slate-50
+                      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900
                       js-component-hq3-answer"
                     data-name="<?= e($name); ?>" data-value="<?= e($value); ?>"
                     data-label="<?= e($option['label']); ?>"
@@ -239,12 +239,12 @@ $hq3_continue     = [
                     <?php endif; ?>>
                     <?php if ($is_grid): ?>
                       <span class="hc-tile-icon flex shrink-0 items-center justify-center size-12 rounded-full
-                        bg-zinc-100 lg:size-14" aria-hidden="true">
+                        bg-slate-100 lg:size-14" aria-hidden="true">
                         <?php if ($option['icon'] !== ''): ?>
                           <img src="<?= e(asset_url($option['icon'])); ?>" alt="" width="56" height="56"
                             class="hc-tile-image size-full">
                         <?php else: ?>
-                          <span class="hc-tile-pending size-8 border border-dashed border-zinc-400 rounded-full
+                          <span class="hc-tile-pending size-8 border border-dashed border-slate-400 rounded-full
                             lg:size-9" title="Illustration to come"></span>
                         <?php endif; ?>
                       </span>
@@ -306,7 +306,7 @@ $hq3_continue     = [
                   <img src="<?= e($doctor['image']); ?>" alt="<?= e($doctor['image_alt']); ?>" width="56" height="56"
                     class="hq-doctor-photo shrink-0 size-14 rounded-lg object-cover">
                 <?php else: ?>
-                  <span class="hq-doctor-photo flex-center shrink-0 size-14 rounded-lg bg-zinc-200 color-muted"
+                  <span class="hq-doctor-photo flex-center shrink-0 size-14 rounded-lg bg-slate-200 color-muted"
                     aria-hidden="true">
                     <?php svg('image-line', 'size-5'); ?>
                   </span>

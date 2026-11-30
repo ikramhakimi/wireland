@@ -80,7 +80,7 @@ $render_trigger = static function (array $item) use ($count_variant): void {
     <?php foreach ($items as $item_key => $item): ?>
       <?php if ($item['divider_before'] ?? false): ?>
         <span aria-hidden="true"
-          class="tabs-divider w-px self-center h-3<?= $split_at_divider ? ' shrink-0 ml-auto' : ''; ?> bg-zinc-300">
+          class="tabs-divider w-px self-center h-3<?= $split_at_divider ? ' shrink-0 ml-auto' : ''; ?> bg-slate-300">
         </span>
       <?php endif; ?>
       <button id="<?= e($id . '-tab-' . $item_key); ?>" type="button" role="tab"

@@ -27,7 +27,7 @@ $design_image_field_existing = [
 ];
 
 ?>
-<section id="design-file-upload" aria-labelledby="design-file-upload-title" class="section border-t border-zinc-200">
+<section id="design-file-upload" aria-labelledby="design-file-upload-title" class="section border-t border-slate-200">
   <header class="section-header">
     <h2 id="design-file-upload-title" class="section-title text-title-md font-semibold color-strong">File Upload</h2>
     <p class="section-description mt-2 text-sm color-muted">Local selection, previews, removal and ordering. The consuming page handles saving or uploading.</p>

@@ -9,7 +9,7 @@
 
 ?>
 <li data-product-id="<?= e($item['id']); ?>"
-  class="product-row min-w-0 mb-3 border-dashed border-zinc-200
+  class="product-row min-w-0 mb-3 border-dashed border-slate-200
     sm:mb-0 sm:py-1 sm:border-t
     js-component-products-row">
   <div class="product-content grid grid-cols-2 min-w-0 gap-4 p-4 rounded-lg bg-white
@@ -22,7 +22,7 @@
       <a href="<?= asset_url('dashboard/product/'); ?>?id=<?= e($item['id']); ?>"
         class="product-link flex flex-1 items-start gap-4 min-w-0 focus-visible:outline-2 focus-visible:outline-blue-800">
         <img src="<?= asset_url($item['image']); ?>" alt="" width="64" height="64" loading="lazy"
-          class="product-image size-16 shrink-0 rounded-lg bg-zinc-100 object-cover js-component-products-image">
+          class="product-image size-16 shrink-0 rounded-lg bg-slate-100 object-cover js-component-products-image">
         <span class="product-heading min-w-0">
           <span class="product-sku block mb-1 text-xs color-muted js-component-products-sku"><?= e($item['sku']); ?></span>
           <span class="product-name block text-sm font-medium color-strong wrap-anywhere js-component-products-name"><?= e($item['name']); ?></span>
@@ -74,7 +74,7 @@
         'js_hook'    => 'js-component-products-mobile-update-stock',
       ]); ?>
     </div>
-    <div class="product-controls hidden col-span-2 min-w-0 pt-3 border-t border-zinc-200
+    <div class="product-controls hidden col-span-2 min-w-0 pt-3 border-t border-slate-200
       sm:block sm:col-span-1 sm:p-4 sm:border-0">
       <div class="product-actions flex items-center gap-2 @3xl:justify-end">
         <?php component('button', [

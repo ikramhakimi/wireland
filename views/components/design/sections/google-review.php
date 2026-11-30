@@ -1,5 +1,5 @@
 <section id="design-google-review" aria-labelledby="design-google-review-title"
-  class="section border-t border-zinc-200">
+  class="section border-t border-slate-200">
   <?php component('components/design/section-header', [
     'id'          => 'design-google-review',
     'title'       => 'Google Review',
@@ -9,7 +9,7 @@
   ]); ?>
   <div class="section-content grid gap-10 mt-6 text-sm leading-relaxed">
     <?php foreach (['stacked' => 'Stacked', 'inline' => 'Inline', 'badge' => 'Badge', 'seal' => 'Seal'] as $design_variant => $design_title): ?>
-      <div class="section-demo p-10 text-base rounded-md border border-zinc-200 bg-white">
+      <div class="section-demo p-10 text-base rounded-md border border-slate-200 bg-white">
         <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">
           <?= e($design_title); ?>
         </h3>

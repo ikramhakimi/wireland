@@ -15,7 +15,7 @@ $steps = $steps ?? [];
 $label = $label ?? 'Case timeline';
 $class = $class ?? '';
 $tones = [
-  ''          => ['dot' => 'border-zinc-400 bg-white', 'meta' => 'color-muted'],
+  ''          => ['dot' => 'border-slate-400 bg-white', 'meta' => 'color-muted'],
   'attention' => ['dot' => 'border-amber-600 bg-amber-50', 'meta' => 'font-medium text-amber-600'],
   'negative'  => ['dot' => 'border-red-600 bg-red-50', 'meta' => 'font-medium text-red-600'],
 ];
@@ -36,11 +36,11 @@ if ($steps === []) {
       <li class="assessment-timeline-step relative w-36 pr-4 pt-5">
         <?php if (!$is_last): ?>
           <span class="assessment-timeline-line absolute top-1.25 left-0 right-0 border-t-2
-            <?= !empty($next['open']) ? 'border-dashed border-zinc-300' : 'border-solid border-zinc-900'; ?>"
+            <?= !empty($next['open']) ? 'border-dashed border-slate-300' : 'border-solid border-slate-900'; ?>"
             aria-hidden="true"></span>
         <?php endif; ?>
         <span class="assessment-timeline-dot absolute top-0 left-0 size-3 rounded-full border-2
-          <?= $is_open ? $tone['dot'] : 'border-zinc-900 bg-zinc-900'; ?>" aria-hidden="true"></span>
+          <?= $is_open ? $tone['dot'] : 'border-slate-900 bg-slate-900'; ?>" aria-hidden="true"></span>
         <span class="assessment-timeline-label block text-sm font-medium color-strong"><?= e($step['label']); ?></span>
         <span class="assessment-timeline-date block font-mono text-xs tabular-nums color-muted">
           <?= e($step['date']); ?>

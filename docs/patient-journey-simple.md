@@ -32,7 +32,7 @@ Assessment → Doctor review → Doctor asks → Plan ready → Order → Delive
 
 Preview (`overview` group in `includes/preview-states.php`): `live` (default, session shared with the dashboard),
 `new`, `pending`, `needs_info`, `plan_ready`, `packed`, `shipped`, `upcoming`, `contacting`, `retrying`, `doctor`,
-`done`, `done_care`, `closed`, `stopped`. Assessment states set `$account_preview_state` and
+`done`, `done_care`, `closed`, `renewal`, `stopped`. Assessment states set `$account_preview_state` and
 `$overview_preview_group` before including the full page. Product states map the account data to `on_treatment`.
 
 ## Patient without an assessment
@@ -187,12 +187,13 @@ separate claim step: the decision is one short form.
 | Item | Detail |
 |---|---|
 | Row | Needs Approval badge; Refill Approved once approved |
-| Drawer | Prescription (ID, status, items with dosage, orders used, valid until, link to the assessment), the check-in in History, then **Approve Refill** or **Review Again** (next review in 7, 14 or 30 days, still a refill request). No refill radios |
+| Drawer | Prescription (ID, status, items with dosage, orders used, valid until, link to the assessment), the check-in in History, then **Approve Refill**, **Review Again** (next review in 7, 14 or 30 days, still a refill request) or **Needs Renewal** (only when Approve is disabled; closes the request, note required). No refill radios |
 | Prescription | The patient’s latest prescription covering the product (`assessment_prescription_for()`, assessments session) |
 | Approve Refill | Allowed only with a prescription that has orders left, is in date and isn’t stopped; otherwise disabled with the reason. Saves Going Well + Wants Refill and adds one to the prescription’s `used` |
 | After approval | `/account` card shows Order Refill; Send Refill Link sends “your doctor approved your next …” with the product link |
 | No prescription | e.g. Aisyah (PT-2001): her prescription lives in sample data only, so Approve is disabled until she has one from an assessment |
-| Stopped | Stopped on the review page (Stop Prescription, with a reason). Approve Refill is disabled with “was stopped”; the patient renews from `/account` |
+| Stopped | Stopped on the review page (Stop Prescription, with a reason). Approve Refill is disabled with “was stopped”; open refill requests close as Needs Renewal; the patient renews from `/account` |
+| Needs Renewal | Closed request: Send Refill Link becomes **Send Renewal Link** (WhatsApp with `/account/renewal`) |
 
 ## Staff view (`/dashboard/follow-ups`)
 
@@ -220,6 +221,7 @@ Status from the latest record of each chain:
 | Follow-up done | `ok`, refill not `stop` | Thanks + refill action |
 | Follow-up closed | `no_response` after the last attempt | Message us any time + refill action |
 | Stopped | `ok` + `stop` | Message us to start again |
+| Renew your prescription | `renewal` (refill request closed as Needs Renewal) | Renew Prescription while a renewal can be sent; then the doctor is reviewing it |
 
 - Never shown to the patient: internal notes, "No Reply", attempt counts.
 - Refill action: prescription → Start Check-in (`/account/checkin`), the doctor approves the refill after review.

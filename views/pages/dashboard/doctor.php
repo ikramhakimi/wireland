@@ -87,7 +87,7 @@ $content_card = [
   'description' => $is_published ? 'Pages that show this doctor.' : 'Draft profiles are hidden from these pages.',
   'content'     => static function () use ($doctor_pages): void {
     ?>
-    <ul class="doctor-content grid divide-y divide-dashed divide-zinc-200 text-sm">
+    <ul class="doctor-content grid divide-y divide-dashed divide-slate-200 text-sm">
       <li class="doctor-content-item flex flex-wrap items-center justify-between gap-3 py-3 first:pt-0">
         <span class="doctor-content-body min-w-0">
           <span class="doctor-content-title block font-medium color-strong">Homepage</span>
@@ -143,7 +143,7 @@ $patients_card = [
       class="doctor-patients min-w-0 overflow-x-auto focus-visible:outline-2 focus-visible:outline-blue-800">
       <table class="patient-grid w-full text-left text-sm">
         <caption class="patient-caption sr-only">Patients assigned to this doctor</caption>
-        <thead class="patient-head border-b border-zinc-200">
+        <thead class="patient-head border-b border-slate-200">
           <tr class="patient-row">
             <th scope="col" class="patient-heading px-3 py-3 font-medium color-strong">Patient</th>
             <th scope="col" class="patient-heading px-3 py-3 font-medium color-strong">Assessment</th>
@@ -151,7 +151,7 @@ $patients_card = [
             <th scope="col" class="patient-heading px-3 py-3 font-medium color-strong">Next Follow-up</th>
           </tr>
         </thead>
-        <tbody class="patient-body divide-y divide-zinc-100">
+        <tbody class="patient-body divide-y divide-slate-100">
           <?php foreach ($doctor_patients as $patient): ?>
             <tr class="patient-row">
               <th scope="row" class="patient-name px-3 py-4 font-medium color-strong">

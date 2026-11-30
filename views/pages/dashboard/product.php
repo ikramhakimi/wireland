@@ -261,7 +261,7 @@ $page_header = [
                 </div>
               <?php endforeach; ?>
             </dl>
-            <div data-field="description" class="product-description mt-6 pt-6 text-sm leading-relaxed border-t border-dashed border-zinc-200 wrap-anywhere
+            <div data-field="description" class="product-description mt-6 pt-6 text-sm leading-relaxed border-t border-dashed border-slate-200 wrap-anywhere
                 js-component-products-value">
               <?php $detail_value('description'); ?>
             </div>

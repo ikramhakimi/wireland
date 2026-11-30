@@ -26,7 +26,7 @@ $design_steppers = [
 ];
 
 ?>
-<section id="design-stepper" aria-labelledby="design-stepper-title" class="section border-t border-zinc-200">
+<section id="design-stepper" aria-labelledby="design-stepper-title" class="section border-t border-slate-200">
   <header class="section-header">
     <h2 id="design-stepper-title" class="section-title text-title-md font-semibold color-strong">Stepper</h2>
     <p class="section-description mt-3 text-sm leading-relaxed">
@@ -37,7 +37,7 @@ $design_steppers = [
     <p class="section-source mt-3 text-sm">Source: <code>views/components/forms/stepper.php</code></p>
   </header>
   <div class="section-content mt-6">
-    <div class="section-demo p-5 rounded-md border border-zinc-200 bg-zinc-100
+    <div class="section-demo p-5 rounded-md border border-slate-200 bg-slate-100
       sm:p-10">
       <div class="form-examples grid gap-6 md:grid-cols-2 lg:grid-cols-4">
         <?php foreach ($design_steppers as $stepper): ?>

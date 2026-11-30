@@ -120,7 +120,7 @@ $group_switch = [
       <span class="directory-label w-44 shrink-0 px-5 py-3 text-right">Actions</span>
     </div>
     <ul role="list" aria-label="Patient records" <?= $directory['group_by'] !== 'none' ? 'hidden' : ''; ?>
-      class="patients-list border-dashed border-zinc-200
+      class="patients-list border-dashed border-slate-200
         sm:border-b
         js-component-patients-all">
       <?php if ($directory['group_by'] === 'none'): ?>
@@ -187,15 +187,15 @@ $group_switch = [
         'disabled' => true,
       ]); ?>
       <button type="button" aria-label="Go to page 1" aria-current="page"
-        class="pagination-button flex items-center justify-center min-w-10 min-h-10 px-3 text-sm font-medium rounded-lg border border-zinc-200 bg-white color-default cursor-pointer
-          hover:bg-zinc-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800
-          aria-[current=page]:border-zinc-800 aria-[current=page]:bg-zinc-800 aria-[current=page]:color-invert-strong">1</button>
+        class="pagination-button flex items-center justify-center min-w-10 min-h-10 px-3 text-sm font-medium rounded-lg border border-slate-200 bg-white color-default cursor-pointer
+          hover:bg-slate-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800
+          aria-[current=page]:border-slate-800 aria-[current=page]:bg-slate-800 aria-[current=page]:color-invert-strong">1</button>
       <button type="button" aria-label="Go to page 2"
-        class="pagination-button flex items-center justify-center min-w-10 min-h-10 px-3 text-sm font-medium rounded-lg border border-zinc-200 bg-white color-default cursor-pointer
-          hover:bg-zinc-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800">2</button>
+        class="pagination-button flex items-center justify-center min-w-10 min-h-10 px-3 text-sm font-medium rounded-lg border border-slate-200 bg-white color-default cursor-pointer
+          hover:bg-slate-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800">2</button>
       <button type="button" aria-label="Go to page 3"
-        class="pagination-button flex items-center justify-center min-w-10 min-h-10 px-3 text-sm font-medium rounded-lg border border-zinc-200 bg-white color-default cursor-pointer
-          hover:bg-zinc-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800">3</button>
+        class="pagination-button flex items-center justify-center min-w-10 min-h-10 px-3 text-sm font-medium rounded-lg border border-slate-200 bg-white color-default cursor-pointer
+          hover:bg-slate-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800">3</button>
       <?php component('button', [
         'label'   => 'Next',
         'color'   => 'default',

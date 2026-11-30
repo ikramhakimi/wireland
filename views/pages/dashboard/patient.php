@@ -105,7 +105,7 @@ $assessments_card    = [
     ?>
     <ol class="patient-assessments grid gap-3" role="list">
       <?php foreach ($patient_assessments as $item): ?>
-        <li class="patient-assessment flex flex-wrap items-center justify-between gap-3 p-4 rounded-lg bg-zinc-50">
+        <li class="patient-assessment flex flex-wrap items-center justify-between gap-3 p-4 rounded-lg bg-slate-50">
           <div class="patient-assessment-heading min-w-0">
             <p class="patient-assessment-id text-sm font-medium tabular-nums color-strong"><?= e($item['id']); ?></p>
             <p class="patient-assessment-meta mt-1 text-xs color-muted">
@@ -142,7 +142,7 @@ $prescriptions_card = [
     ?>
     <ol class="patient-prescriptions grid gap-3" role="list">
       <?php foreach ($patient_prescriptions as $item): ?>
-        <li class="patient-prescription grid gap-3 p-4 rounded-lg bg-zinc-50">
+        <li class="patient-prescription grid gap-3 p-4 rounded-lg bg-slate-50">
           <div class="patient-prescription-header flex flex-wrap items-center justify-between gap-2">
             <p class="patient-prescription-id text-sm font-medium tabular-nums color-strong"><?= e($item['id']); ?></p>
             <?php component('badge', $item['status']); ?>

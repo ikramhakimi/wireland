@@ -112,7 +112,7 @@ $action        = [
           <?php endif; ?>
         </div>
         <?php if ($question !== ''): ?>
-          <div class="assessment-card-thread mt-4 py-3 px-4 bg-zinc-100 rounded-md">
+          <div class="assessment-card-thread mt-4 py-3 px-4 bg-slate-100 rounded-md">
             <div class="assessment-card-quote grid gap-1">
               <p class="assessment-card-question text-xs text-pretty color-muted">
                 <span class="sr-only">Question: </span><?= e($question); ?>
@@ -134,7 +134,7 @@ $action        = [
             <?php endif; ?>
           </p>
           <?php if ($flags !== []): ?>
-            <ul class="assessment-flags my-1 pl-8 leading-6 list-[square] color-muted border-l border-zinc-300"
+            <ul class="assessment-flags my-1 pl-8 leading-6 list-[square] color-muted border-l border-slate-300"
               role="list">
               <?php foreach ($flags as $flag): ?>
                 <li><?= e($flag); ?></li>

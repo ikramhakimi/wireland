@@ -1,4 +1,4 @@
-<section id="design-font-size" aria-labelledby="design-font-size-title" class="section border-t border-zinc-200">
+<section id="design-font-size" aria-labelledby="design-font-size-title" class="section border-t border-slate-200">
   <?php component('components/design/section-header', [
     'id'          => 'design-font-size',
     'title'       => 'Font Size',
@@ -8,13 +8,13 @@
     'sources'     => ['assets/css/foundations.css'],
   ]); ?>
   <div class="section-content grid gap-10 mt-6 text-sm leading-relaxed">
-    <div class="section-demo p-10 text-base rounded-md border border-zinc-200 bg-white">
+    <div class="section-demo p-10 text-base rounded-md border border-slate-200 bg-white">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Responsive Titles</h3>
       <p class="foundation-note max-w-3xl mt-3 text-sm">
         Title tokens switch size at md, so one class covers mobile and desktop. Use them for page, section, and
         content headings. Each size utility includes its line-height; keep font weight separate.
       </p>
-      <div class="type-specimens mt-5 divide-y divide-zinc-200">
+      <div class="type-specimens mt-5 divide-y divide-slate-200">
         <div class="type-specimen grid gap-4 py-6
           md:grid-cols-3">
           <div class="type-details min-w-0">
@@ -58,14 +58,14 @@
       </div>
     </div>
 
-    <div class="section-demo p-10 text-base rounded-md border border-zinc-200 bg-white">
+    <div class="section-demo p-10 text-base rounded-md border border-slate-200 bg-white">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Fixed Sizes</h3>
       <p class="foundation-note max-w-3xl mt-3 text-sm">
         Fixed sizes stay the same at every breakpoint. Use Tailwind's text-xl and text-lg for component headings
         and emphasised labels. Body text uses text-base or inherits 16px; there is no text-body token. Avoid
         leading-* overrides unless a control needs specific alignment.
       </p>
-      <div class="type-specimens mt-5 divide-y divide-zinc-200">
+      <div class="type-specimens mt-5 divide-y divide-slate-200">
         <div class="type-specimen grid gap-4 py-6
           md:grid-cols-3">
           <div class="type-details min-w-0">

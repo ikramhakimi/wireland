@@ -22,7 +22,7 @@ $input_group_text_examples = [
 
 ?>
 <section id="design-input-group-text" aria-labelledby="design-input-group-text-title"
-  class="section border-t border-zinc-200">
+  class="section border-t border-slate-200">
   <header class="section-header">
     <h2 id="design-input-group-text-title" class="section-title text-title-md font-semibold color-strong">Input Group Text</h2>
     <p class="section-description mt-3 text-sm leading-relaxed">
@@ -31,7 +31,7 @@ $input_group_text_examples = [
     <p class="section-source mt-3 text-sm">Source: <code>views/components/forms/input-group.php</code></p>
   </header>
   <div class="section-content grid gap-8 mt-6">
-    <div class="section-demo grid min-w-0 gap-8 p-5 rounded-md border border-zinc-200 bg-zinc-100
+    <div class="section-demo grid min-w-0 gap-8 p-5 rounded-md border border-slate-200 bg-slate-100
       sm:p-10">
       <?php foreach ($input_group_text_examples as $example): ?>
         <div class="input-group-example min-w-0 max-w-xl">
