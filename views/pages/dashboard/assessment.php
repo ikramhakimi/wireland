@@ -6,11 +6,12 @@
  * Structure: Back link, header (IDs and profile), status badges, flash, then the case summary: a headline saying
  *            what the case needs now, and the timeline (dashboard/assessment-timeline: each step's date and gap,
  *            the open step's wait toned by the clinic's waiting days). Below, two columns from lg:
- *            Main: Renewal (renewals only), Answers (dashboard/assessment-story: the answers as one paragraph,
+ *            Main: Renewal (renewals only), then one card: Questions (dashboard/assessment-thread as a chat, only
+ *            when asked), a dashed divider, and Answers (dashboard/assessment-story: the answers as one paragraph,
  *            each phrase ticks into Ask the Patient; flags as alerts; then Photos, with the earlier assessment's
- *            photos on a renewal), then Questions (thread), Patient History (View Patient Record), Check-ins,
- *            Internal Notes (Add Note for the claiming doctor) and All Answers (every question in full).
- *            Pad (right column from lg; on mobile between Answers and Questions): the one task the case allows now:
+ *            photos on a renewal). Then Patient History (View Patient Record), Check-ins, Internal Notes (Add Note
+ *            for the claiming doctor; collapsed) and All Answers (every question in full; collapsed).
+ *            Pad (right column from lg; on mobile between Questions & Answers and Patient History): the one task the case allows now:
  *            unclaimed (Claim; New, or Awaiting Patient after a release, with "Released by" until claimed),
  *            claimed by another doctor (read only), awaiting patient (the question and Add Demo Reply), in review
  *            by the signed-in doctor (Care Plan / Ask Patient / Not Suitable; Patient Sees opens from Preview in
@@ -130,7 +131,6 @@ $decision_card  = [];
 $checkins       = [];
 $ask_note       = '';
 $can_ask        = false;
-$questions_card = [];
 $notes_card     = [];
 $stop_modal     = null;
 $headline       = ['title' => '', 'text' => ''];
@@ -237,9 +237,15 @@ if ($record !== null) {
 
   // Chip labels for Ask the Patient: "Short · option".
   $chip_labels  = array_map(static fn (array $item): string => $item['short'] . ' · ' . $item['value'], $answer_items);
+  $patient_phone = $patient['phone'] ?? '';
+  $patient_email = $patient['email'] ?? '';
   $history_items = [
-    ['label' => 'Phone', 'value' => $patient['phone'] ?? ''],
-    ['label' => 'Email', 'value' => $patient['email'] ?? ''],
+    [
+      'label' => 'Phone',
+      'value' => $patient_phone,
+      'href'  => $patient_phone !== '' ? 'tel:' . preg_replace('/[^0-9+]/', '', $patient_phone) : '',
+    ],
+    ['label' => 'Email', 'value' => $patient_email, 'href' => $patient_email !== '' ? 'mailto:' . $patient_email : ''],
     ['label' => 'Last Purchase', 'value' => trim(($patient['purchase'] ?? '') . ' · '
       . assessment_label_date($patient['purchase_date'] ?? ''), ' ·')],
     ['label' => 'Products Purchased', 'value' => (string) ($patient['products_purchased'] ?? '')],
@@ -566,37 +572,36 @@ if ($record !== null) {
       ]);
     },
   ];
-  // Questions: the conversation, oldest first. Asking happens in the pad.
-  $questions_card = [
-    'title'   => 'Questions',
-    'content' => static function () use ($record, $doctor_name, $about_labels): void {
-      if ($record['thread'] === []) {
-        ?>
-        <p class="assessment-questions-empty text-sm color-muted">No questions asked.</p>
-        <?php
-        return;
-      }
-      component('dashboard/assessment-thread', [
-        'thread'       => $record['thread'],
-        'doctor_name'  => $doctor_name,
-        'answers'      => $about_labels,
-        'reply_anchor' => 'assessment-reply-latest',
-      ]);
-    },
-  ];
-  $notes_card = [
-    'title'   => 'Internal Notes',
-    'content' => static function () use ($record, $config, $assessments, $is_mine, $token, $action_url): void {
-      component('dashboard/assessment-notes', [
-        'notes'    => $record['notes'],
-        'doctors'  => $assessments['doctors'],
-        'can_add'  => $is_mine,
-        'record'   => $record,
-        'token'    => $token,
-        'action'   => $action_url,
-        'old'      => $assessments['old'],
-        'text_max' => $config['rules']['text_max'],
-      ]);
+  // Internal notes, collapsed by default; open again when a rejected note comes back for fixing.
+  $notes_open  = ($assessments['old']['action'] ?? '') === 'note';
+  $notes_count = count($record['notes']);
+  $notes_card  = [
+    'content_flush' => true,
+    'content'       => static function () use (
+      $record, $config, $assessments, $is_mine, $token, $action_url, $notes_open, $notes_count
+    ): void {
+      ?>
+      <h3 class="assessment-notes-heading px-6 py-3 text-base color-strong">
+        <?php component('toggle-collapse', [
+          'label'       => 'Internal Notes',
+          'controls'    => 'assessment-notes-panel',
+          'expanded'    => $notes_open,
+          'count_label' => $notes_count > 0 ? $notes_count . ($notes_count === 1 ? ' note' : ' notes') : '',
+        ]); ?>
+      </h3>
+      <div id="assessment-notes-panel"<?= $notes_open ? '' : ' hidden'; ?> class="assessment-notes-panel px-6 pb-6">
+        <?php component('dashboard/assessment-notes', [
+          'notes'    => $record['notes'],
+          'doctors'  => $assessments['doctors'],
+          'can_add'  => $is_mine,
+          'record'   => $record,
+          'token'    => $token,
+          'action'   => $action_url,
+          'old'      => $assessments['old'],
+          'text_max' => $config['rules']['text_max'],
+        ]); ?>
+      </div>
+      <?php
     },
   ];
   $renewal_card = $renewal_view === null ? [] : [
@@ -645,21 +650,56 @@ if ($record !== null) {
       <?php
     },
   ];
-  // Every answer with its full question. Ticking happens in the story above, so no checkboxes here.
+  // Every answer with its full question, collapsed by default (the story above covers the review).
+  // Ticking happens in the story, so no checkboxes here.
   $answers_card = [
-    'title'   => 'All Answers',
-    'content' => static function () use ($answer_items, $config): void {
-      component('dashboard/assessment-answers', [
-        'groups'   => $config['answer_groups'],
-        'items'    => array_values($answer_items),
-        'ask_form' => '',
-      ]);
+    'content_flush' => true,
+    'content'       => static function () use ($answer_items, $config): void {
+      ?>
+      <h3 class="assessment-all-answers-heading px-6 py-3 text-base color-strong">
+        <?php component('toggle-collapse', [
+          'label'    => 'All Answers',
+          'controls' => 'assessment-all-answers',
+          'expanded' => false,
+        ]); ?>
+      </h3>
+      <div id="assessment-all-answers" hidden class="assessment-all-answers-panel px-6 pb-6">
+        <?php component('dashboard/assessment-answers', [
+          'groups'   => $config['answer_groups'],
+          'items'    => array_values($answer_items),
+          'ask_form' => '',
+        ]); ?>
+      </div>
+      <?php
     },
   ];
-  // Answers as one paragraph, with the photos below. The hint says how to ask, or why asking isn't available.
+  // Questions and Answers in one card: the conversation first (only when there is one), then the answers as one
+  // paragraph with the photos below. The hint says how to ask, or why asking isn't available.
   $story_card = [
-    'title'   => 'Answers',
-    'content' => static function () use ($answer_items, $story_templates, $can_ask, $ask_note, $photo_sets): void {
+    'content' => static function () use (
+      $answer_items, $story_templates, $can_ask, $ask_note, $photo_sets, $record, $doctor_name, $about_labels,
+      $patient_name
+    ): void {
+      if ($record['thread'] !== []) {
+        ?>
+        <section class="assessment-questions pb-6 mb-6 border-b border-dashed border-zinc-300"
+          aria-labelledby="assessment-questions-title">
+          <h3 id="assessment-questions-title" class="assessment-section-title mb-4 text-base font-medium color-strong">
+            Questions
+          </h3>
+          <?php component('dashboard/assessment-thread', [
+            'thread'       => $record['thread'],
+            'doctor_name'  => $doctor_name,
+            'patient_name' => $patient_name,
+            'answers'      => $about_labels,
+            'reply_anchor' => 'assessment-reply-latest',
+          ]); ?>
+        </section>
+        <?php
+      }
+      ?>
+      <h3 class="assessment-section-title mb-4 text-base font-medium color-strong">Answers</h3>
+      <?php
       component('dashboard/assessment-story', [
         'items'     => array_values($answer_items),
         'templates' => $story_templates,
@@ -925,8 +965,7 @@ if ($record !== null) {
         <?php component('card', $decision_card); ?>
       </aside>
 
-      <div class="assessment-details grid gap-6 lg:col-start-1">
-        <?php component('card', $questions_card); ?>
+      <div class="assessment-details grid gap-3 lg:col-start-1">
         <?php component('card', $history_card); ?>
         <?php if ($checkins_card !== []): ?>
           <?php component('card', $checkins_card); ?>

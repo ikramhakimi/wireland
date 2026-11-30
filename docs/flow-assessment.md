@@ -173,8 +173,8 @@ The dashboard and `/account` share one session store (`includes/assessments-stat
 
 ### Review page (`/dashboard/assessment?id=`) ✅
 
-A case summary, then two columns from `lg` (main and the pad; on mobile the pad sits between Answers and
-Questions):
+A case summary, then two columns from `lg` (main and the pad; on mobile the pad sits between Questions &
+Answers and Patient History):
 
 - **Summary**: a headline saying what the case needs now (e.g. “Clinic Visit pending. Record what you found once
   Ikram is seen.”), then the timeline (`dashboard/assessment-timeline`): Submitted, Claimed, Released, each
@@ -182,9 +182,11 @@ Questions):
   with the days between steps, ending with the step the case waits for now (Claim, Decision, Patient Reply or
   the consultation outcome). That open step is toned by `rules.waiting_days` (warm → attention, late → negative).
   Profile answers (sex, age) sit in the header description.
-- **Main**: Renewal (renewals only), Answers (`dashboard/assessment-story`: the answers as one paragraph; flagged
-  options underlined, with an attention alert; then Photos), Questions (the thread), Patient History, Check-ins,
-  Internal Notes, All Answers (every question in full, no checkboxes).
+- **Main**: Renewal (renewals only), then one card with Questions (`dashboard/assessment-thread`, a chat: doctor
+  bubbles right, patient replies left; only when asked), a dashed divider, and Answers
+  (`dashboard/assessment-story`: the answers as one paragraph; flagged options underlined, with an attention
+  alert; then Photos). Then Patient History (phone and email link out), Check-ins, Internal Notes (collapsed;
+  opens again on a rejected note), All Answers (every question in full, no checkboxes, collapsed).
 - **Pad**: the one task the state allows: Claim (unclaimed), read only (another doctor), the open question with
   Add Demo Reply (Awaiting Patient, mine), **Care Plan / Ask Patient / Not Suitable** (In Review, mine; Ask
   Patient is `dashboard/assessment-decision` `ask`), or the summary with Consultation Outcome (decided). The care
@@ -407,6 +409,8 @@ The Decision summary (Reviewed), the patient record and the `/account` plan (liv
   by any doctor for each refill, stop and reissue, short renewal on expiry, Basic Products picks products.
 - 2026-11-25: Prescriptions removed from the dashboard sidebar; prescriptions are issued from the Care Plan tab.
   Patient record lists assessments; the review page links to the patient record.
+- 2026-11-30: Questions and Answers share one card; the thread reads as a chat. Internal Notes and All Answers
+  collapsed by default.
 - 2026-11-25: Flag rules moved to `flags` in `includes/assessments-data.php`.
 - 2026-11-25: Flag as an icon and asked rounds as Q<n>, both with tooltips.
 - 2026-11-25: Multiple-choice answers list each option under one label, each with its own checkbox.

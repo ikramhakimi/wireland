@@ -2766,6 +2766,9 @@
   .decoration-red-600 {
     text-decoration-color: var(--color-red-600);
   }
+  .decoration-zinc-300 {
+    text-decoration-color: var(--color-zinc-300);
+  }
   .decoration-zinc-400 {
     text-decoration-color: var(--color-zinc-400);
   }
@@ -3609,6 +3612,13 @@
     &:hover {
       @media (hover: hover) {
         text-decoration-line: underline;
+      }
+    }
+  }
+  .hover\:decoration-current {
+    &:hover {
+      @media (hover: hover) {
+        text-decoration-color: currentcolor;
       }
     }
   }

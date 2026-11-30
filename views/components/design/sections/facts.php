@@ -14,6 +14,17 @@ $design_facts_examples = [
     ],
   ],
   [
+    'title' => 'Grid (Contact Links)',
+    'note'  => 'Pass href to make a value a link, such as mailto: and tel: on a patient record.',
+    'data'  => [
+      'layout' => 'grid',
+      'items'  => [
+        ['label' => 'Phone', 'value' => '+60 12-345 6789', 'href' => 'tel:+60123456789'],
+        ['label' => 'Email', 'value' => 'aina.rahman@example.com', 'href' => 'mailto:aina.rahman@example.com'],
+      ],
+    ],
+  ],
+  [
     'title' => 'Grid (3 Columns)',
     'note'  => 'Card metadata, such as an order. One column on mobile, 2 or 3 columns from sm.',
     'data'  => [
