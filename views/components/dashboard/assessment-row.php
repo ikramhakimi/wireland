@@ -34,8 +34,9 @@ $row_style  = ($datatable ?? false)
   ? 'group/row bg-zinc-100 hover:bg-zinc-50 rounded-md my-1'
   : 'border-t border-dashed border-zinc-200 first:border-t-0 first:rounded-t-md last:rounded-b-md';
 // Update icons mark what changed (patient reply, pending consultation); the group heading already gives the status.
+// Replied uses the Workflow Brief sidebar icon (Patient Replies).
 $update_icons = [
-  'replied' => ['mail-line', 'text-blue-600 bg-blue-50'],
+  'replied' => ['chat-history-line', 'text-blue-600 bg-blue-50'],
   'clinic'  => ['map-pin-2-line', 'color-warning bg-amber-100'],
   'video'   => ['vidicon-line', 'color-warning bg-amber-100'],
 ];
@@ -77,8 +78,8 @@ $action = [
     <?php if ($datatable ?? false): ?>
       <div class="assessment-identity flex items-start gap-4 min-w-0 @3xl:basis-1/3 @3xl:shrink-0">
         <div class="assessment-patient flex items-start gap-4 min-w-0 @3xl:flex-1">
-          <?php // Placeholder avatar: hidden on phones so the name gets the room. ?>
-          <?php component('thumbnail', ['type' => 'avatar', 'size' => 'xs', 'class' => 'hidden shrink-0 @3xl:flex']); ?>
+          <?php // Gender avatar: hidden on phones so the name gets the room. ?>
+          <?php component('thumbnail', assessment_avatar($record, 'xs', 'hidden shrink-0 @3xl:flex')); ?>
           <div class="assessment-details min-w-0">
             <h3 class="assessment-name text-sm font-medium leading-5 color-strong truncate @3xl:mt-1.5"
               title="<?= e($name); ?>">
