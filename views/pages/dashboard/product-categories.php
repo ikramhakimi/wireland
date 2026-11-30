@@ -79,10 +79,6 @@ $list_card = [
   },
 ];
 
-$page_breadcrumb = [
-  ['label' => 'Products', 'href' => asset_url('dashboard/products/')],
-  ['label' => 'Product Categories'],
-];
 $page_header = [
   'title'       => $page_title,
   'title_id'    => 'categories-title',

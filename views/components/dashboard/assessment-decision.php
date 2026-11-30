@@ -192,7 +192,7 @@ $plan_form = static function () use ($form, $action, $hidden_fields, $plan_outco
   ?>
   <form action="<?= e($action); ?>" method="post" class="assessment-decision-form group/plan grid gap-6">
     <?php $hidden_fields($form === 'outcome' ? 'consult_outcome' : 'decide', $plan_outcome); ?>
-    <div class="assessment-plan-sections grid rounded-md border border-zinc-200 divide-y divide-zinc-200">
+    <div class="assessment-plan-sections bg-white grid rounded-md border border-zinc-200 divide-y divide-zinc-200">
       <?php if ($show_rx): ?>
         <div class="assessment-plan-section grid">
           <?php $section_switch('assessment-plan-rx', 'rx', 'Prescription', 'Items, dosage and refills'); ?>
@@ -299,7 +299,7 @@ $plan_form = static function () use ($form, $action, $hidden_fields, $plan_outco
       <?php endif; ?>
     </div>
     <?php component('forms/field', $plan_message_field); ?>
-    <div class="assessment-decision-footer grid gap-3 -mx-6 -mb-6 px-6 pt-4 pb-6 border-t border-zinc-200">
+    <div class="assessment-decision-footer grid gap-3 pt-4 border-t border-zinc-200">
       <p class="assessment-decision-summary text-xs text-pretty color-strong js-assessment-plan-summary"
         aria-live="polite" hidden></p>
       <div class="assessment-decision-actions flex gap-2">

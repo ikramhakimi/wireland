@@ -3,15 +3,16 @@
 /**
  * Page: Dashboard assessment review
  * Purpose: One assessment: what the patient answered, their photos and history, and the doctor's decision.
- * Structure: Back link, header (IDs and profile), status badges, flash, then the case summary: a headline saying
+ * Structure: Back link, header (IDs), status badges, flash, then the case summary: a headline saying
  *            what the case needs now, and the timeline (dashboard/assessment-timeline: each step's date and gap,
  *            the open step's wait toned by the clinic's waiting days). Below, two columns from lg:
- *            Main: Renewal (renewals only), then one card: Questions (dashboard/assessment-thread as a chat, only
- *            when asked), a dashed divider, and Answers (dashboard/assessment-story: the answers as one paragraph,
+ *            Main: Renewal (renewals only), then one card: Conversation (dashboard/assessment-thread as a chat, only
+ *            when asked), a dashed divider, and Case Details (dashboard/assessment-story: the answers as one paragraph,
  *            each phrase ticks into Ask the Patient; flags as alerts; then Photos, with the earlier assessment's
  *            photos on a renewal). Then Patient History (View Patient Record), Check-ins, Internal Notes (Add Note
  *            for the claiming doctor; collapsed) and All Answers (every question in full; collapsed).
- *            Pad (right column from lg; on mobile between Questions & Answers and Patient History): the one task the case allows now:
+ *            Pad (right sidebar from lg, top to bottom of the screen with a left border, no card; on mobile between
+ *            that card and Patient History): the one task the case allows now:
  *            unclaimed (Claim; New, or Awaiting Patient after a release, with "Released by" until claimed),
  *            claimed by another doctor (read only), awaiting patient (the question and Add Demo Reply), in review
  *            by the signed-in doctor (Care Plan / Ask Patient / Not Suitable; Patient Sees opens from Preview in
@@ -31,7 +32,6 @@
 // $page_current stays 'assessments' for the review page scripts; $page_nav_current marks the sidebar link.
 $page_current     = 'assessments';
 $page_nav_current = 'assessments';
-$queue_label      = 'Assessments';
 
 $review_queues = [
   'workflow-list' => ['path' => 'dashboard/workflow-list/', 'label' => t('dashboard.nav.system.workflow_list')],
@@ -41,7 +41,6 @@ $review_queue  = $review_queues[$_GET['queue'] ?? ''] ?? null;
 
 if ($review_queue !== null) {
   $assessment_queue_path = $review_queue['path'];
-  $queue_label           = $review_queue['label'];
   $page_nav_current      = $_GET['queue'];
 }
 
@@ -92,11 +91,6 @@ $action_url   = $record !== null ? ($assessments['review_url'])($record['id']) :
 
 $page_title       = $record !== null ? $patient_name . ' · Assessment' : 'Assessment Not Found';
 $page_description = 'Assessment review.';
-$page_breadcrumb  = [
-  ['label' => 'Dashboard', 'href' => asset_url('dashboard/')],
-  ['label' => $queue_label, 'href' => $assessments['queue_url']],
-  ['label' => $record !== null ? $patient_name : 'Not Found'],
-];
 
 $page_header = [
   'title'       => $record !== null ? $patient_name : 'Assessment Not Found',
@@ -127,7 +121,7 @@ $chip_labels    = [];
 $about_labels   = [];
 $history_items  = [];
 $photo_views    = [];
-$decision_card  = [];
+$decision_pad   = [];
 $checkins       = [];
 $ask_note       = '';
 $can_ask        = false;
@@ -418,7 +412,7 @@ if ($record !== null) {
   } elseif ($is_mine && $record['status'] === 'awaiting') {
     $pad_title = 'Question Sent';
   }
-  $decision_card = [
+  $decision_pad = [
     'title'   => $pad_title,
     'actions' => $release_item['can_release'] ? static function (): void {
       component('button', [
@@ -673,19 +667,24 @@ if ($record !== null) {
       <?php
     },
   ];
+  // Profile answers (sex, age), which the story leaves out; the story opens with them.
+  $profile_label = implode(', ', array_column(array_filter(
+    $answer_items,
+    static fn (array $item): bool => $item['group'] === 'profile',
+  ), 'value'));
   // Questions and Answers in one card: the conversation first (only when there is one), then the answers as one
   // paragraph with the photos below. The hint says how to ask, or why asking isn't available.
   $story_card = [
     'content' => static function () use (
       $answer_items, $story_templates, $can_ask, $ask_note, $photo_sets, $record, $doctor_name, $about_labels,
-      $patient_name
+      $patient_name, $profile_label
     ): void {
       if ($record['thread'] !== []) {
         ?>
         <section class="assessment-questions pb-6 mb-6 border-b border-dashed border-zinc-300"
           aria-labelledby="assessment-questions-title">
           <h3 id="assessment-questions-title" class="assessment-section-title mb-4 text-base font-medium color-strong">
-            Questions
+            Conversation
           </h3>
           <?php component('dashboard/assessment-thread', [
             'thread'       => $record['thread'],
@@ -698,13 +697,14 @@ if ($record !== null) {
         <?php
       }
       ?>
-      <h3 class="assessment-section-title mb-4 text-base font-medium color-strong">Answers</h3>
+      <h3 class="assessment-section-title mb-4 text-base font-medium color-strong">Case Details</h3>
       <?php
       component('dashboard/assessment-story', [
         'items'     => array_values($answer_items),
         'templates' => $story_templates,
         'ask_form'  => $can_ask ? 'assessment-ask' : '',
         'hint'      => $can_ask ? 'Tick a phrase to ask the patient about it.' : $ask_note,
+        'profile'   => $profile_label,
       ]);
       ?>
       <div class="assessment-photo-sets grid gap-6 mt-6 pt-6 border-t border-dashed border-zinc-300">
@@ -757,12 +757,8 @@ if ($record !== null) {
 
   $show_notes = $record['notes'] !== [] || $is_mine;
 
-  // Header: IDs, then the profile answers (sex, age), which the story leaves out.
-  $profile_values             = array_column(array_filter(
-    $answer_items,
-    static fn (array $item): bool => $item['group'] === 'profile',
-  ), 'value');
-  $page_header['description'] = implode(' · ', array_merge([$record['id'], $record['patient_id']], $profile_values));
+  // Header: the assessment and patient IDs.
+  $page_header['description'] = $record['id'] . ' · ' . $record['patient_id'];
 
   // Case summary. Days count from the session's today; the clinic's waiting days tone the open step.
   $today      = $assessments['today'];
@@ -917,67 +913,79 @@ if ($record !== null) {
   }
 }
 ?>
-<section class="assessment assessment-review" aria-labelledby="assessment-title">
-  <?php if ($record !== null): ?>
-    <div class="assessment-badges flex flex-wrap items-center gap-2 mb-3">
-      <?php component('badge', $config['statuses'][$record['status']]); ?>
-      <?php if ($record['replied']): ?>
-        <?php component('badge', ['label' => 'Patient Replied', 'tone' => 'info', 'variant' => 'solid']); ?>
-        <a href="#assessment-reply-latest"
-          class="assessment-reply-link link inline-flex items-center min-h-8 text-xs font-medium">Read reply</a>
-      <?php endif; ?>
-      <?php if ($doctor_name !== ''): ?>
-        <span class="assessment-owner text-xs color-muted">
-          <?= e(($is_done ? 'Decided by ' : ($is_mine ? 'Claimed by you · ' : 'Claimed by ')) . $doctor_name); ?>
-        </span>
-      <?php endif; ?>
-    </div>
-  <?php endif; ?>
-  <?php component('dashboard/header', $page_header); ?>
-
-  <?php if ($record !== null): ?>
-    <?php component('dashboard/assessment-release', [
-      'id'         => 'assessment-release',
-      'item'       => $release_item,
-      'token'      => $token,
-      'action_url' => $action_url,
-      'return'     => 'review',
-    ]); ?>
-
-    <?php if ($assessments['flash'] !== null): ?>
-      <?php component('alert', [
-        'tone'  => $assessments['flash']['tone'],
-        'title' => $assessments['flash']['title'],
-        'role'  => $assessments['flash']['tone'] === 'negative' ? 'alert' : 'status',
-        'class' => 'assessment-notice mt-6',
-      ]); ?>
+<section class="assessment assessment-review lg:grid lg:grid-cols-[minmax(0,1fr)_26rem] lg:grid-rows-[repeat(4,auto)_1fr]
+  lg:gap-x-6 lg:min-h-dvh lg:-my-6" aria-labelledby="assessment-title">
+  <div class="assessment-top lg:col-start-1 lg:pt-6">
+    <?php if ($record !== null): ?>
+      <div class="assessment-badges flex flex-wrap items-center gap-2 mb-3">
+        <?php component('badge', $config['statuses'][$record['status']]); ?>
+        <?php if ($record['replied']): ?>
+          <?php component('badge', ['label' => 'Patient Replied', 'tone' => 'info', 'variant' => 'solid']); ?>
+          <a href="#assessment-reply-latest"
+            class="assessment-reply-link link inline-flex items-center min-h-8 text-xs font-medium">Read reply</a>
+        <?php endif; ?>
+        <?php if ($doctor_name !== ''): ?>
+          <span class="assessment-owner text-xs color-muted">
+            <?= e(($is_done ? 'Decided by ' : ($is_mine ? 'Claimed by you · ' : 'Claimed by ')) . $doctor_name); ?>
+          </span>
+        <?php endif; ?>
+      </div>
     <?php endif; ?>
+    <?php component('dashboard/header', $page_header); ?>
 
-    <div class="assessment-layout grid gap-y-3 gap-x-6 mt-8 lg:grid-cols-[minmax(0,1fr)_26rem] lg:items-start">
-      <div class="assessment-main grid gap-6 lg:col-start-1">
-        <?php if ($renewal_card !== []): ?>
-          <?php component('card', $renewal_card); ?>
-        <?php endif; ?>
-        <?php component('card', $story_card); ?>
-      </div>
+    <?php if ($record !== null): ?>
+      <?php component('dashboard/assessment-release', [
+        'id'         => 'assessment-release',
+        'item'       => $release_item,
+        'token'      => $token,
+        'action_url' => $action_url,
+        'return'     => 'review',
+      ]); ?>
 
-      <aside class="assessment-pad lg:col-start-2 lg:row-start-1 lg:row-span-2" aria-label="Decision">
-        <?php component('card', $decision_card); ?>
-      </aside>
+      <?php if ($assessments['flash'] !== null): ?>
+        <?php component('alert', [
+          'tone'  => $assessments['flash']['tone'],
+          'title' => $assessments['flash']['title'],
+          'role'  => $assessments['flash']['tone'] === 'negative' ? 'alert' : 'status',
+          'class' => 'assessment-notice mt-6',
+        ]); ?>
+      <?php endif; ?>
+    <?php endif; ?>
+  </div>
 
-      <div class="assessment-details grid gap-3 lg:col-start-1">
-        <?php component('card', $history_card); ?>
-        <?php if ($checkins_card !== []): ?>
-          <?php component('card', $checkins_card); ?>
-        <?php endif; ?>
-        <?php if ($show_notes): ?>
-          <?php component('card', $notes_card); ?>
-        <?php endif; ?>
-        <?php component('card', $answers_card); ?>
-      </div>
+  <?php if ($record !== null): ?>
+    <div class="assessment-main grid gap-3 lg:col-start-1">
+      <?php if ($renewal_card !== []): ?>
+        <?php component('card', $renewal_card); ?>
+      <?php endif; ?>
+      <?php component('card', $story_card); ?>
     </div>
 
-    <div class="assessment-summary mt-8">
+    <aside class="assessment-pad mt-3 lg:col-start-2 lg:row-start-1 lg:row-span-5 lg:mt-0 lg:py-6 lg:pl-6
+      lg:border-l lg:border-zinc-200" aria-labelledby="assessment-pad-title">
+      <h2 id="assessment-pad-title" class="assessment-pad-title text-base font-medium color-strong">
+        <?= e($decision_pad['title']); ?>
+      </h2>
+      <div class="assessment-pad-content mt-6"><?php $decision_pad['content'](); ?></div>
+      <?php if (is_callable($decision_pad['actions'])): ?>
+        <div class="assessment-pad-actions flex flex-wrap items-center gap-2 mt-6 pt-6 border-t border-zinc-200">
+          <?php $decision_pad['actions'](); ?>
+        </div>
+      <?php endif; ?>
+    </aside>
+
+    <div class="assessment-details grid gap-3 mt-3 lg:col-start-1">
+      <?php component('card', $history_card); ?>
+      <?php if ($checkins_card !== []): ?>
+        <?php component('card', $checkins_card); ?>
+      <?php endif; ?>
+      <?php if ($show_notes): ?>
+        <?php component('card', $notes_card); ?>
+      <?php endif; ?>
+      <?php component('card', $answers_card); ?>
+    </div>
+
+    <div class="assessment-summary mt-8 lg:col-start-1 lg:pb-6">
       <p class="assessment-headline max-w-2xl text-title-sm font-semibold text-balance color-strong">
         <?= e($headline['title']); ?>
       </p>

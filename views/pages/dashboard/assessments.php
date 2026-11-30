@@ -44,10 +44,6 @@ if ($assessment_datatable ?? false) {
   }
 }
 
-$page_breadcrumb = [
-  ['label' => 'Dashboard', 'href' => asset_url('dashboard/')],
-  ['label' => $page_title],
-];
 $reset_button = [
   'label' => 'Reset Demo',
   'href'  => $assessments['queue_url'] . '?reset=1',

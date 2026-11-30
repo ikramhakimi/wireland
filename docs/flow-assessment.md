@@ -173,17 +173,17 @@ The dashboard and `/account` share one session store (`includes/assessments-stat
 
 ### Review page (`/dashboard/assessment?id=`) ✅
 
-A case summary, then two columns from `lg` (main and the pad; on mobile the pad sits between Questions &
-Answers and Patient History):
+A case summary, then two columns from `lg` (main and the pad: a right sidebar, top to bottom of the screen with a
+left border and no card; on mobile the pad sits between the Conversation / Case Details card and Patient History):
 
 - **Summary**: a headline saying what the case needs now (e.g. “Clinic Visit pending. Record what you found once
   Ikram is seen.”), then the timeline (`dashboard/assessment-timeline`): Submitted, Claimed, Released, each
   Asked Patient / Patient Replied, Care Plan or Not Suitable, the consultation outcome and Prescription Stopped,
   with the days between steps, ending with the step the case waits for now (Claim, Decision, Patient Reply or
   the consultation outcome). That open step is toned by `rules.waiting_days` (warm → attention, late → negative).
-  Profile answers (sex, age) sit in the header description.
-- **Main**: Renewal (renewals only), then one card with Questions (`dashboard/assessment-thread`, a chat: doctor
-  bubbles right, patient replies left; only when asked), a dashed divider, and Answers
+  Profile answers (sex, age) open the `dashboard/assessment-story` paragraph ("Female, 25–34.").
+- **Main**: Renewal (renewals only), then one card with Conversation (`dashboard/assessment-thread`, a chat: doctor
+  bubbles right, patient replies left; only when asked), a dashed divider, and Case Details
   (`dashboard/assessment-story`: the answers as one paragraph; flagged options underlined, with an attention
   alert; then Photos). Then Patient History (phone and email link out), Check-ins, Internal Notes (collapsed;
   opens again on a rejected note), All Answers (every question in full, no checkboxes, collapsed).
@@ -252,7 +252,7 @@ and `assets/js/overlays.js` (tooltips) for the Assessments pages.
 
 ## Prescriptions
 
-A prescription is created on the review page, in the Decision card’s **Care Plan** tab, when the plan type is
+A prescription is created on the review page, in the pad’s **Care Plan** tab, when the plan type is
 Prescription. There is no separate Prescriptions page. Care Plan items ✅; refill approval ✅ (Follow-ups,
 `docs/patient-journey-simple.md` → Refill approval); renewal ✅ (see Renewal); Stopped ✅ (see Stop).
 `used` counts orders: seeds set it (AS-2990: 1), each approved refill adds one.
@@ -409,7 +409,7 @@ The Decision summary (Reviewed), the patient record and the `/account` plan (liv
   by any doctor for each refill, stop and reissue, short renewal on expiry, Basic Products picks products.
 - 2026-11-25: Prescriptions removed from the dashboard sidebar; prescriptions are issued from the Care Plan tab.
   Patient record lists assessments; the review page links to the patient record.
-- 2026-11-30: Questions and Answers share one card; the thread reads as a chat. Internal Notes and All Answers
+- 2026-11-30: Questions and Answers share one card (headed Conversation and Case Details); the thread reads as a chat. Internal Notes and All Answers
   collapsed by default.
 - 2026-11-25: Flag rules moved to `flags` in `includes/assessments-data.php`.
 - 2026-11-25: Flag as an icon and asked rounds as Q<n>, both with tooltips.

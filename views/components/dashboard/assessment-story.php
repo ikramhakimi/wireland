@@ -4,7 +4,8 @@
  * Component: Assessment story
  * Purpose: The patient's answers read as one short paragraph, so the doctor takes in the case at a glance; each
  *          answer is a phrase the doctor can tick to ask about it.
- * Structure: Paragraph built from story templates in quiz order (questions without a template, such as Profile,
+ * Structure: One paragraph: the profile (sex, age; plain text, not tickable) as its opening sentence, then
+ *            the answers built from story templates in quiz order (questions without a template, such as Profile,
  *            are left out). Each chosen option is a phrase: with ask_form set, a label wrapping a visually hidden
  *            checkbox (.js-assessment-ask-about, form = ask_form, value = option ID) that assets/js/assessment-ask.js
  *            turns into a chip in Ask the Patient; otherwise plain text. Flagged options have a wavy amber underline
@@ -12,12 +13,14 @@
  * Data: items (one per chosen option, in quiz order: id ("<question ID>:<option value>"), short, label (full
  *       question), value, flag (text; '' when not flagged), selected (bool)),
  *       templates (question ID => before, after: text around the answer; the first answer and answers after
- *       before text keep their capital letter), ask_form (form ID; '' for plain text), hint (text; optional).
+ *       before text keep their capital letter), ask_form (form ID; '' for plain text), hint (text; optional),
+ *       profile (text, e.g. "Female, 25–34"; optional; a full stop is added).
  */
 $items     = $items ?? [];
 $templates = $templates ?? [];
 $ask_form  = $ask_form ?? '';
 $hint      = $hint ?? '';
+$profile   = $profile ?? '';
 
 // Options grouped by question, keeping quiz order; only questions with a template.
 $questions = [];
@@ -37,6 +40,9 @@ if ($questions === []) {
 ?>
 <div class="assessment-story grid gap-4">
   <p class="assessment-story-text text-lg/8 text-pretty color-strong">
+    <?php if ($profile !== ''): ?>
+      <span class="assessment-story-profile"><?= e($profile); ?>.</span>
+    <?php endif; ?>
     <?php $position = 0; ?>
     <?php foreach ($questions as $question_id => $options): ?>
       <?php
@@ -49,7 +55,7 @@ if ($questions === []) {
         $flag  = $option['flag'] !== ''
           ? ' underline decoration-wavy decoration-amber-600 decoration-1 underline-offset-[6px]' : '';
         ?><?php if ($ask_form !== ''): ?><label
-          class="assessment-story-phrase relative inline px-1 py-0.5 rounded-t-md border-b border-dotted
+          class="assessment-story-phrase relative inline px-1 py-0.5 border-b border-dotted
             border-zinc-400 cursor-pointer transition-colors duration-150 ease-out<?= $flag; ?>
             hover:bg-zinc-100
             has-checked:border-solid has-checked:border-blue-600 has-checked:bg-blue-50 has-checked:text-blue-700

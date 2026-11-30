@@ -107,10 +107,6 @@ $list_card = [
   },
 ];
 
-$page_breadcrumb = [
-  ['label' => 'Dashboard', 'href' => asset_url('dashboard/')],
-  ['label' => 'Products'],
-];
 $page_header = [
   'title'       => $page_title,
   'title_id'    => 'products-title',

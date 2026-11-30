@@ -20,10 +20,6 @@ $cancel_href    = $is_new
   ? asset_url('dashboard/doctors/')
   : asset_url('dashboard/doctor/') . '?id=' . $doctor_id;
 
-$page_breadcrumb = [
-  ['label' => 'Doctors', 'href' => asset_url('dashboard/doctors/')],
-  ['label' => $page_title],
-];
 $page_header = [
   'title'       => $doctor_found ? $page_title : 'Doctor Not Found',
   'title_id'    => 'doctor-title',

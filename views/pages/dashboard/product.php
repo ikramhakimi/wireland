@@ -177,10 +177,6 @@ $detail_image_modal = [
   },
 ];
 
-$page_breadcrumb = [
-  ['label' => 'Products', 'href' => asset_url('dashboard/products/')],
-  ['label' => $product['id'] ?? 'Unavailable'],
-];
 $page_header = [
   'title'       => $product['name'] ?? 'Product Not Found',
   'title_id'    => 'product-title',

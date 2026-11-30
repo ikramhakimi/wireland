@@ -277,24 +277,14 @@ $render_rows = static function (array $group_rows) use ($assessments, $row_item,
 
 ?>
 <section class="section section-workflow-brief py-0!" aria-labelledby="workflow-brief-title">
-  <?php if ($assessments['flash'] !== null): ?>
-    <?php component('alert', [
-      'tone'   => $assessments['flash']['tone'],
-      'title'  => $assessments['flash']['title'],
-      'role'   => $assessments['flash']['tone'] === 'negative' ? 'alert' : 'status',
-      'action' => ($assessments['flash']['review_href'] ?? '') !== ''
-        ? ['label' => 'Review', 'href' => $assessments['flash']['review_href'], 'color' => 'default', 'size' => 'small']
-        : [],
-      'class'  => 'workflow-brief-notice mb-6',
-    ]); ?>
-  <?php endif; ?>
-
-  <div class="workflow-brief lg:flex lg:items-start lg:gap-8">
-    <aside class="workflow-brief-sidebar hidden lg:block lg:sticky lg:top-6 lg:w-60 shrink-0"
+  <div class="workflow-brief lg:flex lg:gap-8 lg:min-h-dvh lg:-my-6">
+    <aside class="workflow-brief-sidebar hidden lg:block md:w-70 lg:w-80 lg:py-6 lg:pr-6 shrink-0 lg:border-r lg:border-zinc-200"
       aria-label="Review queue">
-      <?php $render_search('workflow-brief-nav'); ?>
-      <?php $render_navigation('workflow-brief-nav'); ?>
-      <?php $render_reset(); ?>
+      <div class="workflow-brief-sidebar-inner lg:sticky lg:top-6">
+        <?php $render_search('workflow-brief-nav'); ?>
+        <?php $render_navigation('workflow-brief-nav'); ?>
+        <?php $render_reset(); ?>
+      </div>
     </aside>
 
     <details class="workflow-brief-disclosure group mb-6 rounded-lg border border-zinc-200 bg-white lg:hidden">
@@ -311,7 +301,18 @@ $render_rows = static function (array $group_rows) use ($assessments, $row_item,
       </div>
     </details>
 
-    <div class="workflow-brief-content @container min-w-0 flex-1">
+    <div class="workflow-brief-content @container min-w-0 flex-1 lg:py-6">
+      <?php if ($assessments['flash'] !== null): ?>
+        <?php component('alert', [
+          'tone'   => $assessments['flash']['tone'],
+          'title'  => $assessments['flash']['title'],
+          'role'   => $assessments['flash']['tone'] === 'negative' ? 'alert' : 'status',
+          'action' => ($assessments['flash']['review_href'] ?? '') !== ''
+            ? ['label' => 'Review', 'href' => $assessments['flash']['review_href'], 'color' => 'default', 'size' => 'small']
+            : [],
+          'class'  => 'workflow-brief-notice mb-6',
+        ]); ?>
+      <?php endif; ?>
       <header class="workflow-brief-content-header mb-4">
         <div class="workflow-brief-heading min-w-0">
           <h1 id="workflow-brief-title" class="workflow-brief-title text-3xl font-semibold color-strong">

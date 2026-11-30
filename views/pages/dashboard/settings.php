@@ -140,12 +140,7 @@ $team_members = [
   ['name' => 'Farid Hassan', 'email' => 'farid@wireland.my', 'role' => 'Operations'],
 ];
 
-$page_title      = $settings_sections[$section_key]['label'] . ' Settings';
-$page_breadcrumb = [
-  ['label' => 'Dashboard', 'href' => asset_url('dashboard/')],
-  ['label' => 'Settings', 'href' => $settings_url],
-  ['label' => $settings_sections[$section_key]['label']],
-];
+$page_title = $settings_sections[$section_key]['label'] . ' Settings';
 $page_header = [
   'title'    => 'Settings',
   'title_id' => 'settings-title',

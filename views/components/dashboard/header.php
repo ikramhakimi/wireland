@@ -27,10 +27,10 @@ $avatar_class = trim('dashboard-header-avatar shrink-0 ' . ($avatar['class'] ?? 
       <?php endif; ?>
       <div class="dashboard-header-text min-w-0">
         <h1 <?php if ($title_id !== ''): ?>id="<?= e($title_id); ?>"<?php endif; ?>
-          class="dashboard-header-title text-3xl font-semibold color-strong wrap-anywhere
+          class="dashboard-header-title text-2xl font-semibold color-strong wrap-anywhere
             <?= e($title_hook); ?>"><?= e($title); ?></h1>
         <?php if ($description !== ''): ?>
-          <p class="dashboard-header-description mt-2 text-sm color-muted"><?= e($description); ?></p>
+          <p class="dashboard-header-description mt-0.5 text-sm color-muted"><?= e($description); ?></p>
         <?php endif; ?>
       </div>
     </div>

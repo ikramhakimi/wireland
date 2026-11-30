@@ -29,10 +29,6 @@ $next_follow_up   = $follow_up_dates !== [] ? min($follow_up_dates) : null;
 $format_date      = static fn (?string $date): string => $date ? (new DateTimeImmutable($date))->format('j M Y') : '—';
 $assessment_tones = ['Pending Review' => 'attention', 'Reviewed' => 'positive', 'Not Submitted' => 'neutral'];
 
-$page_breadcrumb = [
-  ['label' => 'Doctors', 'href' => asset_url('dashboard/doctors/')],
-  ['label' => $page_title],
-];
 $page_header = [
   'title'       => $page_title,
   'title_id'    => 'doctor-title',

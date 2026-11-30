@@ -24,7 +24,6 @@ $design_dashboard_header_avatar = [
     <p class="section-description mt-3 text-sm leading-relaxed">
       Use one page title with optional description and button actions.
       Pass <code>avatar</code> (thumbnail config) for record pages about a person.
-      Breadcrumbs live in the dashboard topbar; set <code>$page_breadcrumb</code> on the page.
     </p>
     <p class="section-source mt-3 text-sm leading-relaxed">Source: <code>views/components/dashboard/header.php</code></p>
   </header>

@@ -25,11 +25,6 @@ $shop_url       = asset_url('shop/');
 $meta_title_max = 60;
 $meta_desc_max  = 160;
 
-$page_breadcrumb = [
-  ['label' => 'Products', 'href' => asset_url('dashboard/products/')],
-  ['label' => 'Product Categories', 'href' => asset_url('dashboard/product-categories/')],
-  ['label' => $page_title],
-];
 $page_header = [
   'title'       => $category_found ? $page_title : 'Category Not Found',
   'title_id'    => 'category-title',

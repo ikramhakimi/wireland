@@ -29,6 +29,7 @@
     --color-blue-50: oklch(97% 0.014 254.604);
     --color-blue-100: oklch(93.2% 0.032 255.585);
     --color-blue-200: oklch(88.2% 0.059 254.128);
+    --color-blue-400: oklch(70.7% 0.165 254.624);
     --color-blue-500: oklch(62.3% 0.214 259.815);
     --color-blue-600: oklch(54.6% 0.245 262.881);
     --color-blue-700: oklch(48.8% 0.243 264.376);
@@ -1963,6 +1964,9 @@
   .border-zinc-600 {
     border-color: var(--color-zinc-600);
   }
+  .border-zinc-700 {
+    border-color: var(--color-zinc-700);
+  }
   .border-zinc-800 {
     border-color: var(--color-zinc-800);
   }
@@ -3601,6 +3605,13 @@
       }
     }
   }
+  .hover\:color-invert-strong {
+    &:hover {
+      @media (hover: hover) {
+        color: var(--color-white);
+      }
+    }
+  }
   .hover\:color-strong {
     &:hover {
       @media (hover: hover) {
@@ -3709,6 +3720,11 @@
   .focus-visible\:outline-amber-800 {
     &:focus-visible {
       outline-color: var(--color-amber-800);
+    }
+  }
+  .focus-visible\:outline-blue-400 {
+    &:focus-visible {
+      outline-color: var(--color-blue-400);
     }
   }
   .focus-visible\:outline-blue-700 {
@@ -4759,6 +4775,11 @@
       width: calc(var(--spacing) * 52);
     }
   }
+  .md\:w-70 {
+    @media (width >= 48rem) {
+      width: calc(var(--spacing) * 70);
+    }
+  }
   .md\:flex-1 {
     @media (width >= 48rem) {
       flex: 1;
@@ -5024,6 +5045,11 @@
       grid-row: span 2 / span 2;
     }
   }
+  .lg\:row-span-5 {
+    @media (width >= 64rem) {
+      grid-row: span 5 / span 5;
+    }
+  }
   .lg\:row-start-1 {
     @media (width >= 64rem) {
       grid-row-start: 1;
@@ -5052,6 +5078,16 @@
   .lg\:mx-auto {
     @media (width >= 64rem) {
       margin-inline: auto;
+    }
+  }
+  .lg\:-my-6 {
+    @media (width >= 64rem) {
+      margin-block: calc(var(--spacing) * -6);
+    }
+  }
+  .lg\:mt-0 {
+    @media (width >= 64rem) {
+      margin-top: calc(var(--spacing) * 0);
     }
   }
   .lg\:mt-5 {
@@ -5124,6 +5160,11 @@
   .lg\:min-h-\[calc\(100svh-4\.5rem\)\] {
     @media (width >= 64rem) {
       min-height: calc(100svh - 4.5rem);
+    }
+  }
+  .lg\:min-h-dvh {
+    @media (width >= 64rem) {
+      min-height: 100dvh;
     }
   }
   .lg\:w-16 {
@@ -5255,6 +5296,11 @@
       grid-template-columns: minmax(0,1fr) 26rem;
     }
   }
+  .lg\:grid-rows-\[repeat\(4\,auto\)_1fr\] {
+    @media (width >= 64rem) {
+      grid-template-rows: repeat(4,auto) 1fr;
+    }
+  }
   .lg\:flex-col {
     @media (width >= 64rem) {
       flex-direction: column;
@@ -5325,6 +5371,11 @@
       gap: calc(var(--spacing) * 20);
     }
   }
+  .lg\:gap-x-6 {
+    @media (width >= 64rem) {
+      column-gap: calc(var(--spacing) * 6);
+    }
+  }
   .lg\:self-start {
     @media (width >= 64rem) {
       align-self: flex-start;
@@ -5370,6 +5421,18 @@
     @media (width >= 64rem) {
       border-top-style: var(--tw-border-style);
       border-top-width: 1px;
+    }
+  }
+  .lg\:border-r {
+    @media (width >= 64rem) {
+      border-right-style: var(--tw-border-style);
+      border-right-width: 1px;
+    }
+  }
+  .lg\:border-l {
+    @media (width >= 64rem) {
+      border-left-style: var(--tw-border-style);
+      border-left-width: 1px;
     }
   }
   .lg\:border-zinc-200 {
@@ -5452,6 +5515,11 @@
       padding-block: calc(var(--spacing) * 4);
     }
   }
+  .lg\:py-6 {
+    @media (width >= 64rem) {
+      padding-block: calc(var(--spacing) * 6);
+    }
+  }
   .lg\:py-12 {
     @media (width >= 64rem) {
       padding-block: calc(var(--spacing) * 12);
@@ -5467,6 +5535,11 @@
       padding-top: calc(var(--spacing) * 4);
     }
   }
+  .lg\:pt-6 {
+    @media (width >= 64rem) {
+      padding-top: calc(var(--spacing) * 6);
+    }
+  }
   .lg\:pt-12 {
     @media (width >= 64rem) {
       padding-top: calc(var(--spacing) * 12);
@@ -5475,6 +5548,11 @@
   .lg\:pt-24 {
     @media (width >= 64rem) {
       padding-top: calc(var(--spacing) * 24);
+    }
+  }
+  .lg\:pr-6 {
+    @media (width >= 64rem) {
+      padding-right: calc(var(--spacing) * 6);
     }
   }
   .lg\:pr-30 {
@@ -5487,9 +5565,19 @@
       padding-right: calc(var(--spacing) * 40);
     }
   }
+  .lg\:pb-6 {
+    @media (width >= 64rem) {
+      padding-bottom: calc(var(--spacing) * 6);
+    }
+  }
   .lg\:pb-20 {
     @media (width >= 64rem) {
       padding-bottom: calc(var(--spacing) * 20);
+    }
+  }
+  .lg\:pl-6 {
+    @media (width >= 64rem) {
+      padding-left: calc(var(--spacing) * 6);
     }
   }
   .lg\:text-center {
