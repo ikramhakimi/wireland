@@ -17,13 +17,19 @@ return static function (array $record) use ($follow_ups, $config, $products, $to
   $first_name = explode(' ', $patient['name'])[0];
   $days_late  = follow_up_days_between($record['due'], $today);
   $parent     = $follow_ups['records'][$record['parent_id']] ?? null;
-  $can_refill = $record['outcome'] === 'ok' && in_array($record['refill'], ['yes', 'later'], true);
   $outcome    = $config['outcomes'][$record['outcome']] ?? [];
   $is_request = $record['request'] === 'refill';
   $is_rx      = ($product['requirement'] ?? '') === 'Prescription Required';
   $approved   = $is_request && $record['outcome'] === 'ok';
   $prescription = null;
   $source_rx    = null;
+  $refill_order = ($follow_ups['refill_order_status'])($record, $product);
+  $refill_order += [
+    'href'   => $refill_order['id'] !== ''
+      ? asset_url('dashboard/order/') . '?id=' . rawurlencode($refill_order['id']) : '',
+    'action' => $follow_ups['queue_url'],
+    'token'  => $follow_ups['token'],
+  ];
 
   if ($is_rx) {
     $order_state  ??= (static fn (bool $orders_read_only): array => require __DIR__ . '/orders-state.php')(true);
@@ -66,7 +72,8 @@ return static function (array $record) use ($follow_ups, $config, $products, $to
       $patient['phone'],
       follow_up_message($record, $first_name, $product['name'], $follow_ups['doctor']),
     ),
-    'refill_href'     => $can_refill
+    'refill_order'    => $refill_order,
+    'refill_href'     => $refill_order['eligible']
       ? follow_up_whatsapp($patient['phone'], follow_up_refill_message($first_name, $product, $approved)) : '',
     'renewal_href'    => $record['outcome'] === 'renewal'
       ? follow_up_whatsapp($patient['phone'], follow_up_renewal_message($first_name, $product)) : '',

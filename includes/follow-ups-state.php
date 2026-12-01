@@ -18,8 +18,10 @@
  * Data: returns config, products, today, records (id => record), queue (team and order filters, groups, completed),
  *       token, flash, treatment_flash, chains (patient id => latest record per product, newest first),
  *       prescription_of (callable: patient ID, product ID, optional prescription ID => prescription view data).
+ *       refill_order_status (callable: record and product => eligibility and existing refill order for the chain).
  *       Read-only callers can set $follow_up_read_only to preserve the active queue and its messages.
  *       Dashboard variants can supply $follow_up_queue_path and $follow_up_queue_params for form redirects.
+ *       Staff queues set $follow_up_refill_orders to accept the demo refill order POST.
  */
 
 if (session_status() === PHP_SESSION_NONE) {
@@ -303,14 +305,16 @@ if (!function_exists('follow_up_blank')) {
   function follow_up_blank(): array
   {
     return [
-      'outcome' => '',
-      'refill'  => '',
-      'note'    => '',
-      'summary' => '',
-      'done_by' => '',
-      'source'  => '',
-      'suggest' => false,
-      'request' => '',
+      'outcome'                => '',
+      'refill'                 => '',
+      'note'                   => '',
+      'summary'                => '',
+      'done_by'                => '',
+      'source'                 => '',
+      'suggest'                => false,
+      'request'                => '',
+      'refill_order'           => '',
+      'refill_prescription_id' => '',
     ];
   }
 }
@@ -411,6 +415,25 @@ $chain_of       = static fn (array $records, array $record): array => array_valu
     && $item['product_id'] === $record['product_id'],
 ));
 
+$refill_order_status = static function (array $record, array $product) use (&$records, $chain_of): array {
+  $chain    = $chain_of($records, $record);
+  $order_id = '';
+  foreach ($chain as $entry) {
+    if (($entry['refill_order'] ?? '') !== '') {
+      $order_id = $entry['refill_order'];
+      break;
+    }
+  }
+
+  $is_rx  = ($product['requirement'] ?? '') === 'Prescription Required';
+  $closed = $record['outcome'] === 'ok' && in_array($record['refill'], ['yes', 'later'], true)
+    && !in_array($record['id'], array_column($chain, 'parent_id'), true);
+  $eligible = $closed && (!$is_rx
+    || ($record['request'] === 'refill' && ($record['refill_prescription_id'] ?? '') !== ''));
+
+  return ['id' => $order_id, 'eligible' => $eligible];
+};
+
 // The patient's prescription for a product, from the assessments session (seeded on first use): assessment ID,
 // prescription, status (ready, active, expired, stopped), status badge, review URL and whether a refill can be approved.
 $prescription_of = static function (string $patient_id, string $product_id, string $prescription_id = '')
@@ -439,6 +462,48 @@ $prescription_of = static function (string $patient_id, string $product_id, stri
     'products'      => $assessments['products'],
   ];
 };
+
+if (!$read_only && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && ($_POST['action'] ?? '') === 'refill_order') {
+  $post    = static fn (string $key): string => is_string($_POST[$key] ?? null) ? $_POST[$key] : '';
+  $record  = $records[$post('follow_up_id')] ?? null;
+  $product = $products[$record['product_id'] ?? ''] ?? null;
+  $flash   = ['tone' => 'negative', 'title' => 'This follow-up is unavailable for a refill order. Check its outcome.'];
+
+  if (!hash_equals($_SESSION['follow_ups_token'], $post('token'))) {
+    $flash['title'] = 'This form has expired. Reload the page and try again.';
+  } elseif (empty($follow_up_refill_orders)) {
+    $flash['title'] = 'Refill orders can only be placed from the follow-up queue.';
+  } elseif ($record !== null && $product !== null) {
+    $status = $refill_order_status($record, $product);
+    if ($status['id'] !== '') {
+      $flash['title'] = 'Refill order ' . $status['id'] . ' is already placed.';
+    } elseif ($status['eligible']) {
+      // Demo stand-in for the patient buying the refill. Approval already counted the prescription use.
+      require_once __DIR__ . '/orders-refill.php';
+      $orders = (static fn (bool $orders_read_only): array => require __DIR__ . '/orders-state.php')(true)['orders'];
+      $order  = order_build_refill($orders, $record, $product, $record['refill_prescription_id'] ?? '', $today);
+      $_SESSION['orders'][$order['id']] = $order;
+      $records[$record['id']]['refill_order'] = $order['id'];
+      $patient    = $follow_up_config['patients'][$record['patient_id']];
+      $first_name = explode(' ', $patient['name'])[0];
+      $flash = [
+        'tone'   => 'positive',
+        'title'  => 'Refill order ' . $order['id'] . ' placed for ' . $first_name
+          . '. Mark it shipped from the order.',
+        'action' => [
+          'label' => 'View Order',
+          'href'  => asset_url('dashboard/order/') . '?id=' . rawurlencode($order['id']),
+          'color' => 'default',
+          'size'  => 'small',
+        ],
+      ];
+    }
+  }
+
+  $_SESSION['follow_ups_flash'] = $flash;
+  header('Location: ' . $queue_url, true, 303);
+  exit;
+}
 
 if (!$read_only && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['follow_up_id'])) {
   $post   = static fn (string $key): string => is_string($_POST[$key] ?? null) ? trim($_POST[$key]) : '';
@@ -511,6 +576,7 @@ if (!$read_only && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_P
     // Approved refill: one more order of the prescription.
     if ($record['request'] === 'refill' && $input['outcome'] === 'ok') {
       $approved = $prescription_of($record['patient_id'], $record['product_id']);
+      $records[$closed['id']]['refill_prescription_id'] = $approved['prescription']['id'];
       $_SESSION['assessments'][$approved['assessment_id']]['prescription']['used']
         = ($approved['prescription']['used'] ?? 0) + 1;
     }
@@ -702,19 +768,20 @@ foreach ($chains as &$patient_chains) {
 unset($patient_chains);
 
 return [
-  'config'          => $follow_up_config,
-  'doctor'          => $follow_up_doctor,
-  'products'        => $products,
-  'today'           => $today,
-  'records'         => $records,
-  'history'         => $history,
-  'team'            => $team,
-  'order_filter'    => $order_filter,
-  'queue'           => $queue,
-  'queue_url'       => $queue_url,
-  'token'           => $_SESSION['follow_ups_token'],
-  'flash'           => $flash,
-  'treatment_flash' => $treatment_flash,
-  'chains'          => $chains,
-  'prescription_of' => $prescription_of,
+  'config'              => $follow_up_config,
+  'doctor'              => $follow_up_doctor,
+  'products'            => $products,
+  'today'               => $today,
+  'records'             => $records,
+  'history'             => $history,
+  'team'                => $team,
+  'order_filter'        => $order_filter,
+  'queue'               => $queue,
+  'queue_url'           => $queue_url,
+  'token'               => $_SESSION['follow_ups_token'],
+  'flash'               => $flash,
+  'treatment_flash'     => $treatment_flash,
+  'chains'              => $chains,
+  'prescription_of'     => $prescription_of,
+  'refill_order_status' => $refill_order_status,
 ];

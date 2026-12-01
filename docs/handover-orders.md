@@ -196,10 +196,74 @@ either (seed data changed) clears the other so it reseeds too.
   - Orders list, product Recent Orders and the patient page show the new status without other changes.
   - `docs/flow-dashboard-operations.md`: Order → Follow-up handoff and the Stages row updated; Changelog line.
 
+### T10. Refill order closes the loop
+
+Added after T9 (merged). Today a refill stops at Send Refill Link: no order is created, so the next follow-up
+chain only exists in seed data. T10 creates the refill order; T9's Ship → Deliver then opens the next chain.
+This is the last required task for the flow. Everything else in `docs/flow-dashboard-operations.md` → Gaps
+stays backlog.
+
+**Decision (locked)**: checkout doesn't write orders, and `/account` doesn't read them. So the patient placing
+the refill is simulated in the dashboard, like the assessment `demo_reply` action ("Demo only: stands in for the
+patient's answer"). The button is clearly marked as a demo stand-in.
+
+**Where**: every follow-up row and drawer that shows **Send Refill Link** (`refill_href` in
+`includes/follow-up-item.php`) also gets **Place Refill Order** (demo). That covers:
+
+| Product | When the button shows |
+|---|---|
+| Prescription Required | Refill request approved (Refill Approved) |
+| Basic | Chain closed Going Well with Wants Refill or Not Yet |
+
+Needs Renewal, Stopping, open records and prescription rows without an approval: no button.
+
+**What it creates** (one new order in `$_SESSION['orders']`):
+
+| Field | Value |
+|---|---|
+| `id` | Next `RR-#####` (highest existing + 1) |
+| `patient_id` | From the follow-up record |
+| `items` | One item: the record's product, `qty` 1, `price` from `dashboard-products-data.php`, `cycle` = the record's `cycle` + 1, `prescription_id` = the approved prescription's ID for Prescription Required, else `''` |
+| `placed`, `packing` | Today |
+| `shipped`, `delivered`, `courier`, `tracking` | `''` |
+| `delivery`, `source` | `packing`, `refill` |
+
+- **Don't touch the prescription's `used`.** Approve Refill already adds one (`follow-ups-state.php:514`). The
+  order uses that approval.
+- **One refill order per chain**: store the new order ID on the follow-up record (new field `refill_order`, `''`
+  by default in `$follow_up_blank`). When it's set, the row and drawer show "Refill order RR-…" linking to the
+  order instead of the button. A replayed POST creates nothing.
+- POST action `refill_order` on `/dashboard/follow-ups`, handled in `includes/follow-ups-state.php` with its
+  existing token, POST → redirect → GET, and the existing flash. Keep the current `team` and `order` filters in
+  the redirect.
+- Build the order in a pure function (inputs: orders, record, product, prescription ID, today → new order),
+  guarded by `function_exists`, in a place both states can load without a circular `require`
+  (`orders-state.php` already loads `follow-ups-state.php` read-only). Don't copy order rules into Follow-ups.
+- Flash: "Refill order RR-10621 placed for Arjun. Mark it shipped from the order." with a **View Order** link
+  (copy per `docs/copywriting-dashboard.md`).
+- After that, nothing new: T9's Mark as Shipped → Mark as Delivered opens the next chain with the item's
+  `cycle` and the earliest `journey_start` of that product.
+
+- **Done when**:
+  - Arjun, FU-3011 (RX-2990 refill request on RR-10388, cycle 1): Approve Refill → **Place Refill Order** → new
+    order in Packing, PRD-006 × 1, `cycle` 2, `prescription_id` RX-2990, source Refill. RX-2990 `used` is
+    the same before and after Place Refill Order.
+  - That order: Mark as Shipped → Mark as Delivered → a new ops chain with that cycle and Arjun's original
+    `journey_start`, visible in Follow-ups, the order, the patient page and the product's Recent Orders.
+  - Basic: FU-3027 (PT-1012, PRD-001, Wants Refill, cycle 1) → Place Refill Order → order with cycle 2 and no
+    `prescription_id`, then the same Ship → Deliver → next chain. FU-3026 (Not Yet) also shows the button.
+  - Clicking or replaying the POST again creates no second order; the row shows the "Refill order RR-…" link.
+  - Aisyah's, Daniel's and Siti's prescription rows (no prescription, Approve disabled) never show the button.
+  - Reset on Orders or Follow-ups removes the refill order, the `refill_order` value and any chain it opened.
+  - Docs: in `docs/flow-dashboard-operations.md`, Handoffs "Follow-up → Order (Basic)" and "Refill request →
+    Order" and Gaps "Refill order opens the next chain" updated (✅ for the demo stand-in, with a note that real
+    checkout doesn't write orders); same gap line in `docs/patient-journey-simple.md`; Changelog lines.
+
 ## 4. Out of scope
 
 - Creating, editing, cancelling or refunding orders. Delivery status is the only thing Operations can change
-  (T9).
+  (T9). The only order Operations create is the demo refill order (T10).
+- Real checkout writing orders; `/account` Order Refill creating an order; `/account` reading order status.
 - Moving a delivery status back (e.g. Delivered → On the Way).
 - A refill order opening the next follow-up chain.
 - Showing `suggest` to staff.
@@ -212,7 +276,7 @@ End with:
 1. Files added / changed, one line each on what changed.
 2. Commands run and their output (`php -l …`, the T1 check script, `tail` of `php_error.log`).
 3. URLs to open: orders list, two order details (prescription and Basic), follow-ups with `?order=`, PRD-006.
-4. Each task T1–T9: done / partial / skipped, with the reason for anything not done. For T9, list each
+4. Each task T1–T10: done / partial / skipped, with the reason for anything not done. For T9 and T10, list each
    **Done when** line with what you did to check it.
 7. Any file you changed that this spec didn't ask for, and why. Don't leave changes out of the report.
 5. **Needs approval**: any CSS/JS you wanted but didn't add.

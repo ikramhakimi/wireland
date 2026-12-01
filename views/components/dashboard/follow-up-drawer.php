@@ -3,13 +3,14 @@
 /**
  * Component: Follow-up drawer
  * Purpose: Show history and record the outcome or refill decision for one follow-up.
- * Structure: Shared drawer with the record body and actions for open records.
+ * Structure: Shared drawer with the record body, open record actions and completed refill controls.
  * Data: item (formatted follow-up), follow_ups (state with history, config, token and queue URL).
  */
-$config  = $follow_ups['config'];
-$form_id = $item['drawer_id'] . '-form';
-$record  = $item['record'];
-$is_open = $record['outcome'] === '';
+$config     = $follow_ups['config'];
+$form_id    = $item['drawer_id'] . '-form';
+$record     = $item['record'];
+$is_open    = $record['outcome'] === '';
+$has_refill = $item['refill_href'] !== '' || $item['refill_order']['href'] !== '';
 ?>
 <?php component('drawer', [
   'id'          => $item['drawer_id'],
@@ -40,5 +41,17 @@ $is_open = $record['outcome'] === '';
       'color'   => 'primary',
       'form'    => $form_id,
     ]);
-  } : null,
+  } : ($has_refill ? static function () use ($item): void {
+    if ($item['refill_href'] !== '') {
+      component('button', [
+        'label'         => 'Send Refill Link',
+        'href'          => $item['refill_href'],
+        'color'         => 'default',
+        'size'          => 'small',
+        'icon'          => 'whatsapp-line',
+        'icon_position' => 'start',
+      ]);
+    }
+    component('dashboard/follow-up-refill-order', ['item' => $item]);
+  } : null),
 ]); ?>

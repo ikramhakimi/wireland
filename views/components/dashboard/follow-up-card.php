@@ -113,6 +113,7 @@ $drawer_button = [
                 'aria_label'    => $contact_label . ' for ' . $name,
               ]); ?>
             <?php endif; ?>
+            <?php component('dashboard/follow-up-refill-order', ['item' => $item]); ?>
             <?php component('button', $drawer_button); ?>
           </div>
         </div>
