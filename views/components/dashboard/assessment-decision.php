@@ -192,7 +192,7 @@ $plan_form = static function () use ($form, $action, $hidden_fields, $plan_outco
   ?>
   <form action="<?= e($action); ?>" method="post" class="assessment-decision-form group/plan grid gap-6">
     <?php $hidden_fields($form === 'outcome' ? 'consult_outcome' : 'decide', $plan_outcome); ?>
-    <div class="assessment-plan-sections bg-white grid rounded-md border border-slate-200 divide-y divide-slate-200">
+    <div class="assessment-plan-sections bg-white grid rounded-md border border-slate-300 divide-y divide-slate-300">
       <?php if ($show_rx): ?>
         <div class="assessment-plan-section grid">
           <?php $section_switch('assessment-plan-rx', 'rx', 'Prescription', 'Items, dosage and refills'); ?>

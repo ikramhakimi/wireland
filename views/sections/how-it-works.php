@@ -93,7 +93,7 @@ $steps = [
                   <li class="present-2-item flex items-center gap-4 rounded-xl bg-white p-2 last:hidden sm:last:flex js-component-home-how-it-works-treatment-chunk">
                     <?php component('thumbnail', [
                       'type'  => 'product',
-                      'size'  => 'lg',
+                      'size'  => '80',
                       'src'   => 'assets/images/mockup-bottle-02.webp',
                       'class' => 'present-2-item-thumbnail shrink-0',
                     ]); ?>
@@ -109,7 +109,7 @@ $steps = [
               <div class="present-2-doctor mt-4 flex items-center gap-2 text-sm font-medium color-default js-component-home-how-it-works-treatment-chunk">
                 <?php component('thumbnail', [
                   'type'  => 'avatar',
-                  'size'  => 'sm',
+                  'size'  => '48',
                   'src'   => 'assets/images/avatar-dr-rujhan.webp',
                   'class' => 'present-2-doctor-avatar shrink-0',
                 ]); ?>
@@ -147,7 +147,7 @@ $steps = [
               <div class="present-4-header flex flex-col items-center gap-2 text-center js-component-home-how-it-works-chat-chunk">
                 <?php component('thumbnail', [
                   'type'  => 'avatar',
-                  'size'  => 'md',
+                  'size'  => '64',
                   'src'   => 'assets/images/avatar-dr-rujhan.webp',
                   'class' => 'present-4-doctor-avatar',
                 ]); ?>

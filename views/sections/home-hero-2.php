@@ -54,7 +54,7 @@ $plan_card = [
     <div class="plan-doctor flex items-center gap-3">
       <?php component('thumbnail', [
         'type'  => 'avatar',
-        'size'  => 'sm',
+        'size'  => '48',
         'label' => 'Photo of ' . $hero_doctor['name'],
         'class' => 'plan-doctor-image shrink-0',
       ]); ?>
@@ -82,7 +82,7 @@ $plan_card = [
               class="plan-item-link flex items-center gap-3 min-h-10 -mx-2 px-2 py-1 rounded-md
                 hover:bg-slate-50
                 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-800">
-              <?php component('thumbnail', ['type' => 'product', 'size' => 'xs', 'class' => 'plan-item-image shrink-0']); ?>
+              <?php component('thumbnail', ['type' => 'product', 'size' => '32', 'class' => 'plan-item-image shrink-0']); ?>
               <span class="plan-item-name flex-1 text-sm font-medium color-strong"><?= e($product['name']); ?></span>
               <span class="plan-item-price text-sm tabular-nums">RM <?= e(number_format($product['price'], 2)); ?></span>
             </a>

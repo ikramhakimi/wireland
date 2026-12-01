@@ -140,7 +140,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
                     >
                     <?php component('thumbnail', [
                       'type'  => 'product',
-                      'size'  => 'md',
+                      'size'  => '64',
                       'class' => 'routine-option-photo shrink-0',
                     ]); ?>
                     <span class="routine-option-body flex flex-col gap-0.5 min-w-0">

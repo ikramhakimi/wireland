@@ -69,30 +69,63 @@
   <script src="<?= asset_url('assets/js/sales-chart.js'); ?>?v=<?= filemtime(__DIR__ . '/assets/js/sales-chart.js'); ?>" defer></script>
   <script src="<?= asset_url('assets/js/product-spotlight.js'); ?>?v=<?= filemtime(__DIR__ . '/assets/js/product-spotlight.js'); ?>" defer></script>
 </head>
-<body class="dashboard-body min-h-screen font-sans text-sm bg-slate-100 color-default tracking-tight">
+<body class="dashboard-body min-h-screen font-sans text-sm bg-white color-default tracking-tight">
   <a href="#dashboard-content" class="dashboard-skip sr-only
     focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:w-auto focus:h-auto focus:p-3 focus:bg-white focus:color-strong focus:not-sr-only">Skip to content</a>
   <div class="dashboard-shell min-h-screen">
-    <aside class="dashboard-sidebar hidden lg:fixed lg:inset-y-0 lg:left-0 lg:w-64 lg:block lg:overflow-y-auto bg-slate-900 sm:border-r border-slate-800">
+    <aside class="dashboard-sidebar hidden lg:fixed lg:inset-y-0 lg:left-0 lg:w-64 lg:block lg:overflow-y-auto bg-slate-100 sm:border-r border-slate-200">
       <?php component('components/dashboard/sidebar', ['page_current' => $page_nav_current ?? $page_current ?? '']); ?>
     </aside>
     <main id="dashboard-content" tabindex="-1" class="dashboard-main min-w-0 lg:ml-64">
-      <div class="dashboard-menu px-4 pt-4 md:px-8 lg:hidden">
-        <?php component('components/dashboard/menu-toggle'); ?>
+      <div class="dashboard-menu hidden px-4 py-5 md:px-8 bg-slate-900 border-b border-slate-200">
+        <div class="flex items-center justify-start gap-1 max-w-6xl mx-auto font-medium text-white px-6">
+          <div class="bg-slate-100 size-6 rounded-md mr-3"></div>
+          <div class="px-3 py-2 hover:bg-white/5 rounded-md flex items-center gap-2 leading-4">
+            <span aria-hidden="true" class="icon size-4 shrink-0 rounded-sm bg-slate-600"></span>
+            <span>Overview</span>
+          </div>
+          <div class="px-3 py-2 hover:bg-white/5 rounded-md flex items-center gap-2 leading-4">
+            <span aria-hidden="true" class="icon size-4 shrink-0 rounded-sm bg-slate-600"></span>
+            <span>Assessment</span>
+          </div>
+          <div class="px-3 py-2 hover:bg-white/5 rounded-md flex items-center gap-2 leading-4">
+            <span aria-hidden="true" class="icon size-4 shrink-0 rounded-sm bg-slate-600"></span>
+            <span>Follow Ups</span>
+          </div>
+          <div class="px-3 py-2 hover:bg-white/5 rounded-md flex items-center gap-2 leading-4">
+            <span aria-hidden="true" class="icon size-4 shrink-0 rounded-sm bg-slate-600"></span>
+            <span>Patients</span>
+          </div>
+          <div class="px-3 py-2 hover:bg-white/5 rounded-md flex items-center gap-2 leading-4">
+            <span aria-hidden="true" class="icon size-4 shrink-0 rounded-sm bg-slate-600"></span>
+            <span>Orders</span>
+          </div>
+        </div>
       </div>
-      <div class="dashboard-page w-full max-w-7xl px-4 py-6 md:p-6">
+      <div class="dashboard-menu bg-white px-4 py-4 md:px-8 border-b border-slate-200">
+        <div class="lg:hidden">
+        <?php component('components/dashboard/menu-toggle'); ?>
+        </div>
+        <div class="flex items-center justify-start gap-1 max-w-6xl mx-auto  px-6">
+          <!-- <div class="bg-slate-100 size-6 rounded-md mr-3"></div> -->
+          <div class="font-medium color-strong">Datatable Base</div>
+          <div class="flex-center"><?php svg('arrow-right-s-line', 'assessment-open-icon size-4 color-muted'); ?></div>
+          <div>Use this layout for records identified by text, such as orders.</div>
+        </div>
+      </div>
+      <div class="dashboard-page w-full max-w-6xl mx-auto px-4 py-6 md:p-6">
         <?= $content ?? ''; ?>
       </div>
     </main>
   </div>
   <dialog id="dashboard-navigation" aria-label="Dashboard navigation"
-    class="dashboard-drawer fixed inset-y-0 left-0 w-72 max-w-[calc(100%-2rem)] h-dvh max-h-none m-0 border-0 bg-slate-900 overflow-y-auto
+    class="dashboard-drawer fixed inset-y-0 left-0 w-72 max-w-[calc(100%-2rem)] h-dvh max-h-none m-0 border-0 bg-slate-100 overflow-y-auto
       backdrop:bg-slate-800/30 js-component-dashboard-drawer">
     <div class="drawer-content flex flex-col min-h-full">
     <div class="drawer-controls flex justify-end px-3 pt-3">
       <button type="button" aria-label="Close navigation"
-        class="drawer-close flex items-center justify-center size-11 rounded-lg color-invert-strong
-          hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-blue-400 js-component-dashboard-close">
+        class="drawer-close flex items-center justify-center size-11 rounded-lg color-strong
+          hover:bg-slate-200 focus-visible:outline-2 focus-visible:outline-blue-800 js-component-dashboard-close">
         <?php svg('close-line', 'drawer-icon size-5'); ?>
       </button>
     </div>

@@ -1,14 +1,14 @@
 <?php
 
 // Thumbnail demo: every size per type, in the same order as the component's size scale.
-$design_thumbnail_sizes    = ['xs', 'sm', 'md', 'lg'];
+$design_thumbnail_sizes    = ['24', '32', '40', '48', '64', '80'];
 
 $design_thumbnail_examples = [
   [
     'title' => 'Avatar',
     'type'  => 'avatar',
-    'note'  => 'Use for doctors, patients and customers. xs for chat and table rows, sm for lists, md for cards, '
-      . 'lg for profile headers.',
+    'note'  => 'Use for doctors, patients and customers. 24 for inline mentions, 32 for chat and table rows, '
+      . '40 for compact lists, 48 for lists, 64 for cards, 80 for profile headers.',
   ],
   [
     'title' => 'Product',
@@ -42,7 +42,7 @@ $design_thumbnail_hover_items = [
           <?php foreach ($design_thumbnail_sizes as $design_size): ?>
             <div class="flex flex-col items-center gap-2">
               <?php component('thumbnail', ['type' => $design_example['type'], 'size' => $design_size]); ?>
-              <span class="text-xs color-muted"><?= e($design_size); ?></span>
+              <span class="text-xs color-muted"><?= e($design_size); ?>px</span>
             </div>
           <?php endforeach; ?>
           <?php if ($design_example['type'] === 'product'): ?>
@@ -62,7 +62,7 @@ $design_thumbnail_hover_items = [
           <a href="#design-thumbnails" class="group flex items-center gap-4 p-2 rounded-lg bg-white color-strong">
             <?php component('thumbnail', [
               'type'  => $design_item['type'],
-              'size'  => 'md',
+              'size'  => '64',
               'hover' => true,
               'class' => 'shrink-0',
             ]); ?>

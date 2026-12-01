@@ -79,7 +79,7 @@ $action = [
       <div class="assessment-identity flex items-start gap-4 min-w-0 @3xl:basis-1/3 @3xl:shrink-0">
         <div class="assessment-patient flex items-start gap-4 min-w-0 @3xl:flex-1">
           <?php // Gender avatar: hidden on phones so the name gets the room. ?>
-          <?php component('thumbnail', assessment_avatar($record, 'xs', 'hidden shrink-0 @3xl:flex')); ?>
+          <?php component('thumbnail', assessment_avatar($record, '32', 'hidden shrink-0 @3xl:flex')); ?>
           <div class="assessment-details min-w-0">
             <h3 class="assessment-name text-sm font-medium leading-5 color-strong truncate @3xl:mt-1.5"
               title="<?= e($name); ?>">

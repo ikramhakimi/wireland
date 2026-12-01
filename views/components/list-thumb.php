@@ -40,7 +40,7 @@ $list_columns_class = $columns === 2 ? 'gap-x-5 sm:grid-cols-2' : '';
           border-b border-dashed border-slate-200">
           <?php component('thumbnail', [
             'type'  => 'product',
-            'size'  => 'md',
+            'size'  => '64',
             'src'   => $item['image'] ?? '',
             'hover' => true,
             'class' => 'list-thumb-image shrink-0',

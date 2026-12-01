@@ -111,7 +111,7 @@ $hero_marquee = [
         <figure class="review flex flex-col justify-between gap-6 w-72 p-5 rounded-lg bg-slate-100"<?= $hidden; ?>>
           <blockquote class="review-quote text-sm text-pretty color-strong">“<?= e($data['quote']); ?>”</blockquote>
           <figcaption class="review-author flex items-center gap-3">
-            <?php component('thumbnail', ['type' => 'avatar', 'size' => 'xs', 'class' => 'review-image shrink-0']); ?>
+            <?php component('thumbnail', ['type' => 'avatar', 'size' => '32', 'class' => 'review-image shrink-0']); ?>
             <span class="review-author-text flex flex-col">
               <span class="review-name text-sm font-medium color-strong"><?= e($data['name']); ?></span>
               <span class="review-detail text-xs color-muted"><?= e($data['detail']); ?></span>

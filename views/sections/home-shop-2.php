@@ -135,7 +135,7 @@ $assessment_button = [
 ];
 $assessment_avatar = [
   'type'  => 'avatar',
-  'size'  => 'xs',
+  'size'  => '32',
   'src'   => 'assets/images/avatar-dr-rujhan.webp',
   'class' => 'assessment-avatar shrink-0',
 ];

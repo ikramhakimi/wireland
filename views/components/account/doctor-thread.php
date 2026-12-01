@@ -79,7 +79,7 @@ $render_round = static function (array $round) use ($doctor, $render_bubbles): v
   $photos = (int) ($round['photos'] ?? 0);
   ?>
   <li class="account-thread-message flex gap-3">
-    <?php component('thumbnail', ['type' => 'avatar', 'size' => 'xs', 'class' => 'account-thread-avatar shrink-0']); ?>
+    <?php component('thumbnail', ['type' => 'avatar', 'size' => '32', 'class' => 'account-thread-avatar shrink-0']); ?>
     <div class="account-thread-content min-w-0 max-w-lg">
       <p class="account-thread-meta text-xs color-muted">
         <span class="font-medium color-strong"><?= e($doctor); ?></span> · <?= e($round['asked_at']); ?>
@@ -125,7 +125,7 @@ $render_round = static function (array $round) use ($doctor, $render_bubbles): v
       <?php $render_round($round); ?>
     <?php endforeach; ?>
     <li class="account-thread-message flex gap-3">
-      <?php component('thumbnail', ['type' => 'avatar', 'size' => 'xs', 'class' => 'account-thread-avatar shrink-0']); ?>
+      <?php component('thumbnail', ['type' => 'avatar', 'size' => '32', 'class' => 'account-thread-avatar shrink-0']); ?>
       <div class="account-thread-content min-w-0 max-w-lg">
         <p class="account-thread-meta text-xs color-muted">
           <span class="font-medium color-strong"><?= e($doctor); ?></span> · <?= e($asked_at); ?>

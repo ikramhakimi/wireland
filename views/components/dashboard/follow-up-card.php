@@ -3,13 +3,13 @@
 /**
  * Component: Follow-up card
  * Purpose: Show who needs follow-up, the due date or outcome, and the available actions.
- * Structure: Patient and avatar, date, product with order link and source assessment (prescription items), badges,
+ * Structure: Patient and avatar, due case age and date (right-aligned), product with order link and source assessment (prescription items), badges,
  *            optional handover preview, drawer and contact actions.
  * Data: item from includes/follow-up-item.php.
  */
 $record        = $item['record'];
 $name          = $item['patient']['name'];
-$avatar        = patient_avatar($item['patient']['sex'] ?? '', 'sm', 'card-patient-avatar shrink-0');
+$avatar        = patient_avatar($item['patient']['sex'] ?? '', '40', 'card-patient-avatar shrink-0');
 $is_open       = $record['outcome'] === '';
 $action_label  = $is_open ? ($item['is_request'] ? 'Review Refill' : 'Record') : 'View';
 $is_renewal    = $item['renewal_href'] !== '';
@@ -63,12 +63,17 @@ $drawer_button = [
           </div>
           <div class="card-status">
             <?php if ($is_open): ?>
-              <p class="card-due text-sm font-medium tabular-nums <?= e($item['due_color']); ?>">
-                <time datetime="<?= e($record['due']); ?>">
-                  <?= e($item['due_hint'] === '' ? 'Due Today' : $item['due_hint']); ?>
-                </time>
-              </p>
-              <p class="card-date text-xs color-muted"><?= e($item['due_label']); ?></p>
+              <div class="card-due grid justify-items-end gap-1 text-right">
+                <?php component('dashboard/case-age', [
+                  'age'        => $item['due_age'],
+                  'heat_level' => $item['due_heat'],
+                  'inline'     => true,
+                  'sr_suffix'  => $item['due_age_sr'],
+                ]); ?>
+                <p class="card-date text-xs color-muted">
+                  <time datetime="<?= e($record['due']); ?>"><?= e($item['due_label']); ?></time>
+                </p>
+              </div>
             <?php else: ?>
               <?php component('badge', $item['outcome']); ?>
               <p class="card-date mt-1 text-xs color-muted">

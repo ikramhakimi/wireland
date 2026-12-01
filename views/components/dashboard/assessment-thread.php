@@ -76,7 +76,7 @@ if ($thread === []) {
     <?php // The anchor sits on the reply, so "Read reply" lands on the patient's words. ?>
     <li<?= $reply_anchor !== '' && $index === $latest_reply ? ' id="' . e($reply_anchor) . '"' : ''; ?>
       class="assessment-thread-message assessment-thread-message-patient scroll-mt-6 flex gap-3">
-      <?php component('thumbnail', ['type' => 'avatar', 'size' => 'xs', 'class' => 'assessment-thread-avatar shrink-0']); ?>
+      <?php component('thumbnail', ['type' => 'avatar', 'size' => '32', 'class' => 'assessment-thread-avatar shrink-0']); ?>
       <div class="assessment-thread-content flex flex-col items-start min-w-0 max-w-lg">
         <?php if ($entry['reply'] !== ''): ?>
           <p class="assessment-thread-meta text-xs color-muted">

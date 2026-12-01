@@ -24,7 +24,7 @@ $changes    = $renewal === '' ? $item['changes'] : $renewal . ' : ' . $item['cha
 $context    = trim($item['context'] ?? '');
 $assignee   = $item['doctor'];
 
-$avatar     = assessment_avatar($record, 'sm', 'assessment-card-avatar shrink-0');
+$avatar     = assessment_avatar($record, '40', 'assessment-card-avatar shrink-0');
 
 // Waiting age: since submission for open cases, since the doctor's question for cases awaiting the patient.
 $is_awaiting = $record['status'] === 'awaiting';
@@ -112,7 +112,7 @@ $action        = [
           <?php endif; ?>
         </div>
         <?php if ($question !== ''): ?>
-          <div class="assessment-card-thread mt-4 py-3 px-4 bg-slate-100 rounded-md">
+          <div class="assessment-card-thread mt-4 py-2 px-3 bg-slate-100 rounded-md">
             <div class="assessment-card-quote grid gap-1">
               <p class="assessment-card-question text-xs text-pretty color-muted">
                 <span class="sr-only">Question: </span><?= e($question); ?>

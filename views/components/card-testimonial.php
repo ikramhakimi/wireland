@@ -52,7 +52,7 @@ if ($total === 0) {
           <?= e($testimonial['quote'] ?? ''); ?>
         </blockquote>
         <figcaption class="testimonial-author flex items-center gap-3 mt-auto">
-          <?php component('thumbnail', ['type' => 'avatar', 'size' => 'sm', 'class' => 'testimonial-avatar shrink-0']); ?>
+          <?php component('thumbnail', ['type' => 'avatar', 'size' => '48', 'class' => 'testimonial-avatar shrink-0']); ?>
           <div class="testimonial-identity">
             <p class="testimonial-name text-sm font-medium"><?= e($testimonial['name'] ?? ''); ?></p>
             <?php if (($testimonial['detail'] ?? '') !== ''): ?>

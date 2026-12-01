@@ -132,7 +132,7 @@ $treatment_items = [
                       <li class="treatment flex items-center gap-3 p-2 rounded-md bg-slate-50">
                         <?php component('thumbnail', [
                           'type'  => 'product',
-                          'size'  => 'xs',
+                          'size'  => '32',
                           'src'   => 'assets/images/mockup-bottle-02.webp',
                           'class' => 'treatment-thumbnail shrink-0',
                         ]); ?>
@@ -148,7 +148,7 @@ $treatment_items = [
                   <div class="plan-doctor flex items-center gap-2 mt-auto pt-3 border-t border-slate-100">
                     <?php component('thumbnail', [
                       'type'  => 'avatar',
-                      'size'  => 'xs',
+                      'size'  => '32',
                       'src'   => 'assets/images/avatar-dr-rujhan.webp',
                       'class' => 'plan-doctor-avatar shrink-0',
                     ]); ?>
@@ -174,7 +174,7 @@ $treatment_items = [
                   <div class="delivery-package flex items-center gap-3 mt-3">
                     <?php component('thumbnail', [
                       'type'  => 'product',
-                      'size'  => 'xs',
+                      'size'  => '32',
                       'src'   => 'assets/images/mockup-bottle-02.webp',
                       'class' => 'delivery-package-thumbnail shrink-0',
                     ]); ?>
@@ -231,7 +231,7 @@ $treatment_items = [
                   <div class="chat-header flex items-center gap-2 pb-3 border-b border-slate-100">
                     <?php component('thumbnail', [
                       'type'  => 'avatar',
-                      'size'  => 'xs',
+                      'size'  => '32',
                       'src'   => 'assets/images/avatar-dr-rujhan.webp',
                       'class' => 'chat-doctor-avatar shrink-0',
                     ]); ?>

@@ -24,7 +24,7 @@ $actions_border = $actions_border ?? true;
 $class          = $class ?? '';
 
 ?>
-<article class="card <?= e($class); ?> flex flex-col min-w-0 ring-1--ring-slate-200 hover:shadow-md shadow-slate-800/5 rounded-lg bg-white">
+<article class="card <?= e($class); ?> flex flex-col min-w-0 ring-1 ring-slate-200 shadow-md--shadow-slate-800/5 rounded-lg bg-white">
   <?php if ($title !== ''): ?>
     <header class="card-header flex <?= ($header_number !== '' || $header_icon !== '') ? 'items-center gap-3' : 'flex-col gap-1'; ?> px-6 pt-6">
       <?php if ($header_number !== '' || $header_icon !== ''): ?>

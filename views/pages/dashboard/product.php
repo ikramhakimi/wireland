@@ -150,7 +150,7 @@ if ($product !== null) {
       <div class="product-author flex items-center gap-3 mb-5">
         <?php component('thumbnail', [
           'type'  => 'avatar',
-          'size'  => 'xs',
+          'size'  => '32',
           'src'   => $product['updated_by_avatar'] ?? '',
           'class' => 'product-avatar shrink-0',
         ]); ?>

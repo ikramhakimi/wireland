@@ -3,12 +3,12 @@
 $page_current = 'settings';
 
 $settings_sections = [
-  'store'         => ['label' => 'Store'],
-  'payments'      => ['label' => 'Payments'],
-  'shipping'      => ['label' => 'Shipping'],
-  'tax'           => ['label' => 'Tax'],
-  'notifications' => ['label' => 'Notifications'],
-  'team'          => ['label' => 'Team & Access'],
+  'store'         => ['label' => 'Store', 'icon' => 'shopping-bag-4-line'],
+  'payments'      => ['label' => 'Payments', 'icon' => 'lock-line'],
+  'shipping'      => ['label' => 'Shipping', 'icon' => 'box-3-line'],
+  'tax'           => ['label' => 'Tax', 'icon' => 'dossier-line'],
+  'notifications' => ['label' => 'Notifications', 'icon' => 'notification-3-line'],
+  'team'          => ['label' => 'Team & Access', 'icon' => 'user-line'],
 ];
 $section_key = is_string($_GET['section'] ?? null) ? $_GET['section'] : 'store';
 $section_key = array_key_exists($section_key, $settings_sections) ? $section_key : 'store';
@@ -142,7 +142,7 @@ $team_members = [
 
 $page_title = $settings_sections[$section_key]['label'] . ' Settings';
 $page_header = [
-  'title'    => 'Settings',
+  'title'    => $settings_sections[$section_key]['label'],
   'title_id' => 'settings-title',
 ];
 
@@ -186,63 +186,100 @@ $render_field = static function (array $field): void {
   <?php
 };
 
-?>
-<section aria-labelledby="settings-title" class="settings min-w-0">
-  <?php component('dashboard/header', $page_header); ?>
-
-  <nav aria-label="Settings sections" class="settings-nav tabs tabs-underline mt-8">
-    <div class="tabs-list">
+// Section links, rendered in the aside (from lg) and the mobile disclosure.
+$render_navigation = static function (string $id_prefix) use ($settings_sections, $section_key, $settings_url): void {
+  ?>
+  <nav class="settings-nav" aria-labelledby="<?= e($id_prefix); ?>-title">
+    <h2 id="<?= e($id_prefix); ?>-title" class="settings-nav-title px-3 text-xs uppercase color-muted">Settings</h2>
+    <ul class="settings-nav-items grid gap-0.5 mt-2" role="list">
       <?php foreach ($settings_sections as $key => $section): ?>
-        <a href="<?= e($settings_url . '?section=' . $key); ?>" <?= $key === $section_key ? 'aria-current="page"' : ''; ?>
-          class="tabs-trigger flex items-center"><?= e($section['label']); ?></a>
+        <li class="settings-nav-item">
+          <a href="<?= e($settings_url . '?section=' . $key); ?>"
+            class="settings-nav-link flex items-center gap-2 min-h-7 px-3 rounded-md text-sm color-default
+              hover:bg-slate-100 hover:color-strong
+              focus-visible:outline-2 focus-visible:outline-blue-800
+              aria-[current=page]:bg-slate-100 aria-[current=page]:font-medium aria-[current=page]:color-strong"
+            <?= $key === $section_key ? 'aria-current="page"' : ''; ?>>
+            <?php svg($section['icon'], 'settings-nav-icon opacity-50 size-4 shrink-0'); ?>
+            <span class="settings-nav-label min-w-0 flex-1 truncate"><?= e($section['label']); ?></span>
+          </a>
+        </li>
       <?php endforeach; ?>
-    </div>
+    </ul>
   </nav>
+  <?php
+};
 
-  <?php if ($section_key === 'team'): ?>
-    <?php component('card', [
-      'title'         => 'Team Members',
-      'class'         => 'mt-8',
-      'content_flush' => true,
-      'content'       => static function () use ($team_members): void {
-        ?>
-        <ul class="settings-team divide-y divide-slate-100">
-          <?php foreach ($team_members as $member): ?>
-            <li class="settings-member flex flex-wrap items-center justify-between gap-3 px-5 py-4">
-              <div class="settings-member-identity min-w-0">
-                <p class="settings-member-name font-medium color-strong wrap-anywhere"><?= e($member['name']); ?></p>
-                <p class="settings-member-email text-xs color-muted wrap-anywhere"><?= e($member['email']); ?></p>
-              </div>
-              <?php component('badge', ['label' => $member['role']]); ?>
-            </li>
-          <?php endforeach; ?>
-        </ul>
-        <?php
-      },
-      'actions'       => static function (): void {
-        component('button', ['label' => 'Invite Member', 'element' => 'button', 'type' => 'button', 'color' => 'primary']);
-      },
-    ]); ?>
-  <?php else: ?>
-    <form method="dialog" aria-labelledby="settings-title" class="settings-form grid min-w-0 gap-6 mt-8">
-      <?php foreach ($settings_groups[$section_key] as $group): ?>
+?>
+<section aria-labelledby="settings-title" class="section section-settings py-0!">
+  <div class="settings lg:flex lg:gap-8 lg:min-h-dvh lg:-my-6">
+    <aside class="settings-sidebar hidden lg:block lg:w-80 lg:py-6 lg:pr-6 shrink-0 lg:border-r lg:border-slate-200"
+      aria-label="Settings sections">
+      <div class="settings-sidebar-inner lg:sticky lg:top-6">
+        <?php $render_navigation('settings-nav'); ?>
+      </div>
+    </aside>
+
+    <details class="settings-disclosure group mb-6 rounded-lg border border-slate-200 bg-white lg:hidden">
+      <summary class="settings-summary flex items-center justify-between gap-2 min-h-11 px-4
+        text-sm font-medium color-strong cursor-pointer list-none
+        focus-visible:outline-2 focus-visible:outline-blue-800 [&::-webkit-details-marker]:hidden">
+        Browse Settings
+        <?php svg('arrow-down-s-line', 'settings-indicator size-4 shrink-0 group-open:rotate-180'); ?>
+      </summary>
+      <div class="settings-disclosure-panel px-1 pb-4">
+        <?php $render_navigation('settings-menu'); ?>
+      </div>
+    </details>
+
+    <div class="settings-content min-w-0 flex-1 lg:py-6">
+      <?php component('dashboard/header', $page_header); ?>
+
+      <?php if ($section_key === 'team'): ?>
         <?php component('card', [
-          'title'       => $group['title'],
-          'description' => $group['description'] ?? '',
-          'content'     => static function () use ($group, $render_field): void {
+          'title'         => 'Team Members',
+          'content_flush' => true,
+          'content'       => static function () use ($team_members): void {
             ?>
-            <div class="settings-fields grid min-w-0 items-start gap-x-6 gap-y-8 md:grid-cols-2">
-              <?php foreach ($group['fields'] as $field): ?>
-                <?php $render_field($field); ?>
+            <ul class="settings-team divide-y divide-slate-100">
+              <?php foreach ($team_members as $member): ?>
+                <li class="settings-member flex flex-wrap items-center justify-between gap-3 px-5 py-4">
+                  <div class="settings-member-identity min-w-0">
+                    <p class="settings-member-name font-medium color-strong wrap-anywhere"><?= e($member['name']); ?></p>
+                    <p class="settings-member-email text-xs color-muted wrap-anywhere"><?= e($member['email']); ?></p>
+                  </div>
+                  <?php component('badge', ['label' => $member['role']]); ?>
+                </li>
               <?php endforeach; ?>
-            </div>
+            </ul>
             <?php
           },
+          'actions'       => static function (): void {
+            component('button', ['label' => 'Invite Member', 'element' => 'button', 'type' => 'button', 'color' => 'primary']);
+          },
         ]); ?>
-      <?php endforeach; ?>
-      <footer class="settings-actions flex flex-wrap items-center gap-3 py-4">
-        <?php component('button', ['label' => 'Save Changes', 'element' => 'button', 'type' => 'submit', 'color' => 'primary']); ?>
-      </footer>
-    </form>
-  <?php endif; ?>
+      <?php else: ?>
+        <form method="dialog" aria-labelledby="settings-title" class="settings-form grid min-w-0 gap-6">
+          <?php foreach ($settings_groups[$section_key] as $group): ?>
+            <?php component('card', [
+              'title'       => $group['title'],
+              'description' => $group['description'] ?? '',
+              'content'     => static function () use ($group, $render_field): void {
+                ?>
+                <div class="settings-fields grid min-w-0 items-start gap-x-6 gap-y-8 md:grid-cols-2">
+                  <?php foreach ($group['fields'] as $field): ?>
+                    <?php $render_field($field); ?>
+                  <?php endforeach; ?>
+                </div>
+                <?php
+              },
+            ]); ?>
+          <?php endforeach; ?>
+          <footer class="settings-actions flex flex-wrap items-center gap-3 py-4">
+            <?php component('button', ['label' => 'Save Changes', 'element' => 'button', 'type' => 'submit', 'color' => 'primary']); ?>
+          </footer>
+        </form>
+      <?php endif; ?>
+    </div>
+  </div>
 </section>

@@ -71,6 +71,11 @@ return static function (array $record) use ($follow_ups, $config, $products, $to
     'due_hint'        => $days_late > 0 ? $days_late . ($days_late === 1 ? ' day' : ' days') . ' overdue'
       : ($days_late < 0 ? 'In ' . -$days_late . (-$days_late === 1 ? ' day' : ' days') : ''),
     'due_color'       => $days_late > 0 ? 'color-negative' : ($days_late === 0 ? 'color-primary' : 'color-strong'),
+    // Case age for the card: overdue in the short form used by assessments (6d), otherwise the hint.
+    'due_age'         => $days_late > 0 ? $days_late . 'd' : ($days_late < 0 ? 'In ' . -$days_late . 'd' : 'Due Today'),
+    'due_age_sr'      => $days_late > 0 ? ' overdue' : '',
+    // Case age heat for the card: upcoming calm, due today warm, overdue critical.
+    'due_heat'        => $days_late > 0 ? 'critical' : ($days_late === 0 ? 'warm' : 'calm'),
     'handover_note'   => $record['team'] === 'doctor' && $parent !== null && $parent['team'] === 'ops'
       ? $parent['note'] : '',
     'handover_label'  => ($parent['source'] ?? '') === 'self' ? 'Patient check-in:' : 'Operations note:',

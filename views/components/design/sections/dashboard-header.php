@@ -13,7 +13,7 @@ $design_dashboard_header_avatar = [
   'title'       => 'Aisyah Rahman',
   'title_id'    => 'design-dashboard-header-avatar-example',
   'description' => 'AS-3109 · PT-2041 · 34 years',
-  'avatar'      => ['type' => 'avatar', 'size' => 'md', 'icon' => 'women-line', 'icon_class' => 'text-pink-500'],
+  'avatar'      => ['type' => 'avatar', 'size' => '64', 'icon' => 'women-line', 'icon_class' => 'text-pink-500'],
 ];
 
 ?>

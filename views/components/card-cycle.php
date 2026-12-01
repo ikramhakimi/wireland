@@ -52,7 +52,7 @@ $cycle_months = [
   >
     <?php if ($patient['name'] !== ''): ?>
       <div class="patient flex items-center gap-3">
-        <?php component('thumbnail', ['type' => 'avatar', 'size' => 'sm', 'class' => 'patient-avatar shrink-0']); ?>
+        <?php component('thumbnail', ['type' => 'avatar', 'size' => '48', 'class' => 'patient-avatar shrink-0']); ?>
         <div class="patient-content">
           <p class="patient-name text-sm font-medium color-strong"><?= e($patient['name']); ?></p>
           <?php if ($patient['meta'] !== ''): ?>

@@ -25,7 +25,7 @@ $follow_up_color = $patient['next_follow_up'] === null ? 'color-muted'
       @3xl:basis-1/2 @3xl:shrink-0">
       <div class="patient-profile flex flex-row-reverse items-start gap-4 min-w-0
         sm:flex-row">
-        <?php component('thumbnail', ['type' => 'avatar', 'size' => 'sm', 'class' => 'patient-avatar shrink-0']); ?>
+        <?php component('thumbnail', ['type' => 'avatar', 'size' => '48', 'class' => 'patient-avatar shrink-0']); ?>
         <div class="patient-heading flex-1 min-w-0 sm:flex-none">
           <p class="patient-reference mb-1 text-xs color-muted">
             <?= e($patient['id']); ?> · <span class="sr-only">Assessment: </span><?= e($patient['assessment']); ?>

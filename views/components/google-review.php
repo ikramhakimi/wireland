@@ -37,7 +37,7 @@ $classes  = 'google-review google-review-' . $variant . ($class !== '' ? ' ' . e
       <?php for ($i = 0; $i < $avatars; $i++): ?>
         <?php component('thumbnail', [
           'type'  => 'avatar',
-          'size'  => 'xs',
+          'size'  => '32',
           'class' => 'shrink-0',
         ]); ?>
       <?php endfor; ?>
@@ -49,7 +49,7 @@ $classes  = 'google-review google-review-' . $variant . ($class !== '' ? ' ' . e
       <?php for ($i = 0; $i < 4; $i++): ?>
         <?php component('thumbnail', [
           'type'  => 'avatar',
-          'size'  => 'xs',
+          'size'  => '32',
           'class' => 'shrink-0',
         ]); ?>
       <?php endfor; ?>
@@ -68,7 +68,7 @@ $classes  = 'google-review google-review-' . $variant . ($class !== '' ? ' ' . e
   <?php ob_start(); ?>
     <span class="google-review-avatars flex gap-1" aria-hidden="true">
       <?php for ($i = 0; $i < 3; $i++): ?>
-        <?php component('thumbnail', ['type' => 'avatar', 'size' => 'xs', 'class' => 'shrink-0']); ?>
+        <?php component('thumbnail', ['type' => 'avatar', 'size' => '32', 'class' => 'shrink-0']); ?>
       <?php endfor; ?>
     </span>
     <span class="google-review-meta flex items-center gap-1 text-sm">

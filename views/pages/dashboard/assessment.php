@@ -100,7 +100,7 @@ $page_header = [
     : 'This assessment is unavailable. Go back to ' . $queue_label . ' and choose another.',
 ];
 if ($record !== null) {
-  $page_header['avatar'] = assessment_avatar($record, 'md');
+  $page_header['avatar'] = assessment_avatar($record, '64');
 }
 
 // Hidden fields shared by the small action forms (claim, demo reply).
@@ -887,7 +887,7 @@ if ($record !== null) {
             <ul class="assessment-photos grid grid-cols-3 gap-3" role="list">
               <?php foreach ($set['views'] as $view): ?>
                 <li class="assessment-photo grid gap-2">
-                  <div class="assessment-photo-frame flex-center aspect-square rounded-lg bg-slate-100 color-muted">
+                  <div class="assessment-photo-frame flex-center aspect-square rounded-lg bg-slate-200 color-muted">
                     <?php svg('image-line', 'size-6'); ?>
                   </div>
                   <p class="assessment-photo-label text-xs color-muted"><?= e($view); ?></p>
@@ -1128,7 +1128,7 @@ if ($record !== null) {
   lg:min-h-dvh lg:-my-6" aria-labelledby="assessment-title">
   <?php // Content column surface: white, bleeds to the sidebar edge, border on the pad side. ?>
   <div class="assessment-content-surface hidden lg:block lg:col-start-1 lg:row-start-1 lg:row-span-4 lg:-ml-6
-    border-r border-slate-200 bg-white" aria-hidden="true"></div>
+    border-r border-slate-200" aria-hidden="true"></div>
   <div class="assessment-top lg:col-start-1 lg:row-start-1 lg:pt-6 lg:pr-6">
     <a href="<?= e($assessments['queue_url']); ?>" class="assessment-back link inline-block mb-4 text-sm font-medium">
       Back to <?= e($queue_label); ?>

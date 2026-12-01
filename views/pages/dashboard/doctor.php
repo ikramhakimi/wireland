@@ -64,7 +64,7 @@ $profile_card = [
     <div class="doctor-profile flex flex-col gap-5 sm:flex-row sm:items-start">
       <?php component('thumbnail', [
         'type'  => 'avatar',
-        'size'  => 'lg',
+        'size'  => '80',
         'src'   => $doctor['image'] ?? '',
         'label' => ($doctor['image'] ?? '') !== '' ? ($doctor['image_alt'] ?? '') : 'No photo added',
         'class' => 'doctor-photo shrink-0',

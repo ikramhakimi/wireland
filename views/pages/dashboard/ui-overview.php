@@ -489,9 +489,8 @@ $render_overview_toolbar = static function (string $tab) use (
 // Shared header row for the list-based tables.
 $render_overview_table_header = static function (array $columns, string $table_id, bool $has_rows): void {
   ?>
-  <div class="data-table-header hidden @3xl:flex">
-    <div class="data-table-header-row flex items-center gap-6 w-full px-4 py-3 text-xs font-medium color-muted
-      border-b border-slate-200">
+  <div class="data-table-header hidden @3xl:flex bg-slate-100 rounded-md">
+    <div class="data-table-header-row flex items-center gap-6 w-full px-4 py-3 text-xs font-medium color-muted">
       <div class="data-table-heading flex shrink-0 justify-center w-5">
         <?php component('forms/choice', [
           'id'           => $table_id . '-select-all',
@@ -555,7 +554,7 @@ $render_overview_record = static function (string $table_id, array $row, array $
     <div class="data-table-heading flex items-start justify-between gap-3">
       <div class="data-table-identity flex items-center gap-3">
         <?php if ($is_product): ?>
-          <?php component('thumbnail', ['size' => 'md', 'class' => 'shrink-0']); ?>
+          <?php component('thumbnail', ['size' => '64', 'class' => 'shrink-0']); ?>
         <?php endif; ?>
         <div class="data-table-identity-content">
           <p class="data-table-name flex-1 min-w-0 font-medium color-strong wrap-anywhere">
@@ -706,7 +705,7 @@ $render_overview_table_icon_actions = static function () use (
               <div class="data-table-cell data-table-cell-product flex col-span-2 items-center gap-3 min-w-0 @3xl:flex-1">
                 <?php component('thumbnail', [
                   'type'  => 'product',
-                  'size'  => 'md',
+                  'size'  => '64',
                   'class' => 'shrink-0',
                 ]); ?>
                 <div class="data-table-identity min-w-0">

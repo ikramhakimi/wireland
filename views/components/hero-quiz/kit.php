@@ -75,7 +75,7 @@ $kit_sum     = static fn (array $items): float => array_sum(array_map(
               class="hc-product group group/product flex items-center gap-4 py-3 <?= $focus; ?>">
               <?php component('thumbnail', [
                 'type'  => 'product',
-                'size'  => 'md',
+                'size'  => '64',
                 'hover' => true,
                 'class' => 'hc-product-thumb shrink-0',
               ]); ?>

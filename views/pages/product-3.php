@@ -497,7 +497,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
               <figcaption class="product-doctor-note-author flex items-center gap-4 mt-6">
                 <?php component('thumbnail', [
                   'type'  => 'avatar',
-                  'size'  => 'md',
+                  'size'  => '64',
                   'src'   => $note_doctor['image'],
                   'label' => $note_doctor['image'] !== '' ? $note_doctor['image_alt'] : '',
                   'class' => 'product-doctor-note-photo shrink-0',

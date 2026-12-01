@@ -39,7 +39,7 @@ $link      = 'hc-link link shrink-0 -my-3 py-3 text-sm font-medium cursor-pointe
       <div class="hc-strip-summary flex items-center gap-3 mt-3 js-component-<?= e($hook); ?>-strip-thumbs">
         <span class="hc-strip-thumbs flex shrink-0 gap-1.5">
           <?php foreach ($items as $item): ?>
-            <?php component('thumbnail', ['size' => 'sm']); ?>
+            <?php component('thumbnail', ['size' => '48']); ?>
           <?php endforeach; ?>
         </span>
         <p class="hc-strip-total flex-1 min-w-0 text-sm/snug">
@@ -54,7 +54,7 @@ $link      = 'hc-link link shrink-0 -my-3 py-3 text-sm font-medium cursor-pointe
         hidden>
         <?php foreach ($items as $item): ?>
           <li class="hc-strip-item flex items-center gap-3 py-2.5">
-            <?php component('thumbnail', ['size' => 'sm', 'class' => 'shrink-0']); ?>
+            <?php component('thumbnail', ['size' => '48', 'class' => 'shrink-0']); ?>
             <a href="<?= e(asset_url('product/?id=' . rawurlencode($item['id']))); ?>"
               class="hc-strip-item-name flex-1 min-w-0 text-sm/snug hover:underline">
               <span class="block font-medium color-strong"><?= e($item['name']); ?></span>
