@@ -6,6 +6,8 @@
  * Structure: Focusable button or span trigger and a native popover linked by aria-describedby, with a decorative arrow.
  * Data: id, label, text, placement (top/right/bottom/left), trigger (button/text/icon), icon (registered name).
  *       Optional trigger_content callback renders an existing control. Display requires a desktop viewport and hover pointer.
+ *       A .js-component-tooltip-anchor inside trigger_content makes the tooltip point at that part and open on
+ *       hovering it only (keyboard focus on the trigger still opens it).
  *       Icon triggers use label as their accessible name. Text may wrap; no interactive content.
  *       Load assets/js/overlays.js once. Essential information must also be visible in the page.
  */
@@ -49,10 +51,10 @@ if ($id === '' || $label === '' || $text === '') {
   ]); ?>
   <?php endif; ?>
   <div id="<?= e($id); ?>" role="tooltip" popover="manual"
-    class="tooltip-content fixed inset-auto w-max max-w-[min(16rem,calc(100vw-2rem))] m-0 px-4 py-3 text-xs rounded-md border-0 bg-zinc-800 color-invert-strong wrap-anywhere overflow-visible
+    class="tooltip-content fixed inset-auto w-max max-w-[min(16rem,calc(100vw-2rem))] m-0 px-3 py-1.5 text-xs rounded-md border-0 bg-slate-800 color-invert-strong wrap-anywhere overflow-visible
       js-component-tooltip-content">
     <span class="tooltip-text"><?= e($text); ?></span>
-    <span aria-hidden="true" class="tooltip-arrow absolute size-2 bg-zinc-800 rotate-45 pointer-events-none
+    <span aria-hidden="true" class="tooltip-arrow absolute size-1.5 bg-slate-800 rotate-45 pointer-events-none
       js-component-tooltip-arrow"></span>
   </div>
 </div>

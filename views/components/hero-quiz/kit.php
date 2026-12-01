@@ -30,7 +30,7 @@ $kit_sum     = static fn (array $items): float => array_sum(array_map(
 ));
 ?>
 <aside
-  class="hc-kit flex flex-col p-5 border border-zinc-200 rounded-lg bg-white <?=
+  class="hc-kit flex flex-col p-5 border border-slate-200 rounded-lg bg-white <?=
     $class !== '' ? ' ' . e($class) : ''; ?>
     js-component-<?= e($hook); ?>-kit"
   <?= $hidden ? 'hidden' : ''; ?>
@@ -50,11 +50,11 @@ $kit_sum     = static fn (array $items): float => array_sum(array_map(
   </div>
 
   <?php if ($intro !== []): ?>
-    <ol class="hc-kit-intro mt-5 divide-y divide-dashed divide-zinc-200 js-component-<?= e($hook); ?>-kit-intro">
+    <ol class="hc-kit-intro mt-5 divide-y divide-dashed divide-slate-200 js-component-<?= e($hook); ?>-kit-intro">
       <?php foreach ($intro as $index => $step): ?>
         <li class="hc-kit-step flex items-start gap-4 py-4">
           <span class="hc-kit-step-number flex shrink-0 items-center justify-center size-8 text-sm font-semibold
-            tabular-nums rounded-full bg-zinc-100 color-strong" aria-hidden="true">
+            tabular-nums rounded-full bg-slate-100 color-strong" aria-hidden="true">
             <?= $index + 1; ?>
           </span>
           <span class="hc-kit-step-text flex flex-col gap-0.5">
@@ -68,7 +68,7 @@ $kit_sum     = static fn (array $items): float => array_sum(array_map(
 
   <?php foreach ($kits as $key => $items): ?>
     <div class="hc-kit-set js-component-<?= e($hook); ?>-kit-set" data-concern="<?= e($key); ?>" hidden>
-      <ul class="hc-kit-list mt-5 divide-y divide-dashed divide-zinc-200">
+      <ul class="hc-kit-list mt-5 divide-y divide-dashed divide-slate-200">
         <?php foreach ($items as $product): ?>
           <li>
             <a href="<?= e($product_url($product['id'])); ?>"

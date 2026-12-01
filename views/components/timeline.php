@@ -8,7 +8,9 @@
  *            every width, smaller dots and body-size titles, for steps inside content (cards, panels, pages).
  * Data: items (title, text, done (optional bool: filled dot with a check),
  *       icon (optional svg name shown in the dot instead of the number),
- *       meta (optional short text above the title, e.g. a timeframe; replaces the visible step label)); size ('default' | 'compact');
+ *       meta (optional short text above the title, e.g. a timeframe; replaces the visible step label),
+ *       gap (optional, compact only: short time to the next step, e.g. "+2d", shown on the connector line));
+ *       size ('default' | 'compact');
  *       start (first step number, default 1; continues numbering in a shortened list);
  *       alignment ('left' | 'center', default size on desktop only; default 'left');
  *       label (screen-reader prefix, default 'Step'); show_label (bool: show "<label> <number>" above the title);
@@ -25,7 +27,7 @@ $label       = $label ?? 'Step';
 $show_label  = !empty($show_label);
 $class       = $class ?? '';
 $is_muted    = ($dot ?? 'outline') === 'muted';
-$dot_idle    = $is_muted ? 'border-zinc-100 bg-zinc-100 color-strong' : 'border-zinc-500 bg-white color-strong';
+$dot_idle    = $is_muted ? 'border-slate-100 bg-slate-100 color-strong' : 'border-slate-500 bg-white color-strong';
 $label_class = $is_muted ? 'font-normal' : 'font-medium';
 $inset_class = !empty($inset) && $size === 'default' ? ($alignment === 'center' ? ' lg:px-20' : ' lg:pr-40') : '';
 $columns     = [
@@ -72,12 +74,13 @@ if ($items === []) {
       $is_done = !empty($item['done']);
       $icon    = $item['icon'] ?? '';
       $meta    = $item['meta'] ?? '';
+      $gap     = $size === 'compact' && $index < count($items) - 1 ? ($item['gap'] ?? '') : '';
       ?>
       <li class="timeline-step relative flex <?= $style['step']; ?>
-        not-last:after:absolute not-last:after:border-l not-last:after:border-dashed not-last:after:border-zinc-300
+        not-last:after:absolute not-last:after:border-l not-last:after:border-dashed not-last:after:border-slate-300
         not-last:after:content-['']">
         <span class="timeline-dot relative z-1 flex-center shrink-0 font-medium border <?= $style['dot']; ?>
-          <?= $is_done ? 'border-zinc-900 bg-zinc-900 text-white' : $dot_idle; ?>"
+          <?= $is_done ? 'border-slate-900 bg-slate-900 text-white' : $dot_idle; ?>"
           aria-hidden="true">
           <?php if ($is_done): ?>
             <?php svg('check-line', $size === 'compact' ? 'size-4' : 'size-5'); ?>
@@ -110,6 +113,12 @@ if ($items === []) {
             <p class="timeline-text <?= $style['text']; ?> text-sm text-pretty color-muted"><?= e($item['text']); ?></p>
           <?php endif; ?>
         </div>
+        <?php if ($gap !== ''): ?>
+          <span class="timeline-gap absolute z-1 left-4 -bottom-2.5 -translate-x-1/2 translate-y-1/2 px-1.5 rounded-full
+            font-mono text-xs/4 tabular-nums whitespace-nowrap bg-white ring-1 ring-slate-200 color-muted">
+            <span class="sr-only">Next step after </span><?= e($gap); ?>
+          </span>
+        <?php endif; ?>
       </li>
     <?php endforeach; ?>
   </ol>

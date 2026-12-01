@@ -23,7 +23,7 @@ $design_collapse_box = [
 
 ?>
 <section id="design-toggle-collapse" aria-labelledby="design-toggle-collapse-title"
-  class="section border-t border-zinc-200">
+  class="section border-t border-slate-200">
   <header class="section-header">
     <h2 id="design-toggle-collapse-title" class="section-title text-title-md font-semibold color-strong">Toggle Collapse</h2>
     <p class="section-description mt-2 text-sm color-muted">Show or hide a content group with an optional count.</p>

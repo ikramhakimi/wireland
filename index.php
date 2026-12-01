@@ -20,6 +20,16 @@ if ($uri === '') {
   $uri = 'home';
 }
 
+if (strcasecmp($uri, 'dashboard/workflow-brief') === 0) {
+  $query    = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_QUERY);
+  $location = asset_url('dashboard/assessments/') . (is_string($query) && $query !== '' ? '?' . $query : '');
+  $method   = $_SERVER['REQUEST_METHOD'] ?? 'GET';
+  $status   = in_array($method, ['GET', 'HEAD'], true) ? 308 : 307;
+
+  header('Location: ' . $location, true, $status);
+  exit;
+}
+
 $pages_root    = realpath(__DIR__ . '/views/pages');
 $route         = '';
 $is_valid_route = preg_match('/^[a-z0-9\/-]+$/i', $uri) === 1 && strpos($uri, '..') === false;

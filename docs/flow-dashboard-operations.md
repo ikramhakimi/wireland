@@ -1,0 +1,145 @@
+# Dashboard Operations Flow
+
+How a product moves through the dashboard after a sale: Products → Orders → Follow-ups → Assessments. Ops-first:
+the order starts the loop, and the doctor's assessment comes in when a follow-up needs it. For the doctor's side
+before the first order, see `docs/flow-assessment.md`. Follow-up rules in detail: `docs/patient-journey-simple.md`.
+
+- Products: `/dashboard/products` (`views/pages/dashboard/products.php`), data in
+  `includes/dashboard-products-data.php`
+- Orders: `/dashboard/orders` and `/dashboard/order?id=`, with demo records from
+  `includes/orders-data.php` and manual delivery updates in `includes/orders-state.php`
+- Follow-ups: `/dashboard/follow-ups` (`views/pages/dashboard/follow-ups.php`), state in
+  `includes/follow-ups-state.php`
+- Assessments: `/dashboard/assessments/` (`views/pages/dashboard/assessments.php`), review at
+  `/dashboard/assessment?id=`, state in `includes/assessments-state.php`
+- Patient: `/dashboard/patient?id=` (`views/pages/dashboard/patient.php`), read-only view of one patient across
+  every stage: Patient Record (live values), Orders, Follow-ups, Assessments and Prescriptions
+- When a stage, link or rule here changes, update this file in the same commit.
+
+Status: ✅ built · ⚠️ partial · ❌ missing
+
+---
+
+## Flow
+
+```mermaid
+flowchart LR
+  subgraph products[Products]
+    basic[Basic product]
+    rx_product[Prescription Required product]
+  end
+
+  subgraph orders[Orders]
+    order[Order placed]
+    delivered[Delivered]
+  end
+
+  subgraph follow_ups[Follow-ups]
+    ops[Ops follow-up]
+    doctor_fu[Doctor follow-up]
+    refill_request[Refill request: Needs Approval]
+    closed[Chain closed]
+  end
+
+  subgraph assessments[Assessments]
+    new_assessment[New assessment]
+    care_plan[Care Plan + Prescription]
+    renewal[Renewal assessment]
+  end
+
+  basic --> order
+  rx_product -->|needs a prescription| care_plan
+  care_plan --> order
+  order --> delivered
+  delivered -->|"+ interval (23 d default)"| ops
+
+  ops -->|Going Well| closed
+  ops -->|Needs Doctor| doctor_fu
+  ops -->|"No Reply (< 3)"| ops
+  doctor_fu -->|"Review Again (7/14/30 d)"| doctor_fu
+  doctor_fu -->|Going Well| closed
+
+  closed -->|"Basic: Order Refill"| order
+  closed -->|"Prescription: check-in"| refill_request
+  refill_request -->|Approve Refill| order
+  refill_request -->|"Needs Renewal (stopped, expired, used up)"| renewal
+  renewal --> care_plan
+
+  ops -.->|"care product, little progress (suggest)"| new_assessment
+  new_assessment --> care_plan
+```
+
+Read it left to right: a product is sold, the order is delivered, the follow-up chain starts from the delivery
+date, and an assessment is only needed when the product is prescription-controlled, the prescription can no
+longer cover a refill, or a care product isn't working.
+
+Operations mark orders shipped and delivered from the order detail. Delivery opens the first follow-up for
+each item. Order placement and refill ordering are represented by seed data in this demo.
+
+---
+
+## Stages
+
+| # | Stage | Page | What staff do | Hands off to | Status |
+|---|---|---|---|---|---|
+| 1 | Product | Products | Set `requirement` (Basic or Prescription Required) and `follow_up` interval | Order | ✅ |
+| 2 | Order | Orders | Browse orders and manually mark them shipped or delivered | First Operations follow-up per item on delivery | ✅ |
+| 3 | Follow-up (ops) | Follow-ups | WhatsApp the patient, record Going Well, Needs Doctor or No Reply | Doctor follow-up, refill or close | ✅ |
+| 4 | Follow-up (doctor) | Follow-ups | Review, record Going Well or Review Again; approve refills | Order (refill) or renewal | ✅ |
+| 5 | Assessment | Assessments | Review, record a Care Plan (prescription, products, consultation) | Order | ✅ |
+
+---
+
+## Handoffs
+
+| From → To | Trigger | Rule | Status |
+|---|---|---|---|
+| Product → Order | Staff view a product | Recent Orders links to details and the product's filtered order list | ✅ |
+| Product → Order | Patient buys | Basic: any time. Prescription Required: only with a Ready or Active prescription | ⚠️ Order placement is seed data |
+| Order → Follow-up | Staff open Follow-ups from an order | The queue shows records for that order and keeps the team filter available | ✅ |
+| Order → Follow-up | Operations mark the order delivered | Opens one Operations chain per item, due on the delivered date plus the product interval or the 23-day clinic default | ✅ |
+| Follow-up row → Order | Staff select the order ID | Opens the original order detail | ✅ |
+| Ops → Doctor follow-up | Needs Doctor, or a self check-in that is worse or has side effects | Doctor record due today | ✅ |
+| Follow-up → Order (Basic) | Going Well + Wants Refill | Send Refill Link; the refill is a new order and opens a new chain (`cycle` + 1) | ⚠️ Next chain is seed data |
+| Follow-up → Refill request | Prescription check-in with Wants Refill | Doctor record with `request: 'refill'` (Needs Approval) | ✅ |
+| Refill request → Order | Approve Refill | Prescription must be in date, not stopped, with orders left; `used` + 1 | ⚠️ Approval is built. The next order and chain are seed data |
+| Refill request → Assessment | Needs Renewal | Patient renews from `/account/renewal`; a `renewal` assessment lands in the queue | ✅ |
+| Follow-up → Assessment (care product) | Self check-in shows little progress (`suggest`) | `/account` offers Start Assessment; not shown in the dashboard | ⚠️ Patient side only |
+| Assessment → Follow-ups | Care plan issued | Review pad lists the plan products' latest chains, with View Follow-ups | ✅ |
+| Follow-up → Assessment | Refill request | Drawer shows the prescription with a link to its assessment | ✅ |
+| Follow-up row → Assessment | Any prescription row | Row links to the assessment that issued the order item's prescription | ✅ |
+| Patient → Order | Staff open a patient | Orders card lists the patient's orders, newest first, with delivery status and View | ✅ |
+| Patient → Follow-up | Staff open a patient | Follow-ups card shows the latest record per order and product; Open in Follow-ups filters the queue by order | ✅ |
+| Patient → Assessment | Staff open a patient | Assessments and Prescriptions cards link to each review | ✅ |
+| Order, Assessment, Doctor → Patient | Staff select the patient | Opens the patient page | ✅ |
+| Follow-up, Orders list → Patient | Staff select the patient | Patient names are not linked yet | ❌ |
+
+---
+
+## Gaps
+
+| Item | Status | Notes |
+|---|---|---|
+| Orders list (`/dashboard/orders`) | ✅ | Search, filters, sort, pagination and order details |
+| Order detail | ✅ | Items, source prescription, delivery timeline, manual delivery updates and follow-up history per item |
+| Product → its orders | ✅ | Recent Orders card and a product-filtered order list |
+| Order → follow-up chain | ✅ | Session history on the order and a link to its filtered queue |
+| Refill order opens the next chain | ❌ | Seed data only (also in `docs/patient-journey-simple.md`) |
+| Follow-up row → assessment | ✅ | Prescription rows link to the assessment that issued the order item's prescription |
+| `suggest` visible to staff | ❌ | Ops can't see that a care-product patient was offered an assessment |
+| Patient page reads every stage | ✅ | Patient Record takes assessment, treatment, next follow-up, progress and latest purchase from the stage states |
+| Patients list and drawer read live stages | ❌ | Directory filters and the preview drawer still read the seed summary in `includes/dashboard-patients-data.php` |
+| Patient page back link keeps its origin | ❌ | Always returns to Patients, also when opened from an assessment, order or doctor page |
+| Follow-ups, Orders list → patient | ❌ | Patient names in rows and the drawer don't link to the patient page |
+
+---
+
+## Changelog
+
+- 2026-12-01: First version.
+- 2026-12-01: Added read-only Orders pages, recent orders on product details and links to follow-ups and source
+  assessments.
+- 2026-12-01: Patient page reads live stage values and adds Orders and Follow-ups cards; removed its draft notice.
+  Fixed its Assessments card showing another patient's records.
+- 2026-12-01: Operations can mark orders shipped and delivered. Delivery opens the first follow-up per item,
+  and Orders and Follow-ups share a demo reset.

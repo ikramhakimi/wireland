@@ -326,7 +326,7 @@ foreach ($workflow_sections as $workflow_section) {
         <div class="reference-table hidden min-w-0 md:block">
           <table class="reference-grid w-full table-fixed text-left text-sm text-pretty wrap-anywhere">
             <caption class="reference-caption sr-only"><?= e($workflow_section['title']); ?></caption>
-            <thead class="reference-head border-b border-zinc-200">
+            <thead class="reference-head border-b border-slate-200">
               <tr class="reference-row">
                 <?php foreach ($workflow_section['columns'] as $column): ?>
                   <th scope="col" class="reference-heading px-3 py-3 text-left align-top font-medium text-pretty color-strong
@@ -334,7 +334,7 @@ foreach ($workflow_sections as $workflow_section) {
                 <?php endforeach; ?>
               </tr>
             </thead>
-            <tbody class="reference-body divide-y divide-zinc-100">
+            <tbody class="reference-body divide-y divide-slate-100">
               <?php foreach ($workflow_section['rows'] as $row): ?>
                 <tr class="reference-row">
                   <th scope="row" class="reference-label py-3 pe-3 text-left align-top font-medium text-pretty color-strong">

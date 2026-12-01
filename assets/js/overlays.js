@@ -53,11 +53,14 @@
     const arrow = panel.querySelector('.js-component-tooltip-arrow');
     if (arrow) {
       const positioned = panel.getBoundingClientRect();
+      const arrowOffset = arrow.offsetWidth / 2;
       // Keep the arrow aimed at the trigger while clear of the rounded corners.
       const centerX = Math.max(12, Math.min(bounds.left + bounds.width / 2 - positioned.left, positioned.width - 12));
       const centerY = Math.max(12, Math.min(bounds.top + bounds.height / 2 - positioned.top, positioned.height - 12));
-      arrow.style.left = vertical ? `${centerX - 4}px` : side === 'left' ? `${positioned.width - 4}px` : '-4px';
-      arrow.style.top = vertical ? (side === 'top' ? `${positioned.height - 4}px` : '-4px') : `${centerY - 4}px`;
+      const arrowX = vertical ? centerX : (side === 'left' ? positioned.width : 0);
+      const arrowY = vertical ? (side === 'top' ? positioned.height : 0) : centerY;
+      arrow.style.left = `${arrowX - arrowOffset}px`;
+      arrow.style.top = `${arrowY - arrowOffset}px`;
     }
   };
 
@@ -157,9 +160,12 @@
     initializedTooltips.add(root);
     trigger.setAttribute('aria-describedby', panel.id);
     trigger.removeAttribute('title');
+    // Optional -anchor inside the trigger: the tooltip points at it and opens on hovering it, not the whole trigger.
+    const anchor = root.querySelector('.js-component-tooltip-anchor');
+    const hoverTarget = anchor || root;
     const desktop = window.matchMedia('(min-width: 768px) and (hover: hover) and (pointer: fine)');
     let dismissed = false;
-    const update = () => position(trigger, panel, root.dataset.placement);
+    const update = () => position(anchor || trigger, panel, root.dataset.placement);
     const hide = () => {
       panel.hidePopover();
       openPanels.delete(panel);
@@ -170,10 +176,10 @@
       openPanels.set(panel, update);
       update();
     };
-    root.addEventListener('pointerenter', (event) => {
+    hoverTarget.addEventListener('pointerenter', (event) => {
       if (event.pointerType !== 'touch') show();
     });
-    root.addEventListener('pointerleave', () => {
+    hoverTarget.addEventListener('pointerleave', () => {
       if (!panel.matches(':hover') && document.activeElement !== trigger) hide();
       dismissed = false;
     });

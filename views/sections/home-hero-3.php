@@ -36,7 +36,7 @@ $hero_marquee = [
     ?>
     <?php foreach ([false, true] as $is_repeat): ?>
       <?php foreach ($hero_highlight_widths as $item_index => $item_width): ?>
-        <article class="card flex items-end <?= e($item_width); ?> h-85 p-5 rounded-xl bg-zinc-200"<?=
+        <article class="card flex items-end <?= e($item_width); ?> h-85 p-5 rounded-xl bg-slate-200"<?=
           $is_repeat ? ' aria-hidden="true"' : ''; ?>>
           <h3 class="card-title text-sm font-medium color-strong">Highlight <?= e($item_index + 1); ?></h3>
         </article>

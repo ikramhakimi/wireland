@@ -132,7 +132,7 @@ $account_layout = [
             $first_item = $prescription['items'][0]['product_id'] ?? '';
             ?>
             <li class="account-prescriptions-item">
-              <article class="account-prescription rounded-xl border border-zinc-200 bg-white p-5 sm:p-6"
+              <article class="account-prescription rounded-xl border border-slate-200 bg-white p-5 sm:p-6"
                 aria-labelledby="prescription-<?= e($prescription['id']); ?>">
                 <div class="account-prescription-header flex flex-wrap items-start justify-between gap-3">
                   <div class="account-prescription-heading">
@@ -158,7 +158,7 @@ $account_layout = [
 
                 <?php component('facts', [
                   'items' => $prescription_facts($prescription, $is_valid),
-                  'class' => 'account-prescription-meta mt-6 pt-5 border-t border-zinc-100',
+                  'class' => 'account-prescription-meta mt-6 pt-5 border-t border-slate-100',
                 ]); ?>
 
                 <div class="account-prescription-actions flex flex-col gap-3 mt-6 sm:flex-row sm:items-center">

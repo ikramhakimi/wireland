@@ -3,9 +3,10 @@
 /**
  * State: Assessments (session demo)
  * Purpose: Assessment records for the current browser session, the doctor actions and the queue groups for
- *          /dashboard/assessments and /dashboard/assessment.
+ *          /dashboard/assessments, /dashboard/workflow-list and /dashboard/assessment.
  * Structure: helpers (dates, answer labels), session store seeded from includes/assessments-data.php,
- *            POST actions (PRG redirect; back to the review page adds ?tab= for its tab): claim, decide (ask; plan: any of prescription items, recommended
+ *            POST actions (PRG redirect; back to the review page adds ?tab= for its tab): claim, release (claiming
+ *            doctor, before a decision: In Review → New, Awaiting Patient stays Awaiting; unclaimed), decide (ask; plan: any of prescription items, recommended
  *            products and a consultation; not_suitable), consult_outcome (after the consultation: optional
  *            prescription and products, message), note, demo_reply, patient_reply, stop (any doctor ends a
  *            ready or active prescription with a reason);
@@ -13,7 +14,8 @@
  *            when their latest prescription has expired or been stopped; errors go back to the page in
  *            renewal_error)
  *            (from /account; 422 on error, no flash);
- *            queue groups (unclaimed, mine (also reviewed plans with a pending consultation), reviewed).
+ *            queue groups (unclaimed, mine (also reviewed plans with a pending consultation), reviewed,
+ *            all (every active case from all doctors: New, In Review, Awaiting Patient, pending consultation)).
  * Data: returns config, records, queue, patients, doctors, questions (quiz questions by ID), products (catalog by
  *       ID), signed_in, today, token, flash, queue_url, review_url (callable: assessment ID => URL), old (last
  *       rejected decide input). A record's prescription (Prescription plan) is id, issued_on, valid_until,
@@ -61,6 +63,13 @@ if (!function_exists('assessment_date')) {
     $options = array_column($question['options'] ?? [], 'label', 'value');
 
     return array_map(static fn (string $value): string => $options[$value] ?? $value, (array) $answer);
+  }
+
+  // Thumbnail config for the patient's avatar: gender icon from the sex answer (blue men, pink women);
+  // an unknown answer keeps the default avatar icon.
+  function assessment_avatar(array $record, string $size, string $class = ''): array
+  {
+    return patient_avatar($record['answers']['sex'] ?? '', $size, $class);
   }
 
   // One prescription per assessment, issued with its Prescription care plan. ID follows the assessment number.
@@ -127,14 +136,19 @@ if (!function_exists('assessment_date')) {
     return $used > 0 ? 'active' : 'ready';
   }
 
-  // The patient's latest prescription that covers a product ('' for any): [assessment ID, prescription], or null.
-  function assessment_prescription_for(array $records, string $patient_id, string $product_id = ''): ?array
-  {
+  // The patient's latest covering prescription, or a specific historical prescription for an order.
+  function assessment_prescription_for(
+    array $records,
+    string $patient_id,
+    string $product_id = '',
+    string $prescription_id = ''
+  ): ?array {
     $found = null;
 
     foreach ($records as $record) {
       $prescription = $record['prescription'] ?? null;
       $covers       = $prescription !== null && $record['patient_id'] === $patient_id
+        && ($prescription_id === '' || $prescription['id'] === $prescription_id)
         && ($product_id === '' || in_array($product_id, array_column($prescription['items'], 'product_id'), true));
 
       if ($covers && ($found === null || $prescription['issued_on'] > $found[1]['issued_on'])) {
@@ -144,6 +158,31 @@ if (!function_exists('assessment_date')) {
 
     return $found;
   }
+
+  // After a stop: closes the patient's open refill requests (follow-ups session, seeded on first use) for the
+  // products this prescription covers as their latest prescription, as Needs Renewal with the stop reason.
+  // $records already holds the stopped record. Returns how many were closed.
+  function assessment_close_refill_requests(array $records, array $record, string $doctor, string $today): int
+  {
+    $prescription = $record['prescription'];
+    $product_ids  = array_values(array_filter(
+      array_column($prescription['items'], 'product_id'),
+      static fn (string $product_id): bool
+        => (assessment_prescription_for($records, $record['patient_id'], $product_id)[0] ?? '') === $record['id'],
+    ));
+
+    if ($product_ids === []) {
+      return 0;
+    }
+
+    $follow_ups = (static fn (): array => require __DIR__ . '/follow-ups-state.php')();
+
+    return follow_up_close_requests($_SESSION['follow_ups'], $record['patient_id'], $product_ids, [
+      'note'    => 'Prescription ' . $prescription['id'] . ' stopped: ' . $prescription['stop_reason'],
+      'summary' => $follow_ups['config']['outcomes']['renewal']['summary'],
+      'done_by' => $doctor,
+    ], $today);
+  }
 }
 
 $assessment_config = require __DIR__ . '/assessments-data.php';
@@ -151,14 +190,14 @@ require __DIR__ . '/assessment-quiz-data.php';
 
 $today       = (new DateTimeImmutable('today', new DateTimeZone('Asia/Kuala_Lumpur')))->format('Y-m-d');
 $signed_in   = $assessment_config['signed_in'];
-$queue_url   = asset_url($assessment_queue_path ?? 'dashboard/assessments/');
-// Queues the review page returns to (?queue=<key>); the default queue is Assessments.
+$queue_path  = $assessment_queue_path ?? 'dashboard/assessments/';
+$queue_url   = asset_url($queue_path);
+// Alternate queues carry their origin through review links and forms.
 $queue_keys  = [
-  'dashboard/workflow-list-2/' => 'workflow-list-2',
-  'dashboard/workflow-desk/'   => 'workflow-desk',
+  'dashboard/workflow-list/'         => 'workflow-list',
+  'dashboard/workflow-list-sidebar/' => 'workflow-list-sidebar',
 ];
-$queue_key   = $queue_keys[$assessment_queue_path ?? ''] ?? '';
-$queue_query = $queue_key !== '' ? '&queue=' . $queue_key : '';
+$queue_query = isset($queue_keys[$queue_path]) ? '&queue=' . $queue_keys[$queue_path] : '';
 $review_url  = static fn (string $id): string => asset_url('dashboard/assessment/')
   . '?id=' . rawurlencode($id) . $queue_query;
 $doctors     = require __DIR__ . '/doctors-data.php';
@@ -182,6 +221,8 @@ $return_urls = [
 $assessment_blank = [
   'doctor'       => null,
   'claimed_on'   => '',
+  'released_by'  => null,
+  'released_on'  => '',
   'asked_on'     => '',
   'replied'      => false,
   'decided_on'   => '',
@@ -198,9 +239,10 @@ $assessment_blank = [
 ];
 
 // Seed new sessions and restore missing demo records. Offsets in the seed become dates.
+$read_only    = $assessment_read_only ?? false;
 $seed_version = md5(serialize($assessment_config['records']));
 
-if (!isset($_SESSION['assessments']) || isset($_GET['reset'])
+if (!isset($_SESSION['assessments']) || (!$read_only && isset($_GET['reset']))
   || ($_SESSION['assessments_seed'] ?? '') !== $seed_version) {
   $_SESSION['assessments']      = [];
   $_SESSION['assessments_seed'] = $seed_version;
@@ -274,7 +316,7 @@ $renewal_can      = $renewal_previous !== null && !$renewal_open
   && in_array(assessment_prescription_status($renewal_previous[1], $today), ['expired', 'stopped'], true);
 $renewal_url      = asset_url('account/renewal');
 
-if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && ($_POST['action'] ?? '') === 'renewal_submit') {
+if (!$read_only && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && ($_POST['action'] ?? '') === 'renewal_submit') {
   require __DIR__ . '/checkin-data.php';
 
   $renewal_questions = array_merge($checkin_questions, [$questions['health']]);
@@ -335,7 +377,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && ($_POST['action'] ?? '')
   exit;
 }
 
-if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['assessment_id'])) {
+if (!$read_only && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['assessment_id'])) {
   $post     = static fn (string $key): string => is_string($_POST[$key] ?? null) ? trim($_POST[$key]) : '';
   $text_max = $assessment_config['rules']['text_max'];
   $rx_rules = $assessment_config['prescription'];
@@ -479,11 +521,42 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['assessment
   } elseif ($record === null) {
     $error = 'This assessment could not be found. Go back to Assessments and choose another.';
   } elseif ($action === 'claim') {
-    if ($record['status'] !== 'new' || $record['doctor'] !== null) {
-      $error = 'Another doctor has already claimed this assessment. Choose another from Unclaimed.';
+    // Unclaimed: New, or Awaiting Patient after a release (it stays Awaiting until the patient replies).
+    if ($record['doctor'] !== null || !in_array($record['status'], ['new', 'awaiting'], true)) {
+      // Name the doctor who got there first and point back to Open.
+      $claimed_by = $doctors[$record['doctor'] ?? '']['name'] ?? '';
+      $taken_by   = $claimed_by !== ''
+        ? $claimed_by . ' claimed this assessment first.'
+        : 'Another doctor has already claimed this assessment.';
+      $error      = $record['doctor'] === $signed_in
+        ? 'You already claimed this assessment. It’s in Mine.'
+        : $taken_by . ' Choose another from Open.';
     } else {
-      $record  = array_merge($record, ['status' => 'in_review', 'doctor' => $signed_in, 'claimed_on' => $today]);
-      $message = 'Assessment claimed. It’s now in Mine.';
+      $record  = array_merge($record, [
+        'status'      => $record['status'] === 'new' ? 'in_review' : $record['status'],
+        'doctor'      => $signed_in,
+        'claimed_on'  => $today,
+        'released_by' => null,
+        'released_on' => '',
+      ]);
+      $message = 'Assessment claimed for ' . ($patients[$record['patient_id']]['name'] ?? $record['patient_id'])
+        . '. It’s now in Mine.';
+      // Queue flash: a Review button straight to the case just claimed.
+      $flash_review = $review_url($record['id']);
+    }
+  } elseif ($action === 'release') {
+    // Claiming doctor, before a decision. Notes and the question thread stay with the case.
+    if (!$is_mine || !in_array($record['status'], ['in_review', 'awaiting'], true)) {
+      $error = 'Only the doctor who claimed this assessment can release it, before a decision.';
+    } else {
+      $record  = array_merge($record, [
+        'status'      => $record['status'] === 'awaiting' ? 'awaiting' : 'new',
+        'doctor'      => null,
+        'claimed_on'  => '',
+        'released_by' => $signed_in,
+        'released_on' => $today,
+      ]);
+      $message = 'Assessment released. It’s back in Open for any doctor to claim.';
     }
   } elseif ($action === 'patient_reply') {
     // From /account (assets/js/account-reply.js). Photos are counted, not stored.
@@ -501,7 +574,11 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['assessment
         'reply_photos' => $photos,
         'replied_on'   => $today,
       ]);
-      $record = array_merge($record, ['status' => 'in_review', 'replied' => true]);
+      // A released case has no doctor: the reply returns it to New for any doctor to claim.
+      $record = array_merge($record, [
+        'status'  => $record['doctor'] === null ? 'new' : 'in_review',
+        'replied' => true,
+      ]);
     }
   } elseif ($action === 'note') {
     if (!$is_mine) {
@@ -641,6 +718,18 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['assessment
         'stop_reason' => $input['stop_reason'],
       ]);
       $message = 'Prescription ' . $record['prescription']['id'] . ' stopped. No more refills can be ordered.';
+
+      // Open refill requests this prescription covered close as Needs Renewal, with the stop reason as the note.
+      $closed_requests = assessment_close_refill_requests(
+        array_merge($records, [$record['id'] => $record]),
+        $record,
+        $doctors[$signed_in]['name'] ?? $signed_in,
+        $today,
+      );
+      if ($closed_requests > 0) {
+        $message .= ' ' . $closed_requests . ($closed_requests === 1 ? ' refill request' : ' refill requests')
+          . ' closed as Needs Renewal.';
+      }
     }
   } else {
     $error = 'This action isn’t available. Reload the page and try again.';
@@ -653,7 +742,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['assessment
   // Patient replies post in the background from /account; the dashboard flash is for staff actions only.
   if ($action !== 'patient_reply') {
     $_SESSION['assessments_flash'] = $error === ''
-      ? ['tone' => 'positive', 'title' => $message]
+      ? ['tone' => 'positive', 'title' => $message, 'review_href' => $flash_review ?? '']
       : ['tone' => 'negative', 'title' => $error];
   } elseif ($error !== '') {
     http_response_code(422);
@@ -666,7 +755,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['assessment
   $return     = $post('return') === 'review' && $record !== null
     ? $review_url($record['id']) . '&tab=' . $review_tab
     : ($return_urls[$post('return')] ?? $queue_url);
-  // Claimed from a queue: ?case= lets the queue select the claimed case (used by Workflow Desk).
+  // Claimed from a queue: ?case= lets Assessments select the view containing the claimed case.
   if ($action === 'claim' && $error === '' && $return === $queue_url) {
     $return .= '?case=' . rawurlencode($record['id']);
   }
@@ -675,15 +764,18 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['assessment
   exit;
 }
 
-$flash         = $_SESSION['assessments_flash'] ?? null;
-$old           = $_SESSION['assessments_old'] ?? [];
-$renewal_error = $_SESSION['renewal_error'] ?? '';
-unset($_SESSION['assessments_flash'], $_SESSION['assessments_old'], $_SESSION['renewal_error']);
+$flash         = $read_only ? null : ($_SESSION['assessments_flash'] ?? null);
+$old           = $read_only ? [] : ($_SESSION['assessments_old'] ?? []);
+$renewal_error = $read_only ? '' : ($_SESSION['renewal_error'] ?? '');
+if (!$read_only) {
+  unset($_SESSION['assessments_flash'], $_SESSION['assessments_old'], $_SESSION['renewal_error']);
+}
 
-// Unclaimed: oldest first. Mine: patient replies, then In Review (oldest first), then Awaiting Patient, then
+// Unclaimed: New, and Awaiting Patient cases released by their doctor; oldest first. Mine: patient replies, then In Review (oldest first), then Awaiting Patient, then
 // reviewed plans waiting for a consultation outcome.
 // Reviewed: decided within the window, newest first, all doctors.
-$queue        = ['unclaimed' => [], 'mine' => [], 'reviewed' => []];
+// All: every active case from all doctors (also in the groups above), oldest first.
+$queue       = ['unclaimed' => [], 'mine' => [], 'reviewed' => [], 'all' => []];
 $mine_rank    = static function (array $record): int {
   if ($record['replied']) {
     return 0;
@@ -694,7 +786,10 @@ $mine_rank    = static function (array $record): int {
 $reviewed_cut = assessment_date($today, -$assessment_config['rules']['reviewed_days']);
 
 foreach ($records as $record) {
-  if ($record['status'] === 'new') {
+  if (in_array($record['status'], ['new', 'in_review', 'awaiting'], true) || assessment_consultation_pending($record)) {
+    $queue['all'][] = $record;
+  }
+  if ($record['status'] === 'new' || ($record['status'] === 'awaiting' && $record['doctor'] === null)) {
     $queue['unclaimed'][] = $record;
   } elseif ($record['doctor'] === $signed_in && (in_array($record['status'], ['in_review', 'awaiting'], true)
     || assessment_consultation_pending($record))) {
@@ -707,6 +802,7 @@ foreach ($records as $record) {
 usort($queue['unclaimed'], static fn (array $a, array $b): int => strcmp($a['submitted'], $b['submitted']));
 usort($queue['mine'], static fn (array $a, array $b): int => [$mine_rank($a), $a['submitted']]
   <=> [$mine_rank($b), $b['submitted']]);
+usort($queue['all'], static fn (array $a, array $b): int => strcmp($a['submitted'], $b['submitted']));
 usort($queue['reviewed'], static fn (array $a, array $b): int => strcmp($b['decided_on'], $a['decided_on']));
 
 return [

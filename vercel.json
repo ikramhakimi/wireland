@@ -5,6 +5,13 @@
   "buildCommand": "",
   "outputDirectory": "dist",
   "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/dashboard/workflow-brief",
+      "destination": "/dashboard/assessments",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/:path*",

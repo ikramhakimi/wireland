@@ -31,10 +31,15 @@ $design_dropdown_examples = [
   ['id' => 'design-dropdown-end', 'label' => 'Align Right', 'align' => 'end', 'groups' => [
     ['items' => $design_dropdown_items],
   ]],
+  ['id' => 'design-dropdown-modal', 'label' => 'Opens Modal', 'groups' => [
+    ['items' => [
+      ['label' => 'Review Changes', 'icon' => 'eye-line', 'modal' => 'design-review-modal'],
+    ]],
+  ]],
 ];
 
 ?>
-<section id="design-dropdown" aria-labelledby="design-dropdown-title" class="section border-t border-zinc-200">
+<section id="design-dropdown" aria-labelledby="design-dropdown-title" class="section border-t border-slate-200">
   <header class="section-header">
     <h2 id="design-dropdown-title" class="section-title text-title-md font-semibold color-strong">Dropdown</h2>
     <p class="section-description mt-3 text-sm leading-relaxed">
@@ -47,7 +52,7 @@ $design_dropdown_examples = [
     </p>
   </header>
   <div class="section-content mt-6">
-    <div class="section-demo flex flex-wrap items-center gap-4 p-5 rounded-md border border-zinc-200 bg-zinc-100">
+    <div class="section-demo flex flex-wrap items-center gap-4 p-5 rounded-md border border-slate-200 bg-slate-100">
       <?php foreach ($design_dropdown_examples as $dropdown_config): ?>
         <?php component('dropdown', $dropdown_config); ?>
       <?php endforeach; ?>

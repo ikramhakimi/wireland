@@ -1,4 +1,4 @@
-<section id="design-font-color" aria-labelledby="design-font-color-title" class="section border-t border-zinc-200">
+<section id="design-font-color" aria-labelledby="design-font-color-title" class="section border-t border-slate-200">
   <?php component('components/design/section-header', [
     'id'          => 'design-font-color',
     'title'       => 'Font Color',
@@ -7,7 +7,7 @@
     'sources'     => ['assets/css/app.css'],
   ]); ?>
   <div class="section-content grid gap-10 mt-6 text-sm leading-relaxed">
-    <div class="section-demo p-10 text-base rounded-md border border-zinc-200 bg-white">
+    <div class="section-demo p-10 text-base rounded-md border border-slate-200 bg-white">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Light Surface</h3>
 
       <p class="color-sample mt-4 font-medium color-strong">Heading, name, price, navigation</p>
@@ -17,9 +17,9 @@
       <p class="color-sample mt-4 text-sm color-muted">Metadata, helper text, and disclaimers</p>
       <code class="color-code block mt-1 text-xs color-muted">color-muted / zinc-500</code>
     </div>
-    <div class="section-demo p-10 text-base rounded-md border border-zinc-200 bg-white">
+    <div class="section-demo p-10 text-base rounded-md border border-slate-200 bg-white">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Dark Surface</h3>
-      <div class="color-surface p-6 rounded-2xl bg-zinc-800">
+      <div class="color-surface p-6 rounded-2xl bg-slate-800">
         <p class="color-sample mt-4 font-medium color-invert-strong">Heading and primary emphasis</p>
         <code class="color-code block mt-1 text-xs color-invert-muted">color-invert-strong / white</code>
         <p class="color-sample mt-4 color-invert-default">Questions, answers, and body text</p>
@@ -28,7 +28,7 @@
         <code class="color-code block mt-1 text-xs color-invert-muted">color-invert-muted / zinc-400</code>
       </div>
     </div>
-    <div class="section-demo p-10 text-base rounded-md border border-zinc-200 bg-white">
+    <div class="section-demo p-10 text-base rounded-md border border-slate-200 bg-white">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Accent Colors</h3>
       <p class="color-sample color-primary">Text links and primary emphasis</p>
       <code class="color-code block mt-1 text-xs color-muted">color-primary / blue-700</code>

@@ -106,7 +106,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
       <div class="cart-layout grid items-start gap-8 mt-10
         md:grid-cols-12">
         <div class="cart-content min-w-0 md:col-span-6 lg:col-span-8">
-          <ul class="cart-items divide-y divide-dashed divide-zinc-200" aria-label="Cart items">
+          <ul class="cart-items divide-y divide-dashed divide-slate-200" aria-label="Cart items">
             <?php foreach ($store_lines as $line): ?>
               <?php
               $item            = $line['product'];
@@ -186,7 +186,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
 
                   <ul class="cart-item-badges flex flex-wrap gap-1 mt-3" aria-label="Product details">
                     <?php foreach ([$item['format'], $item['size']] as $badge): ?>
-                      <li class="badge cart-item-badge inline-flex px-2 py-0.5 text-xs font-medium rounded-md border border-zinc-300 color-default">
+                      <li class="badge cart-item-badge inline-flex px-2 py-0.5 text-xs font-medium rounded-md border border-slate-300 color-default">
                         <?= e($badge); ?>
                       </li>
                     <?php endforeach; ?>
@@ -234,7 +234,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
               </li>
             <?php endforeach; ?>
           </ul>
-          <dl class="cart-delivery grid mt-6 text-sm divide-y divide-dashed divide-zinc-300">
+          <dl class="cart-delivery grid mt-6 text-sm divide-y divide-dashed divide-slate-300">
             <?php foreach ($store_delivery_facts as $fact): ?>
               <div class="cart-delivery-row grid grid-cols-2 items-baseline gap-4 py-1.5">
                 <dt class="cart-delivery-label color-muted"><?= e($fact['label']); ?></dt>
@@ -248,7 +248,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
                 <p class="cart-follow-up-title font-medium color-strong"><?= e($cart_follow_up['title']); ?></p>
                 <p class="cart-follow-up-text mt-1 color-muted"><?= e($cart_follow_up['text']); ?></p>
               </div>
-              <div class="cart-follow-up-badge flex-center size-12 shrink-0 aspect-square rounded-lg bg-zinc-200">
+              <div class="cart-follow-up-badge flex-center size-12 shrink-0 aspect-square rounded-lg bg-slate-200">
                 <?php svg($cart_follow_up['icon'], 'cart-follow-up-icon size-5 shrink-0 color-muted'); ?>
               </div>
             </div>

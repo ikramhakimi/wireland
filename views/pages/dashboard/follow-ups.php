@@ -3,7 +3,7 @@
 /**
  * Page: Dashboard follow-ups
  * Purpose: Queue of patients to contact after delivery, for operations and doctors.
- * Structure: Header; team filter; recorded-outcome status; Overdue, Due Today, Upcoming and Completed groups;
+ * Structure: Header; team and order filters; recorded-outcome status; Overdue, Due Today, Upcoming and Completed groups;
  *            one drawer per follow-up with its history and the record form. A prescription refill request
  *            (Needs Approval) shows the patient's prescription and Approve Refill or Review Again.
  * Data: includes/follow-ups-state.php (session demo records, rules, POST handling).
@@ -13,15 +13,11 @@ $page_title       = 'Follow-ups';
 $page_description = 'Patients to contact after delivery.';
 $page_current     = 'follow-ups';
 
-$follow_ups = require __DIR__ . '/../../../includes/follow-ups-state.php';
-$config     = $follow_ups['config'];
-$products   = $follow_ups['products'];
-$today      = $follow_ups['today'];
+$follow_up_order_filter = true;
+$follow_ups             = require __DIR__ . '/../../../includes/follow-ups-state.php';
+$order_filter           = $follow_ups['order_filter'];
+$follow_ups_url         = asset_url('dashboard/follow-ups/');
 
-$page_breadcrumb = [
-  ['label' => 'Dashboard', 'href' => asset_url('dashboard/')],
-  ['label' => 'Follow-ups'],
-];
 $page_header = [
   'title'    => $page_title,
   'title_id' => 'follow-ups-title',
@@ -45,7 +41,7 @@ $filter_button = [
   'color'   => 'default',
 ];
 $reset_button = [
-  'label' => 'Reset',
+  'label' => 'Reset Demo',
   'href'  => asset_url('dashboard/follow-ups/') . '?reset=1',
   'color' => 'default',
 ];
@@ -56,60 +52,17 @@ $groups = [
   'completed' => 'Completed',
 ];
 
-// Row view data, so the row and drawer components only format.
-$row_item = static function (array $record) use ($follow_ups, $config, $products, $today): array {
-  $patient    = $config['patients'][$record['patient_id']];
-  $product    = $products[$record['product_id']];
-  $first_name = explode(' ', $patient['name'])[0];
-  $days_late  = follow_up_days_between($record['due'], $today);
-  $parent     = $follow_ups['records'][$record['parent_id']] ?? null;
-  $can_refill = $record['outcome'] === 'ok' && in_array($record['refill'], ['yes', 'later'], true);
-  $outcome    = $config['outcomes'][$record['outcome']] ?? [];
-  $is_request = $record['request'] === 'refill';
-  $is_rx      = ($product['requirement'] ?? '') === 'Prescription Required';
-  $approved   = $is_request && $record['outcome'] === 'ok';
-
-  return [
-    'record'          => $record,
-    'patient'         => $patient,
-    'product'         => $product,
-    'is_prescription' => $is_rx,
-    // Prescription refill request: Needs Approval while open, Refill Approved once approved.
-    'is_request'      => $is_request,
-    'approval'        => $is_request && $record['outcome'] === '' ? $config['approval']['pending'] : [],
-    'prescription'    => $is_rx
-      ? ($follow_ups['prescription_of'])($record['patient_id'], $record['product_id']) : null,
-    'team'            => $config['teams'][$record['team']],
-    'outcome'         => $outcome === [] ? [] : ($approved ? $config['approval']['approved'] : [
-      'label' => $record['team'] === 'doctor' ? ($outcome['doctor_label'] ?? $outcome['label']) : $outcome['label'],
-      'tone'  => $outcome['tone'],
-    ]),
-    'refill'          => $config['refills'][$record['refill']] ?? '',
-    'max_attempts'    => $config['rules']['max_attempts'],
-    'due_label'       => follow_up_label_date($record['due']),
-    'due_hint'        => $days_late > 0 ? $days_late . ($days_late === 1 ? ' day' : ' days') . ' overdue'
-      : ($days_late < 0 ? 'In ' . -$days_late . (-$days_late === 1 ? ' day' : ' days') : ''),
-    'due_color'       => $days_late > 0 ? 'color-negative' : ($days_late === 0 ? 'color-primary' : 'color-strong'),
-    'handover_note'   => $record['team'] === 'doctor' && $parent !== null && $parent['team'] === 'ops'
-      ? $parent['note'] : '',
-    'handover_label'  => ($parent['source'] ?? '') === 'self' ? 'Patient check-in:' : 'Operations note:',
-    'is_self'         => ($record['source'] ?? '') === 'self',
-    'whatsapp_href'   => follow_up_whatsapp(
-      $patient['phone'],
-      follow_up_message($record, $first_name, $product['name'], $follow_ups['doctor']),
-    ),
-    'refill_href'     => $can_refill
-      ? follow_up_whatsapp($patient['phone'], follow_up_refill_message($first_name, $product, $approved)) : '',
-    'drawer_id'       => 'follow-up-' . $record['id'],
-  ];
-};
+$row_item   = require __DIR__ . '/../../../includes/follow-up-item.php';
 $open_count = count($follow_ups['queue']['overdue']) + count($follow_ups['queue']['due']);
 ?>
 <section class="section section-follow-ups py-0!" aria-labelledby="follow-ups-title">
   <?php component('dashboard/header', $page_header); ?>
 
-  <form action="<?= asset_url('dashboard/follow-ups/'); ?>" method="get"
+  <form action="<?= e($follow_ups_url); ?>" method="get"
     class="filter flex flex-wrap items-end gap-3 mt-10">
+    <?php if ($order_filter !== ''): ?>
+      <input type="hidden" name="order" value="<?= e($order_filter); ?>">
+    <?php endif; ?>
     <div class="filter-field w-48">
       <?php component('forms/field', $team_field); ?>
     </div>
@@ -118,6 +71,15 @@ $open_count = count($follow_ups['queue']['overdue']) + count($follow_ups['queue'
       <?php component('button', $reset_button); ?>
     </div>
   </form>
+
+  <?php if ($order_filter !== ''): ?>
+    <p class="follow-ups-filter mt-3 text-sm color-muted">
+      Showing order <?= e($order_filter); ?> ·
+      <a href="<?= e($follow_ups_url); ?>" class="follow-ups-clear underline decoration-slate-300 underline-offset-4
+        hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-2
+        focus-visible:outline-blue-800">Clear</a>
+    </p>
+  <?php endif; ?>
 
   <?php if ($follow_ups['flash'] !== null): ?>
     <?php component('alert', [
@@ -161,41 +123,6 @@ $open_count = count($follow_ups['queue']['overdue']) + count($follow_ups['queue'
 </section>
 <?php foreach ($groups as $group_key => $group_label): ?>
   <?php foreach ($follow_ups['queue'][$group_key] as $record): ?>
-    <?php
-    $item    = $row_item($record);
-    $form_id = $item['drawer_id'] . '-form';
-    $is_open = $record['outcome'] === '';
-    ?>
-    <?php component('drawer', [
-      'id'          => $item['drawer_id'],
-      'title'       => $item['patient']['name'],
-      'description' => $record['id'] . ' · ' . $item['team']['label'] . ' follow-up',
-      'content'     => static function () use ($item, $follow_ups, $config, $form_id): void {
-        component('dashboard/follow-up-record', [
-          'item'    => $item,
-          'history' => ($follow_ups['history'])($item['record']),
-          'config'  => $config,
-          'token'   => $follow_ups['token'],
-          'action'  => $follow_ups['queue_url'],
-          'form_id' => $form_id,
-        ]);
-      },
-      'actions'     => $is_open ? static function () use ($item, $form_id): void {
-        component('button', [
-          'label'         => 'WhatsApp',
-          'href'          => $item['whatsapp_href'],
-          'color'         => 'default',
-          'icon'          => 'whatsapp-line',
-          'icon_position' => 'start',
-        ]);
-        component('button', [
-          'label'   => $item['is_request'] ? 'Save Decision' : 'Save Follow-up',
-          'element' => 'button',
-          'type'    => 'submit',
-          'color'   => 'primary',
-          'form'    => $form_id,
-        ]);
-      } : null,
-    ]); ?>
+    <?php component('dashboard/follow-up-drawer', ['item' => $row_item($record), 'follow_ups' => $follow_ups]); ?>
   <?php endforeach; ?>
 <?php endforeach; ?>

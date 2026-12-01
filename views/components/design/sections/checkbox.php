@@ -40,7 +40,7 @@ $choice_layouts = [
 ];
 
 ?>
-<section id="design-checkbox" aria-labelledby="design-checkbox-title" class="section border-t border-zinc-200">
+<section id="design-checkbox" aria-labelledby="design-checkbox-title" class="section border-t border-slate-200">
   <?php component('components/design/section-header', [
     'id'          => 'design-checkbox',
     'title'       => 'Checkbox',
@@ -49,7 +49,7 @@ $choice_layouts = [
     'sources'     => ['views/components/forms/choice.php'],
   ]); ?>
   <div class="section-content grid gap-10 mt-6 text-sm leading-relaxed">
-    <div class="section-demo p-10 text-base rounded-md border border-zinc-200 bg-white">
+    <div class="section-demo p-10 text-base rounded-md border border-slate-200 bg-white">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Checkbox States</h3>
       <fieldset class="choice-group">
         <legend class="choice-title sr-only">Checkbox states</legend>
@@ -74,7 +74,7 @@ $choice_layouts = [
       </fieldset>
       <p class="section-demo-note mt-4 text-xs color-muted">Press Space to toggle the value. Selected and active states use blue, with a blue outline for keyboard focus.</p>
     </div>
-    <div class="section-demo min-w-0 p-5 rounded-md border border-zinc-200 bg-zinc-100
+    <div class="section-demo min-w-0 p-5 rounded-md border border-slate-200 bg-slate-100
       sm:p-10">
       <h3 class="section-demo-title mb-6 text-title-sm font-semibold color-strong">Checkbox Layouts</h3>
       <div class="choice-layouts grid min-w-0 gap-8">

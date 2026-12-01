@@ -42,9 +42,9 @@ $nav_class   = trim('pagination flex flex-wrap items-center justify-between gap-
     <a href="<?= e($page_url($page_number)); ?>" aria-label="Go to page <?= e($page_number); ?>"
       <?= $page_number === $current_page ? 'aria-current="page"' : ''; ?>
       class="pagination-button hidden items-center justify-center <?= e($number_size); ?> text-sm font-medium
-        rounded-md border border-zinc-200 bg-white color-default
-        hover:bg-zinc-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800
-        aria-[current=page]:border-zinc-800 aria-[current=page]:bg-zinc-800 aria-[current=page]:color-invert-strong
+        rounded-md border border-slate-200 bg-white color-default
+        hover:bg-slate-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800
+        aria-[current=page]:border-slate-800 aria-[current=page]:bg-slate-800 aria-[current=page]:color-invert-strong
         sm:flex">
       <?= e($page_number); ?>
     </a>

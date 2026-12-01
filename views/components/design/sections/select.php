@@ -85,7 +85,7 @@ $design_fields = [
 ];
 
 ?>
-<section id="design-select" aria-labelledby="design-select-title" class="section border-t border-zinc-200">
+<section id="design-select" aria-labelledby="design-select-title" class="section border-t border-slate-200">
   <?php component('components/design/section-header', [
     'id'          => 'design-select',
     'title'       => 'Select',
@@ -94,7 +94,7 @@ $design_fields = [
     'sources'     => ['views/components/forms/field.php'],
   ]); ?>
   <div class="section-content grid gap-10 mt-6 text-sm leading-relaxed">
-    <div class="section-demo p-10 text-base rounded-md border border-zinc-200 bg-white">
+    <div class="section-demo p-10 text-base rounded-md border border-slate-200 bg-white">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Select States</h3>
       <div class="form-examples grid gap-6 md:grid-cols-2">
         <div class="form-example">

@@ -34,7 +34,7 @@ $design_drawer = [
 ];
 
 ?>
-<section id="design-drawer" aria-labelledby="design-drawer-title" class="section border-t border-zinc-200">
+<section id="design-drawer" aria-labelledby="design-drawer-title" class="section border-t border-slate-200">
   <header class="section-header">
     <h2 id="design-drawer-title" class="section-title text-title-md font-semibold color-strong">Drawer</h2>
     <p class="section-description mt-3 text-sm leading-relaxed">
@@ -47,7 +47,7 @@ $design_drawer = [
     </p>
   </header>
   <div class="section-content mt-6">
-    <div class="section-demo p-5 rounded-md border border-zinc-200 bg-zinc-100">
+    <div class="section-demo p-5 rounded-md border border-slate-200 bg-slate-100">
       <button type="button" aria-haspopup="dialog" aria-controls="design-preview-drawer"
         class="drawer-trigger button button-medium button-default js-component-drawer-open">
         <span class="button-label">Open Preview</span>

@@ -58,34 +58,34 @@ $card_config = [
               <caption class="report-caption sr-only">Product performance for the selected reporting period</caption>
               <thead class="report-table-head">
                 <tr class="report-row">
-                  <th scope="col" class="report-heading pl-5 pr-0 py-3.5 text-left font-normal border-b border-zinc-100">Product</th>
-                  <th scope="col" class="report-heading ranking-number px-3 py-3.5 text-right tabular-nums font-normal border-b border-zinc-100 whitespace-nowrap">Units</th>
-                  <th scope="col" class="report-heading ranking-number px-3 py-3.5 text-right tabular-nums font-normal border-b border-zinc-100 whitespace-nowrap">Sales</th>
-                  <th scope="col" class="report-heading ranking-number pl-0 pr-5 py-3.5 text-right tabular-nums font-normal border-b border-zinc-100 whitespace-nowrap">Share</th>
+                  <th scope="col" class="report-heading pl-5 pr-0 py-3.5 text-left font-normal border-b border-slate-100">Product</th>
+                  <th scope="col" class="report-heading ranking-number px-3 py-3.5 text-right tabular-nums font-normal border-b border-slate-100 whitespace-nowrap">Units</th>
+                  <th scope="col" class="report-heading ranking-number px-3 py-3.5 text-right tabular-nums font-normal border-b border-slate-100 whitespace-nowrap">Sales</th>
+                  <th scope="col" class="report-heading ranking-number pl-0 pr-5 py-3.5 text-right tabular-nums font-normal border-b border-slate-100 whitespace-nowrap">Share</th>
                 </tr>
               </thead>
               <tbody class="report-table-body js-component-products-list">
                 <?php foreach ($spotlight_products as $product): ?>
                   <tr data-product="<?= e($product['id']); ?>" class="report-row js-component-products-row">
-                    <th scope="row" class="report-cell pl-5 pr-0 py-3.5 text-left font-normal border-b border-zinc-100">
+                    <th scope="row" class="report-cell pl-5 pr-0 py-3.5 text-left font-normal border-b border-slate-100">
                       <div class="product-summary flex items-center gap-2 min-h-11 text-left">
-                        <img src="<?= e($product['image']); ?>" alt="" width="36" height="36" class="ranking-image shrink-0 w-9 h-9 p-1 rounded-md bg-zinc-100 object-contain outline outline-black/6 -outline-offset-1
+                        <img src="<?= e($product['image']); ?>" alt="" width="36" height="36" class="ranking-image shrink-0 w-9 h-9 p-1 rounded-md bg-slate-100 object-contain outline outline-black/6 -outline-offset-1
                             max-[480px]:w-7 max-[480px]:h-8">
                         <span class="ranking-name flex-1 min-w-0 text-xs font-normal color-default"><?= e($product['name']); ?></span>
                       </div>
                     </th>
-                    <td class="report-cell ranking-number px-3 py-3.5 text-right tabular-nums font-normal border-b border-zinc-100 whitespace-nowrap"><?= number_format($product['units']); ?></td>
-                    <td class="report-cell ranking-number px-3 py-3.5 text-right tabular-nums font-normal border-b border-zinc-100 whitespace-nowrap">RM <?= number_format($product['revenue']); ?></td>
-                    <td class="report-cell ranking-number pl-0 pr-5 py-3.5 text-right tabular-nums font-normal border-b border-zinc-100 whitespace-nowrap"><?= number_format($total_revenue > 0 ? $product['revenue'] / $total_revenue * 100 : 0, 1); ?>%</td>
+                    <td class="report-cell ranking-number px-3 py-3.5 text-right tabular-nums font-normal border-b border-slate-100 whitespace-nowrap"><?= number_format($product['units']); ?></td>
+                    <td class="report-cell ranking-number px-3 py-3.5 text-right tabular-nums font-normal border-b border-slate-100 whitespace-nowrap">RM <?= number_format($product['revenue']); ?></td>
+                    <td class="report-cell ranking-number pl-0 pr-5 py-3.5 text-right tabular-nums font-normal border-b border-slate-100 whitespace-nowrap"><?= number_format($total_revenue > 0 ? $product['revenue'] / $total_revenue * 100 : 0, 1); ?>%</td>
                   </tr>
                 <?php endforeach; ?>
               </tbody>
               <tfoot class="report-table-foot">
                 <tr class="report-row">
-                  <th scope="row" class="report-cell pl-5 pr-0 py-3.5 text-left font-medium border-b border-zinc-100 color-strong">Total</th>
-                  <td class="report-cell ranking-number px-3 py-3.5 text-right tabular-nums font-medium border-b border-zinc-100 color-strong whitespace-nowrap"><?= number_format($total_units); ?></td>
-                  <td class="report-cell ranking-number px-3 py-3.5 text-right tabular-nums font-medium border-b border-zinc-100 color-strong whitespace-nowrap">RM <?= number_format($total_revenue); ?></td>
-                  <td class="report-cell ranking-number pl-0 pr-5 py-3.5 text-right tabular-nums font-medium border-b border-zinc-100 color-strong whitespace-nowrap"><?= $total_revenue > 0 ? '100%' : '0%'; ?></td>
+                  <th scope="row" class="report-cell pl-5 pr-0 py-3.5 text-left font-medium border-b border-slate-100 color-strong">Total</th>
+                  <td class="report-cell ranking-number px-3 py-3.5 text-right tabular-nums font-medium border-b border-slate-100 color-strong whitespace-nowrap"><?= number_format($total_units); ?></td>
+                  <td class="report-cell ranking-number px-3 py-3.5 text-right tabular-nums font-medium border-b border-slate-100 color-strong whitespace-nowrap">RM <?= number_format($total_revenue); ?></td>
+                  <td class="report-cell ranking-number pl-0 pr-5 py-3.5 text-right tabular-nums font-medium border-b border-slate-100 color-strong whitespace-nowrap"><?= $total_revenue > 0 ? '100%' : '0%'; ?></td>
                 </tr>
               </tfoot>
             </table>
@@ -103,7 +103,7 @@ $card_config = [
     ?>
     <a href="<?= e($queue_action['href'] ?? '#'); ?>"
       class="card-action flex items-center justify-between gap-3 w-full min-h-12 px-5 py-3 text-sm font-medium color-strong transition-colors duration-150
-        hover:bg-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800
+        hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800
         motion-reduce:transition-none">
       <span class="card-action-label"><?= e($queue_action['action']); ?></span>
       <?php svg('arrow-right-line', 'card-action-icon size-4 shrink-0'); ?>

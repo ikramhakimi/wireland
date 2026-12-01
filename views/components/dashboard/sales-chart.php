@@ -29,7 +29,7 @@ $latest_change  = $chart_count > 1 ? $chart_days[$chart_count - 1]['value'] - $c
 $label_interval = $chart_count > 7 ? (int) ceil(($chart_count - 1) / 4) : 1;
 
 $card_config = [
-  'class'         => 'card-chart ring-1 ring-zinc-200 shadow-sm shadow-zinc-800/5',
+  'class'         => 'card-chart ring-1 ring-slate-200 shadow-sm shadow-slate-800/5',
   'content'       => function () use (
     $summary,
     $report_start,
@@ -78,16 +78,16 @@ $card_config = [
           </div>
           <div class="sales-navigation flex gap-2 shrink-0" aria-label="Explore days">
             <button type="button" aria-label="Previous day"
-              class="sales-nav flex items-center justify-center size-11 rounded-lg border border-zinc-200 bg-white color-default cursor-pointer
-                hover:bg-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800
-                disabled:bg-zinc-50 disabled:color-muted disabled:cursor-not-allowed
+              class="sales-nav flex items-center justify-center size-11 rounded-lg border border-slate-200 bg-white color-default cursor-pointer
+                hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800
+                disabled:bg-slate-50 disabled:color-muted disabled:cursor-not-allowed
                 js-component-sales-previous">
               <?php svg('arrow-left-line', 'sales-nav-icon size-4'); ?>
             </button>
             <button type="button" aria-label="Next day" disabled
-              class="sales-nav flex items-center justify-center size-11 rounded-lg border border-zinc-200 bg-white color-default cursor-pointer
-                hover:bg-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800
-                disabled:bg-zinc-50 disabled:color-muted disabled:cursor-not-allowed
+              class="sales-nav flex items-center justify-center size-11 rounded-lg border border-slate-200 bg-white color-default cursor-pointer
+                hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800
+                disabled:bg-slate-50 disabled:color-muted disabled:cursor-not-allowed
                 js-component-sales-next">
               <?php svg('arrow-right-line', 'sales-nav-icon size-4'); ?>
             </button>
@@ -104,9 +104,9 @@ $card_config = [
             aria-label="Daily sales. Use left and right arrow keys on a day to explore.">
             <div class="sales-bars relative grid gap-1 h-52" style="grid-template-columns: repeat(<?= $chart_count; ?>, minmax(0, 1fr));">
               <div aria-hidden="true" class="sales-grid absolute inset-0 flex flex-col justify-between pointer-events-none">
-                <span class="sales-gridline w-full border-t border-zinc-200"></span>
-                <span class="sales-gridline w-full border-t border-zinc-200"></span>
-                <span class="sales-gridline w-full border-t border-zinc-200"></span>
+                <span class="sales-gridline w-full border-t border-slate-200"></span>
+                <span class="sales-gridline w-full border-t border-slate-200"></span>
+                <span class="sales-gridline w-full border-t border-slate-200"></span>
               </div>
               <?php foreach ($chart_days as $index => $day): ?>
                 <button type="button" data-day="<?= $index; ?>"
@@ -114,10 +114,10 @@ $card_config = [
                   aria-pressed="<?= $index === $chart_count - 1 ? 'true' : 'false'; ?>"
                   aria-label="<?= e($day['label'] . ', RM ' . number_format($day['value'], 2)); ?>"
                   class="sales-day relative flex items-end justify-center min-w-0 h-full px-px pt-2 border-0 bg-transparent cursor-crosshair touch-auto
-                    hover:bg-zinc-100 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-800
-                    [&[aria-pressed=true]]:bg-zinc-100 [&[aria-pressed=true]_.sales-bar]:bg-zinc-800
+                    hover:bg-slate-100 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-800
+                    [&[aria-pressed=true]]:bg-slate-100 [&[aria-pressed=true]_.sales-bar]:bg-slate-800
                     js-component-sales-day">
-                  <span aria-hidden="true" class="sales-bar block w-full rounded-t-sm bg-zinc-400"
+                  <span aria-hidden="true" class="sales-bar block w-full rounded-t-sm bg-slate-400"
                     style="height: <?= e($day['value'] / $chart_max * 100); ?>%;"></span>
                 </button>
               <?php endforeach; ?>
@@ -143,8 +143,8 @@ $card_config = [
       <?php endif; ?>
       <script type="application/json" class="sales-data js-component-sales-data"><?= json_encode($chart_days, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?></script>
       <dialog id="sales-report" aria-labelledby="sales-report-title"
-        class="report-dialog w-[min(34rem,calc(100vw-2rem))] max-h-[calc(100dvh-3rem)] m-auto p-6 rounded-lg border border-zinc-200 bg-white color-default overflow-y-auto
-          backdrop:bg-zinc-950/50 backdrop:backdrop-blur-xs js-component-sales-dialog">
+        class="report-dialog w-[min(34rem,calc(100vw-2rem))] max-h-[calc(100dvh-3rem)] m-auto p-6 rounded-lg border border-slate-200 bg-white color-default overflow-y-auto
+          backdrop:bg-slate-950/50 backdrop:backdrop-blur-xs js-component-sales-dialog">
         <header class="report-header flex items-start justify-between gap-4">
           <div class="report-heading">
             <h2 id="sales-report-title" class="report-title text-xl font-medium color-strong">Daily sales report</h2>
@@ -154,8 +154,8 @@ $card_config = [
           </div>
           <form method="dialog" class="report-close-form">
             <button type="submit" aria-label="Close sales report"
-              class="report-close flex items-center justify-center size-11 rounded-lg bg-zinc-100 cursor-pointer
-                hover:bg-zinc-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800">
+              class="report-close flex items-center justify-center size-11 rounded-lg bg-slate-100 cursor-pointer
+                hover:bg-slate-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800">
               <?php svg('close-line', 'report-close-icon size-4'); ?>
             </button>
           </form>
@@ -163,12 +163,12 @@ $card_config = [
         <table class="table w-full mt-6 text-left text-xs">
           <caption class="table-caption sr-only">Daily sales in RM before refunds</caption>
           <thead class="table-header">
-            <tr class="table-row border-b border-zinc-100">
+            <tr class="table-row border-b border-slate-100">
               <th scope="col" class="table-heading py-3 font-medium">Day</th>
               <th scope="col" class="table-heading py-3 text-right font-medium">Sales</th>
             </tr>
           </thead>
-          <tbody class="table-body divide-y divide-zinc-100">
+          <tbody class="table-body divide-y divide-slate-100">
             <?php foreach ($chart_days as $day): ?>
               <tr class="table-row">
                 <th scope="row" class="table-heading py-3 font-normal"><?= e($day['label']); ?></th>
@@ -176,7 +176,7 @@ $card_config = [
               </tr>
             <?php endforeach; ?>
           </tbody>
-          <tfoot class="table-footer border-t border-zinc-200 color-strong">
+          <tfoot class="table-footer border-t border-slate-200 color-strong">
             <tr class="table-row">
               <th scope="row" class="table-heading py-3 font-medium">Total</th>
               <td class="table-cell py-3 text-right font-medium tabular-nums">RM <?= number_format($sales_total, 2); ?></td>

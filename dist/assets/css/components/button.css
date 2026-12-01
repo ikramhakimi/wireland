@@ -59,7 +59,7 @@
   }
 
   .button-default {
-    @apply bg-zinc-800 color-invert-strong;
+    @apply bg-slate-800 color-invert-strong;
   }
 
   .button-primary {
@@ -67,11 +67,11 @@
   }
 
   .button-secondary {
-    @apply border border-zinc-300 bg-white color-strong;
+    @apply border border-slate-300 bg-white color-strong;
   }
 
   .button:focus-visible {
-    @apply outline-2 outline-offset-2 outline-zinc-800;
+    @apply outline-2 outline-offset-2 outline-slate-800;
   }
 
   .button-primary:focus-visible {
@@ -80,18 +80,18 @@
 
   @media (hover: hover) {
     .button-default:not(:disabled):hover {
-      @apply bg-zinc-700;
+      @apply bg-slate-700;
     }
     .button-primary:not(:disabled):hover {
       @apply bg-blue-700;
     }
     .button-secondary:not(:disabled):hover {
-      @apply bg-zinc-100;
+      @apply bg-slate-100;
     }
   }
 
   .button-default:not(:disabled):active {
-    @apply bg-zinc-900;
+    @apply bg-slate-900;
   }
 
   .button-primary:not(:disabled):active {
@@ -99,7 +99,7 @@
   }
 
   .button-secondary:not(:disabled):active {
-    @apply bg-zinc-200;
+    @apply bg-slate-200;
   }
 
   .button-disabled {
@@ -150,7 +150,7 @@
   }
 
   .button-pill.button-secondary .button-icon {
-    @apply bg-zinc-100 color-strong;
+    @apply bg-slate-100 color-strong;
   }
 
   .button-icon-only {

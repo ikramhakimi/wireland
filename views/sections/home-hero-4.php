@@ -65,7 +65,7 @@ $hero_marquee = [
       <?php foreach ($hero_facts as $fact): ?>
         <p class="hero-fact flex items-center gap-2 whitespace-nowrap text-sm leading-5 color-strong"<?=
           $is_repeat ? ' aria-hidden="true"' : ''; ?>>
-          <span class="hero-fact-icon size-5 shrink-0 rounded-sm bg-zinc-100" aria-hidden="true"></span>
+          <span class="hero-fact-icon size-5 shrink-0 rounded-sm bg-slate-100" aria-hidden="true"></span>
           <span class="hero-fact-text"><?= e($fact); ?></span>
         </p>
       <?php endforeach; ?>
@@ -102,13 +102,13 @@ $hero_marquee = [
     </div>
 
     <div class="flex gap-3 h-120 mt-10">
-      <div class="call hidden md:block relative w-100 h-full rounded-xl bg-zinc-200" aria-hidden="true">
-        <div class="call-self absolute top-3 left-3 w-1/3 aspect-3/4 rounded-lg bg-zinc-300"></div>
-        <div class="call-controls absolute bottom-5 left-1/2 flex gap-1 -translate-x-1/2 p-1 bg-zinc-50 rounded-full">
-          <span class="call-control flex-center size-11 rounded-full bg-zinc-300 color-strong">
+      <div class="call hidden md:block relative w-100 h-full rounded-xl bg-slate-200" aria-hidden="true">
+        <div class="call-self absolute top-3 left-3 w-1/3 aspect-3/4 rounded-lg bg-slate-300"></div>
+        <div class="call-controls absolute bottom-5 left-1/2 flex gap-1 -translate-x-1/2 p-1 bg-slate-50 rounded-full">
+          <span class="call-control flex-center size-11 rounded-full bg-slate-300 color-strong">
             <?php svg('volume-up-line', 'size-5'); ?>
           </span>
-          <span class="call-control flex-center size-11 rounded-full bg-zinc-300 color-strong">
+          <span class="call-control flex-center size-11 rounded-full bg-slate-300 color-strong">
             <?php svg('mic-off-line', 'size-5'); ?>
           </span>
           <span class="call-control flex-center size-11 rounded-full bg-red-600 text-white">

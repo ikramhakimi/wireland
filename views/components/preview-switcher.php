@@ -4,7 +4,7 @@
  * Component: Preview switcher (prototype only)
  * Purpose: Lets reviewers switch a mockup page between its states without editing URLs.
  * Structure: Floating <details> at the bottom-left; the summary shows the current state and the panel lists
- *            every state as a link to the same page with ?state=.
+ *            every state as a link to the same page with ?state=. Other query parameters (such as ?id=) stay.
  * Data: group (key in includes/preview-states.php). Render once per page, after the page content.
  */
 $group  = $group ?? '';
@@ -17,11 +17,23 @@ if ($config === null || ($config['states'] ?? []) === []) {
 $current       = preview_state($group);
 $page_path     = strtok($_SERVER['REQUEST_URI'] ?? '/', '?');
 $current_label = $config['states'][$current]['label'] ?? '';
+// Link to a state, keeping the page's other query parameters (e.g. the record ID).
+$state_href    = static function (string $key) use ($group, $page_path): string {
+  $others = array_diff_key($_GET, ['state' => true]);
+  $state  = preview_query($group, $key);
+  $query  = $others === [] ? '' : http_build_query($others);
+
+  if ($query === '') {
+    return $page_path . $state;
+  }
+
+  return $page_path . ($state === '' ? '?' . $query : $state . '&' . $query);
+};
 ?>
 <details class="preview-switcher group fixed bottom-4 left-4 z-50">
-  <summary class="preview-switcher-toggle flex items-center gap-2 py-2 pl-3 pr-2.5 rounded-full bg-zinc-900
+  <summary class="preview-switcher-toggle flex items-center gap-2 py-2 pl-3 pr-2.5 rounded-full bg-slate-900
     text-xs font-medium shadow-lg ring-1 ring-white/10 color-invert-strong list-none cursor-pointer
-    hover:bg-zinc-800">
+    hover:bg-slate-800">
     <span class="preview-switcher-dot size-2 rounded-full bg-emerald-400" aria-hidden="true"></span>
     <span class="preview-switcher-label">
       <span class="color-muted">Preview:</span> <?= e($current_label); ?>
@@ -29,7 +41,7 @@ $current_label = $config['states'][$current]['label'] ?? '';
     <?php svg('arrow-down-s-line', 'size-4 color-muted rotate-180 transition-transform group-open:rotate-0'); ?>
   </summary>
   <div class="preview-switcher-panel absolute bottom-full left-0 w-64 max-w-[calc(100vw-2rem)] mb-2 p-1.5
-    rounded-2xl bg-zinc-900 shadow-xl ring-1 ring-white/10">
+    rounded-2xl bg-slate-900 shadow-xl ring-1 ring-white/10">
     <p class="preview-switcher-title px-2.5 pt-1.5 pb-2 text-xs color-muted">
       Prototype · <?= e($config['title'] ?? 'Page state'); ?>
     </p>
@@ -37,7 +49,7 @@ $current_label = $config['states'][$current]['label'] ?? '';
       <?php foreach ($config['states'] as $key => $state): ?>
         <?php $is_current = $key === $current; ?>
         <li class="preview-switcher-item">
-          <a href="<?= e($page_path . preview_query($group, $key)); ?>"
+          <a href="<?= e($state_href($key)); ?>"
             class="preview-switcher-link flex items-center justify-between gap-3 px-2.5 py-2 rounded-xl
               <?= $is_current ? 'bg-white/10' : 'hover:bg-white/5'; ?>"
             <?= $is_current ? 'aria-current="page"' : ''; ?>>

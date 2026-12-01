@@ -135,14 +135,14 @@ $reply_id = $current['id'] ?? '';
         ]); ?>
       </div>
     <?php elseif ($mode === 'plan_ready' && $plan_items !== []): ?>
-      <ul class="account-plan-list grid divide-y divide-dashed divide-zinc-200" role="list">
+      <ul class="account-plan-list grid divide-y divide-dashed divide-slate-200" role="list">
         <?php foreach ($plan_items as $plan_item): ?>
           <li class="account-plan-item py-4 first:pt-0">
             <?php component('card-product-horizontal', $plan_card($plan_item)); ?>
           </li>
         <?php endforeach; ?>
       </ul>
-      <div class="account-plan-summary flex flex-col gap-4 p-4 rounded-lg bg-zinc-100 sm:flex-row sm:items-center
+      <div class="account-plan-summary flex flex-col gap-4 p-4 rounded-lg bg-slate-100 sm:flex-row sm:items-center
         sm:justify-between">
         <p class="account-plan-total text-sm">
           <span class="block color-muted"><?= count($plan_items); ?> products</span>
@@ -194,6 +194,6 @@ $reply_id = $current['id'] ?? '';
   <?php component('facts', [
     'items'  => $status_facts,
     'layout' => 'inline',
-    'class'  => 'account-status-facts pt-4 border-t border-dashed border-zinc-300',
+    'class'  => 'account-status-facts pt-4 border-t border-dashed border-slate-300',
   ]); ?>
 </section>

@@ -123,7 +123,7 @@ $remaining_faqs = array_diff_key($faq_items, [$faq_featured_key => true]);
 
 $render_faq_list = static function (array $items, string $prefix): void {
   ?>
-  <div class="faq-groups grid divide-y divide-dashed divide-zinc-200">
+  <div class="faq-groups grid divide-y divide-dashed divide-slate-200">
     <?php foreach ($items as $key => $faq): ?>
       <div class="faq-group py-2 first:pt-0 last:pb-0">
         <div class="collapse-heading">
@@ -160,7 +160,7 @@ foreach ($faq_groups as $group_key => $group_label) {
   <div class="section-content mx-auto max-w-6xl px-5 sm:px-0">
     <?php component('headline', array_merge($headline, $headline_copy ?? [])); ?>
     <div
-      class="faq-featured flex flex-col items-center gap-5 max-w-5xl mx-auto mt-10 p-6 text-center rounded-lg bg-zinc-100
+      class="faq-featured flex flex-col items-center gap-5 max-w-5xl mx-auto mt-10 p-6 text-center rounded-lg bg-slate-100
         sm:p-10"
     >
       <h3 class="faq-featured-question text-title-sm font-medium color-strong text-balance">

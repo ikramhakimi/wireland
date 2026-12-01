@@ -49,35 +49,35 @@ $menu_drawer = [
   },
 ];
 ?>
-<header class="quiz-header sticky top-0 z-30 bg-zinc-100">
+<header class="quiz-header sticky top-0 z-30 bg-slate-100">
   <div class="quiz-header-container container grid grid-cols-[1fr_auto] items-center gap-2 h-18 px-4
     lg:grid-cols-[1fr_minmax(0,32rem)_1fr] lg:gap-3 lg:px-6">
     <a href="<?= asset_url(''); ?>" class="quiz-logo hidden items-center text-lg color-strong lg:flex"
       aria-label="RR HairClinic home">
-      <span class="font-bold aspect-square w-9 flex-center border border-zinc-600 mr-2">RR</span>
+      <span class="font-bold aspect-square w-9 flex-center border border-slate-600 mr-2">RR</span>
       <span class="font-semibold">HairClinic</span>
     </a>
 
     <div class="quiz-status flex items-center gap-2 min-w-0">
       <a href="<?= e($back_href); ?>"
-        class="quiz-back shrink-0 flex-center size-11 rounded-xl bg-zinc-200/70 color-strong transition-colors
-          hover:bg-zinc-200
-          focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900
+        class="quiz-back shrink-0 flex-center size-11 rounded-xl bg-slate-200/70 color-strong transition-colors
+          hover:bg-slate-200
+          focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900
           js-quiz-back"
         aria-label="Go back">
         <?php svg('arrow-left-line', 'size-5'); ?>
       </a>
       <div class="quiz-progress flex flex-1 items-center justify-between gap-3 min-w-0 h-11 px-4 text-sm
-        rounded-xl bg-zinc-200/70">
+        rounded-xl bg-slate-200/70">
         <p class="quiz-progress-step truncate color-muted">
           <span class="js-quiz-step-label"><?= e($step_label); ?></span>
         </p>
         <div class="quiz-progress-meter shrink-0 flex items-center gap-2 color-strong">
           <svg viewBox="0 0 20 20" class="quiz-progress-ring size-5 -rotate-90" aria-hidden="true">
-            <circle cx="10" cy="10" r="8" fill="none" stroke-width="2.5" class="stroke-zinc-300"></circle>
+            <circle cx="10" cy="10" r="8" fill="none" stroke-width="2.5" class="stroke-slate-300"></circle>
             <circle cx="10" cy="10" r="8" fill="none" stroke-width="2.5" stroke-linecap="round"
               pathLength="100" stroke-dasharray="100" stroke-dashoffset="<?= 100 - $percent; ?>"
-              class="stroke-zinc-800 transition-[stroke-dashoffset] duration-300 ease-out
+              class="stroke-slate-800 transition-[stroke-dashoffset] duration-300 ease-out
                 motion-reduce:transition-none js-quiz-ring"></circle>
           </svg>
           <span class="quiz-progress-value">
@@ -89,8 +89,8 @@ $menu_drawer = [
 
     <a href="<?= e($whatsapp_href); ?>" target="_blank" rel="noopener"
       class="quiz-help hidden justify-self-end items-center gap-1.5 h-11 px-2 font-medium color-strong rounded-xl
-        hover:bg-zinc-200/70
-        focus-visible:outline-2 focus-visible:outline-zinc-900
+        hover:bg-slate-200/70
+        focus-visible:outline-2 focus-visible:outline-slate-900
         lg:flex">
       <?php svg('whatsapp-line', 'size-5'); ?>
       Help
@@ -98,9 +98,9 @@ $menu_drawer = [
     </a>
 
     <button type="button" aria-controls="<?= e($menu_id); ?>" aria-haspopup="dialog" aria-label="More options"
-      class="quiz-more flex items-center justify-center size-11 rounded-xl bg-zinc-200/70 color-strong transition-colors
-        hover:bg-zinc-200
-        focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900
+      class="quiz-more flex items-center justify-center size-11 rounded-xl bg-slate-200/70 color-strong transition-colors
+        hover:bg-slate-200
+        focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900
         lg:hidden
         js-component-drawer-open">
       <?php svg('more-2-fill', 'size-5'); ?>

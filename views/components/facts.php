@@ -7,7 +7,7 @@
  *   inline  compact wrapping row of "Label: value" (status footers).
  *   grid    label above value, 2 or 3 columns from sm (card metadata).
  *   rows    label and value side by side, dashed dividers (asides and summaries).
- * Data: items (list of label, value), layout ('inline' | 'grid' | 'rows'; default 'grid'),
+ * Data: items (list of label, value, href optional: renders the value as a link, e.g. mailto:/tel:), layout ('inline' | 'grid' | 'rows'; default 'grid'),
  *       columns (2 | 3, grid only; default 2), class (extra classes). Items with an empty value are skipped.
  *       Grid only: value_size ('default' | 'large').
  *       Rows only: size ('default' | 'comfortable' | 'spacious'), value_align ('left' | 'right').
@@ -37,7 +37,7 @@ $styles  = [
     'value' => 'mt-1 ' . $grid_value_size . ' font-medium text-pretty color-strong',
   ],
   'rows'   => [
-    'list'  => 'grid text-sm divide-y divide-dashed divide-zinc-300',
+    'list'  => 'grid text-sm divide-y divide-dashed divide-slate-300',
     'item'  => 'grid grid-cols-2 items-baseline gap-4 ' . $row_pad,
     'label' => 'color-muted',
     'value' => 'text-pretty color-strong' . $value_align,
@@ -53,7 +53,15 @@ if ($items === []) {
   <?php foreach ($items as $item): ?>
     <div class="facts-item <?= $style['item']; ?>">
       <dt class="facts-label <?= $style['label']; ?>"><?= e($item['label']); ?><?= $layout === 'inline' ? ':' : ''; ?></dt>
-      <dd class="facts-value <?= $style['value']; ?>"><?= e($item['value']); ?></dd>
+      <dd class="facts-value <?= $style['value']; ?>">
+        <?php if (($item['href'] ?? '') !== ''): ?>
+          <a href="<?= e($item['href']); ?>"
+            class="facts-link underline decoration-slate-300 underline-offset-4 wrap-anywhere hover:decoration-current
+              focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800"><?= e($item['value']); ?></a>
+        <?php else: ?>
+          <?= e($item['value']); ?>
+        <?php endif; ?>
+      </dd>
     </div>
   <?php endforeach; ?>
 </dl>

@@ -1,7 +1,8 @@
 <?php
 
 /**
- * Additional demo assessments for the workflow queue. Dates are relative to the seed date.
+ * Additional demo assessments for the workflow queue, including two active cases claimed by another doctor.
+ * Dates are relative to the seed date.
  */
 
 $claimed = ['doctor' => 'rujhan', 'claimed_on' => -4];
@@ -52,16 +53,19 @@ $answer_sets = [
   ['changes' => ['crown'], 'duration' => '1-3y', 'health' => ['none']],
   ['changes' => ['patches'], 'duration' => '6-12m', 'health' => ['thyroid']],
 ];
-$records = [];
+// Sex answer follows the patient (dashboard-patients-data.php), so the card avatar matches the name.
+$female_patients = ['PT-1002', 'PT-1004', 'PT-1008', 'PT-1009', 'PT-1011', 'PT-1014', 'PT-1015'];
+$records         = [];
 foreach ($scenarios as $scenario) {
   foreach ($answer_sets as $index => $answers) {
-    $offset    = count($records);
-    $records[] = $scenario + [
+    $offset     = count($records);
+    $patient_id = 'PT-' . (1001 + $offset % 15);
+    $records[]  = $scenario + [
       'id'         => 'AS-' . (3101 + $offset),
-      'patient_id' => 'PT-' . (1001 + $offset % 15),
+      'patient_id' => $patient_id,
       'submitted'  => -5 - $index,
       'answers'    => $answers + [
-        'sex'      => 'male',
+        'sex'      => in_array($patient_id, $female_patients, true) ? 'female' : 'male',
         'age'      => '25-34',
         'progress' => 'slow',
         'family'   => ['none'],
@@ -103,5 +107,24 @@ $records[] = [
     'used'         => 5,
   ],
 ];
+
+// Active cases claimed by another doctor, so All Active shows who holds each case.
+$other_doctor = ['doctor' => 'safwan', 'claimed_on' => -2];
+$other_cases  = [
+  'AS-3131' => $other_doctor + ['status' => 'in_review', 'patient_id' => 'PT-1006'],
+  'AS-3132' => $other_doctor + [
+    'status'     => 'awaiting',
+    'patient_id' => 'PT-1012',
+    'asked_on'   => -1,
+    'thread'     => [['asked_on' => -1] + $question],
+  ],
+];
+// Answers, submitted date and photos come from the second and third New cases.
+$other_base = [$records[1], $records[2]];
+foreach (array_keys($other_cases) as $index => $id) {
+  $record                   = ['id' => $id] + $other_cases[$id] + $other_base[$index];
+  $record['answers']['sex'] = in_array($record['patient_id'], $female_patients, true) ? 'female' : 'male';
+  $records[]                = $record;
+}
 
 return $records;

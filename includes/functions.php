@@ -141,6 +141,23 @@ if (!function_exists('icon')) {
   }
 }
 
+if (!function_exists('patient_avatar')) {
+  /** Builds thumbnail props with the default avatar when sex is unavailable. */
+  function patient_avatar(string $sex, string $size, string $class = ''): array
+  {
+    $icons = [
+      'male'   => ['icon' => 'men-line', 'icon_class' => 'text-blue-600'],
+      'female' => ['icon' => 'women-line', 'icon_class' => 'text-pink-500'],
+    ];
+
+    return [
+      'type'  => 'avatar',
+      'size'  => $size,
+      'class' => $class,
+    ] + ($icons[$sex] ?? []);
+  }
+}
+
 if (!function_exists('preview_groups')) {
   /**
    * Mockup preview states from includes/preview-states.php, loaded once.

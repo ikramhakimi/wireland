@@ -6,8 +6,9 @@
  * Structure: Patient, product with order and attempt, due date or recorded outcome, actions.
  *            Stacks on small containers; four columns from @3xl. Record/View opens the follow-up drawer.
  * Data: item (row view data from views/pages/dashboard/follow-ups.php: record, patient, product, team, outcome,
- *       refill, due_label, due_hint, due_color, handover_note, handover_label, is_self, whatsapp_href, refill_href,
- *       drawer_id, approval (Needs Approval badge for an open prescription refill request, or [])).
+ *       refill, due_label, due_hint, due_color, handover_note, handover_label, is_self, whatsapp_href, refill_href, renewal_href,
+ *       drawer_id, approval (Needs Approval badge for an open prescription refill request, or []),
+ *       order_href and source_rx (the order item's prescription review, when available)).
  */
 $item    = $item ?? [];
 $record  = $item['record'];
@@ -22,14 +23,15 @@ $whatsapp_button = [
   'icon_position' => 'start',
   'aria_label'    => 'WhatsApp ' . $item['patient']['name'],
 ];
+$is_renewal    = $item['renewal_href'] !== '';
 $refill_button = [
-  'label'         => 'Send Refill Link',
-  'href'          => $item['refill_href'],
+  'label'         => $is_renewal ? 'Send Renewal Link' : 'Send Refill Link',
+  'href'          => $is_renewal ? $item['renewal_href'] : $item['refill_href'],
   'size'          => 'small',
   'color'         => 'default',
   'icon'          => 'whatsapp-line',
   'icon_position' => 'start',
-  'aria_label'    => 'Send refill link to ' . $item['patient']['name'],
+  'aria_label'    => ($is_renewal ? 'Send renewal link to ' : 'Send refill link to ') . $item['patient']['name'],
 ];
 $drawer_button = [
   'label'         => $is_open ? 'Record' : 'View',
@@ -41,7 +43,7 @@ $drawer_button = [
   'js_hook'       => 'js-component-drawer-open',
 ];
 ?>
-<li class="follow-up-row border-t border-dashed border-zinc-200 first:border-t-0">
+<li class="follow-up-row border-t border-dashed border-slate-200 first:border-t-0">
   <div class="follow-up-content grid gap-4 min-w-0 p-4
     @3xl:flex @3xl:items-start">
     <div class="follow-up-patient min-w-0 @3xl:flex-1">
@@ -56,8 +58,20 @@ $drawer_button = [
     <div class="follow-up-product min-w-0 @3xl:flex-1">
       <p class="follow-up-product-name text-sm color-strong"><?= e($item['product']['name']); ?></p>
       <p class="follow-up-order mt-1 text-xs color-muted">
+        <a href="<?= e($item['order_href']); ?>"
+          class="follow-up-order-link underline decoration-slate-300 underline-offset-4
+            hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-2
+            focus-visible:outline-blue-800"><?= e($record['order_id']); ?></a> ·
         Order <?= e($record['cycle']); ?> · Delivered <?= e(follow_up_label_date($record['delivered'])); ?>
       </p>
+      <?php if ($item['source_rx'] !== null): ?>
+        <p class="follow-up-assessment mt-1 text-xs color-muted">
+          <a href="<?= e($item['source_rx']['href']); ?>"
+            class="follow-up-assessment-link underline decoration-slate-300 underline-offset-4
+              hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-2
+              focus-visible:outline-blue-800">Assessment <?= e($item['source_rx']['assessment_id']); ?></a>
+        </p>
+      <?php endif; ?>
       <div class="follow-up-tags flex flex-wrap gap-1 mt-2">
         <?php component('badge', $item['team']); ?>
         <?php if ($record['attempt'] > 1): ?>
@@ -100,7 +114,7 @@ $drawer_button = [
     <div class="follow-up-actions flex flex-wrap items-center gap-2 @3xl:justify-end @3xl:w-52 @3xl:shrink-0">
       <?php if ($is_open): ?>
         <?php component('button', $whatsapp_button); ?>
-      <?php elseif ($item['refill_href'] !== ''): ?>
+      <?php elseif ($refill_button['href'] !== ''): ?>
         <?php component('button', $refill_button); ?>
       <?php endif; ?>
       <?php component('button', $drawer_button); ?>

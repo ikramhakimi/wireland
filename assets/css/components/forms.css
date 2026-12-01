@@ -10,7 +10,7 @@
   }
 
   .field .field-control {
-    @apply w-full text-sm rounded-md border border-zinc-300 bg-white color-strong;
+    @apply w-full text-sm rounded-md border border-slate-300 bg-white color-strong;
   }
 
   .field .field-input {
@@ -42,7 +42,7 @@
   }
 
   .field .field-control:is([readonly], :disabled) {
-    @apply bg-zinc-100;
+    @apply bg-slate-100;
   }
 
   .field .field-control:is(:focus, :active) {
@@ -54,7 +54,7 @@
   }
 
   .field .field-control:disabled {
-    @apply border-zinc-200 color-muted cursor-not-allowed;
+    @apply border-slate-200 color-muted cursor-not-allowed;
   }
 
   .field .field-select-icon {
@@ -99,11 +99,11 @@
   }
 
   .choice-wrapper :is(.switch-track, .radio-circle, .checkbox-box) {
-    @apply border border-zinc-300 pointer-events-none;
+    @apply border border-slate-300 pointer-events-none;
   }
 
   .choice-wrapper .switch-track {
-    @apply relative block w-10 h-6 rounded-full bg-zinc-200;
+    @apply relative block w-10 h-6 rounded-full bg-slate-200;
   }
 
   .choice-wrapper .switch-track::after {
@@ -166,11 +166,11 @@
   }
 
   .choice-image-option:has(:checked) {
-    @apply border-zinc-700 bg-zinc-200;
+    @apply border-slate-700 bg-slate-200;
   }
 
   .choice-image-option:has(:focus-visible) {
-    @apply outline-2 outline-offset-2 outline-zinc-700;
+    @apply outline-2 outline-offset-2 outline-slate-700;
   }
 
   .choice-image-option:has(:disabled) {

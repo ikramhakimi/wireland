@@ -491,7 +491,7 @@ $render_overview_table_header = static function (array $columns, string $table_i
   ?>
   <div class="data-table-header hidden @3xl:flex">
     <div class="data-table-header-row flex items-center gap-6 w-full px-4 py-3 text-xs font-medium color-muted
-      border-b border-zinc-200">
+      border-b border-slate-200">
       <div class="data-table-heading flex shrink-0 justify-center w-5">
         <?php component('forms/choice', [
           'id'           => $table_id . '-select-all',
@@ -551,7 +551,7 @@ $render_overview_record = static function (string $table_id, array $row, array $
 
   ?>
   <div class="data-table-record<?= $first ? '' : ' mt-3'; ?> grid gap-2 p-4
-    rounded-lg border border-zinc-200 bg-white @3xl:hidden">
+    rounded-lg border border-slate-200 bg-white @3xl:hidden">
     <div class="data-table-heading flex items-start justify-between gap-3">
       <div class="data-table-identity flex items-center gap-3">
         <?php if ($is_product): ?>
@@ -613,7 +613,7 @@ $render_overview_table = static function () use (
         <li class="data-table-row">
           <?php $render_overview_record('overview-single', $row, $record_actions, $index === 0); ?>
           <div class="data-table-columns hidden items-center gap-6 min-w-0 px-4 py-4
-            <?= $index === 0 ? '' : 'border-t border-zinc-100'; ?> hover:bg-zinc-50 @3xl:flex">
+            <?= $index === 0 ? '' : 'border-t border-slate-100'; ?> hover:bg-slate-50 @3xl:flex">
             <?php $render_overview_selection('overview-single', $row['id'], 'Select order ' . $row['id']); ?>
             <div class="data-table-content hidden gap-6 flex-1 min-w-0 @3xl:flex @3xl:items-center">
               <div class="data-table-cell data-table-cell-order min-w-0 @3xl:w-28 @3xl:shrink-0">
@@ -667,7 +667,7 @@ $render_overview_table = static function () use (
       <?php endforeach; ?>
     </ul>
   </div>
-  <div class="data-table-footer py-6 border-t border-zinc-100">
+  <div class="data-table-footer py-6 border-t border-slate-100">
     <?php component('pagination', $overview_single_pagination); ?>
   </div>
   <?php
@@ -700,7 +700,7 @@ $render_overview_table_icon_actions = static function () use (
         <li class="data-table-row">
           <?php $render_overview_record('overview-products', $row, $record_actions, $index === 0); ?>
           <div class="data-table-columns hidden items-center gap-6 min-w-0 px-4 py-4
-            <?= $index === 0 ? '' : 'border-t border-zinc-100'; ?> hover:bg-zinc-50 @3xl:flex">
+            <?= $index === 0 ? '' : 'border-t border-slate-100'; ?> hover:bg-slate-50 @3xl:flex">
             <?php $render_overview_selection('overview-products', $row['id'], 'Select product ' . $row['name']); ?>
             <div class="data-table-content hidden gap-6 flex-1 min-w-0 @3xl:flex @3xl:items-center">
               <div class="data-table-cell data-table-cell-product flex col-span-2 items-center gap-3 min-w-0 @3xl:flex-1">
@@ -755,7 +755,7 @@ $render_overview_table_icon_actions = static function () use (
       <?php endforeach; ?>
     </ul>
   </div>
-  <div class="data-table-footer py-6 border-t border-zinc-100">
+  <div class="data-table-footer py-6 border-t border-slate-100">
     <?php component('pagination', $overview_thumbnail_pagination); ?>
   </div>
   <?php
@@ -791,7 +791,7 @@ $render_overview_table_text_actions = static function () use (
         <li class="data-table-row">
           <?php $render_overview_record('overview-orders', $row, $record_actions, $index === 0); ?>
           <div class="data-table-columns hidden items-center gap-6 min-w-0 px-4 py-4
-            <?= $index === 0 ? '' : 'border-t border-zinc-100'; ?> hover:bg-zinc-50 @3xl:flex">
+            <?= $index === 0 ? '' : 'border-t border-slate-100'; ?> hover:bg-slate-50 @3xl:flex">
             <?php $render_overview_selection('overview-orders', $row['id'], 'Select order ' . $row['id']); ?>
             <div class="data-table-content hidden gap-6 flex-1 min-w-0 @3xl:flex @3xl:items-center">
               <div class="data-table-cell data-table-cell-order col-span-2 min-w-0 @3xl:flex-1">
@@ -834,7 +834,7 @@ $render_overview_table_text_actions = static function () use (
       <?php endforeach; ?>
     </ul>
   </div>
-  <div class="data-table-footer py-6 border-t border-zinc-100">
+  <div class="data-table-footer py-6 border-t border-slate-100">
     <?php component('pagination', $overview_pagination); ?>
   </div>
   <?php

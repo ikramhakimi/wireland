@@ -13,7 +13,7 @@ $design_tooltip_examples = [
 ];
 
 ?>
-<section id="design-tooltip" aria-labelledby="design-tooltip-title" class="section border-t border-zinc-200">
+<section id="design-tooltip" aria-labelledby="design-tooltip-title" class="section border-t border-slate-200">
   <header class="section-header">
     <h2 id="design-tooltip-title" class="section-title text-title-md font-semibold color-strong">Tooltip</h2>
     <p class="section-description mt-3 text-sm leading-relaxed">
@@ -27,7 +27,7 @@ $design_tooltip_examples = [
     </p>
   </header>
   <div class="section-content mt-6">
-    <div class="section-demo flex flex-wrap items-center gap-4 p-5 rounded-md border border-zinc-200 bg-zinc-100">
+    <div class="section-demo flex flex-wrap items-center gap-4 p-5 rounded-md border border-slate-200 bg-slate-100">
       <?php foreach ($design_tooltip_examples as $tooltip_config): ?>
         <?php component('tooltip', $tooltip_config); ?>
       <?php endforeach; ?>

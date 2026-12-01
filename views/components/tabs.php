@@ -8,6 +8,7 @@
  *       items may set icon_before and icon_after (registered SVG names) and count (integer, including zero).
  *       items may set divider_before to add a decorative divider before a tab in panels mode.
  *       split_at_divider (optional, panels mode) aligns tabs after the divider to the end of the row.
+ *       full_width (optional) stretches the row to its container and gives every tab the same width.
  *       items may set content (callable) to render their own panel markup instead of title/description,
  *       e.g. form fields; tabs.js opens the panel holding the first invalid control on submit.
  *       variant (underline default, segmented, pill), size (default 40px/14px, small 32px/12px), active.
@@ -25,6 +26,9 @@ $variant = in_array($variant ?? '', ['underline', 'segmented', 'pill'], true) ? 
 $size    = ($size ?? 'default') === 'small' ? 'small' : 'default';
 $active  = array_key_exists($active ?? '', $items) ? $active : array_key_first($items);
 $split_at_divider = $split_at_divider ?? false;
+$full_width       = $full_width ?? false;
+$list_width       = $split_at_divider || $full_width ? ' w-full' : '';
+$trigger_width    = $full_width ? ' flex-1' : '';
 
 if ($id === '' || $items === []) {
   return;
@@ -62,27 +66,27 @@ $render_trigger = static function (array $item) use ($count_variant): void {
 ?>
 <?php if ($mode === 'controls'): ?>
 <div class="tabs tabs-<?= e($variant); ?> tabs-<?= e($size); ?> min-w-0">
-  <div role="group" aria-label="<?= e($label); ?>" class="tabs-list">
+  <div role="group" aria-label="<?= e($label); ?>" class="tabs-list<?= $list_width; ?>">
     <?php foreach ($items as $item_key => $item): ?>
       <button id="<?= e($id . '-control-' . $item_key); ?>" type="button"
         data-value="<?= e($item_key); ?>" aria-pressed="<?= $item_key === $active ? 'true' : 'false'; ?>"
-        class="tabs-trigger <?= e($js_hook); ?>"><?php $render_trigger($item); ?></button>
+        class="tabs-trigger<?= $trigger_width; ?> <?= e($js_hook); ?>"><?php $render_trigger($item); ?></button>
     <?php endforeach; ?>
   </div>
 </div>
 <?php else: ?>
 <div class="tabs tabs-<?= e($variant); ?> tabs-<?= e($size); ?> min-w-0 js-component-tabs">
-  <div role="tablist" aria-label="<?= e($label); ?>" class="tabs-list<?= $split_at_divider ? ' w-full' : ''; ?>">
+  <div role="tablist" aria-label="<?= e($label); ?>" class="tabs-list<?= $list_width; ?>">
     <?php foreach ($items as $item_key => $item): ?>
       <?php if ($item['divider_before'] ?? false): ?>
         <span aria-hidden="true"
-          class="tabs-divider w-px self-center h-3<?= $split_at_divider ? ' shrink-0 ml-auto' : ''; ?> bg-zinc-300">
+          class="tabs-divider w-px self-center h-3<?= $split_at_divider ? ' shrink-0 ml-auto' : ''; ?> bg-slate-300">
         </span>
       <?php endif; ?>
       <button id="<?= e($id . '-tab-' . $item_key); ?>" type="button" role="tab"
         aria-controls="<?= e($id . '-panel-' . $item_key); ?>"
         aria-selected="<?= $item_key === $active ? 'true' : 'false'; ?>"
-        tabindex="<?= $item_key === $active ? '0' : '-1'; ?>" class="tabs-trigger">
+        tabindex="<?= $item_key === $active ? '0' : '-1'; ?>" class="tabs-trigger<?= $trigger_width; ?>">
         <?php $render_trigger($item); ?>
       </button>
     <?php endforeach; ?>

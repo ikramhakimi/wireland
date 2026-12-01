@@ -23,17 +23,25 @@ $field_id  = static fn (string $name): string => 'follow-up-' . $record['id'] . 
 
 $is_request   = $item['is_request'] ?? false;
 $prescription = $item['prescription'] ?? null;
+$source_rx    = $item['source_rx'] ?? null;
 $can_approve  = $prescription !== null && $prescription['can_approve'];
 
 $outcome_label  = static fn (array $outcome, string $team): string => $team === 'doctor'
   ? ($outcome['doctor_label'] ?? $outcome['label']) : $outcome['label'];
-// Refill request: Approve Refill (Going Well with Wants Refill) or Review Again.
+// Refill request: Approve Refill (Going Well with Wants Refill), Review Again or Needs Renewal. Needs Renewal is
+// for refill requests only; it can be chosen when Approve Refill can't.
 $outcome_labels = $is_request
-  ? ['ok' => $config['approval']['approve'], 'issue' => $outcome_label($config['outcomes']['issue'], 'doctor')]
+  ? [
+    'ok'      => $config['approval']['approve'],
+    'issue'   => $outcome_label($config['outcomes']['issue'], 'doctor'),
+    'renewal' => $config['outcomes']['renewal']['label'],
+  ]
   : array_map(
     static fn (array $outcome): string => $outcome_label($outcome, $record['team']),
-    $config['outcomes'],
+    array_filter($config['outcomes'], static fn (array $outcome): bool => empty($outcome['request_only'])),
   );
+$is_disabled    = static fn (string $value): bool => $is_request
+  && (($value === 'ok' && !$can_approve) || ($value === 'renewal' && $can_approve));
 $history_badge  = static fn (array $entry): array => ($entry['request'] ?? '') === 'refill' && $entry['outcome'] === 'ok'
   ? $config['approval']['approved']
   : [
@@ -44,7 +52,7 @@ $rx_notice      = !$is_request || $can_approve ? '' : ($prescription === null
   ? 'No prescription covers this product. Review again, or ask the patient to submit an assessment.'
   : 'Prescription ' . $prescription['prescription']['id']
     . ($prescription['status'] === 'stopped' ? ' was stopped' : ' has no orders left or has expired')
-    . '. The patient needs a renewal before another refill.');
+    . '. The patient needs a renewal before another refill. Choose Needs Renewal to close this request.');
 $review_field  = [
   'id'      => $field_id('review'),
   'name'    => 'review_days',
@@ -66,7 +74,8 @@ $note_field    = [
   'type'      => 'textarea',
   'rows'      => 3,
   'maxlength' => 500,
-  'helper'    => $is_doctor ? 'Staff only.' : 'Staff only. Required for Needs Doctor.',
+  'helper'    => $is_request ? 'Staff only. Required for Review Again and Needs Renewal.'
+    : ($is_doctor ? 'Staff only.' : 'Staff only. Required for Needs Doctor.'),
 ];
 $summary_field = [
   'id'        => $field_id('summary'),
@@ -75,7 +84,9 @@ $summary_field = [
   'type'      => 'textarea',
   'rows'      => 3,
   'maxlength' => 500,
-  'helper'    => 'Shown in the patient’s account.',
+  'helper'    => $is_request
+    ? 'Shown in the patient’s account. For Needs Renewal, leave empty to use the standard renewal note.'
+    : 'Shown in the patient’s account.',
 ];
 ?>
 <div class="follow-up-record grid gap-8">
@@ -83,7 +94,16 @@ $summary_field = [
     'layout' => 'rows',
     'items'  => [
       ['label' => 'Product', 'value' => $item['product']['name']],
-      ['label' => 'Order', 'value' => $record['order_id'] . ' · Order ' . $record['cycle']],
+      [
+        'label' => 'Order',
+        'value' => $record['order_id'] . ' · Order ' . $record['cycle'],
+        'href'  => $item['order_href'],
+      ],
+      [
+        'label' => 'Source Assessment',
+        'value' => $source_rx['assessment_id'] ?? '',
+        'href'  => $source_rx['href'] ?? '',
+      ],
       ['label' => 'Delivered', 'value' => follow_up_label_date($record['delivered'])],
       ['label' => 'On Treatment Since', 'value' => follow_up_label_date($record['journey_start'])],
       ['label' => 'Phone', 'value' => $item['patient']['phone']],
@@ -101,7 +121,7 @@ $summary_field = [
           No prescription on record for this product.
         </p>
       <?php else: ?>
-        <div class="follow-up-prescription-card grid gap-3 mt-3 p-3 rounded-lg bg-zinc-50">
+        <div class="follow-up-prescription-card grid gap-3 mt-3 p-3 rounded-lg bg-slate-50">
           <div class="follow-up-prescription-header flex flex-wrap items-center justify-between gap-2">
             <p class="follow-up-prescription-id text-sm font-medium tabular-nums color-strong">
               <?= e($prescription['prescription']['id']); ?>
@@ -156,7 +176,7 @@ $summary_field = [
       </h3>
       <ol class="follow-up-history-list grid gap-3 mt-3" role="list">
         <?php foreach ($past as $entry): ?>
-          <li class="follow-up-history-item p-3 rounded-lg bg-zinc-50">
+          <li class="follow-up-history-item p-3 rounded-lg bg-slate-50">
             <p class="follow-up-history-meta flex flex-wrap items-center gap-2 text-xs color-muted">
               <?php component('badge', $history_badge($entry)); ?>
               <span><?= e(follow_up_label_date($entry['done_on'])); ?> · <?= e($entry['done_by']); ?></span>
@@ -195,7 +215,7 @@ $summary_field = [
               'name'     => 'outcome',
               'value'    => $value,
               'label'    => $label,
-              'disabled' => $is_request && $value === 'ok' && !$can_approve,
+              'disabled' => $is_disabled($value),
             ]); ?>
           <?php endforeach; ?>
         </div>

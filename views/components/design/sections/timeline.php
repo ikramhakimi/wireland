@@ -92,6 +92,18 @@ $design_timeline_examples = [
     ],
   ],
   [
+    'title' => 'Compact With Gaps',
+    'note'  => 'Set gap on a step to show the time to the next step on the connector line. Example: case timeline.',
+    'data'  => [
+      'size'  => 'compact',
+      'items' => [
+        ['title' => 'Submitted', 'text' => '18 Nov', 'gap' => '+2d', 'done' => true],
+        ['title' => 'Claimed', 'text' => '20 Nov · Dr. Aina', 'gap' => 'Same day', 'done' => true],
+        ['title' => 'Decision', 'text' => 'Today · Open 3d'],
+      ],
+    ],
+  ],
+  [
     'title' => 'Compact With Start',
     'note'  => 'Use start to keep numbering when a list only shows the remaining steps. Example: store setup.',
     'data'  => [
@@ -106,7 +118,7 @@ $design_timeline_examples = [
 ];
 
 ?>
-<section id="design-timeline" aria-labelledby="design-timeline-title" class="section border-t border-zinc-200">
+<section id="design-timeline" aria-labelledby="design-timeline-title" class="section border-t border-slate-200">
   <?php component('components/design/section-header', [
     'id'          => 'design-timeline',
     'title'       => 'Timeline',
@@ -118,7 +130,7 @@ $design_timeline_examples = [
   ]); ?>
   <div class="section-content grid gap-10 mt-6 text-sm leading-relaxed">
     <?php foreach ($design_timeline_examples as $design_example): ?>
-      <div class="section-demo p-10 text-base rounded-md border border-zinc-200 bg-white">
+      <div class="section-demo p-10 text-base rounded-md border border-slate-200 bg-white">
         <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">
           <?= e($design_example['title']); ?>
         </h3>

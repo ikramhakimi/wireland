@@ -134,6 +134,13 @@ $samples     = [
     'done_on'       => follow_up_date($today, -2),
   ])],
   'closed'     => [$sample(['attempt' => 3, 'outcome' => 'no_response', 'done_on' => $today])],
+  'renewal'    => [$sample([
+    'team'    => 'doctor',
+    'request' => 'refill',
+    'outcome' => 'renewal',
+    'done_on' => $today,
+    'summary' => $follow_ups['config']['outcomes']['renewal']['summary'],
+  ])],
   'stopped'    => [$sample(['outcome' => 'ok', 'refill' => 'stop', 'done_on' => $today])],
 ];
 // No assessment: the same loop with a care product (first order, no prescription).
@@ -215,6 +222,19 @@ usort(
   static fn (array $a, array $b): int => [$a['product_id'], $b['cycle']] <=> [$b['product_id'], $a['cycle']],
 );
 
+// Refill request closed as Needs Renewal: Renew Prescription while a renewal can be sent, then a note while the
+// doctor reviews it. The 'renewal' preview always offers it. Read in its own scope so the state file's variables
+// stay out of this page.
+$renewal      = $preview === 'renewal'
+  ? ['can_start' => true, 'is_open' => false, 'url' => asset_url('account/renewal')]
+  : (static fn (): array => (require __DIR__ . '/../../includes/assessments-state.php')['renewal'])();
+$renewal_text = $renewal['is_open']
+  ? 'Thanks for sending your renewal. Your doctor will review it and message you on WhatsApp.'
+  : ($renewal['can_start']
+    ? 'Your doctor needs to review your treatment before another order. Renewing takes a few minutes: '
+      . '4 questions and 3 photos.'
+    : 'Your doctor has reviewed your renewal. See your plan for what to order next.');
+
 $clinic_whatsapp = 'https://wa.me/601116741858?text=';
 $statuses        = [
   'packed'      => ['label' => 'Preparing your order', 'icon' => 'box-3-line', 'tone' => 'neutral'],
@@ -226,6 +246,7 @@ $statuses        = [
   'done'        => ['label' => 'Follow-up done', 'icon' => 'checkbox-circle-line', 'tone' => 'positive'],
   'unreachable' => ['label' => 'Follow-up closed', 'icon' => 'time-line', 'tone' => 'neutral'],
   'stopped'     => ['label' => 'Stopped', 'icon' => 'time-line', 'tone' => 'neutral'],
+  'renewal'     => ['label' => 'Renew your prescription', 'icon' => 'loop-right-line', 'tone' => 'attention'],
 ];
 
 // Patient-facing status of a product, from the latest record of its follow-up chain.
@@ -247,9 +268,13 @@ $status_key = static function (array $record) use ($today, $rules): string {
     return 'unreachable';
   }
 
+  if ($record['outcome'] === 'renewal') {
+    return 'renewal';
+  }
+
   return $record['refill'] === 'stop' ? 'stopped' : 'done';
 };
-$status_text = static function (string $status, array $record): string {
+$status_text = static function (string $status, array $record) use ($renewal_text): string {
   $delivery = $record['delivery'] ?? [];
   $texts    = [
     'packed'      => 'We’re packing your order. You’ll get tracking details once it ships.',
@@ -264,6 +289,7 @@ $status_text = static function (string $status, array $record): string {
     'done'        => 'Thanks for telling us how it’s going.',
     'unreachable' => 'We couldn’t reach you on WhatsApp. Message us any time if you have questions.',
     'stopped'     => 'You told us you’re stopping this product. Message us if you’d like to start again.',
+    'renewal'     => $renewal_text,
   ];
 
   return $texts[$status];
@@ -279,7 +305,8 @@ $cards = array_map(static function (array $record) use (
   $statuses,
   $status_key,
   $status_text,
-  $clinic_whatsapp
+  $clinic_whatsapp,
+  $renewal
 ): array {
   $product         = $follow_ups['products'][$record['product_id']];
   $status          = $status_key($record);
@@ -309,6 +336,7 @@ $cards = array_map(static function (array $record) use (
     'done'        => 'Done ' . ($record['done_on'] !== '' ? $short($record['done_on']) : ''),
     'unreachable' => 'Closed',
     'stopped'     => 'Done ' . ($record['done_on'] !== '' ? $short($record['done_on']) : ''),
+    'renewal'     => 'Done ' . ($record['done_on'] !== '' ? $short($record['done_on']) : ''),
   ];
   $tracker = [
     'stages'    => [
@@ -322,12 +350,13 @@ $cards = array_map(static function (array $record) use (
         'done'        => $is_prescription ? 'Check-in first' : 'Ready to order',
         'unreachable' => $is_prescription ? 'Check-in first' : 'Ready to order',
         'stopped'     => 'Stopped',
+        'renewal'     => 'Renew first',
       ][$status] ?? ''],
     ],
     'active'    => in_array($status, ['packed', 'shipped'], true) ? 1
-      : (in_array($status, ['done', 'unreachable', 'stopped'], true) ? 3 : 2),
+      : (in_array($status, ['done', 'unreachable', 'stopped', 'renewal'], true) ? 3 : 2),
     'icon'      => $statuses[$status]['icon'],
-    'attention' => $status === 'retrying',
+    'attention' => in_array($status, ['retrying', 'renewal'], true),
     'class'     => 'treatment-tracker mt-6',
   ];
   $delivery_steps = $delivery === null ? [] : [
@@ -379,8 +408,14 @@ $cards = array_map(static function (array $record) use (
       ['label' => 'Order', 'value' => $record['order_id']],
     ],
     // Check-in first when it's open (once per order); a prescription refill is orderable after the doctor
-    // reviewed a check-in; care products can be reordered any time after the follow-up.
-    'refill'      => $can_check_in ? [
+    // reviewed a check-in; care products can be reordered any time after the follow-up. Needs Renewal: Renew
+    // Prescription while a renewal can be sent.
+    'refill'      => $status === 'renewal' ? ($renewal['can_start'] ? [
+      'label' => 'Renew Prescription',
+      'href'  => $renewal['url'],
+      'color' => 'primary',
+      'class' => 'treatment-renew w-full sm:w-auto',
+    ] : null) : ($can_check_in ? [
       'label' => $can_refill ? 'Start Check-in' : 'Share How It’s Going',
       'href'  => asset_url('account/treatment/checkin') . '?id=' . rawurlencode($record['id']),
       'color' => 'primary',
@@ -390,7 +425,7 @@ $cards = array_map(static function (array $record) use (
       'href'  => asset_url('product/?id=' . rawurlencode($product['id'])),
       'color' => 'primary',
       'class' => 'treatment-refill w-full sm:w-auto',
-    ] : null),
+    ] : null)),
     'offer_text'  => $offer_text,
     'offer'       => $offer_text === '' ? null : [
       'label' => 'Start Assessment',
@@ -426,6 +461,7 @@ $cards = array_map(static function (array $card) use ($clinic_whatsapp): array {
   $track     = ['label' => 'Track Order', 'href' => asset_url('account/orders'), 'color' => 'secondary'];
   $action    = $status === 'retrying' ? $reply : ($card['refill'] ?? ($card['in_transit'] ? $track : null));
   $needs_you = in_array($status, ['contacting', 'retrying'], true)
+    || ($status === 'renewal' && $card['refill'] !== null)
     || ($can_order && !$card['in_transit'] && $card['days_left'] <= 7);
 
   return $card + [
@@ -553,16 +589,16 @@ $account_layout = [
       <?php if ($cards === []): ?>
         <?php component('empty-state', $empty_state); ?>
       <?php else: ?>
-        <div class="treatments mt-8 rounded-xl border border-zinc-200 bg-white">
+        <div class="treatments mt-8 rounded-xl border border-slate-200 bg-white">
           <?php foreach ($card_groups as $group): ?>
-            <section class="treatments-group border-b border-zinc-100" aria-labelledby="<?= e($group['id']); ?>-title">
+            <section class="treatments-group border-b border-slate-100" aria-labelledby="<?= e($group['id']); ?>-title">
               <h2 id="<?= e($group['id']); ?>-title"
                 class="treatments-title flex items-center justify-between gap-3 px-5 pt-4 text-sm font-medium color-muted
                   sm:px-6">
                 <?= e($group['title']); ?>
                 <span class="treatments-count tabular-nums"><?= count($group['items']); ?></span>
               </h2>
-              <ul class="treatments-list divide-y divide-zinc-100" role="list">
+              <ul class="treatments-list divide-y divide-slate-100" role="list">
                 <?php foreach ($group['items'] as $card): ?>
                   <li class="treatment grid gap-4 px-5 py-5
                     sm:px-6
@@ -649,7 +685,7 @@ $account_layout = [
           <?php component('facts', [
             'items'  => $assessment_offer['facts'],
             'layout' => 'inline',
-            'class'  => 'account-status-facts pt-4 border-t border-dashed border-zinc-300',
+            'class'  => 'account-status-facts pt-4 border-t border-dashed border-slate-300',
           ]); ?>
         </section>
       <?php endif; ?>
@@ -675,7 +711,7 @@ $account_layout = [
         <ul class="treatment-past-list grid gap-4 mt-4" role="list" aria-label="Past orders">
           <?php foreach ($past_rows as $row): ?>
             <li class="treatment-past-item">
-              <article class="treatment treatment-past rounded-xl border border-zinc-200 bg-zinc-50 p-5 sm:p-6"
+              <article class="treatment treatment-past rounded-xl border border-slate-200 bg-slate-50 p-5 sm:p-6"
                 aria-labelledby="<?= e($row['id']); ?>">
                 <div class="treatment-header flex flex-wrap items-start justify-between gap-3">
                   <h2 id="<?= e($row['id']); ?>" class="treatment-title text-sm font-semibold color-muted">
@@ -692,7 +728,7 @@ $account_layout = [
                 <?php component('facts', [
                   'items'   => $row['facts'],
                   'layout'  => 'inline',
-                  'class'   => 'treatment-meta mt-4 pt-4 border-t border-zinc-200',
+                  'class'   => 'treatment-meta mt-4 pt-4 border-t border-slate-200',
                 ]); ?>
               </article>
             </li>

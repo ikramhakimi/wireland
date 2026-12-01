@@ -71,9 +71,9 @@ component('navbar');
   $demo_label    = $demo['label'] ?? ucwords(str_replace('-', ' ', $section_name));
   $demo_data     = array_merge($section_data, $demo['data'] ?? []);
   ?>
-  <section id="<?= e($demo_id); ?>" class="demo bg-zinc-100 py-10 px-2">
+  <section id="<?= e($demo_id); ?>" class="demo bg-slate-100 py-10 px-2">
     <div class="text-xs color-muted mb-2 text-center flex items-center justify-center">
-      <div class="bg-zinc-300 rounded-full px-3 py-1"><?= e($demo_label); ?></div>
+      <div class="bg-slate-300 rounded-full px-3 py-1"><?= e($demo_label); ?></div>
     </div>
     <div class="bg-white rounded-md overflow-hidden"><?php section($section_name, $demo_data); ?></div>
   </section>

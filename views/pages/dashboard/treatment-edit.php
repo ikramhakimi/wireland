@@ -37,10 +37,6 @@ $related_options = array_values(array_filter(
   static fn (array $item): bool => $item['id'] !== $treatment_id,
 ));
 
-$page_breadcrumb = [
-  ['label' => 'Treatments', 'href' => asset_url('dashboard/treatments/')],
-  ['label' => $page_title],
-];
 $page_header = [
   'title'       => $treatment_found ? $page_title : 'Treatment Not Found',
   'title_id'    => 'treatment-title',

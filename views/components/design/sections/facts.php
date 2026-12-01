@@ -14,6 +14,17 @@ $design_facts_examples = [
     ],
   ],
   [
+    'title' => 'Grid (Contact Links)',
+    'note'  => 'Pass href to make a value a link, such as mailto: and tel: on a patient record.',
+    'data'  => [
+      'layout' => 'grid',
+      'items'  => [
+        ['label' => 'Phone', 'value' => '+60 12-345 6789', 'href' => 'tel:+60123456789'],
+        ['label' => 'Email', 'value' => 'aina.rahman@example.com', 'href' => 'mailto:aina.rahman@example.com'],
+      ],
+    ],
+  ],
+  [
     'title' => 'Grid (3 Columns)',
     'note'  => 'Card metadata, such as an order. One column on mobile, 2 or 3 columns from sm.',
     'data'  => [
@@ -57,7 +68,7 @@ $design_facts_examples = [
 ];
 
 ?>
-<section id="design-facts" aria-labelledby="design-facts-title" class="section border-t border-zinc-200">
+<section id="design-facts" aria-labelledby="design-facts-title" class="section border-t border-slate-200">
   <?php component('components/design/section-header', [
     'id'          => 'design-facts',
     'title'       => 'Description List',
@@ -67,7 +78,7 @@ $design_facts_examples = [
   ]); ?>
   <div class="section-content grid gap-10 mt-6 text-sm leading-relaxed">
     <?php foreach ($design_facts_examples as $design_example): ?>
-      <div class="section-demo p-10 text-base rounded-md border border-zinc-200 bg-white">
+      <div class="section-demo p-10 text-base rounded-md border border-slate-200 bg-white">
         <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">
           <?= e($design_example['title']); ?>
         </h3>
