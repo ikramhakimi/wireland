@@ -9,6 +9,7 @@
  *       refill, due_label, due_hint, due_color, handover_note, handover_label, is_self, whatsapp_href, refill_href, renewal_href,
  *       drawer_id, approval (Needs Approval badge for an open prescription refill request, or []),
  *       order_href and source_rx (the order item's prescription review, when available)).
+ *       refill_order supplies the demo placement action and the placed order link.
  */
 $item    = $item ?? [];
 $record  = $item['record'];
@@ -117,6 +118,7 @@ $drawer_button = [
       <?php elseif ($refill_button['href'] !== ''): ?>
         <?php component('button', $refill_button); ?>
       <?php endif; ?>
+      <?php component('dashboard/follow-up-refill-order', ['item' => $item]); ?>
       <?php component('button', $drawer_button); ?>
     </div>
   </div>

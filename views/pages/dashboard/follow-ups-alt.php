@@ -6,9 +6,10 @@
  * Structure: Workflow Brief-style sidebar or Browse Queue disclosure, follow-up cards and record drawers.
  * Data: includes/follow-ups-state.php, shared with Follow-ups and the patient account.
  */
-$page_title           = t('dashboard.nav.system.follow_ups_alt');
-$page_current         = 'follow-ups-alt';
-$follow_up_queue_path = 'dashboard/follow-ups-alt/';
+$page_title              = t('dashboard.nav.system.follow_ups_alt');
+$page_current            = 'follow-ups-alt';
+$follow_up_queue_path    = 'dashboard/follow-ups-alt/';
+$follow_up_refill_orders = true;
 
 $views = [
   'action'    => [
@@ -159,10 +160,11 @@ $render_navigation = static function (string $id_prefix) use (
     <div class="queue-content min-w-0 flex-1 lg:py-6">
       <?php if ($follow_ups['flash'] !== null): ?>
         <?php component('alert', [
-          'tone'  => $follow_ups['flash']['tone'],
-          'title' => $follow_ups['flash']['title'],
-          'role'  => $follow_ups['flash']['tone'] === 'negative' ? 'alert' : 'status',
-          'class' => 'queue-notice mb-6',
+          'tone'   => $follow_ups['flash']['tone'],
+          'title'  => $follow_ups['flash']['title'],
+          'action' => $follow_ups['flash']['action'] ?? [],
+          'role'   => $follow_ups['flash']['tone'] === 'negative' ? 'alert' : 'status',
+          'class'  => 'queue-notice mb-6',
         ]); ?>
       <?php endif; ?>
 

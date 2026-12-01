@@ -59,9 +59,9 @@ flowchart LR
   doctor_fu -->|"Review Again (7/14/30 d)"| doctor_fu
   doctor_fu -->|Going Well| closed
 
-  closed -->|"Basic: Order Refill"| order
+  closed -->|"Basic: Place Refill Order (Demo)"| order
   closed -->|"Prescription: check-in"| refill_request
-  refill_request -->|Approve Refill| order
+  refill_request -->|"Approve Refill, then Place Refill Order (Demo)"| order
   refill_request -->|"Needs Renewal (stopped, expired, used up)"| renewal
   renewal --> care_plan
 
@@ -74,7 +74,7 @@ date, and an assessment is only needed when the product is prescription-controll
 longer cover a refill, or a care product isn't working.
 
 Operations mark orders shipped and delivered from the order detail. Delivery opens the first follow-up for
-each item. Order placement and refill ordering are represented by seed data in this demo.
+each item. Staff can simulate a refill purchase from a completed follow-up. Real checkout does not write orders.
 
 ---
 
@@ -100,9 +100,9 @@ each item. Order placement and refill ordering are represented by seed data in t
 | Order → Follow-up | Operations mark the order delivered | Opens one Operations chain per item, due on the delivered date plus the product interval or the 23-day clinic default | ✅ |
 | Follow-up row → Order | Staff select the order ID | Opens the original order detail | ✅ |
 | Ops → Doctor follow-up | Needs Doctor, or a self check-in that is worse or has side effects | Doctor record due today | ✅ |
-| Follow-up → Order (Basic) | Going Well + Wants Refill | Send Refill Link; the refill is a new order and opens a new chain (`cycle` + 1) | ⚠️ Next chain is seed data |
+| Follow-up → Order (Basic) | Going Well + Wants Refill or Not Yet | Place Refill Order (Demo) creates a Packing order. Delivery opens the next chain (`cycle` + 1) | ✅ Demo stand-in |
 | Follow-up → Refill request | Prescription check-in with Wants Refill | Doctor record with `request: 'refill'` (Needs Approval) | ✅ |
-| Refill request → Order | Approve Refill | Prescription must be in date, not stopped, with orders left; `used` + 1 | ⚠️ Approval is built. The next order and chain are seed data |
+| Refill request → Order | Approve Refill, then Place Refill Order (Demo) | Approval counts one prescription use. The demo order uses that approval. Delivery opens the next chain | ✅ Demo stand-in |
 | Refill request → Assessment | Needs Renewal | Patient renews from `/account/renewal`; a `renewal` assessment lands in the queue | ✅ |
 | Follow-up → Assessment (care product) | Self check-in shows little progress (`suggest`) | `/account` offers Start Assessment; not shown in the dashboard | ⚠️ Patient side only |
 | Assessment → Follow-ups | Care plan issued | Review pad lists the plan products' latest chains, with View Follow-ups | ✅ |
@@ -124,7 +124,7 @@ each item. Order placement and refill ordering are represented by seed data in t
 | Order detail | ✅ | Items, source prescription, delivery timeline, manual delivery updates and follow-up history per item |
 | Product → its orders | ✅ | Recent Orders card and a product-filtered order list |
 | Order → follow-up chain | ✅ | Session history on the order and a link to its filtered queue |
-| Refill order opens the next chain | ❌ | Seed data only (also in `docs/patient-journey-simple.md`) |
+| Refill order opens the next chain | ✅ | Place Refill Order (Demo) creates the order. Delivery opens the next chain. Real checkout does not write orders |
 | Follow-up row → assessment | ✅ | Prescription rows link to the assessment that issued the order item's prescription |
 | `suggest` visible to staff | ❌ | Ops can't see that a care-product patient was offered an assessment |
 | Patient page reads every stage | ✅ | Patient Record takes assessment, treatment, next follow-up, progress and latest purchase from the stage states |
@@ -143,3 +143,5 @@ each item. Order placement and refill ordering are represented by seed data in t
   Fixed its Assessments card showing another patient's records.
 - 2026-12-01: Operations can mark orders shipped and delivered. Delivery opens the first follow-up per item,
   and Orders and Follow-ups share a demo reset.
+- 2026-12-01: Added demo refill placement for eligible Basic and approved prescription follow-ups. Delivery
+  opens the next chain.

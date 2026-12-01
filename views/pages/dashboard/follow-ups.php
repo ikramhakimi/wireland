@@ -13,9 +13,10 @@ $page_title       = 'Follow-ups';
 $page_description = 'Patients to contact after delivery.';
 $page_current     = 'follow-ups';
 
-$follow_up_order_filter = true;
-$follow_ups             = require __DIR__ . '/../../../includes/follow-ups-state.php';
-$order_filter           = $follow_ups['order_filter'];
+$follow_up_order_filter  = true;
+$follow_up_refill_orders = true;
+$follow_ups              = require __DIR__ . '/../../../includes/follow-ups-state.php';
+$order_filter            = $follow_ups['order_filter'];
 $follow_ups_url         = asset_url('dashboard/follow-ups/');
 
 $page_header = [
@@ -83,10 +84,11 @@ $open_count = count($follow_ups['queue']['overdue']) + count($follow_ups['queue'
 
   <?php if ($follow_ups['flash'] !== null): ?>
     <?php component('alert', [
-      'tone'  => $follow_ups['flash']['tone'],
-      'title' => $follow_ups['flash']['title'],
-      'role'  => $follow_ups['flash']['tone'] === 'negative' ? 'alert' : 'status',
-      'class' => 'follow-ups-notice mt-6',
+      'tone'   => $follow_ups['flash']['tone'],
+      'title'  => $follow_ups['flash']['title'],
+      'action' => $follow_ups['flash']['action'] ?? [],
+      'role'   => $follow_ups['flash']['tone'] === 'negative' ? 'alert' : 'status',
+      'class'  => 'follow-ups-notice mt-6',
     ]); ?>
   <?php endif; ?>
 

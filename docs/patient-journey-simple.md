@@ -202,7 +202,8 @@ separate claim step: the decision is one short form.
   (refill request), due date.
   Doctor rows show the operations note.
 - Actions: WhatsApp (prefilled), Record (drawer with history and form). Completed rows with Wants Refill or
-  Not Yet get Send Refill Link.
+  Not Yet get Send Refill Link and Place Refill Order (Demo) for Basic products. Prescription products require
+  an approved refill.
 - WhatsApp text depends on team, attempt and cycle (cycle 1: early shedding can be normal; cycle 3+: most people see
   changes after 3 to 6 months).
 - "Reset Demo" (`?reset=1`) reseeds the session; it also reseeds when the seed data changes. Seed FU-2960 →
@@ -238,8 +239,8 @@ Status from the latest record of each chain:
 |---|---|---|
 | Follow-up queue, record form, rules | ✅ | Session demo, no database |
 | Simplified Overview with active and past cards | ✅ | Sample patient `PT-2001` |
-| Prescription refill approval after check-in | ⚠️ | Check-in exists; approval not linked to the chain |
-| Refill order opens the next chain | ❌ | Seed data only |
+| Prescription refill approval after check-in | ✅ | Needs Approval record in the chain; Approve Refill uses one order of the prescription |
+| Refill order opens the next chain | ✅ | Place Refill Order (Demo) creates the order. Delivery opens the next chain. Real checkout does not write orders |
 | Category default intervals | ❌ | Uses `default_interval` until categories have rules |
 | Real staff identity in `done_by` | ❌ | Team name or sample doctor |
 | Database / API | ❌ | One `follow_ups` table with the fields above is enough |
@@ -248,6 +249,7 @@ Status from the latest record of each chain:
 
 ## Changelog
 
+- 2026-12-01: Added demo refill order placement. Delivery opens the next follow-up chain.
 - 2026-11-25: Prescription refill approval: Needs Approval rows, prescription in the drawer, Approve Refill uses
   one order of the prescription.
 - 2026-11-19: Combined states (care order + assessment); status section moved to `account/assessment-status`.
