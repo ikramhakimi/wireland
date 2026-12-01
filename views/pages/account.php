@@ -340,10 +340,17 @@ usort(
 // Refill request closed as Needs Renewal: Renew Prescription while a renewal can be sent, then a note while the
 // doctor reviews it. The 'renewal' preview always offers it. Read in its own scope so the state file's variables
 // stay out of this page.
-$renewal      = $preview === 'renewal'
-  ? ['can_start' => true, 'is_open' => false, 'url' => asset_url('account/renewal')]
-  : (static fn (): array => (require __DIR__ . '/../../includes/assessments-state.php')['renewal'])();
-$renewal_text = $renewal['is_open']
+$renewal_state = $preview === 'renewal'
+  ? null
+  : (static fn (): array => require __DIR__ . '/../../includes/assessments-state.php')();
+// Renewal for one chain: started from its Needs Renewal follow-up, so the doctor sees which product and order it
+// came from.
+$renewal_of    = static function (array $record) use ($renewal_state): array {
+  return $renewal_state === null
+    ? ['can_start' => true, 'is_open' => false, 'url' => asset_url('account/renewal')]
+    : ($renewal_state['renewal_for'])($record['id']);
+};
+$renewal_text  = static fn (array $renewal): string => $renewal['is_open']
   ? 'Thanks for sending your renewal. Your doctor will review it and message you on WhatsApp.'
   : ($renewal['can_start']
     ? 'Your doctor needs to review your treatment before another order. Renewing takes a few minutes: '
@@ -389,7 +396,7 @@ $status_key = static function (array $record) use ($today, $rules): string {
 
   return $record['refill'] === 'stop' ? 'stopped' : 'done';
 };
-$status_text = static function (string $status, array $record) use ($renewal_text): string {
+$status_text = static function (string $status, array $record) use ($renewal_text, $renewal_of): string {
   $delivery = $record['delivery'] ?? [];
   $texts    = [
     'packed'      => 'We’re packing your order. You’ll get tracking details once it ships.',
@@ -404,7 +411,7 @@ $status_text = static function (string $status, array $record) use ($renewal_tex
     'done'        => 'Thanks for telling us how it’s going.',
     'unreachable' => 'We couldn’t reach you on WhatsApp. Message us any time if you have questions.',
     'stopped'     => 'You told us you’re stopping this product. Message us if you’d like to start again.',
-    'renewal'     => $renewal_text,
+    'renewal'     => $status === 'renewal' ? $renewal_text($renewal_of($record)) : '',
   ];
 
   return $texts[$status];
@@ -421,7 +428,7 @@ $cards = array_map(static function (array $record) use (
   $status_key,
   $status_text,
   $clinic_whatsapp,
-  $renewal
+  $renewal_of
 ): array {
   $product         = $follow_ups['products'][$record['product_id']];
   $status          = $status_key($record);
@@ -521,9 +528,9 @@ $cards = array_map(static function (array $record) use (
     // Check-in first when it's open (once per order); a prescription refill is orderable after the doctor
     // reviewed a check-in; care products can be reordered any time after the follow-up. Needs Renewal: Renew
     // Prescription while a renewal can be sent.
-    'refill'      => $status === 'renewal' ? ($renewal['can_start'] ? [
+    'refill'      => $status === 'renewal' ? ($renewal_of($record)['can_start'] ? [
       'label' => 'Renew Prescription',
-      'href'  => $renewal['url'],
+      'href'  => $renewal_of($record)['url'],
       'color' => 'primary',
       'class' => 'treatment-renew w-full sm:w-auto',
     ] : null) : ($can_check_in ? [

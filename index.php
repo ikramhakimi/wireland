@@ -20,9 +20,15 @@ if ($uri === '') {
   $uri = 'home';
 }
 
-if (strcasecmp($uri, 'dashboard/workflow-brief') === 0) {
+// Retired routes: redirect with the query string.
+$retired_routes = [
+  'dashboard/workflow-brief' => 'dashboard/assessments/',
+  'dashboard/follow-ups-alt' => 'dashboard/follow-ups/',
+];
+$retired_route = $retired_routes[strtolower($uri)] ?? '';
+if ($retired_route !== '') {
   $query    = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_QUERY);
-  $location = asset_url('dashboard/assessments/') . (is_string($query) && $query !== '' ? '?' . $query : '');
+  $location = asset_url($retired_route) . (is_string($query) && $query !== '' ? '?' . $query : '');
   $method   = $_SERVER['REQUEST_METHOD'] ?? 'GET';
   $status   = in_array($method, ['GET', 'HEAD'], true) ? 308 : 307;
 

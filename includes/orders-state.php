@@ -12,6 +12,8 @@ if (session_status() === PHP_SESSION_NONE) {
   session_start();
 }
 
+require_once __DIR__ . '/dashboard-products-rules.php';
+
 $today      = (new DateTimeImmutable('today', new DateTimeZone('Asia/Kuala_Lumpur')))->format('Y-m-d');
 $reset_demo = empty($orders_read_only) && ($_GET['reset'] ?? '') === '1';
 [$order_seed, $follow_up_config, $seed_date] = (static fn (bool $reset_demo, string $today): array =>
@@ -184,7 +186,7 @@ return [
   'totals'          => $totals,
   'patients'        => $directory + $follow_up_config['patients'],
   'directory'       => $directory,
-  'products'        => array_column(require __DIR__ . '/dashboard-products-data.php', null, 'id'),
+  'products'        => dashboard_products_live(),
   'today'           => $today,
   'couriers'        => $couriers,
   'delivery_token'  => $delivery_token,

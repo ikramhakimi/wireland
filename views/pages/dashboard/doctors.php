@@ -6,7 +6,8 @@ $page_title       = 'Doctors';
 $page_description = 'Manage doctor profiles shown on the website and the patients they look after.';
 $page_current     = 'doctors';
 $doctors          = require __DIR__ . '/../../../includes/doctors-data.php';
-$patients         = require __DIR__ . '/../../../includes/dashboard-patients-data.php';
+$patients         = (static fn (): array => require __DIR__
+  . '/../../../includes/dashboard-patients-state.php')()['patients'];
 
 $list_card = [
   'title'   => 'Doctor List',

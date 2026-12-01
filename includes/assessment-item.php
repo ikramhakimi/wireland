@@ -99,7 +99,8 @@ return static function (array $record) use (
     'status'      => $status,
     'changes'     => $is_renewal
       ? 'Renewing '
-        . ($assessments['records'][$record['renewal_of']]['prescription']['id'] ?? $record['renewal_of'])
+        . ($assessments['records'][$record['renewal_of']]['prescription']['id']
+          ?? $assessments['products'][$record['renewal_product'] ?? '']['name'] ?? $record['renewal_of'])
       : implode(', ', $changes),
     'duration'    => $is_renewal
       ? 'Since last plan: ' . lcfirst($checkin_label('change'))

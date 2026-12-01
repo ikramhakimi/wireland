@@ -55,11 +55,6 @@ $nav_groups   = [
         'href'    => asset_url('dashboard/workflow-list-sidebar/'),
         'current' => ['workflow-list-sidebar'],
       ],
-      [
-        'label'   => t('dashboard.nav.system.follow_ups_alt'),
-        'href'    => asset_url('dashboard/follow-ups-alt/'),
-        'current' => ['follow-ups-alt'],
-      ],
     ],
   ],
 ];

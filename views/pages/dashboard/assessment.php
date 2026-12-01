@@ -242,7 +242,7 @@ $load_follow_ups = static function (string $patient_id, array $product_ids) use 
 
   return [
     'items' => $items,
-    'href'  => asset_url('dashboard/follow-ups-alt/') . '?' . http_build_query(array_filter([
+    'href'  => asset_url('dashboard/follow-ups/') . '?' . http_build_query(array_filter([
       'view' => $view === 'action' ? '' : $view,
       'q'    => $patient_id,
     ], 'strlen')),
@@ -326,9 +326,21 @@ if ($record !== null) {
   if ($record['type'] === 'renewal') {
     $previous     = $assessments['records'][$record['renewal_of']] ?? null;
     $previous_rx  = $previous['prescription'] ?? null;
+    $source_id    = $record['source_follow_up'] ?? '';
     $renewal_view = [
       'previous_id'   => $record['renewal_of'],
       'previous_href' => ($assessments['review_url'])($record['renewal_of']),
+      // No earlier prescription covered the follow-up's product: reviewed like a first prescription.
+      'missing_note'  => $record['renewal_of'] === '' ? 'No earlier prescription found for '
+        . ($assessments['products'][$record['renewal_product'] ?? '']['name'] ?? 'this product')
+        . '. Review it as a new prescription.' : '',
+      // The Needs Renewal follow-up that prompted it, in its order-filtered queue.
+      'source'        => $source_id === '' ? [] : [
+        'id'    => $source_id,
+        'order' => $record['source_order'] ?? '',
+        'href'  => asset_url('dashboard/follow-ups/') . '?order=' . rawurlencode($record['source_order'] ?? ''),
+      ],
+      'answers_from'  => $record['renewal_of'] !== '' ? $record['renewal_of'] : ($record['answers_from'] ?? ''),
       'prescription'  => $previous_rx === null ? [] : [
         'id'    => $previous_rx['id'],
         'items' => array_map(static fn (array $item): array => [
@@ -736,6 +748,28 @@ if ($record !== null) {
     'content' => static function () use ($renewal_view): void {
       ?>
       <div class="assessment-renewal grid gap-6">
+        <?php if ($renewal_view['source'] !== []): ?>
+          <div class="assessment-renewal-source flex flex-wrap items-center justify-between gap-2">
+            <p class="assessment-renewal-source-text text-sm text-pretty color-muted">
+              Requested from follow-up <?= e($renewal_view['source']['id']); ?>
+              on <?= e($renewal_view['source']['order']); ?>.
+            </p>
+            <?php component('button', [
+              'label'      => 'View Follow-up',
+              'href'       => $renewal_view['source']['href'],
+              'size'       => 'small',
+              'color'      => 'default',
+              'aria_label' => 'View follow-up ' . $renewal_view['source']['id'],
+            ]); ?>
+          </div>
+        <?php endif; ?>
+        <?php if ($renewal_view['missing_note'] !== ''): ?>
+          <?php component('alert', [
+            'tone'  => 'attention',
+            'title' => $renewal_view['missing_note'],
+            'class' => 'assessment-renewal-missing',
+          ]); ?>
+        <?php endif; ?>
         <?php if ($renewal_view['prescription'] !== []): ?>
           <div class="assessment-renewal-prescription grid gap-3 p-4 rounded-lg bg-slate-50">
             <div class="assessment-renewal-header flex flex-wrap items-center justify-between gap-2">
@@ -770,8 +804,10 @@ if ($record !== null) {
           ]); ?>
         </div>
         <p class="assessment-renewal-note text-xs text-pretty color-muted">
-          Health was answered again for this renewal. The other answers are from
-          <?= e($renewal_view['previous_id']); ?>.
+          Health was answered again for this renewal.
+          <?php if ($renewal_view['answers_from'] !== ''): ?>
+            The other answers are from <?= e($renewal_view['answers_from']); ?>.
+          <?php endif; ?>
         </p>
       </div>
       <?php

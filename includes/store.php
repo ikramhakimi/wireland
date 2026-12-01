@@ -5,7 +5,8 @@ if (session_status() !== PHP_SESSION_ACTIVE) {
   session_start(['cookie_httponly' => true, 'cookie_samesite' => 'Lax']);
 }
 
-$store_products = array_column(require __DIR__ . '/dashboard-products-data.php', null, 'id');
+require_once __DIR__ . '/dashboard-products-rules.php';
+$store_products = dashboard_products_live();
 $_SESSION['store_cart']  = is_array($_SESSION['store_cart'] ?? null) ? $_SESSION['store_cart'] : [];
 $_SESSION['store_token'] ??= bin2hex(random_bytes(32));
 $store_token = $_SESSION['store_token'];

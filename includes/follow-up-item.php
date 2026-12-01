@@ -83,7 +83,7 @@ return static function (array $record) use ($follow_ups, $config, $products, $to
     'refill_href'     => $refill_order['eligible']
       ? follow_up_whatsapp($patient['phone'], follow_up_refill_message($first_name, $product, $approved)) : '',
     'renewal_href'    => $record['outcome'] === 'renewal'
-      ? follow_up_whatsapp($patient['phone'], follow_up_renewal_message($first_name, $product)) : '',
+      ? follow_up_whatsapp($patient['phone'], follow_up_renewal_message($first_name, $product, $record['id'])) : '',
     'drawer_id'       => 'follow-up-' . $record['id'],
   ];
 };

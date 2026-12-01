@@ -2,8 +2,9 @@
 
 /**
  * Component: Follow-up refill order
- * Purpose: Simulate patient checkout or open the order already placed for the chain.
- * Data: item from follow-up-item.php, including the action URL and token for queue forms.
+ * Purpose: Simulate patient checkout or open the order already placed for the chain. An approved prescription
+ *          refill that can no longer be placed (stopped or expired) shows why instead.
+ * Data: item from follow-up-item.php, including the action URL and token for queue forms, and label when blocked.
  */
 $refill_order = $item['refill_order'];
 ?>
@@ -28,4 +29,6 @@ $refill_order = $item['refill_order'];
       'size'    => 'small',
     ]); ?>
   </form>
+<?php elseif ($refill_order['label'] !== ''): ?>
+  <p class="follow-up-refill-blocked text-xs text-pretty color-muted"><?= e($refill_order['label']); ?></p>
 <?php endif; ?>

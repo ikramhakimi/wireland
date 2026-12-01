@@ -35,7 +35,6 @@ return [
       'datatable_thumbnail'   => 'Datatable Thumbnail',
       'workflow_list'         => 'Workflow List',
       'workflow_list_sidebar' => 'Workflow List Sidebar',
-      'follow_ups_alt'        => 'Follow-ups Alt',
     ],
     'settings'   => 'Settings',
   ],

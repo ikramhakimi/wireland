@@ -9,8 +9,9 @@
  *            (includes/checkin-data.php); Health step (quiz question). The last answer posts the form
  *            (assets/js/assessment-quiz.js with config.submit), photos included. Unavailable state when there is
  *            nothing to renew or a renewal is already with the doctor.
- * Data: includes/assessments-state.php (renewal: previous prescription, can_start, error; handles the
- *       renewal_submit POST), the live /account patient only. Flow: docs/flow-assessment.md → Renewal.
+ * Data: includes/assessments-state.php (renewal: from, previous prescription, can_start, error; handles the
+ *       renewal_submit POST), the live /account patient only. ?from=FU-#### renews the product of that Needs
+ *       Renewal follow-up. Flow: docs/flow-assessment.md → Renewal.
  */
 
 $page_title       = 'Renew Your Prescription | RR HairClinic';
@@ -24,10 +25,11 @@ $renewal   = $assessments['renewal'];
 $photos    = $assessments['config']['renewal']['photos'];
 $exit_href = asset_url('account');
 $previous  = $renewal['previous'];
+// The prescription's products, or the follow-up's product when no earlier prescription covers it.
 $rx_names  = $previous !== null ? implode(' and ', array_map(
   static fn (array $item): string => $assessments['products'][$item['product_id']]['name'] ?? $item['product_id'],
   $previous[1]['items'],
-)) : '';
+)) : ($assessments['products'][$renewal['product_id']]['name'] ?? 'prescription');
 
 $questions      = array_merge($checkin_questions, [$assessments['questions']['health']]);
 $steps_total    = count($questions) + 1;
@@ -89,6 +91,9 @@ $unavailable_state = [
       class="quiz-form w-full max-w-lg mx-auto js-quiz-form" novalidate>
       <input type="hidden" name="token" value="<?= e($assessments['token']); ?>">
       <input type="hidden" name="action" value="renewal_submit">
+      <?php if ($renewal['from'] !== ''): ?>
+        <input type="hidden" name="from" value="<?= e($renewal['from']); ?>">
+      <?php endif; ?>
 
       <?php if ($renewal['error'] !== ''): ?>
         <?php component('alert', [

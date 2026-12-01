@@ -1,6 +1,8 @@
 // Catalogue UI state is scoped to this browser tab. PHP supplies initial records and page shells.
 // Hooks: .js-component-products-{row,filters,count,range,empty,detail,value,gallery,editor,upload,feedback,preview}.
-// No catalogue or image data is transmitted. Image files are previewed after type and size validation.
+// Only a seed product's operational rules (requirement, status, follow-up timing) are posted to the PHP session
+// (config.rules_url); other catalogue and image data stay in the tab. Image files are previewed after type and size
+// validation.
 (() => {
   const source = document.getElementById('product-catalogue-data');
   if (!source) return;
@@ -923,9 +925,35 @@
       created: original?.created || now, updated_by: 'Your Account' };
     try {
       sessionStorage.setItem(storageKey, JSON.stringify(changes));
-      window.location.assign(`${config.detail_url}?id=${encodeURIComponent(id)}`);
     } catch {
       feedback.textContent = 'Changes could not be saved. Try again, or use fewer or smaller images.';
+      return;
     }
+    const detailUrl = `${config.detail_url}?id=${encodeURIComponent(id)}`;
+    // Seed products only: delivery scheduling, refill orders and the shop read these rules from the PHP session.
+    if (!editor.dataset.productId || !config.rules_url) {
+      window.location.assign(detailUrl);
+      return;
+    }
+    const rules = new FormData();
+    rules.append('action', 'product_rules');
+    rules.append('token', config.rules_token);
+    rules.append('id', id);
+    ['requirement', 'status', 'follow_up', 'interval', 'reminder'].forEach((key) => rules.append(key, data[key] ?? ''));
+    saveButton.disabled = true;
+    fetch(config.rules_url, { method: 'POST', body: rules, credentials: 'same-origin' })
+      .then((response) => (response.ok ? null : response.json().catch(() => ({}))))
+      .then((result) => {
+        if (!result) {
+          window.location.assign(detailUrl);
+          return;
+        }
+        saveButton.disabled = false;
+        feedback.textContent = result.error || 'Product rules could not be saved. Reload the page and try again.';
+      })
+      .catch(() => {
+        saveButton.disabled = false;
+        feedback.textContent = 'Product rules could not be saved. Check your connection and try again.';
+      });
   });
 })();

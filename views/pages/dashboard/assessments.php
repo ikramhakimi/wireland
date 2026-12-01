@@ -62,7 +62,7 @@ $doctor_follow_ups = (static function (): array {
   return [
     'label' => 'Follow-ups',
     'icon'  => 'loop-right-line',
-    'href'  => asset_url('dashboard/follow-ups-alt/') . '?team=doctor',
+    'href'  => asset_url('dashboard/follow-ups/') . '?team=doctor',
     'count' => count(array_filter(
       array_merge($follow_ups['queue']['overdue'], $follow_ups['queue']['due']),
       $is_doctor,

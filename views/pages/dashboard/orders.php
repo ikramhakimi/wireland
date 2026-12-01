@@ -142,8 +142,8 @@ $follow_up_status = static function (array $order) use ($order_state, $follow_up
   $latest = null;
   foreach ($order['items'] as $item) {
     $history = ($order_state['chain'])($order, $item['product_id']);
-    $record  = end($history);
-    if ($record && ($latest === null || $record['delivered'] > $latest['delivered'])) {
+    $record  = follow_up_chain_latest($history);
+    if ($record !== null && ($latest === null || $record['delivered'] > $latest['delivered'])) {
       $latest = $record;
     }
   }

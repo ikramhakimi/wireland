@@ -4,8 +4,9 @@
  * Page: Dashboard patient record
  * Purpose: One patient across the operations loop: record, orders, follow-ups, assessments and prescriptions.
  * Structure: Back link (to the page in ?from= when it is a known dashboard page, else Patients), header,
- *            Patient Record card (contact from the directory; assessment, treatment, next follow-up, progress
- *            and latest purchase from the live stages), Orders card (newest
+ *            Patient Record card (contact from the directory; assessment, reviewing doctor, treatment, next
+ *            follow-up, progress and latest purchase from the live stages through the directory row), Orders card
+ *            (newest
  *            first: ID, placed, items, total, delivery, View), Follow-ups card (latest record per order and
  *            product: order, team or done by, due or recorded date, badge, Open in Follow-ups), Assessments card
  *            (newest first: ID, date, status, care plan, doctor, Review/View link), Prescriptions card (newest
@@ -36,13 +37,12 @@ if ($selected_patient === null) {
 
 // Back to the dashboard page that opened this one (`from`, set by patient_url()), or to Patients.
 $back_pages = [
-  'dashboard/patients/'       => 'Back to Patients',
-  'dashboard/orders/'         => 'Back to Orders',
-  'dashboard/order/'          => 'Back to Order',
-  'dashboard/assessment/'     => 'Back to Assessment',
-  'dashboard/doctor/'         => 'Back to Doctor',
-  'dashboard/follow-ups/'     => 'Back to Follow-ups',
-  'dashboard/follow-ups-alt/' => 'Back to Follow-ups',
+  'dashboard/patients/'   => 'Back to Patients',
+  'dashboard/orders/'     => 'Back to Orders',
+  'dashboard/order/'      => 'Back to Order',
+  'dashboard/assessment/' => 'Back to Assessment',
+  'dashboard/doctor/'     => 'Back to Doctor',
+  'dashboard/follow-ups/' => 'Back to Follow-ups',
 ];
 $from        = is_string($_GET['from'] ?? null) ? $_GET['from'] : '';
 $from_path   = rtrim((string) parse_url($from, PHP_URL_PATH), '/');
@@ -106,50 +106,14 @@ $load_assessments = static function (string $patient_id): array {
     'is_done' => in_array($record['status'], ['reviewed', 'not_suitable'], true),
   ], $own);
 
-  // Patient Record values: the latest assessment, and the treatment it gave (a prescription that can still be
-  // ordered, else the latest reviewed care plan).
-  $latest  = $own[0] ?? null;
-  $current = array_values(array_filter(
-    $own,
-    static fn (array $record): bool => ($record['prescription'] ?? null) !== null
-      && in_array($rx_status($record), ['ready', 'active'], true),
-  ))[0] ?? null;
-  $planned = array_values(array_filter(
-    $own,
-    static fn (array $record): bool => $record['status'] === 'reviewed',
-  ))[0] ?? null;
-
-  if ($current !== null) {
-    $treatment = implode(' · ', [
-      implode(', ', array_map(
-        static fn (array $item): string => $product_name($item['product_id']),
-        $current['prescription']['items'],
-      )),
-      $current['prescription']['id'],
-      $config['prescription']['statuses'][$rx_status($current)]['label'],
-    ]);
-  } elseif ($planned !== null) {
-    $treatment = assessment_plan_label($planned, $config) . ' · ' . $planned['id'];
-  } else {
-    $treatment = 'No treatment recorded';
-  }
-
   return [
     'assessments'   => $rows,
     'prescriptions' => $prescriptions,
-    'summary'       => [
-      'assessment' => $latest === null ? 'Not Submitted' : implode(' · ', [
-        $config['statuses'][$latest['status']]['label'],
-        $latest['id'],
-        'Submitted ' . assessment_label_date($latest['submitted']),
-      ]),
-      'treatment'  => $treatment,
-    ],
   ];
 };
 
-// The patient's orders (newest first) and follow-up chains (latest record per order and product, newest delivery
-// first), read only. Also the Patient Record values: next open follow-up, latest recorded outcome, latest order.
+// The patient's orders (newest first) and follow-up chains (current record per order and product, newest delivery
+// first), read only.
 $load_orders = static function (string $patient_id): array {
   $order_state = (static fn (bool $orders_read_only): array => require __DIR__
     . '/../../../includes/orders-state.php')(true);
@@ -195,57 +159,24 @@ $load_orders = static function (string $patient_id): array {
     ];
   }, $chains);
 
-  $patient_records = array_filter(
-    $follow_ups['records'],
-    static fn (array $record): bool => $record['patient_id'] === $patient_id,
-  );
-  $open     = array_filter($patient_records, static fn (array $record): bool => $record['outcome'] === '');
-  $recorded = array_filter($patient_records, static fn (array $record): bool => $record['outcome'] !== '');
-  usort($open, static fn (array $a, array $b): int => [$a['due'], $a['id']] <=> [$b['due'], $b['id']]);
-  usort($recorded, static fn (array $a, array $b): int => [$b['done_on'], $b['id']] <=> [$a['done_on'], $a['id']]);
-
-  $next_record   = $open[0] ?? null;
-  $last_record   = $recorded[0] ?? null;
-  $last_item     = $last_record !== null ? $row_item($last_record) : null;
-  $latest_order  = array_values($own_orders)[0] ?? null;
-
   return [
     'orders'     => $orders,
     'follow_ups' => $follow_up_rows,
-    'summary'    => [
-      'next_follow_up'   => $next_record !== null ? follow_up_label_date($next_record['due']) : null,
-      'follow_up_status' => $next_record !== null ? $timing($next_record['due'])['label'] : 'Not Scheduled',
-      'progress'         => $last_item === null ? 'No follow-up recorded yet.' : implode(' · ', [
-        $last_item['outcome']['label'],
-        $last_item['product']['name'],
-        follow_up_label_date($last_record['done_on']),
-      ]),
-      'purchase'         => $latest_order !== null ? $item_names($latest_order) : 'No orders yet',
-      'purchase_date'    => $latest_order !== null ? ($order_state['label_date'])($latest_order['placed']) : '',
-      'purchase_total'   => $latest_order !== null
-        ? ($order_state['label_total'])($order_state['totals'][$latest_order['id']]) : '',
-      'purchase_status'  => $latest_order !== null
-        ? $order_state['delivery_badges'][$latest_order['delivery']]['label'] : '',
-    ],
   ];
 };
 
 $patient_records       = $selected_patient !== null
   ? $load_assessments($selected_patient['id'])
-  : ['assessments' => [], 'prescriptions' => [], 'summary' => []];
+  : ['assessments' => [], 'prescriptions' => []];
 $patient_activity      = $selected_patient !== null
   ? $load_orders($selected_patient['id'])
-  : ['orders' => [], 'follow_ups' => [], 'summary' => []];
+  : ['orders' => [], 'follow_ups' => []];
 $patient_assessments   = $patient_records['assessments'];
 $patient_prescriptions = $patient_records['prescriptions'];
 $patient_orders        = $patient_activity['orders'];
 $patient_follow_ups    = $patient_activity['follow_ups'];
 
-// Patient Record reads the live stage values over the directory's demo summary.
-if ($selected_patient !== null) {
-  $selected_patient = array_merge($selected_patient, $patient_records['summary'], $patient_activity['summary']);
-}
-
+// Patient Record: the directory row already carries the live stage values (includes/dashboard-patients-live.php).
 $record_card = $selected_patient !== null ? [
   'title'   => 'Patient Record',
   'content' => static function () use ($selected_patient): void {

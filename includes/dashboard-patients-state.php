@@ -1,6 +1,11 @@
 <?php
 
-// Demo registrations share the directory and detail views for the current browser session.
+/**
+ * State: Patients directory
+ * Purpose: Directory rows for /dashboard/patients, the patient page and the Doctors pages, with filters and
+ *          pagination. Demo registrations share the directory for the current browser session.
+ * Data: patients (seed + registrations, merged with the live summary), rows, row_groups, filters, pagination.
+ */
 if (session_status() === PHP_SESSION_NONE) {
   session_start();
 }
@@ -9,7 +14,6 @@ $patients = array_merge(
   array_values($_SESSION['dashboard_patients'] ?? []),
   require __DIR__ . '/dashboard-patients-data.php',
 );
-$today    = (new DateTimeImmutable('now', new DateTimeZone('Asia/Kuala_Lumpur')))->format('Y-m-d');
 $query    = is_string($_GET['q'] ?? null) ? trim(substr($_GET['q'], 0, 150)) : '';
 $assessment = is_string($_GET['assessment'] ?? null) ? $_GET['assessment'] : '';
 $follow_up  = is_string($_GET['follow_up'] ?? null) ? $_GET['follow_up'] : '';
@@ -23,10 +27,11 @@ if (!in_array($follow_up, ['Due', 'Overdue', 'Upcoming', 'Not Scheduled'], true)
   $follow_up = '';
 }
 
+// Assessment status, next follow-up and the other care values come from the live stages
+// (includes/dashboard-patients-live.php); the directory seed keeps identity, contact and the patient's doctor.
+$patient_live = (static fn (): callable => require __DIR__ . '/dashboard-patients-live.php')();
 foreach ($patients as &$patient) {
-  $date = $patient['next_follow_up'];
-  $patient['follow_up_status'] = $date === null ? 'Not Scheduled'
-    : ($date < $today ? 'Overdue' : ($date === $today ? 'Due' : 'Upcoming'));
+  $patient = array_merge($patient, $patient_live($patient['id']));
 }
 unset($patient);
 

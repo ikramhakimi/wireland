@@ -4,6 +4,13 @@ $page_title       = 'Edit Product';
 $page_description = 'Update product information, pricing and care requirements.';
 $page_current     = 'products';
 require __DIR__ . '/../../../includes/dashboard-products-state.php';
+// The default timing is the clinic-wide interval from the follow-up rules; the stored value keeps its name.
+$default_interval = (static fn (): array => require __DIR__ . '/../../../includes/follow-ups-data.php')()
+  ['rules']['default_interval'];
+$timing_options   = [
+  ['value' => 'Use Category Default', 'label' => 'Use Clinic Default (' . $default_interval . ' days)'],
+  'Product-specific Interval',
+];
 $is_new = $product_id === '';
 if ($is_new) {
   $product = array_fill_keys(['id', 'name', 'sku', 'description', 'price', 'ingredients', 'size', 'format', 'usage', 'precautions', 'interval', 'reminder', 'image'], '');
@@ -56,7 +63,7 @@ $edit_groups = [
     'title' => 'Follow-up Rule',
     'description' => 'Timing starts from the clinic’s agreed event.',
     'fields' => [
-      ['name' => 'follow_up', 'label' => 'Timing Rule', 'type' => 'select', 'values' => ['Use Category Default', 'Product-specific Interval']],
+      ['name' => 'follow_up', 'label' => 'Timing Rule', 'type' => 'select', 'values' => $timing_options],
       ['name' => 'interval', 'label' => 'Follow-up Interval (Days)', 'helper' => 'Enter 1 or more days for a custom rule.'],
       ['name' => 'reminder', 'label' => 'Reminder Lead Time (Days)', 'helper' => 'Enter 0 up to the follow-up interval.'],
     ],

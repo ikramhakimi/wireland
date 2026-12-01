@@ -3,7 +3,8 @@
 /**
  * Component: Follow-up card
  * Purpose: Show who needs follow-up, the due date or outcome, and the available actions.
- * Structure: Patient and avatar, date, product and badges, optional handover preview, drawer and contact actions.
+ * Structure: Patient and avatar, date, product with order link and source assessment (prescription items), badges,
+ *            optional handover preview, drawer and contact actions.
  * Data: item from includes/follow-up-item.php.
  */
 $record        = $item['record'];
@@ -81,8 +82,20 @@ $drawer_button = [
         <div class="card-details">
           <p class="card-product text-sm color-strong"><?= e($item['product']['name']); ?></p>
           <p class="card-order mt-1 text-xs color-muted">
+            <a href="<?= e($item['order_href']); ?>"
+              class="card-order-link underline decoration-slate-300 underline-offset-4
+                hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-2
+                focus-visible:outline-blue-800"><?= e($record['order_id']); ?></a> ·
             Order <?= e($record['cycle']); ?> · Delivered <?= e(follow_up_label_date($record['delivered'])); ?>
           </p>
+          <?php if ($item['source_rx'] !== null): ?>
+            <p class="card-assessment mt-1 text-xs color-muted">
+              <a href="<?= e($item['source_rx']['href']); ?>"
+                class="card-assessment-link underline decoration-slate-300 underline-offset-4
+                  hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-2
+                  focus-visible:outline-blue-800">Assessment <?= e($item['source_rx']['assessment_id']); ?></a>
+            </p>
+          <?php endif; ?>
         </div>
 
         <?php if ($item['handover_note'] !== ''): ?>

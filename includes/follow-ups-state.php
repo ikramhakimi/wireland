@@ -16,7 +16,8 @@
  *        prescription is stopped, expired or used up, Needs Renewal closes the request instead (note required;
  *        the patient summary defaults to the renewal text). Stopping a prescription closes its open requests.
  * Data: returns config, products, today, records (id => record), queue (team and order filters, groups, completed),
- *       token, flash, treatment_flash, chains (patient id => latest record per product, newest first),
+ *       token, flash, treatment_flash, chains (patient id => current record per order and product, by parent
+ *       link (follow_up_chain_latest), newest delivery first),
  *       prescription_of (callable: patient ID, product ID, optional prescription ID => prescription view data).
  *       refill_order_status (callable: record and product => eligibility and existing refill order for the chain).
  *       Read-only callers can set $follow_up_read_only to preserve the active queue and its messages.
@@ -29,7 +30,8 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 $follow_up_doctor = (require __DIR__ . '/doctors-data.php')['rujhan']['name'];
-$products         = array_column(require __DIR__ . '/dashboard-products-data.php', null, 'id');
+require_once __DIR__ . '/dashboard-products-rules.php';
+$products         = dashboard_products_live();
 $timezone         = new DateTimeZone('Asia/Kuala_Lumpur');
 $today            = (new DateTimeImmutable('today', $timezone))->format('Y-m-d');
 $read_only        = $follow_up_read_only ?? false;
@@ -154,13 +156,14 @@ if (!function_exists('follow_up_refill_message')) {
 
 if (!function_exists('follow_up_renewal_message')) {
   /**
-   * Prefilled WhatsApp text with the renewal link, for a refill request closed as Needs Renewal.
+   * Prefilled WhatsApp text with the renewal link, for a refill request closed as Needs Renewal. The link carries
+   * the follow-up ID, so the renewal covers that product and order.
    */
-  function follow_up_renewal_message(string $first_name, array $product): string
+  function follow_up_renewal_message(string $first_name, array $product, string $follow_up_id): string
   {
     return 'Hi ' . $first_name . ', your doctor can’t approve another ' . $product['name'] . ' on your current '
       . 'prescription. Please renew it here, so your doctor can review your treatment: '
-      . follow_up_absolute_url(asset_url('account/renewal'));
+      . follow_up_absolute_url(asset_url('account/renewal') . '?from=' . rawurlencode($follow_up_id));
   }
 }
 
@@ -300,6 +303,70 @@ if (!function_exists('follow_up_can_check_in')) {
   }
 }
 
+if (!function_exists('follow_up_refill_placement')) {
+  /**
+   * Whether an approved prescription refill can still become an order. $prescription is the prescription saved on
+   * the approval, looked up again for the record's patient and product (null when it no longer covers them).
+   * Stopped or past valid_until blocks placement. Reaching the refill limit through this approval doesn't, and
+   * placement never uses another order. Returns eligible, reason (flash text) and label (short row text).
+   */
+  function follow_up_refill_placement(string $prescription_id, ?array $prescription, string $today): array
+  {
+    $renewal = ' The patient needs a renewal before another order.';
+
+    if ($prescription === null) {
+      return [
+        'eligible' => false,
+        'reason'   => 'Prescription ' . $prescription_id . ' no longer covers this product.' . $renewal,
+        'label'    => $prescription_id . ' unavailable · Needs renewal',
+      ];
+    }
+
+    if (($prescription['stopped_on'] ?? '') !== '') {
+      return [
+        'eligible' => false,
+        'reason'   => 'Prescription ' . $prescription_id . ' was stopped on '
+          . follow_up_label_date($prescription['stopped_on']) . '.' . $renewal,
+        'label'    => $prescription_id . ' stopped · Needs renewal',
+      ];
+    }
+
+    if ($prescription['valid_until'] < $today) {
+      return [
+        'eligible' => false,
+        'reason'   => 'Prescription ' . $prescription_id . ' expired on '
+          . follow_up_label_date($prescription['valid_until']) . '.' . $renewal,
+        'label'    => $prescription_id . ' expired · Needs renewal',
+      ];
+    }
+
+    return ['eligible' => true, 'reason' => '', 'label' => ''];
+  }
+}
+
+if (!function_exists('follow_up_chain_latest')) {
+  /**
+   * The current record of one chain (same order and product): the record no other record in the chain names as
+   * its parent. IDs don't follow attempt order in the seed, so the highest ID is only a tie-break.
+   */
+  function follow_up_chain_latest(array $chain): ?array
+  {
+    $parents = array_column($chain, 'parent_id');
+    $latest  = null;
+
+    foreach ($chain as $record) {
+      if (in_array($record['id'], $parents, true)) {
+        continue;
+      }
+      if ($latest === null || (int) substr($record['id'], 3) > (int) substr($latest['id'], 3)) {
+        $latest = $record;
+      }
+    }
+
+    return $latest;
+  }
+}
+
 if (!function_exists('follow_up_blank')) {
   // Defaults for open records, including staff source and optional patient check-in indicators.
   function follow_up_blank(): array
@@ -415,25 +482,6 @@ $chain_of       = static fn (array $records, array $record): array => array_valu
     && $item['product_id'] === $record['product_id'],
 ));
 
-$refill_order_status = static function (array $record, array $product) use (&$records, $chain_of): array {
-  $chain    = $chain_of($records, $record);
-  $order_id = '';
-  foreach ($chain as $entry) {
-    if (($entry['refill_order'] ?? '') !== '') {
-      $order_id = $entry['refill_order'];
-      break;
-    }
-  }
-
-  $is_rx  = ($product['requirement'] ?? '') === 'Prescription Required';
-  $closed = $record['outcome'] === 'ok' && in_array($record['refill'], ['yes', 'later'], true)
-    && !in_array($record['id'], array_column($chain, 'parent_id'), true);
-  $eligible = $closed && (!$is_rx
-    || ($record['request'] === 'refill' && ($record['refill_prescription_id'] ?? '') !== ''));
-
-  return ['id' => $order_id, 'eligible' => $eligible];
-};
-
 // The patient's prescription for a product, from the assessments session (seeded on first use): assessment ID,
 // prescription, status (ready, active, expired, stopped), status badge, review URL and whether a refill can be approved.
 $prescription_of = static function (string $patient_id, string $product_id, string $prescription_id = '')
@@ -463,6 +511,43 @@ $prescription_of = static function (string $patient_id, string $product_id, stri
   ];
 };
 
+// Refill order for a chain: the order already placed, whether one can be placed now, and why not (reason for the
+// flash, label for the row) when an approved prescription refill is no longer placeable. The queue button and the
+// refill_order POST both read this.
+$refill_order_status = static function (array $record, array $product) use (
+  &$records,
+  $chain_of,
+  $prescription_of,
+  $today
+): array {
+  $chain    = $chain_of($records, $record);
+  $order_id = '';
+  foreach ($chain as $entry) {
+    if (($entry['refill_order'] ?? '') !== '') {
+      $order_id = $entry['refill_order'];
+      break;
+    }
+  }
+
+  $is_rx     = ($product['requirement'] ?? '') === 'Prescription Required';
+  $closed    = $record['outcome'] === 'ok' && in_array($record['refill'], ['yes', 'later'], true)
+    && !in_array($record['id'], array_column($chain, 'parent_id'), true);
+  $rx_id     = $record['request'] === 'refill' ? ($record['refill_prescription_id'] ?? '') : '';
+  $placement = ['eligible' => !$is_rx, 'reason' => '', 'label' => ''];
+
+  if ($closed && $is_rx && $rx_id !== '' && $order_id === '') {
+    $found     = $prescription_of($record['patient_id'], $record['product_id'], $rx_id);
+    $placement = follow_up_refill_placement($rx_id, $found['prescription'] ?? null, $today);
+  }
+
+  return [
+    'id'       => $order_id,
+    'eligible' => $closed && $placement['eligible'],
+    'reason'   => $placement['reason'],
+    'label'    => $placement['label'],
+  ];
+};
+
 if (!$read_only && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && ($_POST['action'] ?? '') === 'refill_order') {
   $post    = static fn (string $key): string => is_string($_POST[$key] ?? null) ? $_POST[$key] : '';
   $record  = $records[$post('follow_up_id')] ?? null;
@@ -477,6 +562,8 @@ if (!$read_only && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && ($_POST['
     $status = $refill_order_status($record, $product);
     if ($status['id'] !== '') {
       $flash['title'] = 'Refill order ' . $status['id'] . ' is already placed.';
+    } elseif ($status['reason'] !== '') {
+      $flash['title'] = $status['reason'];
     } elseif ($status['eligible']) {
       // Demo stand-in for the patient buying the refill. Approval already counted the prescription use.
       require_once __DIR__ . '/orders-refill.php';
@@ -748,18 +835,16 @@ usort(
   static fn (array $a, array $b): int => [$b['done_on'], $b['id']] <=> [$a['done_on'], $a['id']],
 );
 
-// Latest record per product chain for each patient, newest delivery first.
-$chains = [];
+// Current record per product chain for each patient (follow_up_chain_latest), newest delivery first.
+$chain_records = [];
 foreach ($records as $record) {
-  $chain_key = $record['order_id'] . ':' . $record['product_id'];
-  $current   = $chains[$record['patient_id']][$chain_key] ?? null;
-
-  if ($current === null || (int) substr($record['id'], 3) > (int) substr($current['id'], 3)) {
-    $chains[$record['patient_id']][$chain_key] = $record;
-  }
+  $chain_records[$record['patient_id']][$record['order_id'] . ':' . $record['product_id']][] = $record;
+}
+$chains = [];
+foreach ($chain_records as $patient_id => $patient_chains) {
+  $chains[$patient_id] = array_values(array_map('follow_up_chain_latest', $patient_chains));
 }
 foreach ($chains as &$patient_chains) {
-  $patient_chains = array_values($patient_chains);
   usort(
     $patient_chains,
     static fn (array $a, array $b): int => [$b['delivered'], $a['id']] <=> [$a['delivered'], $b['id']],

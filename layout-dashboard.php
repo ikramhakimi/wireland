@@ -29,8 +29,11 @@
       'categories' => $product_categories,
       'categories_url' => asset_url('dashboard/product-categories/'),
       'category_edit_url' => asset_url('dashboard/product-category-edit/'),
-      'detail_url' => asset_url('dashboard/product/'),
-      'edit_url'   => asset_url('dashboard/product-edit/'),
+      'detail_url'  => asset_url('dashboard/product/'),
+      'edit_url'    => asset_url('dashboard/product-edit/'),
+      // Operational rules (requirement, status, follow-up timing) are saved to the PHP session here.
+      'rules_url'   => asset_url('dashboard/product-edit/'),
+      'rules_token' => $products_token ?? '',
     ], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?></script>
     <script src="<?= asset_url('assets/js/products.js'); ?>?v=<?= filemtime(__DIR__ . '/assets/js/products.js'); ?>" defer></script>
     <script src="<?= asset_url('assets/js/modal.js'); ?>?v=<?= filemtime(__DIR__ . '/assets/js/modal.js'); ?>" defer></script>
@@ -45,7 +48,7 @@
   <?php if (($page_current ?? '') === 'patients'): ?>
     <script src="<?= asset_url('assets/js/patients.js'); ?>?v=<?= filemtime(__DIR__ . '/assets/js/patients.js'); ?>" defer></script>
   <?php endif; ?>
-  <?php if (in_array($page_current ?? '', ['patients', 'follow-ups', 'follow-ups-alt'], true)): ?>
+  <?php if (in_array($page_current ?? '', ['patients', 'follow-ups'], true)): ?>
     <script src="<?= asset_url('assets/js/drawer.js'); ?>?v=<?= filemtime(__DIR__ . '/assets/js/drawer.js'); ?>" defer></script>
   <?php endif; ?>
   <?php if (in_array($page_current ?? '', ['ui-overview', 'datatable-base', 'datatable-thumbnail'], true)): ?>

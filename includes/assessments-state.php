@@ -10,9 +10,10 @@
  *            products and a consultation; not_suitable), consult_outcome (after the consultation: optional
  *            prescription and products, message), note, demo_reply, patient_reply, stop (any doctor ends a
  *            ready or active prescription with a reason);
- *            renewal_submit (from /account/renewal: creates a New renewal assessment for the account patient
- *            when their latest prescription has expired or been stopped; errors go back to the page in
- *            renewal_error)
+ *            renewal_submit (from /account/renewal: creates a New renewal assessment for the account patient,
+ *            from a Needs Renewal follow-up (from, once per follow-up, even with no earlier prescription for its
+ *            product) or when their latest prescription has expired or been stopped; errors go back to the page
+ *            in renewal_error)
  *            (from /account; 422 on error, no flash);
  *            queue groups (unclaimed, mine (also reviewed plans with a pending consultation), reviewed,
  *            all (every active case from all doctors: New, In Review, Awaiting Patient, pending consultation)).
@@ -22,9 +23,12 @@
  *       refills, used, items (product_id, dosage, supply_days) and, once stopped, stopped_on, stopped_by and
  *       stop_reason; products lists recommended product IDs;
  *       consultation is mode (clinic | video), status (pending | done), done_on and message (outcome), or null.
- *       type is 'assessment' or 'renewal'; a renewal has renewal_of (assessment ID) and checkin (answers).
- *       Also returns renewal (for /account/renewal: previous [assessment ID, prescription] or null, can_start,
- *       error, url).
+ *       type is 'assessment' or 'renewal'; a renewal has renewal_of (assessment ID, '' when no earlier
+ *       prescription covered the product), checkin (answers), and from a follow-up source_follow_up,
+ *       source_order, renewal_product and answers_from.
+ *       Also returns renewal (for /account/renewal: from, product_id, previous [assessment ID, prescription] or
+ *       null, existing, can_start, is_open, error, url) and renewal_for (callable: follow-up ID => the same
+ *       context without error).
  * Flow and rules: docs/flow-assessment.md.
  */
 
@@ -159,6 +163,77 @@ if (!function_exists('assessment_date')) {
     return $found;
   }
 
+  // What a renewal can start from. With a follow-up ID ($from, a refill request closed as Needs Renewal for this
+  // patient): that follow-up's product and the patient's prescription for it (null when none exists: the renewal
+  // still opens), once per follow-up. Without one: the patient's latest prescription, once it has expired or been
+  // stopped and no renewal is open. Returns from, product_id, previous ([assessment ID, prescription] or null),
+  // existing (renewal already sent for this follow-up), is_open and can_start.
+  function assessment_renewal_context(
+    array $records,
+    string $patient_id,
+    string $from,
+    ?array $follow_up,
+    string $today
+  ): array {
+    $open_statuses = ['new', 'in_review', 'awaiting'];
+    $renewals      = array_filter(
+      $records,
+      static fn (array $record): bool => $record['patient_id'] === $patient_id && $record['type'] === 'renewal',
+    );
+
+    if ($from === '') {
+      $previous = assessment_prescription_for($records, $patient_id);
+      $is_open  = array_filter(
+        $renewals,
+        static fn (array $record): bool => in_array($record['status'], $open_statuses, true),
+      ) !== [];
+
+      return [
+        'from'       => '',
+        'product_id' => '',
+        'previous'   => $previous,
+        'existing'   => '',
+        'is_open'    => $is_open,
+        'can_start'  => $previous !== null && !$is_open
+          && in_array(assessment_prescription_status($previous[1], $today), ['expired', 'stopped'], true),
+      ];
+    }
+
+    $is_valid   = $follow_up !== null && $follow_up['patient_id'] === $patient_id
+      && $follow_up['outcome'] === 'renewal';
+    $product_id = $is_valid ? $follow_up['product_id'] : '';
+    $existing   = '';
+    foreach ($renewals as $record) {
+      if (($record['source_follow_up'] ?? '') === $from) {
+        $existing = $record['id'];
+      }
+    }
+
+    return [
+      'from'       => $is_valid ? $from : '',
+      'product_id' => $product_id,
+      'previous'   => $is_valid ? assessment_prescription_for($records, $patient_id, $product_id) : null,
+      'existing'   => $existing,
+      'is_open'    => $existing !== '' && in_array($records[$existing]['status'], $open_statuses, true),
+      'can_start'  => $is_valid && $existing === '',
+    ];
+  }
+
+  // The patient's most recent full assessment with answers, for a renewal with no earlier prescription.
+  function assessment_latest_answers_id(array $records, string $patient_id): string
+  {
+    $found = null;
+    foreach ($records as $record) {
+      $is_match = $record['patient_id'] === $patient_id && $record['type'] === 'assessment'
+        && !empty($record['answers']);
+      if ($is_match && ($found === null || $record['submitted'] > $found['submitted'])) {
+        $found = $record;
+      }
+    }
+
+    return $found['id'] ?? '';
+  }
+
   // After a stop: closes the patient's open refill requests (follow-ups session, seeded on first use) for the
   // products this prescription covers as their latest prescription, as Needs Renewal with the stop reason.
   // $records already holds the stopped record. Returns how many were closed.
@@ -185,6 +260,7 @@ if (!function_exists('assessment_date')) {
   }
 }
 
+require_once __DIR__ . '/dashboard-products-rules.php';
 $assessment_config = require __DIR__ . '/assessments-data.php';
 require __DIR__ . '/assessment-quiz-data.php';
 
@@ -206,7 +282,7 @@ $patients    = array_merge(
   $assessment_config['patients'],
 );
 $questions   = array_column($quiz_questions, null, 'id');
-$products    = array_column(require __DIR__ . '/dashboard-products-data.php', null, 'id');
+$products    = dashboard_products_live();
 // Products a care plan can include: active prescription items (Prescription), active basic items (Basic).
 $plan_products = static fn (string $requirement): array => array_filter(
   $products,
@@ -219,23 +295,29 @@ $return_urls = [
 ];
 
 $assessment_blank = [
-  'doctor'       => null,
-  'claimed_on'   => '',
-  'released_by'  => null,
-  'released_on'  => '',
-  'asked_on'     => '',
-  'replied'      => false,
-  'decided_on'   => '',
-  'decision'     => '',
-  'message'      => '',
-  'prescription' => null,
-  'products'     => [],
-  'consultation' => null,
-  'type'         => 'assessment',
-  'renewal_of'   => '',
-  'checkin'      => [],
-  'thread'       => [],
-  'notes'        => [],
+  'doctor'           => null,
+  'claimed_on'       => '',
+  'released_by'      => null,
+  'released_on'      => '',
+  'asked_on'         => '',
+  'replied'          => false,
+  'decided_on'       => '',
+  'decision'         => '',
+  'message'          => '',
+  'prescription'     => null,
+  'products'         => [],
+  'consultation'     => null,
+  'type'             => 'assessment',
+  'renewal_of'       => '',
+  // Renewal from a Needs Renewal follow-up: that follow-up, its order and product, and the assessment whose
+  // profile and hair answers were reused.
+  'source_follow_up' => '',
+  'source_order'     => '',
+  'renewal_product'  => '',
+  'answers_from'     => '',
+  'checkin'          => [],
+  'thread'           => [],
+  'notes'            => [],
 ];
 
 // Seed new sessions and restore missing demo records. Offsets in the seed become dates.
@@ -303,18 +385,26 @@ if (!isset($_SESSION['assessments_token'])) {
 
 $records = &$_SESSION['assessments'];
 
-// Renewal for the account patient: allowed when their latest prescription has expired or been stopped and no
-// renewal is open.
-$renewal_patient  = $assessment_config['account_patient'];
-$renewal_previous = assessment_prescription_for($records, $renewal_patient);
-$renewal_open     = array_filter(
-  $records,
-  static fn (array $record): bool => $record['patient_id'] === $renewal_patient && $record['type'] === 'renewal'
-    && in_array($record['status'], ['new', 'in_review', 'awaiting'], true),
-) !== [];
-$renewal_can      = $renewal_previous !== null && !$renewal_open
-  && in_array(assessment_prescription_status($renewal_previous[1], $today), ['expired', 'stopped'], true);
-$renewal_url      = asset_url('account/renewal');
+// Renewal for the account patient. From a Needs Renewal follow-up (?from=FU-####, kept in the form): that
+// follow-up's product, once per follow-up. Otherwise: their latest prescription once it has expired or been
+// stopped and no renewal is open. renewal_for builds the same context for any follow-up ID.
+$renewal_patient = $assessment_config['account_patient'];
+$renewal_url     = static fn (string $from = ''): string => asset_url('account/renewal')
+  . ($from !== '' ? '?from=' . rawurlencode($from) : '');
+$renewal_for     = static function (string $from) use (&$records, $renewal_patient, $today, $renewal_url): array {
+  $from    = preg_match('/^FU-\d+$/D', $from) === 1 ? $from : '';
+  $context = assessment_renewal_context(
+    $records,
+    $renewal_patient,
+    $from,
+    $from !== '' ? ($_SESSION['follow_ups'][$from] ?? null) : null,
+    $today,
+  );
+
+  return $context + ['url' => $renewal_url($context['from'])];
+};
+$renewal_query   = $_POST['from'] ?? $_GET['from'] ?? '';
+$renewal         = $renewal_for(is_string($renewal_query) ? $renewal_query : '');
 
 if (!$read_only && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && ($_POST['action'] ?? '') === 'renewal_submit') {
   require __DIR__ . '/checkin-data.php';
@@ -341,28 +431,47 @@ if (!$read_only && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && ($_POST['
 
   if (!$token_ok) {
     $_SESSION['renewal_error'] = 'This form has expired. Start your renewal again.';
-  } elseif (!$renewal_can) {
+  } elseif ($renewal['existing'] !== '') {
+    // Sent already for this follow-up: back to the account, no second renewal.
+    $_SESSION['treatment_flash'] = [
+      'tone'  => 'neutral',
+      'title' => 'You’ve already sent this renewal. Your doctor will message you on WhatsApp.',
+    ];
+
+    header('Location: ' . asset_url('account/'), true, 303);
+    exit;
+  } elseif (!$renewal['can_start']) {
     $_SESSION['renewal_error'] = 'Your renewal isn’t open. You may have sent it already.';
   } elseif ($photo_count < count($assessment_config['renewal']['photos'])
     || count(array_filter($renewal_answers)) !== count($renewal_questions)) {
     $_SESSION['renewal_error'] = 'Some answers or photos were missing. Start your renewal again.';
   } else {
-    [$previous_id] = $renewal_previous;
-    $renewal_id    = 'AS-' . (max(array_map(
+    $previous_id  = $renewal['previous'][0] ?? '';
+    $answers_from = $previous_id !== '' ? $previous_id : assessment_latest_answers_id($records, $renewal_patient);
+    $follow_up    = $renewal['from'] !== '' ? $_SESSION['follow_ups'][$renewal['from']] : null;
+    $renewal_id   = 'AS-' . (max(array_map(
       static fn (string $id): int => (int) substr($id, 3),
       array_keys($records),
     )) + 1);
-    // Profile and hair answers come from the assessment being renewed; Health is answered again.
+    // Profile and hair answers come from the assessment being renewed (or the patient's latest assessment when
+    // no earlier prescription covers the product); Health is answered again.
     $records[$renewal_id] = array_merge($assessment_blank, [
-      'id'         => $renewal_id,
-      'patient_id' => $renewal_patient,
-      'submitted'  => $today,
-      'status'     => 'new',
-      'type'       => 'renewal',
-      'renewal_of' => $previous_id,
-      'answers'    => array_merge($records[$previous_id]['answers'], ['health' => $renewal_answers['health']]),
-      'checkin'    => array_diff_key($renewal_answers, ['health' => true]),
-      'photos'     => $photo_count,
+      'id'               => $renewal_id,
+      'patient_id'       => $renewal_patient,
+      'submitted'        => $today,
+      'status'           => 'new',
+      'type'             => 'renewal',
+      'renewal_of'       => $previous_id,
+      'source_follow_up' => $renewal['from'],
+      'source_order'     => $follow_up['order_id'] ?? '',
+      'renewal_product'  => $renewal['product_id'],
+      'answers_from'     => $answers_from,
+      'answers'          => array_merge(
+        $records[$answers_from]['answers'] ?? [],
+        ['health' => $renewal_answers['health']],
+      ),
+      'checkin'          => array_diff_key($renewal_answers, ['health' => true]),
+      'photos'           => $photo_count,
     ]);
     $_SESSION['treatment_flash'] = [
       'tone'  => 'positive',
@@ -373,7 +482,7 @@ if (!$read_only && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && ($_POST['
     exit;
   }
 
-  header('Location: ' . $renewal_url, true, 303);
+  header('Location: ' . $renewal['url'], true, 303);
   exit;
 }
 
@@ -806,25 +915,20 @@ usort($queue['all'], static fn (array $a, array $b): int => strcmp($a['submitted
 usort($queue['reviewed'], static fn (array $a, array $b): int => strcmp($b['decided_on'], $a['decided_on']));
 
 return [
-  'config'     => $assessment_config,
-  'records'    => $records,
-  'queue'      => $queue,
-  'patients'   => $patients,
-  'doctors'    => $doctors,
-  'questions'  => $questions,
-  'products'   => $products,
-  'signed_in'  => $signed_in,
-  'today'      => $today,
-  'token'      => $_SESSION['assessments_token'],
-  'flash'      => $flash,
-  'queue_url'  => $queue_url,
-  'review_url' => $review_url,
-  'old'        => $old,
-  'renewal'    => [
-    'previous'  => $renewal_previous,
-    'can_start' => $renewal_can,
-    'is_open'   => $renewal_open,
-    'error'     => $renewal_error,
-    'url'       => $renewal_url,
-  ],
+  'config'      => $assessment_config,
+  'records'     => $records,
+  'queue'       => $queue,
+  'patients'    => $patients,
+  'doctors'     => $doctors,
+  'questions'   => $questions,
+  'products'    => $products,
+  'signed_in'   => $signed_in,
+  'today'       => $today,
+  'token'       => $_SESSION['assessments_token'],
+  'flash'       => $flash,
+  'queue_url'   => $queue_url,
+  'review_url'  => $review_url,
+  'old'         => $old,
+  'renewal'     => $renewal + ['error' => $renewal_error],
+  'renewal_for' => $renewal_for,
 ];

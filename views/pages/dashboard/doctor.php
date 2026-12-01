@@ -4,7 +4,9 @@ require_once __DIR__ . '/../../../includes/doctors.php';
 
 $page_current = 'doctors';
 $doctors      = require __DIR__ . '/../../../includes/doctors-data.php';
-$patients     = require __DIR__ . '/../../../includes/dashboard-patients-data.php';
+// Patients with their live assessment status and next follow-up, so the roster agrees with the queues.
+$patients     = (static fn (): array => require __DIR__
+  . '/../../../includes/dashboard-patients-state.php')()['patients'];
 $treatments   = require __DIR__ . '/../../../includes/dashboard-treatments-data.php';
 $doctor_id    = is_string($_GET['id'] ?? null) ? $_GET['id'] : '';
 $doctor       = $doctors[$doctor_id] ?? null;
@@ -127,8 +129,11 @@ $content_card = [
 ];
 
 $patients_card = [
-  'title'   => 'Patients',
-  'content' => static function () use ($doctor_patients, $assessment_tones, $format_date): void {
+  'title'       => 'Patients',
+  // Roster: the patient's doctor from the directory. Any doctor can claim an assessment; that reviewing doctor shows
+  // on the assessment and the patient page.
+  'description' => 'Patients assigned to this doctor. Any doctor can review their assessments.',
+  'content'     => static function () use ($doctor_patients, $assessment_tones, $format_date): void {
     if ($doctor_patients === []) {
       component('empty-state', [
         'id'    => 'doctor-patients-empty',

@@ -9,7 +9,7 @@
  *            refill request (item is_request) offers Approve Refill or Review Again instead, with no refill radios;
  *            Approve Refill is disabled when the prescription is missing, used up, expired or stopped. The submit
  *            button sits in the drawer footer and joins the form by its id.
- * Data: item (row view data, see dashboard/follow-up-row), history (records of the same chain),
+ * Data: item (view data from includes/follow-up-item.php), history (records of the same chain),
  *       config (includes/follow-ups-data.php), token, action (form URL), form_id.
  */
 $item      = $item ?? [];
