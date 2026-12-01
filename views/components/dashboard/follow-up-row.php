@@ -7,7 +7,8 @@
  *            Stacks on small containers; four columns from @3xl. Record/View opens the follow-up drawer.
  * Data: item (row view data from views/pages/dashboard/follow-ups.php: record, patient, product, team, outcome,
  *       refill, due_label, due_hint, due_color, handover_note, handover_label, is_self, whatsapp_href, refill_href, renewal_href,
- *       drawer_id, approval (Needs Approval badge for an open prescription refill request, or [])).
+ *       drawer_id, approval (Needs Approval badge for an open prescription refill request, or []),
+ *       order_href and source_rx (the order item's prescription review, when available)).
  */
 $item    = $item ?? [];
 $record  = $item['record'];
@@ -57,8 +58,20 @@ $drawer_button = [
     <div class="follow-up-product min-w-0 @3xl:flex-1">
       <p class="follow-up-product-name text-sm color-strong"><?= e($item['product']['name']); ?></p>
       <p class="follow-up-order mt-1 text-xs color-muted">
+        <a href="<?= e($item['order_href']); ?>"
+          class="follow-up-order-link underline decoration-slate-300 underline-offset-4
+            hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-2
+            focus-visible:outline-blue-800"><?= e($record['order_id']); ?></a> ·
         Order <?= e($record['cycle']); ?> · Delivered <?= e(follow_up_label_date($record['delivered'])); ?>
       </p>
+      <?php if ($item['source_rx'] !== null): ?>
+        <p class="follow-up-assessment mt-1 text-xs color-muted">
+          <a href="<?= e($item['source_rx']['href']); ?>"
+            class="follow-up-assessment-link underline decoration-slate-300 underline-offset-4
+              hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-2
+              focus-visible:outline-blue-800">Assessment <?= e($item['source_rx']['assessment_id']); ?></a>
+        </p>
+      <?php endif; ?>
       <div class="follow-up-tags flex flex-wrap gap-1 mt-2">
         <?php component('badge', $item['team']); ?>
         <?php if ($record['attempt'] > 1): ?>

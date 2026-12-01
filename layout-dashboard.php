@@ -35,10 +35,11 @@
     <script src="<?= asset_url('assets/js/products.js'); ?>?v=<?= filemtime(__DIR__ . '/assets/js/products.js'); ?>" defer></script>
     <script src="<?= asset_url('assets/js/modal.js'); ?>?v=<?= filemtime(__DIR__ . '/assets/js/modal.js'); ?>" defer></script>
   <?php endif; ?>
-  <?php if (in_array($page_current ?? '', ['assessments', 'patients', 'products', 'treatments', 'workflow-list', 'workflow-brief'], true)): ?>
+  <?php if (in_array($page_current ?? '', ['assessments', 'patients', 'products', 'treatments', 'workflow-list', 'workflow-list-sidebar', 'workflow-brief'], true)): ?>
     <script src="<?= asset_url('assets/js/overlays.js'); ?>?v=<?= filemtime(__DIR__ . '/assets/js/overlays.js'); ?>" defer></script>
   <?php endif; ?>
-  <?php if (in_array($page_current ?? '', ['assessments', 'workflow-list', 'workflow-brief'], true)): ?>
+  <?php if (!empty($order_delivery_confirmation)
+    || in_array($page_current ?? '', ['assessments', 'workflow-list', 'workflow-list-sidebar', 'workflow-brief'], true)): ?>
     <script src="<?= asset_url('assets/js/modal.js'); ?>?v=<?= filemtime(__DIR__ . '/assets/js/modal.js'); ?>" defer></script>
   <?php endif; ?>
   <?php if (($page_current ?? '') === 'patients'): ?>

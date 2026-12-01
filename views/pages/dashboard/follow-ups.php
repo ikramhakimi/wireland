@@ -3,7 +3,7 @@
 /**
  * Page: Dashboard follow-ups
  * Purpose: Queue of patients to contact after delivery, for operations and doctors.
- * Structure: Header; team filter; recorded-outcome status; Overdue, Due Today, Upcoming and Completed groups;
+ * Structure: Header; team and order filters; recorded-outcome status; Overdue, Due Today, Upcoming and Completed groups;
  *            one drawer per follow-up with its history and the record form. A prescription refill request
  *            (Needs Approval) shows the patient's prescription and Approve Refill or Review Again.
  * Data: includes/follow-ups-state.php (session demo records, rules, POST handling).
@@ -13,7 +13,10 @@ $page_title       = 'Follow-ups';
 $page_description = 'Patients to contact after delivery.';
 $page_current     = 'follow-ups';
 
-$follow_ups = require __DIR__ . '/../../../includes/follow-ups-state.php';
+$follow_up_order_filter = true;
+$follow_ups             = require __DIR__ . '/../../../includes/follow-ups-state.php';
+$order_filter           = $follow_ups['order_filter'];
+$follow_ups_url         = asset_url('dashboard/follow-ups/');
 
 $page_header = [
   'title'    => $page_title,
@@ -38,7 +41,7 @@ $filter_button = [
   'color'   => 'default',
 ];
 $reset_button = [
-  'label' => 'Reset',
+  'label' => 'Reset Demo',
   'href'  => asset_url('dashboard/follow-ups/') . '?reset=1',
   'color' => 'default',
 ];
@@ -55,8 +58,11 @@ $open_count = count($follow_ups['queue']['overdue']) + count($follow_ups['queue'
 <section class="section section-follow-ups py-0!" aria-labelledby="follow-ups-title">
   <?php component('dashboard/header', $page_header); ?>
 
-  <form action="<?= asset_url('dashboard/follow-ups/'); ?>" method="get"
+  <form action="<?= e($follow_ups_url); ?>" method="get"
     class="filter flex flex-wrap items-end gap-3 mt-10">
+    <?php if ($order_filter !== ''): ?>
+      <input type="hidden" name="order" value="<?= e($order_filter); ?>">
+    <?php endif; ?>
     <div class="filter-field w-48">
       <?php component('forms/field', $team_field); ?>
     </div>
@@ -65,6 +71,15 @@ $open_count = count($follow_ups['queue']['overdue']) + count($follow_ups['queue'
       <?php component('button', $reset_button); ?>
     </div>
   </form>
+
+  <?php if ($order_filter !== ''): ?>
+    <p class="follow-ups-filter mt-3 text-sm color-muted">
+      Showing order <?= e($order_filter); ?> ·
+      <a href="<?= e($follow_ups_url); ?>" class="follow-ups-clear underline decoration-slate-300 underline-offset-4
+        hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-2
+        focus-visible:outline-blue-800">Clear</a>
+    </p>
+  <?php endif; ?>
 
   <?php if ($follow_ups['flash'] !== null): ?>
     <?php component('alert', [

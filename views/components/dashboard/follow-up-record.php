@@ -23,6 +23,7 @@ $field_id  = static fn (string $name): string => 'follow-up-' . $record['id'] . 
 
 $is_request   = $item['is_request'] ?? false;
 $prescription = $item['prescription'] ?? null;
+$source_rx    = $item['source_rx'] ?? null;
 $can_approve  = $prescription !== null && $prescription['can_approve'];
 
 $outcome_label  = static fn (array $outcome, string $team): string => $team === 'doctor'
@@ -93,7 +94,16 @@ $summary_field = [
     'layout' => 'rows',
     'items'  => [
       ['label' => 'Product', 'value' => $item['product']['name']],
-      ['label' => 'Order', 'value' => $record['order_id'] . ' · Order ' . $record['cycle']],
+      [
+        'label' => 'Order',
+        'value' => $record['order_id'] . ' · Order ' . $record['cycle'],
+        'href'  => $item['order_href'],
+      ],
+      [
+        'label' => 'Source Assessment',
+        'value' => $source_rx['assessment_id'] ?? '',
+        'href'  => $source_rx['href'] ?? '',
+      ],
       ['label' => 'Delivered', 'value' => follow_up_label_date($record['delivered'])],
       ['label' => 'On Treatment Since', 'value' => follow_up_label_date($record['journey_start'])],
       ['label' => 'Phone', 'value' => $item['patient']['phone']],

@@ -26,7 +26,7 @@ $nav_groups   = [
   [
     'title' => t('dashboard.nav.commerce.title'),
     'links' => [
-      ['label' => t('dashboard.nav.commerce.orders'), 'href' => '#', 'current' => []],
+      ['label' => t('dashboard.nav.commerce.orders'), 'href' => asset_url('dashboard/orders/'), 'current' => ['orders']],
       ['label' => t('dashboard.nav.commerce.products'), 'href' => asset_url('dashboard/products/'), 'current' => ['products']],
       ['label' => t('dashboard.nav.commerce.treatments'), 'href' => asset_url('dashboard/treatments/'), 'current' => ['treatments']],
     ],
@@ -49,6 +49,11 @@ $nav_groups   = [
         'label'   => t('dashboard.nav.system.workflow_list'),
         'href'    => asset_url('dashboard/workflow-list/'),
         'current' => ['workflow-list'],
+      ],
+      [
+        'label'   => t('dashboard.nav.system.workflow_list_sidebar'),
+        'href'    => asset_url('dashboard/workflow-list-sidebar/'),
+        'current' => ['workflow-list-sidebar'],
       ],
       [
         'label'   => t('dashboard.nav.system.follow_ups_alt'),

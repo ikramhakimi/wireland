@@ -165,6 +165,47 @@ if ($product !== null) {
       <?php
     },
   ];
+  $order_state   = (static fn (bool $orders_read_only): array =>
+    require __DIR__ . '/../../../includes/orders-state.php')(true);
+  $recent_orders = array_slice($order_state['by_product'][$product['id']] ?? [], 0, 5);
+  $orders_url    = asset_url('dashboard/orders/') . '?product=' . rawurlencode($product['id']);
+  $detail_cards['Recent Orders'] = [
+    'title'   => 'Recent Orders',
+    'content' => static function () use ($recent_orders, $order_state): void {
+      if ($recent_orders === []) {
+        ?>
+        <p class="product-orders-empty text-sm color-muted">No orders for this product yet.</p>
+        <?php
+        return;
+      }
+      ?>
+      <ul class="product-orders grid divide-y divide-slate-200" role="list">
+        <?php foreach ($recent_orders as $order): ?>
+          <?php $order_url = asset_url('dashboard/order/') . '?id=' . rawurlencode($order['id']); ?>
+          <li class="product-order flex flex-wrap items-start justify-between gap-2 py-4 first:pt-0 last:pb-0">
+            <div class="product-order-content min-w-0">
+              <a href="<?= e($order_url); ?>" class="product-order-link text-sm font-medium tabular-nums color-strong
+                underline decoration-slate-300 underline-offset-4 hover:decoration-current
+                focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800">
+                <?= e($order['id']); ?>
+              </a>
+              <p class="product-order-patient mt-1 text-sm color-strong wrap-anywhere">
+                <?= e($order_state['patients'][$order['patient_id']]['name']); ?>
+              </p>
+              <time datetime="<?= e($order['placed']); ?>" class="product-order-date text-xs tabular-nums color-muted">
+                <?= e(($order_state['label_date'])($order['placed'])); ?>
+              </time>
+            </div>
+            <?php component('badge', $order_state['delivery_badges'][$order['delivery']]); ?>
+          </li>
+        <?php endforeach; ?>
+      </ul>
+      <?php
+    },
+    'actions' => static function () use ($orders_url): void {
+      component('button', ['label' => 'View All Orders', 'href' => $orders_url, 'color' => 'default']);
+    },
+  ];
 }
 $detail_image_modal = [
   'id'      => 'product-image-preview',
@@ -296,6 +337,7 @@ $page_header = [
           xl:sticky xl:top-6">
           <?php component('card', $detail_cards['Pricing']); ?>
           <?php component('card', $detail_cards['Inventory']); ?>
+          <?php component('card', $detail_cards['Recent Orders']); ?>
         </aside>
       </div>
     </div>

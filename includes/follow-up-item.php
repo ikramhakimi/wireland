@@ -10,6 +10,8 @@ $today    = $follow_ups['today'];
 
 // Row view data, so the row and drawer components only format.
 return static function (array $record) use ($follow_ups, $config, $products, $today): array {
+  static $order_state = null;
+
   $patient    = $config['patients'][$record['patient_id']];
   $product    = $products[$record['product_id']];
   $first_name = explode(' ', $patient['name'])[0];
@@ -20,17 +22,31 @@ return static function (array $record) use ($follow_ups, $config, $products, $to
   $is_request = $record['request'] === 'refill';
   $is_rx      = ($product['requirement'] ?? '') === 'Prescription Required';
   $approved   = $is_request && $record['outcome'] === 'ok';
+  $prescription = null;
+  $source_rx    = null;
+
+  if ($is_rx) {
+    $order_state  ??= (static fn (bool $orders_read_only): array => require __DIR__ . '/orders-state.php')(true);
+    $order_items   = $order_state['orders'][$record['order_id']]['items'] ?? [];
+    $rx_id         = array_column($order_items, 'prescription_id', 'product_id')[$record['product_id']] ?? '';
+    $prescription = ($follow_ups['prescription_of'])($record['patient_id'], $record['product_id']);
+    if ($rx_id !== '') {
+      $source_rx = ($prescription['prescription']['id'] ?? '') === $rx_id ? $prescription
+        : ($follow_ups['prescription_of'])($record['patient_id'], $record['product_id'], $rx_id);
+    }
+  }
 
   return [
     'record'          => $record,
     'patient'         => $patient,
     'product'         => $product,
+    'order_href'      => asset_url('dashboard/order/') . '?id=' . rawurlencode($record['order_id']),
     'is_prescription' => $is_rx,
     // Prescription refill request: Needs Approval while open, Refill Approved once approved.
     'is_request'      => $is_request,
     'approval'        => $is_request && $record['outcome'] === '' ? $config['approval']['pending'] : [],
-    'prescription'    => $is_rx
-      ? ($follow_ups['prescription_of'])($record['patient_id'], $record['product_id']) : null,
+    'prescription'    => $prescription,
+    'source_rx'       => $source_rx,
     'team'            => $config['teams'][$record['team']],
     'outcome'         => $outcome === [] ? [] : ($approved ? $config['approval']['approved'] : [
       'label' => $record['team'] === 'doctor' ? ($outcome['doctor_label'] ?? $outcome['label']) : $outcome['label'],

@@ -7,7 +7,7 @@
  *            Main: Renewal (renewals only), then one card: Conversation (dashboard/assessment-thread as a chat, only
  *            when asked), a dashed divider, and Case Details (dashboard/assessment-story: the answers as one paragraph,
  *            each phrase ticks into Ask the Patient; flags as alerts; then Photos, with the earlier assessment's
- *            photos on a renewal). Then Patient History (View Patient Record), Check-ins, Internal Notes (Add Note
+ *            photos on a renewal). Then Patient History (View Patient Record; collapsed), Check-ins, Internal Notes (Add Note
  *            for the claiming doctor; collapsed) and All Answers (every question in full; collapsed).
  *            Pad (right sidebar from lg, top to bottom of the screen with a left border, no card; on mobile between
  *            that card and Patient History): the one task the case allows now:
@@ -31,12 +31,17 @@
 
 // $page_current loads the review scripts; $page_nav_current marks the sidebar link.
 $page_current     = 'assessments';
-$from_list        = ($_GET['queue'] ?? '') === 'workflow-list';
-$page_nav_current = $from_list ? 'workflow-list' : 'assessments';
-$queue_label      = t($from_list ? 'dashboard.nav.system.workflow_list' : 'dashboard.nav.clinical.assessments');
+$list_queues      = [
+  'workflow-list'         => 'dashboard.nav.system.workflow_list',
+  'workflow-list-sidebar' => 'dashboard.nav.system.workflow_list_sidebar',
+];
+$queue_key        = (string) ($_GET['queue'] ?? '');
+$from_list        = isset($list_queues[$queue_key]);
+$page_nav_current = $from_list ? $queue_key : 'assessments';
+$queue_label      = t($list_queues[$queue_key] ?? 'dashboard.nav.clinical.assessments');
 
 if ($from_list) {
-  $assessment_queue_path = 'dashboard/workflow-list/';
+  $assessment_queue_path = 'dashboard/' . $queue_key . '/';
 }
 
 $assessments = require __DIR__ . '/../../../includes/assessments-state.php';
@@ -862,19 +867,33 @@ if ($record !== null) {
       <?php
     },
   ];
+  // Patient history, collapsed by default; the record link sits inside the panel.
   $history_card = [
-    'title'   => 'Patient History',
-    'content' => static function () use ($history_items): void {
-      component('facts', ['layout' => 'grid', 'items' => $history_items]);
+    'content_flush' => true,
+    'content'       => static function () use ($history_items, $patient_url): void {
+      ?>
+      <h3 class="assessment-history-heading text-base color-strong">
+        <?php component('toggle-collapse', [
+          'label'    => 'Patient History',
+          'controls' => 'assessment-history-panel',
+          'expanded' => false,
+        ]); ?>
+      </h3>
+      <div id="assessment-history-panel" hidden class="assessment-history-panel pt-3">
+        <?php component('facts', ['layout' => 'grid', 'items' => $history_items]); ?>
+        <?php if ($patient_url !== ''): ?>
+          <div class="assessment-section-actions flex flex-wrap items-center gap-2 mt-4">
+            <?php component('button', [
+              'label' => 'View Patient Record',
+              'href'  => $patient_url,
+              'size'  => 'small',
+              'color' => 'default',
+            ]); ?>
+          </div>
+        <?php endif; ?>
+      </div>
+      <?php
     },
-    'actions' => $patient_url !== '' ? static function () use ($patient_url): void {
-      component('button', [
-        'label' => 'View Patient Record',
-        'href'  => $patient_url,
-        'size'  => 'small',
-        'color' => 'default',
-      ]);
-    } : null,
   ];
   $checkins_card = $checkins === [] ? [] : [
     'title'   => 'Check-ins',

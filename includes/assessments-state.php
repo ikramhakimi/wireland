@@ -136,14 +136,19 @@ if (!function_exists('assessment_date')) {
     return $used > 0 ? 'active' : 'ready';
   }
 
-  // The patient's latest prescription that covers a product ('' for any): [assessment ID, prescription], or null.
-  function assessment_prescription_for(array $records, string $patient_id, string $product_id = ''): ?array
-  {
+  // The patient's latest covering prescription, or a specific historical prescription for an order.
+  function assessment_prescription_for(
+    array $records,
+    string $patient_id,
+    string $product_id = '',
+    string $prescription_id = ''
+  ): ?array {
     $found = null;
 
     foreach ($records as $record) {
       $prescription = $record['prescription'] ?? null;
       $covers       = $prescription !== null && $record['patient_id'] === $patient_id
+        && ($prescription_id === '' || $prescription['id'] === $prescription_id)
         && ($product_id === '' || in_array($product_id, array_column($prescription['items'], 'product_id'), true));
 
       if ($covers && ($found === null || $prescription['issued_on'] > $found[1]['issued_on'])) {
@@ -187,8 +192,12 @@ $today       = (new DateTimeImmutable('today', new DateTimeZone('Asia/Kuala_Lump
 $signed_in   = $assessment_config['signed_in'];
 $queue_path  = $assessment_queue_path ?? 'dashboard/assessments/';
 $queue_url   = asset_url($queue_path);
-// The alternate queue carries its origin through review links and forms.
-$queue_query = $queue_path === 'dashboard/workflow-list/' ? '&queue=workflow-list' : '';
+// Alternate queues carry their origin through review links and forms.
+$queue_keys  = [
+  'dashboard/workflow-list/'         => 'workflow-list',
+  'dashboard/workflow-list-sidebar/' => 'workflow-list-sidebar',
+];
+$queue_query = isset($queue_keys[$queue_path]) ? '&queue=' . $queue_keys[$queue_path] : '';
 $review_url  = static fn (string $id): string => asset_url('dashboard/assessment/')
   . '?id=' . rawurlencode($id) . $queue_query;
 $doctors     = require __DIR__ . '/doctors-data.php';
@@ -230,9 +239,10 @@ $assessment_blank = [
 ];
 
 // Seed new sessions and restore missing demo records. Offsets in the seed become dates.
+$read_only    = $assessment_read_only ?? false;
 $seed_version = md5(serialize($assessment_config['records']));
 
-if (!isset($_SESSION['assessments']) || isset($_GET['reset'])
+if (!isset($_SESSION['assessments']) || (!$read_only && isset($_GET['reset']))
   || ($_SESSION['assessments_seed'] ?? '') !== $seed_version) {
   $_SESSION['assessments']      = [];
   $_SESSION['assessments_seed'] = $seed_version;
@@ -306,7 +316,7 @@ $renewal_can      = $renewal_previous !== null && !$renewal_open
   && in_array(assessment_prescription_status($renewal_previous[1], $today), ['expired', 'stopped'], true);
 $renewal_url      = asset_url('account/renewal');
 
-if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && ($_POST['action'] ?? '') === 'renewal_submit') {
+if (!$read_only && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && ($_POST['action'] ?? '') === 'renewal_submit') {
   require __DIR__ . '/checkin-data.php';
 
   $renewal_questions = array_merge($checkin_questions, [$questions['health']]);
@@ -367,7 +377,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && ($_POST['action'] ?? '')
   exit;
 }
 
-if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['assessment_id'])) {
+if (!$read_only && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['assessment_id'])) {
   $post     = static fn (string $key): string => is_string($_POST[$key] ?? null) ? trim($_POST[$key]) : '';
   $text_max = $assessment_config['rules']['text_max'];
   $rx_rules = $assessment_config['prescription'];
@@ -754,10 +764,12 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['assessment
   exit;
 }
 
-$flash         = $_SESSION['assessments_flash'] ?? null;
-$old           = $_SESSION['assessments_old'] ?? [];
-$renewal_error = $_SESSION['renewal_error'] ?? '';
-unset($_SESSION['assessments_flash'], $_SESSION['assessments_old'], $_SESSION['renewal_error']);
+$flash         = $read_only ? null : ($_SESSION['assessments_flash'] ?? null);
+$old           = $read_only ? [] : ($_SESSION['assessments_old'] ?? []);
+$renewal_error = $read_only ? '' : ($_SESSION['renewal_error'] ?? '');
+if (!$read_only) {
+  unset($_SESSION['assessments_flash'], $_SESSION['assessments_old'], $_SESSION['renewal_error']);
+}
 
 // Unclaimed: New, and Awaiting Patient cases released by their doctor; oldest first. Mine: patient replies, then In Review (oldest first), then Awaiting Patient, then
 // reviewed plans waiting for a consultation outcome.
