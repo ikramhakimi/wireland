@@ -7,9 +7,14 @@
 $config   = $follow_ups['config'];
 $products = $follow_ups['products'];
 $today    = $follow_ups['today'];
+// Patients with a dashboard patient page (the demo /account patient is not in the directory).
+$directory_ids = array_column(
+  array_merge(array_values($_SESSION['dashboard_patients'] ?? []), require __DIR__ . '/dashboard-patients-data.php'),
+  'id',
+);
 
 // Row view data, so the row and drawer components only format.
-return static function (array $record) use ($follow_ups, $config, $products, $today): array {
+return static function (array $record) use ($follow_ups, $config, $products, $today, $directory_ids): array {
   static $order_state = null;
 
   $patient    = $config['patients'][$record['patient_id']];
@@ -45,6 +50,8 @@ return static function (array $record) use ($follow_ups, $config, $products, $to
   return [
     'record'          => $record,
     'patient'         => $patient,
+    'patient_href'    => in_array($record['patient_id'], $directory_ids, true)
+      ? patient_url($record['patient_id']) : '',
     'product'         => $product,
     'order_href'      => asset_url('dashboard/order/') . '?id=' . rawurlencode($record['order_id']),
     'is_prescription' => $is_rx,

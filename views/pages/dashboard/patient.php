@@ -3,15 +3,17 @@
 /**
  * Page: Dashboard patient record
  * Purpose: One patient across the operations loop: record, orders, follow-ups, assessments and prescriptions.
- * Structure: Back link, header, Patient Record card (contact from the directory; assessment,
- *            treatment, next follow-up, progress and latest purchase from the live stages), Orders card (newest
+ * Structure: Back link (to the page in ?from= when it is a known dashboard page, else Patients), header,
+ *            Patient Record card (contact from the directory; assessment, treatment, next follow-up, progress
+ *            and latest purchase from the live stages), Orders card (newest
  *            first: ID, placed, items, total, delivery, View), Follow-ups card (latest record per order and
  *            product: order, team or done by, due or recorded date, badge, Open in Follow-ups), Assessments card
  *            (newest first: ID, date, status, care plan, doctor, Review/View link), Prescriptions card (newest
  *            first: ID, status, items with dosage, issued, valid until, refills, source assessment link); empty
  *            text when there are none.
  * Data: includes/dashboard-patients-state.php (patient), includes/assessments-state.php, includes/orders-state.php
- *       and its follow-ups session (all read only). ?id=<patient id>. Flow: docs/flow-dashboard-operations.md.
+ *       and its follow-ups session (all read only). ?id=<patient id>, ?from= (set by patient_url()).
+ *       Flow: docs/flow-dashboard-operations.md.
  */
 
 $page_title       = 'Patient Details';
@@ -32,11 +34,30 @@ if ($selected_patient === null) {
   http_response_code(404);
 }
 
+// Back to the dashboard page that opened this one (`from`, set by patient_url()), or to Patients.
+$back_pages = [
+  'dashboard/patients/'       => 'Back to Patients',
+  'dashboard/orders/'         => 'Back to Orders',
+  'dashboard/order/'          => 'Back to Order',
+  'dashboard/assessment/'     => 'Back to Assessment',
+  'dashboard/doctor/'         => 'Back to Doctor',
+  'dashboard/follow-ups/'     => 'Back to Follow-ups',
+  'dashboard/follow-ups-alt/' => 'Back to Follow-ups',
+];
+$from        = is_string($_GET['from'] ?? null) ? $_GET['from'] : '';
+$from_path   = rtrim((string) parse_url($from, PHP_URL_PATH), '/');
 $back_button = [
   'label' => 'Back to Patients',
   'href'  => asset_url('dashboard/patients/'),
   'color' => 'default',
 ];
+
+foreach ($back_pages as $path => $label) {
+  if (parse_url($from, PHP_URL_HOST) === null && $from_path === rtrim(asset_url($path), '/')) {
+    $back_button = ['label' => $label, 'href' => $from] + $back_button;
+    break;
+  }
+}
 
 // The patient's assessments and the prescriptions issued with them, newest first. Read in its own scope so the
 // assessments state (and the variables its seed files set, such as $patient_id) stays out of this function.

@@ -110,6 +110,25 @@ if (!function_exists('asset_url')) {
   }
 }
 
+if (!function_exists('patient_url')) {
+  /**
+   * Dashboard patient page URL. Passes the current page as `from`, so the patient page can link back to it.
+   * Drops `reset`, so going back never resets a demo.
+   */
+  function patient_url(string $patient_id): string
+  {
+    $current = $_SERVER['REQUEST_URI'] ?? '';
+    parse_str((string) parse_url($current, PHP_URL_QUERY), $query);
+    unset($query['reset']);
+    $from = (string) parse_url($current, PHP_URL_PATH) . ($query !== [] ? '?' . http_build_query($query) : '');
+
+    return asset_url('dashboard/patient/') . '?' . http_build_query([
+      'id'   => $patient_id,
+      'from' => $from,
+    ]);
+  }
+}
+
 if (!function_exists('absolute_url')) {
   /**
    * Builds a full URL (scheme + host + base path) for canonical and social tags.

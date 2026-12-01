@@ -52,7 +52,14 @@ $drawer_button = [
         <?= e($record['id']); ?> · <?= e($record['patient_id']); ?>
       </p>
       <h3 class="follow-up-name mt-1 text-sm font-medium color-strong wrap-anywhere">
-        <?= e($item['patient']['name']); ?>
+        <?php if ($item['patient_href'] !== ''): ?>
+          <a href="<?= e($item['patient_href']); ?>"
+            class="follow-up-name-link hover:underline focus-visible:outline-2 focus-visible:outline-blue-800">
+            <?= e($item['patient']['name']); ?>
+          </a>
+        <?php else: ?>
+          <?= e($item['patient']['name']); ?>
+        <?php endif; ?>
       </h3>
       <p class="follow-up-phone mt-1 text-xs tabular-nums color-muted"><?= e($item['patient']['phone']); ?></p>
     </div>

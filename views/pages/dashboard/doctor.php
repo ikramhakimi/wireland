@@ -155,7 +155,7 @@ $patients_card = [
           <?php foreach ($doctor_patients as $patient): ?>
             <tr class="patient-row">
               <th scope="row" class="patient-name px-3 py-4 font-medium color-strong">
-                <a href="<?= e(asset_url('dashboard/patient/') . '?id=' . $patient['id']); ?>"
+                <a href="<?= e(patient_url($patient['id'])); ?>"
                   class="patient-link hover:underline focus-visible:outline-2 focus-visible:outline-blue-800">
                   <?= e($patient['name']); ?>
                 </a>

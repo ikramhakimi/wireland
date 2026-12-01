@@ -93,6 +93,7 @@ $summary_field = [
   <?php component('facts', [
     'layout' => 'rows',
     'items'  => [
+      ['label' => 'Patient', 'value' => $record['patient_id'], 'href' => $item['patient_href']],
       ['label' => 'Product', 'value' => $item['product']['name']],
       [
         'label' => 'Order',

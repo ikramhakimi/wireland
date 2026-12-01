@@ -45,7 +45,16 @@ $drawer_button = [
           <div class="card-patient flex items-center gap-3 min-w-0">
             <?php component('thumbnail', $avatar); ?>
             <div class="card-patient-info min-w-0">
-              <h3 class="card-patient-name text-base font-semibold color-strong wrap-anywhere"><?= e($name); ?></h3>
+              <h3 class="card-patient-name text-base font-semibold color-strong wrap-anywhere">
+                <?php if ($item['patient_href'] !== ''): ?>
+                  <a href="<?= e($item['patient_href']); ?>"
+                    class="card-patient-link hover:underline focus-visible:outline-2 focus-visible:outline-blue-800">
+                    <?= e($name); ?>
+                  </a>
+                <?php else: ?>
+                  <?= e($name); ?>
+                <?php endif; ?>
+              </h3>
               <p class="card-patient-meta text-xs color-muted">
                 <?= e($record['id']); ?> · <?= e($record['patient_id']); ?>
               </p>

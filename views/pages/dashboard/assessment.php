@@ -73,7 +73,7 @@ $patient_name = $patient['name'] ?? ($record['patient_id'] ?? '');
 // Patient record link, only for patients in the Patients directory (the demo /account patient is not listed).
 $patient_ids  = array_column(require __DIR__ . '/../../../includes/dashboard-patients-data.php', 'id');
 $patient_url  = $record !== null && in_array($record['patient_id'], $patient_ids, true)
-  ? asset_url('dashboard/patient/') . '?id=' . rawurlencode($record['patient_id'])
+  ? patient_url($record['patient_id'])
   : '';
 $doctor_name  = $record !== null ? ($assessments['doctors'][$record['doctor'] ?? '']['name'] ?? '') : '';
 $is_mine      = $record !== null && $record['doctor'] === $assessments['signed_in'];

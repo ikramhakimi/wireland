@@ -39,6 +39,7 @@ flowchart LR
     doctor_fu[Doctor follow-up]
     refill_request[Refill request: Needs Approval]
     closed[Chain closed]
+    ended[Chain ended, no refill]
   end
 
   subgraph assessments[Assessments]
@@ -56,10 +57,12 @@ flowchart LR
   ops -->|Going Well| closed
   ops -->|Needs Doctor| doctor_fu
   ops -->|"No Reply (< 3)"| ops
+  ops -->|"No Reply (3rd)"| ended
   doctor_fu -->|"Review Again (7/14/30 d)"| doctor_fu
   doctor_fu -->|Going Well| closed
 
-  closed -->|"Basic: Place Refill Order (Demo)"| order
+  closed -->|"Basic, Wants Refill or Not Yet: Place Refill Order (Demo)"| order
+  closed -->|Stopping| ended
   closed -->|"Prescription: check-in"| refill_request
   refill_request -->|"Approve Refill, then Place Refill Order (Demo)"| order
   refill_request -->|"Needs Renewal (stopped, expired, used up)"| renewal
@@ -86,7 +89,7 @@ each item. Staff can simulate a refill purchase from a completed follow-up. Real
 | 2 | Order | Orders | Browse orders and manually mark them shipped or delivered | First Operations follow-up per item on delivery | ✅ |
 | 3 | Follow-up (ops) | Follow-ups | WhatsApp the patient, record Going Well, Needs Doctor or No Reply | Doctor follow-up, refill or close | ✅ |
 | 4 | Follow-up (doctor) | Follow-ups | Review, record Going Well or Review Again; approve refills | Order (refill) or renewal | ✅ |
-| 5 | Assessment | Assessments | Review, record a Care Plan (prescription, products, consultation) | Order | ✅ |
+| 5 | Assessment | Assessments | Review, record a Care Plan (prescription, products, consultation) | Order (seed data until checkout writes orders) | ⚠️ |
 
 ---
 
@@ -112,7 +115,8 @@ each item. Staff can simulate a refill purchase from a completed follow-up. Real
 | Patient → Follow-up | Staff open a patient | Follow-ups card shows the latest record per order and product; Open in Follow-ups filters the queue by order | ✅ |
 | Patient → Assessment | Staff open a patient | Assessments and Prescriptions cards link to each review | ✅ |
 | Order, Assessment, Doctor → Patient | Staff select the patient | Opens the patient page | ✅ |
-| Follow-up, Orders list → Patient | Staff select the patient | Patient names are not linked yet | ❌ |
+| Follow-up, Orders list → Patient | Staff select the patient | Names in rows and cards, and the drawer's Patient row, open the patient page. The demo `/account` patient has no patient page | ✅ |
+| Patient → back | Staff select the back link | Returns to the dashboard page that opened the patient (`from`, set by `patient_url()`), with its filters; Patients otherwise | ✅ |
 
 ---
 
@@ -124,13 +128,15 @@ each item. Staff can simulate a refill purchase from a completed follow-up. Real
 | Order detail | ✅ | Items, source prescription, delivery timeline, manual delivery updates and follow-up history per item |
 | Product → its orders | ✅ | Recent Orders card and a product-filtered order list |
 | Order → follow-up chain | ✅ | Session history on the order and a link to its filtered queue |
+| Real checkout writes orders | ❌ | `cart.php` and `checkout.php` don't write `$_SESSION['orders']`, and `/account` doesn't read them. New orders are seed data; Place Refill Order (Demo) stands in for refills |
+| Prescription checked again at refill placement | ❌ | Placement relies on the approval. A prescription stopped or expired after Approve Refill still gets the order |
 | Refill order opens the next chain | ✅ | Place Refill Order (Demo) creates the order. Delivery opens the next chain. Real checkout does not write orders |
 | Follow-up row → assessment | ✅ | Prescription rows link to the assessment that issued the order item's prescription |
 | `suggest` visible to staff | ❌ | Ops can't see that a care-product patient was offered an assessment |
 | Patient page reads every stage | ✅ | Patient Record takes assessment, treatment, next follow-up, progress and latest purchase from the stage states |
 | Patients list and drawer read live stages | ❌ | Directory filters and the preview drawer still read the seed summary in `includes/dashboard-patients-data.php` |
-| Patient page back link keeps its origin | ❌ | Always returns to Patients, also when opened from an assessment, order or doctor page |
-| Follow-ups, Orders list → patient | ❌ | Patient names in rows and the drawer don't link to the patient page |
+| Patient page back link keeps its origin | ✅ | Back to Order, Orders, Assessment, Doctor or Follow-ups, with filters; Patients otherwise |
+| Follow-ups, Orders list → patient | ✅ | Names link to the patient page (rows, cards, drawer, orders list) |
 
 ---
 
@@ -145,3 +151,6 @@ each item. Staff can simulate a refill purchase from a completed follow-up. Real
   and Orders and Follow-ups share a demo reset.
 - 2026-12-01: Added demo refill placement for eligible Basic and approved prescription follow-ups. Delivery
   opens the next chain.
+- 2026-12-01: Flow shows chains that end without a refill (third No Reply, Stopping). Assessment → Order marked
+  partial; added the checkout and refill-placement prescription gaps. Follow-ups and the Orders list link
+  patient names, and the patient page back link returns to the page that opened it.

@@ -32,8 +32,7 @@ if ($order !== null) {
     [
       'label' => 'Patient',
       'value' => $order_state['patients'][$patient_id]['name'],
-      'href'  => isset($order_state['directory'][$patient_id])
-        ? asset_url('dashboard/patient/') . '?id=' . rawurlencode($patient_id) : '',
+      'href'  => isset($order_state['directory'][$patient_id]) ? patient_url($patient_id) : '',
     ],
     ['label' => 'Placed', 'value' => $label_date($order['placed'])],
     ['label' => 'Total', 'value' => $label_total($order_state['totals'][$order_id])],

@@ -211,6 +211,7 @@ $follow_up_status = static function (array $order) use ($order_state, $follow_up
         <?php
         $id           = $order['id'];
         $patient      = $order_state['patients'][$order['patient_id']]['name'];
+        $patient_href = isset($order_state['directory'][$order['patient_id']]) ? patient_url($order['patient_id']) : '';
         $placed       = ($order_state['label_date'])($order['placed']);
         $badge        = $order_state['delivery_badges'][$order['delivery']];
         $status       = $follow_up_status($order);
@@ -248,6 +249,7 @@ $follow_up_status = static function (array $order) use ($order_state, $follow_up
               <?php component('facts', [
                 'layout' => 'inline',
                 'items'  => [
+                  ['label' => 'Patient', 'value' => $patient, 'href' => $patient_href],
                   ['label' => 'Placed', 'value' => $placed],
                   ['label' => 'Follow-up', 'value' => $status],
                 ],
@@ -263,7 +265,16 @@ $follow_up_status = static function (array $order) use ($order_state, $follow_up
             <div class="data-table-cell data-table-cell-order <?= $columns['Order']; ?>">
               <p class="data-table-label sr-only">Order</p>
               <p class="data-table-reference font-medium tabular-nums color-strong"><?= e($id); ?></p>
-              <p class="data-table-name mt-1 color-muted wrap-anywhere"><?= e($patient); ?></p>
+              <p class="data-table-name mt-1 color-muted wrap-anywhere">
+                <?php if ($patient_href !== ''): ?>
+                  <a href="<?= e($patient_href); ?>"
+                    class="data-table-link hover:underline focus-visible:outline-2 focus-visible:outline-blue-800">
+                    <?= e($patient); ?>
+                  </a>
+                <?php else: ?>
+                  <?= e($patient); ?>
+                <?php endif; ?>
+              </p>
             </div>
             <div class="data-table-cell data-table-cell-items <?= $columns['Items']; ?>">
               <p class="data-table-label sr-only">Items</p>
