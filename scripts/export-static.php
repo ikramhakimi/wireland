@@ -88,27 +88,49 @@ function copy_path(string $source, string $destination): void
   }
 }
 
+// Each route renders in its own PHP process, like a real request, so `require_once` data files and
+// globals do not leak between pages.
 function render_route(string $project_root, string $request_path, array $query = []): string
 {
-  $server_state = $_SERVER;
-  $get_state    = $_GET;
-  $_GET         = $query;
+  $command = [PHP_BINARY, __FILE__, '--render', $request_path, json_encode($query)];
+  $pipes   = [];
+  $process = proc_open($command, [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes, $project_root);
 
-  $_SERVER['REQUEST_URI'] = $request_path;
-  $_SERVER['SCRIPT_NAME'] = '/index.php';
+  if (!is_resource($process)) {
+    fail_export('Unable to start render process: ' . $request_path);
+  }
 
-  ob_start();
-  include $project_root . '/index.php';
-  $html = ob_get_clean();
+  $html   = stream_get_contents($pipes[1]);
+  $errors = stream_get_contents($pipes[2]);
+  fclose($pipes[1]);
+  fclose($pipes[2]);
+  $exit_code = proc_close($process);
 
-  $_SERVER = $server_state;
-  $_GET    = $get_state;
+  if ($errors !== '') {
+    fwrite(STDERR, $errors);
+  }
 
-  if (!is_string($html) || $html === '') {
-    fail_export('Static route rendered no HTML: ' . $request_path);
+  if ($exit_code !== 0 || !is_string($html)) {
+    fail_export('Static route failed to render: ' . $request_path);
+  }
+
+  // Redirect-only pages (header + exit) print nothing; vercel.json handles their redirect.
+  if ($html === '') {
+    fwrite(STDERR, 'Skipped route with no HTML (redirect-only?): ' . $request_path . PHP_EOL);
   }
 
   return $html;
+}
+
+// Render worker: `php export-static.php --render <path> <query-json>` prints one page to STDOUT.
+if (($argv[1] ?? '') === '--render') {
+  $_GET                      = json_decode($argv[3] ?? '[]', true) ?: [];
+  $_SERVER['REQUEST_URI']    = $argv[2] ?? '/';
+  $_SERVER['SCRIPT_NAME']    = '/index.php';
+  $_SERVER['REQUEST_METHOD'] = 'GET';
+
+  include $project_root . '/index.php';
+  exit(0);
 }
 
 ensure_directory($dist_root);
@@ -134,6 +156,16 @@ foreach ($page_files as $page_file) {
   }
 
   $pages['/' . $page_name] = $dist_root . '/' . $page_name . '.html';
+}
+
+// Dynamic route: /shop/<slug>/ renders shop-category.php for each product category.
+foreach (require $project_root . '/includes/dashboard-product-categories-data.php' as $category) {
+  $category_slug = $category['slug'] ?? '';
+  if ($category_slug === '') {
+    continue;
+  }
+
+  $pages['/shop/' . $category_slug] = $dist_root . '/shop/' . $category_slug . '.html';
 }
 
 $pages['/404'] = $dist_root . '/404.html';
@@ -169,6 +201,10 @@ foreach (array_keys($pages) as $request_path) {
 
 foreach ($pages as $request_path => $output_path) {
   $html = render_route($project_root, $request_path);
+  if ($html === '') {
+    continue;
+  }
+
 
   ensure_directory(dirname($output_path));
 
@@ -179,6 +215,10 @@ foreach ($pages as $request_path => $output_path) {
 
 foreach ($preview_pages as $preview_page) {
   $html = render_route($project_root, $preview_page['request_path'], $preview_page['query']);
+  if ($html === '') {
+    continue;
+  }
+
 
   ensure_directory(dirname($preview_page['output_path']));
 

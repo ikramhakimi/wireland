@@ -135,6 +135,7 @@ $load_orders = static function (string $patient_id): array {
   $order_state = (static fn (bool $orders_read_only): array => require __DIR__
     . '/../../../includes/orders-state.php')(true);
   $follow_ups  = ($order_state['follow_ups'])();
+  require __DIR__ . '/../../../includes/checkin-data.php';
   $row_item    = (static fn (array $follow_ups) => require __DIR__
     . '/../../../includes/follow-up-item.php')($follow_ups);
   $today       = $follow_ups['today'];
@@ -179,7 +180,7 @@ $load_orders = static function (string $patient_id): array {
   return [
     'orders'     => $orders,
     'follow_ups' => $follow_up_rows,
-    'checkins'   => follow_up_checkins($follow_ups, $patient_id),
+    'checkins'   => follow_up_checkins($follow_ups, $patient_id, $checkin_questions),
   ];
 };
 

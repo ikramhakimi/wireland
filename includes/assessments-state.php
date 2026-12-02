@@ -27,7 +27,8 @@
  *       (earlier rounds, oldest first) and the current round's fields (assessment_round_blank: round,
  *       round_reason, status, doctor, previous_doctor, plan_version, prescription_id, products, consultation,
  *       renewal_of (prescription ID), source_follow_up, source_order, renewal_product, checkin, photos, thread,
- *       joined, …). prescription is the current round's own prescription or null (assessment_sync).
+ *       joined, times (event times of day: submitted, claimed, released, decided; thread entries keep replied_at),
+ *       …). Seeded rounds get demo times (assessment_demo_clock); actions record the current time. prescription is the current round's own prescription or null (assessment_sync).
  *       consultation is mode (clinic | video), status (pending | done), done_on and message (outcome), or null.
  *       Also returns renewal (for /account/renewal: assessment_id, from, product_id, previous [assessment ID,
  *       prescription] or null, existing, can_start, is_open, error, url) and renewal_for (callable: follow-up ID
@@ -63,6 +64,29 @@ if (!function_exists('assessment_date')) {
     }
 
     return $days === 1 ? '1 day ago' : $days . ' days ago';
+  }
+
+  // Demo times for one seeded round, in event order. Returns a callable: date ('' for none) => 'H:i' or ''. The first
+  // event of a day lands between 08:30 and 17:30; a later event on the same day comes 15–105 minutes after the
+  // previous one. Today's times never pass $now ('H:i'). $key makes the times stable across resets.
+  function assessment_demo_clock(string $key, string $today, string $now): callable
+  {
+    $state = ['date' => '', 'minutes' => 0, 'step' => 0];
+    $limit = (int) substr($now, 0, 2) * 60 + (int) substr($now, 3, 2);
+
+    return static function (string $date) use (&$state, $key, $today, $limit): string {
+      if ($date === '') {
+        return '';
+      }
+      $seed     = crc32($key . '#' . $state['step']++);
+      $same_day = $date === $state['date'];
+      $minutes  = $same_day ? $state['minutes'] + 15 + $seed % 91 : 8 * 60 + 30 + $seed % (9 * 60 + 1);
+      $ceiling  = $date === $today ? max($limit, $same_day ? $state['minutes'] : 0) : 23 * 60 + 59;
+      $minutes  = min($minutes, $ceiling);
+      $state    = ['date' => $date, 'minutes' => $minutes, 'step' => $state['step']];
+
+      return sprintf('%02d:%02d', intdiv($minutes, 60), $minutes % 60);
+    };
   }
 
   // Answer labels for one question; an answer may be one value or a list.
@@ -124,6 +148,8 @@ if (!function_exists('assessment_date')) {
       'asked_on'         => '',
       'replied'          => false,
       'decided_on'       => '',
+      // Time of day ('H:i') of the round's events: submitted, claimed, released, decided. Missing when unknown.
+      'times'            => [],
       'decision'         => '',
       'message'          => '',
       'plan_version'     => 0,
@@ -440,6 +466,7 @@ $assessment_config = require __DIR__ . '/assessments-data.php';
 require __DIR__ . '/assessment-quiz-data.php';
 
 $today       = (new DateTimeImmutable('today', new DateTimeZone('Asia/Kuala_Lumpur')))->format('Y-m-d');
+$now_time    = (new DateTimeImmutable('now', new DateTimeZone('Asia/Kuala_Lumpur')))->format('H:i');
 $signed_in   = $assessment_config['signed_in'];
 $queue_path  = $assessment_queue_path ?? 'dashboard/assessments/';
 $queue_url   = asset_url($queue_path);
@@ -475,7 +502,8 @@ $read_only     = $assessment_read_only ?? false;
 $workflow_demo = (static fn (): array => require __DIR__ . '/workflow-assessments-demo.php')();
 $patients      = array_merge($patients, $workflow_demo['patients']);
 $seed_records  = array_merge($assessment_config['records'], $workflow_demo['records']);
-$seed_version  = md5(serialize($seed_records));
+// The schema tag reseeds sessions stored before a record field was added (times: event times of day).
+$seed_version  = md5(serialize($seed_records) . 'schema:times');
 
 if (!isset($_SESSION['assessments']) || (!$read_only && isset($_GET['reset']))
   || ($_SESSION['assessments_seed'] ?? '') !== $seed_version) {
@@ -485,7 +513,10 @@ if (!isset($_SESSION['assessments']) || (!$read_only && isset($_GET['reset']))
 
 // One seeded round: offsets become dates; a Reviewed round gets the next plan version and, with a prescription,
 // issues it on its decision date. Returns [round, prescription or null].
-$seed_round = static function (array $seed, string $assessment_id, int $number, int $plan_version) use ($today): array {
+$seed_round = static function (array $seed, string $assessment_id, int $number, int $plan_version) use (
+  $today,
+  $now_time
+): array {
   $blank = assessment_round_blank();
   $round = array_merge($blank, array_intersect_key($seed, $blank), ['round' => $number]);
 
@@ -507,6 +538,20 @@ $seed_round = static function (array $seed, string $assessment_id, int $number, 
     'reply_photos' => 0,
     'replied_on'   => isset($entry['replied_on']) ? assessment_date($today, $entry['replied_on']) : '',
   ], $round['thread']);
+
+  // Demo event times in case order: submitted, claimed, each question and reply, decided.
+  $clock     = assessment_demo_clock($assessment_id . '-' . $number, $today, $now_time);
+  $submitted = $clock($round['submitted']);
+  $claimed   = $clock($round['claimed_on']);
+  foreach ($round['thread'] as $index => $entry) {
+    $clock($entry['asked_on']);
+    $round['thread'][$index]['replied_at'] = $clock($entry['replied_on']);
+  }
+  $round['times'] = array_filter([
+    'submitted' => $submitted,
+    'claimed'   => $claimed,
+    'decided'   => $clock($round['decided_on']),
+  ]);
 
   $prescription = null;
   if ($round['status'] === 'reviewed') {
@@ -664,7 +709,7 @@ if (!$read_only && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && ($_POST['
       $record['joined'][] = $source + ['reason' => 'renewal', 'submitted' => $today];
       $record['replied']  = $record['replied'] || $record['status'] === 'in_review';
     } else {
-      $record = assessment_reopen($record, 'renewal', $today, $source);
+      $record = assessment_reopen($record, 'renewal', $today, $source + ['times' => ['submitted' => $now_time]]);
     }
     $records[$record['id']] = $record;
     $_SESSION['treatment_flash'] = [
@@ -726,7 +771,7 @@ if (!$read_only && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && ($_POST['
       $record['joined'][] = $round + ['reason' => 'concern', 'submitted' => $today, 'source_follow_up' => ''];
       $record['replied']  = $record['replied'] || $record['status'] === 'in_review';
     } else {
-      $record = assessment_reopen($record, 'concern', $today, $round);
+      $record = assessment_reopen($record, 'concern', $today, $round + ['times' => ['submitted' => $now_time]]);
     }
     $records[$record['id']]      = $record;
     $_SESSION['treatment_flash'] = [
@@ -916,6 +961,7 @@ if (!$read_only && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_P
         'claimed_on'  => $today,
         'released_by' => null,
         'released_on' => '',
+        'times'       => array_merge($record['times'] ?? [], ['claimed' => $now_time, 'released' => '']),
       ]);
       $message = 'Assessment claimed for ' . ($patients[$record['patient_id']]['name'] ?? $record['patient_id'])
         . '. It’s now in Mine.';
@@ -933,6 +979,7 @@ if (!$read_only && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_P
         'claimed_on'  => '',
         'released_by' => $signed_in,
         'released_on' => $today,
+        'times'       => array_merge($record['times'] ?? [], ['claimed' => '', 'released' => $now_time]),
       ]);
       $message = 'Assessment released. It’s back in Open for any doctor to claim.';
     }
@@ -951,6 +998,7 @@ if (!$read_only && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_P
         'reply'        => $input['message'],
         'reply_photos' => $photos,
         'replied_on'   => $today,
+        'replied_at'   => $now_time,
       ]);
       // A released case has no doctor: the reply returns it to New for any doctor to claim.
       $record = array_merge($record, [
@@ -979,6 +1027,7 @@ if (!$read_only && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_P
     } else {
       $record['thread'][$last]['reply']      = $assessment_config['demo_reply'];
       $record['thread'][$last]['replied_on'] = $today;
+      $record['thread'][$last]['replied_at'] = $now_time;
       $record  = array_merge($record, ['status' => 'in_review', 'replied' => true]);
       $message = 'Demo reply added. The assessment is back in review.';
     }
@@ -1016,6 +1065,7 @@ if (!$read_only && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_P
           'reply'        => '',
           'reply_photos' => 0,
           'replied_on'   => '',
+          'replied_at'   => '',
         ];
         $record  = array_merge($record, ['status' => 'awaiting', 'asked_on' => $today, 'replied' => false]);
         $message = 'Question sent. The assessment waits for the patient’s reply.';
@@ -1032,6 +1082,7 @@ if (!$read_only && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_P
           'decision'     => $is_plan ? assessment_plan_decision($prescription, $products, $consultation) : '',
           'message'      => $input['message'],
           'decided_on'   => $today,
+          'times'        => array_merge($record['times'] ?? [], ['decided' => $now_time]),
           'replied'      => false,
           'plan_version' => $plan_version,
           'products'     => $products,

@@ -12,6 +12,11 @@
     @apply opacity-40 cursor-not-allowed;
   }
 
+  /* Simple layout: controls sit in the title row instead of over the track edges. */
+  .carousel-simple .carousel-control {
+    @apply static translate-y-0;
+  }
+
   .carousel .carousel-fade {
     @apply absolute inset-y-0 z-10 hidden w-5 pointer-events-none;
   }
@@ -24,14 +29,10 @@
 }
 
 /* Hide carousel scrollbars while preserving native touch and keyboard scrolling. */
-.carousel-products-basic > div > div > [role="group"],
-.carousel-products-prescribe > div > div > [role="group"],
 .carousel .carousel-track {
   scrollbar-width: none;
 }
 
-.carousel-products-basic > div > div > [role="group"]::-webkit-scrollbar,
-.carousel-products-prescribe > div > div > [role="group"]::-webkit-scrollbar,
 .carousel .carousel-track::-webkit-scrollbar {
   display: none;
 }

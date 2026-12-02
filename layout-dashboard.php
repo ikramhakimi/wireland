@@ -55,7 +55,7 @@
   <?php if (!empty($refill_reviews) || in_array($page_current ?? '', ['patients', 'follow-ups'], true)): ?>
     <script src="<?= asset_url('assets/js/drawer.js'); ?>?v=<?= filemtime(__DIR__ . '/assets/js/drawer.js'); ?>" defer></script>
   <?php endif; ?>
-  <?php if (in_array($page_current ?? '', ['ui-overview', 'datatable-base', 'datatable-thumbnail'], true)): ?>
+  <?php if (in_array($page_current ?? '', ['ui-overview', 'datatable-base', 'datatable-thumbnail', 'patients'], true)): ?>
     <script src="<?= asset_url('assets/js/ui-overview-table.js'); ?>?v=<?= filemtime(__DIR__ . '/assets/js/ui-overview-table.js'); ?>" defer></script>
   <?php endif; ?>
   <?php if (in_array($page_current ?? '', ['assessments', 'treatments', 'ui-overview', 'workflow-list'], true)): ?>
@@ -110,7 +110,7 @@
           </div>
         </div>
       </div>
-      <div class="dashboard-menu bg-white px-4 py-4 md:px-8 border-b border-tone-200">
+      <div class="dashboard-menu hidden! bg-white px-4 py-4 md:px-8 border-b border-tone-200">
         <div class="lg:hidden">
         <?php component('components/dashboard/menu-toggle'); ?>
         </div>

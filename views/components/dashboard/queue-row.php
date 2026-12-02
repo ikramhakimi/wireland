@@ -61,6 +61,8 @@ $has_flags_toggle = isset($flags_id) && $item['flags'] !== [];
 $shows_doctor     = ($datatable ?? false) && ($show_doctor ?? false);
 $shows_release    = ($datatable ?? false) && ($show_release ?? false);
 $release_id       = 'assessment-release-' . $record['id'];
+// Reviewed plan waiting for its consultation, e.g. "Video Call Pending"; phones show it in the footer.
+$consult_label    = ($datatable ?? false) ? ($item['consult'] ?? '') : '';
 $flags_count      = count($item['flags']);
 $flags_label      = $flags_count . ($flags_count === 1 ? ' health flag' : ' health flags');
 $action = [
@@ -73,11 +75,11 @@ $action = [
 ];
 ?>
 <li class="queue-row <?= e($row_style); ?>">
-  <div class="queue-row-content grid <?= ($datatable ?? false) ? 'gap-y-0.5' : 'gap-4'; ?> min-w-0 py-2 px-4
+  <div class="queue-row-content grid <?= ($datatable ?? false) ? 'gap-y-0.5' : 'gap-4'; ?> min-w-0 pt-4 pb-2 md:py-2 px-4
     @3xl:flex @3xl:items-start">
     <?php if ($datatable ?? false): ?>
       <div class="queue-row-identity flex items-start gap-4 min-w-0 @3xl:basis-1/3 @3xl:shrink-0">
-        <div class="queue-row-patient flex items-start gap-4 min-w-0 @3xl:flex-1">
+        <div class="queue-row-patient flex items-start gap-4 min-w-0 flex-1">
           <?php // Gender avatar: hidden on phones so the name gets the room. ?>
           <?php component('thumbnail', assessment_avatar($record, '32', 'hidden shrink-0 @3xl:flex')); ?>
           <div class="queue-row-details min-w-0">
@@ -89,6 +91,12 @@ $action = [
               <span><?= e($record['id']); ?> · <?= e($record['patient_id']); ?></span>
             </div>
           </div>
+          <?php if (isset($updates['replied'])): ?>
+            <?php // Phones: Replied beside the name; desktop uses the update icon slot. ?>
+            <span class="queue-row-replied shrink-0 ml-auto text-xs leading-5 color-muted @3xl:hidden">
+              <?= e($updates['replied']['label']); ?>
+            </span>
+          <?php endif; ?>
         </div>
         <?php // Desktop update slot (icons with tooltips); phones show the labels in the footer instead. ?>
         <div class="queue-row-badges hidden flex-wrap items-start shrink-0 gap-1 min-w-6 mt-1 pr-4 @3xl:flex">
@@ -176,7 +184,12 @@ $action = [
             <?php endforeach; ?>
           </ul>
         <?php endif; ?>
-        <?php if ($shows_doctor && $item['doctor'] !== ''): ?>
+        <?php if ($consult_label !== '' && $item['doctor'] !== ''): ?>
+          <?php // Phones: who reviewed the plan, above the consultation footer. ?>
+          <p class="queue-row-reviewer mt-2 text-xs color-muted truncate @3xl:hidden">
+            Reviewed by <?= e($item['doctor']); ?>
+          </p>
+        <?php elseif ($shows_doctor && $item['doctor'] !== ''): ?>
           <?php // Phones: claiming doctor under the concern; desktop uses the doctor slot before the action. ?>
           <p class="queue-row-doctor-line mt-0.5 text-xs color-muted truncate @3xl:hidden">
             <span class="sr-only">Doctor: </span><?= e($item['doctor']); ?>
@@ -218,28 +231,28 @@ $action = [
       </div>
     <?php endif; ?>
     <div class="queue-row-actions flex flex-wrap items-center gap-3 @3xl:justify-end @3xl:shrink-0
-      <?= ($datatable ?? false) ? 'justify-end @3xl:flex-nowrap' : '@3xl:w-60'; ?>">
-      <?php if ($datatable ?? false): ?>
-        <?php // Phones: update labels first; mr-auto keeps age and action at the end, with or without labels. ?>
-        <div class="queue-row-update-labels flex flex-wrap gap-1 mr-auto @3xl:hidden">
-          <?php foreach ($updates as $badge): ?>
-            <span class="queue-row-update-label"><?php component('badge', $badge); ?></span>
-          <?php endforeach; ?>
-        </div>
+      <?= ($datatable ?? false) ? 'justify-end @3xl:flex-nowrap' : '@3xl:w-60'; ?>
+      <?= ($datatable ?? false) ? 'mt-1.5 pt-2 border-t border-tone-200 @3xl:mt-0 @3xl:pt-0 @3xl:border-t-0' : ''; ?>">
+      <?php // Phones: age or pending consultation on the left; mr-auto pushes Release and the action to the end. ?>
+      <?php if ($consult_label !== ''): ?>
+        <p class="queue-row-consult mr-auto text-sm font-medium color-warning @3xl:hidden">
+          <?= e($consult_label); ?>
+        </p>
       <?php endif; ?>
       <?php if ($shows_age): ?>
-        <?php component('dashboard/queue-age', [
-          'age'        => $age_label,
-          'heat_level' => $age_heat,
-          'inline'     => true,
-        ]); ?>
+        <div class="queue-row-age <?= ($datatable ?? false) ? 'mr-auto @3xl:mr-0' : ''; ?>">
+          <?php component('dashboard/queue-age', [
+            'age'        => $age_label,
+            'heat_level' => $age_heat,
+            'inline'     => true,
+          ]); ?>
+        </div>
       <?php endif; ?>
-      <?php if ($shows_doctor): ?>
+      <?php // Unclaimed rows skip the doctor slot, so the age sits beside Claim. ?>
+      <?php if ($shows_doctor && $item['doctor'] !== ''): ?>
         <span class="queue-row-doctor hidden justify-end w-28 shrink-0 text-xs color-muted @3xl:flex"
-          <?php if ($item['doctor'] !== ''): ?>title="<?= e($item['doctor']); ?>"<?php endif; ?>>
-          <?php if ($item['doctor'] !== ''): ?>
-            <span class="queue-row-doctor-name truncate"><span class="sr-only">Doctor: </span><?= e($item['doctor']); ?></span>
-          <?php endif; ?>
+          title="<?= e($item['doctor']); ?>">
+          <span class="queue-row-doctor-name truncate"><span class="sr-only">Doctor: </span><?= e($item['doctor']); ?></span>
         </span>
       <?php endif; ?>
       <?php if ($datatable ?? false): ?>
@@ -268,8 +281,17 @@ $action = [
             <?php endif; ?>
           </div>
         <?php endif; ?>
+        <?php if ($shows_release && $item['can_release']): ?>
+          <?php // Phones: Release as a text link beside the action; the X slot above is desktop only. ?>
+          <button type="button" aria-controls="<?= e($release_id); ?>"
+            aria-label="<?= e('Release assessment for ' . $name); ?>"
+            class="queue-row-release link text-sm font-medium @3xl:hidden js-component-modal-open">
+            Release
+          </button>
+        <?php endif; ?>
         <?php // Fixed slot: Claim, Review and View differ in width; keeps the age and doctor columns aligned. ?>
-        <div class="queue-row-action-slot flex justify-end w-20 shrink-0">
+        <?php // With Release, the slot fits the action so the X sits beside it at the row end. ?>
+        <div class="queue-row-action-slot flex justify-end <?= $shows_release ? 'w-auto' : 'w-20'; ?> shrink-0">
           <?php component('dashboard/queue-action', $action); ?>
         </div>
       <?php else: ?>

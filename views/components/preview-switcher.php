@@ -3,7 +3,7 @@
 /**
  * Component: Preview switcher (prototype only)
  * Purpose: Lets reviewers switch a mockup page between its states without editing URLs.
- * Structure: Floating <details> at the bottom-left; the summary shows the current state and the panel lists
+ * Structure: Floating <details> at the bottom centre; the summary shows the current state and the panel lists
  *            every state as a link to the same page with ?state=. Other query parameters (such as ?id=) stay.
  * Data: group (key in includes/preview-states.php). Render once per page, after the page content.
  */
@@ -30,7 +30,7 @@ $state_href    = static function (string $key) use ($group, $page_path): string 
   return $page_path . ($state === '' ? '?' . $query : $state . '&' . $query);
 };
 ?>
-<details class="preview-switcher group fixed bottom-4 left-4 z-50">
+<details class="preview-switcher group fixed bottom-4 left-1/2 z-50 -translate-x-1/2">
   <summary class="preview-switcher-toggle flex items-center gap-2 py-2 pl-3 pr-2.5 rounded-full bg-tone-900
     text-xs font-medium shadow-lg ring-1 ring-white/10 color-invert-strong list-none cursor-pointer
     hover:bg-tone-800">
@@ -40,8 +40,8 @@ $state_href    = static function (string $key) use ($group, $page_path): string 
     </span>
     <?php svg('arrow-down-s-line', 'size-4 color-muted rotate-180 transition-transform group-open:rotate-0'); ?>
   </summary>
-  <div class="preview-switcher-panel absolute bottom-full left-0 w-64 max-w-[calc(100vw-2rem)] mb-2 p-1.5
-    rounded-2xl bg-tone-900 shadow-xl ring-1 ring-white/10">
+  <div class="preview-switcher-panel absolute bottom-full left-1/2 w-64 max-w-[calc(100vw-2rem)] mb-2 p-1.5
+    rounded-2xl bg-tone-900 shadow-xl ring-1 ring-white/10 -translate-x-1/2">
     <p class="preview-switcher-title px-2.5 pt-1.5 pb-2 text-xs color-muted">
       Prototype · <?= e($config['title'] ?? 'Page state'); ?>
     </p>

@@ -7,6 +7,7 @@
  *            a divider, then Team views (Open, All Active, Reviewed) aligned to the end of the row.
  *            Mine groups rows under Patient Replies, In Review and Awaiting Patient headings.
  *            All Active and Reviewed group rows by status; All Active also lists active cases per doctor.
+ *            Activity (last tab) lists team events from the last reviewed_days days, grouped by day.
  * Data: includes/assessments-state.php (session demo records, claim POST handling).
  * Flow and rules: docs/flow-assessment.md.
  */
@@ -98,6 +99,92 @@ foreach ($assessments['queue']['mine'] as $record) {
   $mine_rows[$group_key][] = $record;
 }
 $view_rows['mine'] = array_merge(...array_values($mine_rows));
+
+// Activity: team events (submitted, claimed, released, patient replied, decided) from the last reviewed_days days,
+// newest first, grouped by day, each with its time of day. Built from each round's dates and times, not an event
+// log: events at the same minute follow the case order (decided, replied, released, claimed, submitted), and a case
+// released and claimed again shows only its latest claim.
+$activity_cut   = assessment_date($assessments['today'], -$config['rules']['reviewed_days']);
+$activity_empty = 'No activity in the last ' . $config['rules']['reviewed_days'] . ' days.';
+$activity_doctor = static function (?string $doctor_key, bool $is_subject = true) use ($assessments): string {
+  if ($doctor_key === $assessments['signed_in']) {
+    return $is_subject ? 'You' : 'you';
+  }
+
+  return doctor_short_name($assessments['doctors'], $doctor_key) ?: ($is_subject ? 'A doctor' : 'a doctor');
+};
+$submitted_verbs = [
+  'new'       => 'submitted an assessment',
+  'returning' => 'submitted a new assessment',
+  'renewal'   => 'sent a Renewal check-in',
+  'concern'   => 'sent a Concern check-in',
+];
+$activity = [];
+foreach ($assessments['records'] as $record) {
+  $patient = [
+    'name' => $assessments['patients'][$record['patient_id']]['name'] ?? $record['patient_id'],
+    'href' => ($assessments['review_url'])($record['id']),
+  ];
+
+  // Each event: date, time ('H:i' or ''), rank (order at the same time), text before and after the patient's name.
+  foreach (array_merge($record['rounds'], [$record]) as $round) {
+    $doctor = $round['doctor'] ?? null;
+    $times  = $round['times'] ?? [];
+    $events = [
+      [
+        $round['submitted'],
+        $times['submitted'] ?? '',
+        0,
+        '',
+        ' ' . ($submitted_verbs[$round['round_reason']] ?? $submitted_verbs['new']),
+      ],
+      [$round['claimed_on'], $times['claimed'] ?? '', 1, $activity_doctor($doctor) . ' claimed ', ''],
+      [
+        $round['released_on'],
+        $times['released'] ?? '',
+        2,
+        $activity_doctor($round['released_by'] ?? null) . ' released ',
+        '',
+      ],
+    ];
+    if ($round['status'] === 'reviewed') {
+      $events[] = [$round['decided_on'], $times['decided'] ?? '', 4, $activity_doctor($doctor) . ' sent a care plan to ', ''];
+    }
+    if ($round['status'] === 'not_suitable') {
+      $events[] = [$round['decided_on'], $times['decided'] ?? '', 4, $activity_doctor($doctor) . ' marked ', ' not suitable'];
+    }
+    foreach ($round['thread'] as $entry) {
+      $replied_to = $doctor === null ? '' : ' to ' . $activity_doctor($doctor, false);
+      $events[]   = [$entry['replied_on'], $entry['replied_at'] ?? '', 3, '', ' replied' . $replied_to];
+    }
+
+    foreach ($events as [$date, $time, $rank, $before, $after]) {
+      if ($date === '' || $date < $activity_cut) {
+        continue;
+      }
+      $activity[] = [
+        'date'    => $date,
+        'time'    => $time,
+        'rank'    => $rank,
+        'before'  => $before,
+        'after'   => $after,
+        'patient' => $patient,
+      ];
+    }
+  }
+}
+usort($activity, static fn (array $a, array $b): int => [$b['date'], $b['time'], $b['rank']]
+  <=> [$a['date'], $a['time'], $a['rank']]);
+$activity_days = [];
+foreach ($activity as $event) {
+  $days_ago = assessment_days_between($event['date'], $assessments['today']);
+  $day      = $days_ago <= 0 ? 'Today' : ($days_ago === 1 ? 'Yesterday' : assessment_label_date($event['date']));
+
+  // 12-hour clock for the time column, e.g. "2:05 PM".
+  $activity_days[$day][] = $event + [
+    'time_label' => $event['time'] === '' ? '' : (new DateTimeImmutable($event['time']))->format('g:i A'),
+  ];
+}
 
 // Default tab: Mine; Open while the doctor has no cases.
 $active_view = 'mine';
@@ -248,6 +335,43 @@ foreach ($views as $view_key => $view) {
     },
   ];
 }
+
+$queue_tabs['items']['activity'] = [
+  'label'   => 'Activity',
+  'content' => static function () use ($activity_days, $activity_empty): void {
+    if ($activity_days === []) {
+      ?>
+      <div class="assessments-panel mt-2 rounded-lg bg-white">
+        <p class="assessments-empty p-4 text-sm color-muted"><?= e($activity_empty); ?></p>
+      </div>
+      <?php
+      return;
+    }
+    ?>
+    <?php foreach ($activity_days as $day_label => $day_events): ?>
+      <section class="activity-day mt-8 first:mt-0" aria-label="<?= e($day_label); ?>">
+        <h2 class="activity-day-title pb-2 pt-3 text-base font-semibold color-strong"><?= e($day_label); ?></h2>
+        <ul class="activity-list divide-y divide-tone-200 rounded-lg bg-white" role="list">
+          <?php foreach ($day_events as $event): ?>
+            <li class="activity-item flex gap-4 px-4 py-3 text-sm">
+              <?php if ($event['time'] !== ''): ?>
+                <time class="activity-time w-20 shrink-0 tabular-nums color-muted"
+                  datetime="<?= e($event['date'] . 'T' . $event['time']); ?>"><?= e($event['time_label']); ?></time>
+              <?php else: ?>
+                <span class="activity-time w-20 shrink-0 color-muted" aria-hidden="true">–</span>
+              <?php endif; ?>
+              <p class="activity-text min-w-0 flex-1 color-default">
+                <?= e($event['before']); ?><a class="activity-patient link link-subtle font-medium"
+                  href="<?= e($event['patient']['href']); ?>"><?= e($event['patient']['name']); ?></a><?= e($event['after']); ?>
+              </p>
+            </li>
+          <?php endforeach; ?>
+        </ul>
+      </section>
+    <?php endforeach; ?>
+    <?php
+  },
+];
 ?>
 <section class="section section-assessments py-0!" aria-labelledby="assessments-title">
   <?php component('dashboard/header', $page_header); ?>

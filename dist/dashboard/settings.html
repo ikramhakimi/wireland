@@ -1,0 +1,1124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Store Settings</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/build/app.css?v=1796232949">
+  <script src="/assets/js/toggle-collapse.js?v=1794771677" defer></script>
+  <script src="/assets/js/file-upload.js?v=1796187382" defer></script>
+  <script src="/assets/js/image-field.js?v=1795193045" defer></script>
+                        <script src="/assets/js/list-field.js?v=1796187382" defer></script>
+  <script src="/assets/js/dashboard.js?v=1794245160" defer></script>
+  <script src="/assets/js/sales-chart.js?v=1794401494" defer></script>
+  <script src="/assets/js/product-spotlight.js?v=1794589037" defer></script>
+</head>
+<body class="dashboard-body min-h-screen font-sans text-sm bg-white color-default tracking-tight">
+  <a href="#dashboard-content" class="dashboard-skip sr-only
+    focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:w-auto focus:h-auto focus:p-3 focus:bg-white focus:color-strong focus:not-sr-only">Skip to content</a>
+    <div class="dashboard-shell min-h-screen">
+    <aside class="dashboard-sidebar hidden lg:fixed lg:inset-y-0 lg:left-0 lg:w-64 lg:block lg:overflow-y-auto sm:border-r border-tone-200">
+      <div class="sidebar-content flex flex-col flex-1 gap-8 h-full px-2 py-5">
+  <a href="/dashboard/" aria-label="RR Hair Clinic dashboard"
+    class="sidebar-brand inline-flex items-center self-start min-h-11 mx-3 text-lg color-strong
+      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800">
+    <span class="sidebar-brand-mark flex-center w-10 aspect-square rounded-md font-semibold bg-tone-900 text-white">RR</span>
+  </a>
+  <nav aria-label="Dashboard navigation" class="sidebar-navigation flex flex-col flex-1 gap-5">
+      <a href="/dashboard/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Overview  </a>
+            <div class="sidebar-group">
+        <h2 class="sidebar-group-title px-3 text-xs uppercase tracking-normal color-muted">Clinical</h2>
+        <ul class="sidebar-items grid mt-2">
+                      <li class="sidebar-item">  <a href="/dashboard/assessments/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Assessments  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/patients/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Patients  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/follow-ups/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Follow-ups  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/doctors/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Doctors  </a>
+  </li>
+                  </ul>
+      </div>
+          <div class="sidebar-group">
+        <h2 class="sidebar-group-title px-3 text-xs uppercase tracking-normal color-muted">Commerce</h2>
+        <ul class="sidebar-items grid mt-2">
+                      <li class="sidebar-item">  <a href="/dashboard/orders/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Orders  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/products/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Products  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/treatments/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Treatments  </a>
+  </li>
+                  </ul>
+      </div>
+          <div class="sidebar-group">
+        <h2 class="sidebar-group-title px-3 text-xs uppercase tracking-normal color-muted">System</h2>
+        <ul class="sidebar-items grid mt-2">
+                      <li class="sidebar-item">  <a href="/dashboard/ui-overview/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    UI Overview  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/datatable-base/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Datatable Base  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/datatable-thumbnail/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Datatable Thumbnail  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/workflow-list/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Workflow List  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/workflow-list-sidebar/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Workflow List Sidebar  </a>
+  </li>
+                  </ul>
+      </div>
+          <div class="sidebar-group">
+        <h2 class="sidebar-group-title px-3 text-xs uppercase tracking-normal color-muted">Flows</h2>
+        <ul class="sidebar-items grid mt-2">
+                      <li class="sidebar-item">  <a href="/dashboard/flow-assessment/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Assessment Flow  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/flow-dashboard-operations/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Operations Flow  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/flow-follow-ups/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Follow-ups Flow  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/flow-patient-journey/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Patient Journey Flow  </a>
+  </li>
+                  </ul>
+      </div>
+        <div class="sidebar-footer mt-auto">  <a href="/dashboard/settings/" aria-current="page"    class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Settings  </a>
+  </div>
+  </nav>
+  <div class="sidebar-account pt-4">
+    <details class="account-menu relative js-component-dashboard-account">
+      <summary class="account-trigger flex items-center gap-3 min-h-11 p-2 rounded-lg color-strong cursor-pointer list-none
+        hover:bg-tone-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800 [&::-webkit-details-marker]:hidden">
+        <span class="thumbnail thumbnail-avatar thumbnail-32 flex-center aspect-square size-8  relative overflow-hidden rounded-sm bg-tone-200 color-muted account-avatar shrink-0" aria-hidden="true">
+      <img src="/assets/images/avatar-dr-rujhan.webp" alt="" width="96" height="96" loading="lazy"
+      class="thumbnail-image absolute inset-0 size-full object-cover">
+  </span>
+        <span class="account-identity flex-1 min-w-0">
+          <span class="account-name block text-sm font-medium truncate">Your account</span>
+          <span class="account-role block text-xs color-muted">Business owner</span>
+        </span>
+        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="account-indicator size-4 shrink-0 rotate-180"><path d="M11.9999 13.1714L16.9497 8.22168L18.3639 9.63589L11.9999 15.9999L5.63599 9.63589L7.0502 8.22168L11.9999 13.1714Z"/></svg>      </summary>
+      <div class="account-panel absolute inset-x-0 bottom-full z-20 mb-2 p-1 rounded-lg border border-tone-200 bg-white shadow-sm">
+        <a href="#" class="account-action flex items-center w-full min-h-11 px-3 text-left text-sm rounded-md color-default
+          hover:bg-tone-100 hover:color-strong focus-visible:outline-2 focus-visible:outline-blue-800">My profile</a>
+        <div class="account-divider my-1 border-t border-tone-200"></div>
+        <a href="#" class="account-action flex items-center w-full min-h-11 px-3 text-left text-sm rounded-md color-default
+          hover:bg-tone-100 hover:color-strong focus-visible:outline-2 focus-visible:outline-blue-800">Sign out</a>
+      </div>
+    </details>
+  </div>
+</div>
+    </aside>
+    <main id="dashboard-content" tabindex="-1" class="dashboard-main min-w-0 lg:ml-64">
+      <div class="dashboard-menu hidden px-4 py-5 md:px-8 bg-tone-900 border-b border-tone-200">
+        <div class="flex items-center justify-start gap-1 max-w-6xl mx-auto font-medium text-white px-6">
+          <div class="bg-tone-100 size-6 rounded-md mr-3"></div>
+          <div class="px-3 py-2 hover:bg-white/5 rounded-md flex items-center gap-2 leading-4">
+            <span aria-hidden="true" class="icon size-4 shrink-0 rounded-sm bg-tone-600"></span>
+            <span>Overview</span>
+          </div>
+          <div class="px-3 py-2 hover:bg-white/5 rounded-md flex items-center gap-2 leading-4">
+            <span aria-hidden="true" class="icon size-4 shrink-0 rounded-sm bg-tone-600"></span>
+            <span>Assessment</span>
+          </div>
+          <div class="px-3 py-2 hover:bg-white/5 rounded-md flex items-center gap-2 leading-4">
+            <span aria-hidden="true" class="icon size-4 shrink-0 rounded-sm bg-tone-600"></span>
+            <span>Follow Ups</span>
+          </div>
+          <div class="px-3 py-2 hover:bg-white/5 rounded-md flex items-center gap-2 leading-4">
+            <span aria-hidden="true" class="icon size-4 shrink-0 rounded-sm bg-tone-600"></span>
+            <span>Patients</span>
+          </div>
+          <div class="px-3 py-2 hover:bg-white/5 rounded-md flex items-center gap-2 leading-4">
+            <span aria-hidden="true" class="icon size-4 shrink-0 rounded-sm bg-tone-600"></span>
+            <span>Orders</span>
+          </div>
+        </div>
+      </div>
+      <div class="dashboard-menu hidden! bg-white px-4 py-4 md:px-8 border-b border-tone-200">
+        <div class="lg:hidden">
+        <div class="dashboard-controls lg:hidden">
+  <button type="button" aria-label="Open navigation" aria-controls="dashboard-navigation" aria-expanded="false"
+    class="sidebar-toggle flex items-center justify-center size-11 rounded-lg color-strong
+      hover:bg-tone-200 focus-visible:outline-2 focus-visible:outline-blue-800 js-component-dashboard-menu">
+    <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="sidebar-toggle-icon size-5"><path d="M3 4H21V6H3V4ZM3 11H21V13H3V11ZM3 18H21V20H3V18Z"/></svg>  </button>
+</div>
+        </div>
+        <div class="flex items-center justify-start gap-1 max-w-6xl mx-auto  px-6">
+          <!-- <div class="bg-tone-100 size-6 rounded-md mr-3"></div> -->
+          <div class="font-medium color-strong">Datatable Base</div>
+          <div class="flex-center"><svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="assessment-open-icon size-4 color-muted"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"/></svg></div>
+          <div>Use this layout for records identified by text, such as orders.</div>
+        </div>
+      </div>
+      <div class="dashboard-page w-full max-w-6xl mx-auto px-4 py-6 md:p-6">
+        <section aria-labelledby="settings-title" class="section section-settings py-0!">
+  <div class="settings lg:flex lg:gap-8 lg:min-h-dvh lg:-my-6">
+    <aside class="settings-sidebar hidden lg:block lg:w-80 lg:py-6 lg:pr-6 shrink-0 lg:border-r lg:border-tone-200"
+      aria-label="Settings sections">
+      <div class="settings-sidebar-inner lg:sticky lg:top-6">
+          <nav class="settings-nav" aria-labelledby="settings-nav-title">
+    <h2 id="settings-nav-title" class="settings-nav-title px-3 text-xs uppercase color-muted">Settings</h2>
+    <ul class="settings-nav-items grid gap-0.5 mt-2" role="list">
+              <li class="settings-nav-item">
+          <a href="/dashboard/settings/?section=store"
+            class="settings-nav-link flex items-center gap-2 min-h-7 px-3 rounded-md text-sm color-default
+              hover:bg-tone-100 hover:color-strong
+              focus-visible:outline-2 focus-visible:outline-blue-800
+              aria-[current=page]:bg-tone-100 aria-[current=page]:font-medium aria-[current=page]:color-strong"
+            aria-current="page">
+            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="settings-nav-icon opacity-50 size-4 shrink-0"><path d="M9 6H15C15 4.34315 13.6569 3 12 3C10.3431 3 9 4.34315 9 6ZM7 6C7 3.23858 9.23858 1 12 1C14.7614 1 17 3.23858 17 6H20C20.5523 6 21 6.44772 21 7V21C21 21.5523 20.5523 22 20 22H4C3.44772 22 3 21.5523 3 21V7C3 6.44772 3.44772 6 4 6H7ZM5 8V20H19V8H5ZM9 10C9 11.6569 10.3431 13 12 13C13.6569 13 15 11.6569 15 10H17C17 12.7614 14.7614 15 12 15C9.23858 15 7 12.7614 7 10H9Z"/></svg>            <span class="settings-nav-label min-w-0 flex-1 truncate">Store</span>
+          </a>
+        </li>
+              <li class="settings-nav-item">
+          <a href="/dashboard/settings/?section=payments"
+            class="settings-nav-link flex items-center gap-2 min-h-7 px-3 rounded-md text-sm color-default
+              hover:bg-tone-100 hover:color-strong
+              focus-visible:outline-2 focus-visible:outline-blue-800
+              aria-[current=page]:bg-tone-100 aria-[current=page]:font-medium aria-[current=page]:color-strong"
+            >
+            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="settings-nav-icon opacity-50 size-4 shrink-0"><path d="M19 10H20C20.5523 10 21 10.4477 21 11V21C21 21.5523 20.5523 22 20 22H4C3.44772 22 3 21.5523 3 21V11C3 10.4477 3.44772 10 4 10H5V9C5 5.13401 8.13401 2 12 2C15.866 2 19 5.13401 19 9V10ZM5 12V20H19V12H5ZM11 14H13V18H11V14ZM17 10V9C17 6.23858 14.7614 4 12 4C9.23858 4 7 6.23858 7 9V10H17Z"/></svg>            <span class="settings-nav-label min-w-0 flex-1 truncate">Payments</span>
+          </a>
+        </li>
+              <li class="settings-nav-item">
+          <a href="/dashboard/settings/?section=shipping"
+            class="settings-nav-link flex items-center gap-2 min-h-7 px-3 rounded-md text-sm color-default
+              hover:bg-tone-100 hover:color-strong
+              focus-visible:outline-2 focus-visible:outline-blue-800
+              aria-[current=page]:bg-tone-100 aria-[current=page]:font-medium aria-[current=page]:color-strong"
+            >
+            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="settings-nav-icon opacity-50 size-4 shrink-0"><path d="M12 1L21.5 6.5V17.5L12 23L2.5 17.5V6.5L12 1ZM5.49388 7.0777L12.0001 10.8444L18.5062 7.07774L12 3.311L5.49388 7.0777ZM4.5 8.81329V16.3469L11.0001 20.1101V12.5765L4.5 8.81329ZM13.0001 20.11L19.5 16.3469V8.81337L13.0001 12.5765V20.11Z"></path></svg>            <span class="settings-nav-label min-w-0 flex-1 truncate">Shipping</span>
+          </a>
+        </li>
+              <li class="settings-nav-item">
+          <a href="/dashboard/settings/?section=tax"
+            class="settings-nav-link flex items-center gap-2 min-h-7 px-3 rounded-md text-sm color-default
+              hover:bg-tone-100 hover:color-strong
+              focus-visible:outline-2 focus-visible:outline-blue-800
+              aria-[current=page]:bg-tone-100 aria-[current=page]:font-medium aria-[current=page]:color-strong"
+            >
+            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="settings-nav-icon opacity-50 size-4 shrink-0"><path d="M17 2V4H20C20.5523 4 21 4.44772 21 5V21C21 21.5523 20.5523 22 20 22H4C3.44772 22 3 21.5523 3 21V5C3 4.44772 3.44772 4 4 4H7V2H17ZM7 6H5V20H19V6H17V8H7V6ZM13 11V13H15V15H12.999L13 17H11L10.999 15H9V13H11V11H13ZM15 4H9V6H15V4Z"/></svg>            <span class="settings-nav-label min-w-0 flex-1 truncate">Tax</span>
+          </a>
+        </li>
+              <li class="settings-nav-item">
+          <a href="/dashboard/settings/?section=notifications"
+            class="settings-nav-link flex items-center gap-2 min-h-7 px-3 rounded-md text-sm color-default
+              hover:bg-tone-100 hover:color-strong
+              focus-visible:outline-2 focus-visible:outline-blue-800
+              aria-[current=page]:bg-tone-100 aria-[current=page]:font-medium aria-[current=page]:color-strong"
+            >
+            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="settings-nav-icon opacity-50 size-4 shrink-0"><path d="M20 17H22V19H2V17H4V10C4 5.58172 7.58172 2 12 2C16.4183 2 20 5.58172 20 10V17ZM18 17V10C18 6.68629 15.3137 4 12 4C8.68629 4 6 6.68629 6 10V17H18ZM9 21H15V23H9V21Z"/></svg>            <span class="settings-nav-label min-w-0 flex-1 truncate">Notifications</span>
+          </a>
+        </li>
+              <li class="settings-nav-item">
+          <a href="/dashboard/settings/?section=team"
+            class="settings-nav-link flex items-center gap-2 min-h-7 px-3 rounded-md text-sm color-default
+              hover:bg-tone-100 hover:color-strong
+              focus-visible:outline-2 focus-visible:outline-blue-800
+              aria-[current=page]:bg-tone-100 aria-[current=page]:font-medium aria-[current=page]:color-strong"
+            >
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="solar-user settings-nav-icon opacity-50 size-4 shrink-0"><circle cx="12" cy="6" r="4" stroke-linecap="round" stroke="currentColor"/><path d="M20 17.5C20 19.9853 20 22 12 22C4 22 4 19.9853 4 17.5C4 15.0147 7.58172 13 12 13C16.4183 13 20 15.0147 20 17.5Z" stroke-linecap="round" stroke="currentColor"/></svg>            <span class="settings-nav-label min-w-0 flex-1 truncate">Team &amp; Access</span>
+          </a>
+        </li>
+          </ul>
+  </nav>
+        </div>
+    </aside>
+
+    <details class="settings-disclosure group mb-6 rounded-lg border border-tone-200 bg-white lg:hidden">
+      <summary class="settings-summary flex items-center justify-between gap-2 min-h-11 px-4
+        text-sm font-medium color-strong cursor-pointer list-none
+        focus-visible:outline-2 focus-visible:outline-blue-800 [&::-webkit-details-marker]:hidden">
+        Browse Settings
+        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="settings-indicator size-4 shrink-0 group-open:rotate-180"><path d="M11.9999 13.1714L16.9497 8.22168L18.3639 9.63589L11.9999 15.9999L5.63599 9.63589L7.0502 8.22168L11.9999 13.1714Z"/></svg>      </summary>
+      <div class="settings-disclosure-panel px-1 pb-4">
+          <nav class="settings-nav" aria-labelledby="settings-menu-title">
+    <h2 id="settings-menu-title" class="settings-nav-title px-3 text-xs uppercase color-muted">Settings</h2>
+    <ul class="settings-nav-items grid gap-0.5 mt-2" role="list">
+              <li class="settings-nav-item">
+          <a href="/dashboard/settings/?section=store"
+            class="settings-nav-link flex items-center gap-2 min-h-7 px-3 rounded-md text-sm color-default
+              hover:bg-tone-100 hover:color-strong
+              focus-visible:outline-2 focus-visible:outline-blue-800
+              aria-[current=page]:bg-tone-100 aria-[current=page]:font-medium aria-[current=page]:color-strong"
+            aria-current="page">
+            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="settings-nav-icon opacity-50 size-4 shrink-0"><path d="M9 6H15C15 4.34315 13.6569 3 12 3C10.3431 3 9 4.34315 9 6ZM7 6C7 3.23858 9.23858 1 12 1C14.7614 1 17 3.23858 17 6H20C20.5523 6 21 6.44772 21 7V21C21 21.5523 20.5523 22 20 22H4C3.44772 22 3 21.5523 3 21V7C3 6.44772 3.44772 6 4 6H7ZM5 8V20H19V8H5ZM9 10C9 11.6569 10.3431 13 12 13C13.6569 13 15 11.6569 15 10H17C17 12.7614 14.7614 15 12 15C9.23858 15 7 12.7614 7 10H9Z"/></svg>            <span class="settings-nav-label min-w-0 flex-1 truncate">Store</span>
+          </a>
+        </li>
+              <li class="settings-nav-item">
+          <a href="/dashboard/settings/?section=payments"
+            class="settings-nav-link flex items-center gap-2 min-h-7 px-3 rounded-md text-sm color-default
+              hover:bg-tone-100 hover:color-strong
+              focus-visible:outline-2 focus-visible:outline-blue-800
+              aria-[current=page]:bg-tone-100 aria-[current=page]:font-medium aria-[current=page]:color-strong"
+            >
+            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="settings-nav-icon opacity-50 size-4 shrink-0"><path d="M19 10H20C20.5523 10 21 10.4477 21 11V21C21 21.5523 20.5523 22 20 22H4C3.44772 22 3 21.5523 3 21V11C3 10.4477 3.44772 10 4 10H5V9C5 5.13401 8.13401 2 12 2C15.866 2 19 5.13401 19 9V10ZM5 12V20H19V12H5ZM11 14H13V18H11V14ZM17 10V9C17 6.23858 14.7614 4 12 4C9.23858 4 7 6.23858 7 9V10H17Z"/></svg>            <span class="settings-nav-label min-w-0 flex-1 truncate">Payments</span>
+          </a>
+        </li>
+              <li class="settings-nav-item">
+          <a href="/dashboard/settings/?section=shipping"
+            class="settings-nav-link flex items-center gap-2 min-h-7 px-3 rounded-md text-sm color-default
+              hover:bg-tone-100 hover:color-strong
+              focus-visible:outline-2 focus-visible:outline-blue-800
+              aria-[current=page]:bg-tone-100 aria-[current=page]:font-medium aria-[current=page]:color-strong"
+            >
+            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="settings-nav-icon opacity-50 size-4 shrink-0"><path d="M12 1L21.5 6.5V17.5L12 23L2.5 17.5V6.5L12 1ZM5.49388 7.0777L12.0001 10.8444L18.5062 7.07774L12 3.311L5.49388 7.0777ZM4.5 8.81329V16.3469L11.0001 20.1101V12.5765L4.5 8.81329ZM13.0001 20.11L19.5 16.3469V8.81337L13.0001 12.5765V20.11Z"></path></svg>            <span class="settings-nav-label min-w-0 flex-1 truncate">Shipping</span>
+          </a>
+        </li>
+              <li class="settings-nav-item">
+          <a href="/dashboard/settings/?section=tax"
+            class="settings-nav-link flex items-center gap-2 min-h-7 px-3 rounded-md text-sm color-default
+              hover:bg-tone-100 hover:color-strong
+              focus-visible:outline-2 focus-visible:outline-blue-800
+              aria-[current=page]:bg-tone-100 aria-[current=page]:font-medium aria-[current=page]:color-strong"
+            >
+            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="settings-nav-icon opacity-50 size-4 shrink-0"><path d="M17 2V4H20C20.5523 4 21 4.44772 21 5V21C21 21.5523 20.5523 22 20 22H4C3.44772 22 3 21.5523 3 21V5C3 4.44772 3.44772 4 4 4H7V2H17ZM7 6H5V20H19V6H17V8H7V6ZM13 11V13H15V15H12.999L13 17H11L10.999 15H9V13H11V11H13ZM15 4H9V6H15V4Z"/></svg>            <span class="settings-nav-label min-w-0 flex-1 truncate">Tax</span>
+          </a>
+        </li>
+              <li class="settings-nav-item">
+          <a href="/dashboard/settings/?section=notifications"
+            class="settings-nav-link flex items-center gap-2 min-h-7 px-3 rounded-md text-sm color-default
+              hover:bg-tone-100 hover:color-strong
+              focus-visible:outline-2 focus-visible:outline-blue-800
+              aria-[current=page]:bg-tone-100 aria-[current=page]:font-medium aria-[current=page]:color-strong"
+            >
+            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="settings-nav-icon opacity-50 size-4 shrink-0"><path d="M20 17H22V19H2V17H4V10C4 5.58172 7.58172 2 12 2C16.4183 2 20 5.58172 20 10V17ZM18 17V10C18 6.68629 15.3137 4 12 4C8.68629 4 6 6.68629 6 10V17H18ZM9 21H15V23H9V21Z"/></svg>            <span class="settings-nav-label min-w-0 flex-1 truncate">Notifications</span>
+          </a>
+        </li>
+              <li class="settings-nav-item">
+          <a href="/dashboard/settings/?section=team"
+            class="settings-nav-link flex items-center gap-2 min-h-7 px-3 rounded-md text-sm color-default
+              hover:bg-tone-100 hover:color-strong
+              focus-visible:outline-2 focus-visible:outline-blue-800
+              aria-[current=page]:bg-tone-100 aria-[current=page]:font-medium aria-[current=page]:color-strong"
+            >
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="solar-user settings-nav-icon opacity-50 size-4 shrink-0"><circle cx="12" cy="6" r="4" stroke-linecap="round" stroke="currentColor"/><path d="M20 17.5C20 19.9853 20 22 12 22C4 22 4 19.9853 4 17.5C4 15.0147 7.58172 13 12 13C16.4183 13 20 15.0147 20 17.5Z" stroke-linecap="round" stroke="currentColor"/></svg>            <span class="settings-nav-label min-w-0 flex-1 truncate">Team &amp; Access</span>
+          </a>
+        </li>
+          </ul>
+  </nav>
+        </div>
+    </details>
+
+    <div class="settings-content min-w-0 flex-1 lg:py-6">
+      <header class="dashboard-header min-w-0 mb-6">
+  <div class="dashboard-header-content flex flex-col items-start gap-4
+    md:flex-row md:justify-between">
+    <div class="dashboard-header-heading flex items-center gap-4 min-w-0">
+            <div class="dashboard-header-text min-w-0">
+        <h1 id="settings-title"          class="dashboard-header-title text-2xl font-semibold color-strong wrap-anywhere
+            ">Store</h1>
+              </div>
+    </div>
+      </div>
+</header>
+
+              <form method="dialog" aria-labelledby="settings-title" class="settings-form grid min-w-0 gap-6">
+                      <article class="card  flex flex-col min-w-0 ring-1 ring-tone-200 shadow-md--shadow-tone-800/5 rounded-lg bg-white">
+      <header class="card-header flex flex-col gap-1 px-6 pt-6">
+            <h3 class="card-title text-base font-medium color-strong">Store Details</h3>
+                </header>
+        <div class="card-content flex-1 p-6">
+                              <div class="settings-fields grid min-w-0 items-start gap-x-6 gap-y-8 md:grid-cols-2">
+                                        <div class="settings-field min-w-0 ">
+          <div class="field">
+  <label id="settings-store_name-label" for="settings-store_name" class="field-label">
+    Store Name          <span class="field-required">Required</span>
+      </label>
+      <input id="settings-store_name" type="text" value="Wireland"
+            name="store_name"                              required                              class="field-control field-input">
+      </div>
+      </div>
+                                          <div class="settings-field min-w-0 ">
+          <div class="field">
+  <label id="settings-store_email-label" for="settings-store_email" class="field-label">
+    Contact Email      </label>
+      <input id="settings-store_email" type="email" value="hello@wireland.my"
+            name="store_email"                                                            class="field-control field-input">
+      </div>
+      </div>
+                                          <div class="settings-field min-w-0 ">
+          <div class="field">
+  <label id="settings-store_phone-label" for="settings-store_phone" class="field-label">
+    Contact Phone      </label>
+      <input id="settings-store_phone" type="text" value=""
+            name="store_phone"      placeholder="+60 12 345 6789"                                                      class="field-control field-input">
+      </div>
+      </div>
+                                          <div class="settings-field min-w-0 ">
+          <div class="field">
+  <label id="settings-currency-label" for="settings-currency" class="field-label">
+    Currency      </label>
+      <div class="field-select-wrapper">
+      <select id="settings-currency"
+        name="currency"                                        class="field-control field-select">
+                  <option value="MYR" selected>
+            Malaysian Ringgit (RM)          </option>
+              </select>
+      <span aria-hidden="true" class="field-select-icon">
+        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="field-icon"><path d="M11.9999 13.1714L16.9497 8.22168L18.3639 9.63589L11.9999 15.9999L5.63599 9.63589L7.0502 8.22168L11.9999 13.1714Z"/></svg>      </span>
+    </div>
+      </div>
+      </div>
+                                          <div class="settings-field min-w-0 md:col-span-2">
+          <div class="field">
+  <label id="settings-store_address-label" for="settings-store_address" class="field-label">
+    Business Address      </label>
+      <textarea id="settings-store_address" rows="3" style="--field-rows: 3;"
+      name="store_address"                                                      class="field-control field-textarea min-h-[calc(var(--field-rows)*1lh+var(--spacing)*6+2px)] field-sizing-content"></textarea>
+          </div>
+      </div>
+                                    </div>
+                          </div>
+    </article>
+                    <footer class="settings-actions flex flex-wrap items-center gap-3 py-4">
+            <button type="submit" class="button button-medium button-primary"
+              >
+    <span class="button-label">Save Changes</span>
+    </button>
+          </footer>
+        </form>
+          </div>
+  </div>
+</section>
+      </div>
+    </main>
+  </div>
+  <dialog id="dashboard-navigation" aria-label="Dashboard navigation"
+    class="dashboard-drawer fixed inset-y-0 left-0 w-72 max-w-[calc(100%-2rem)] h-dvh max-h-none m-0 border-0 bg-tone-100 overflow-y-auto
+      backdrop:bg-tone-800/30 js-component-dashboard-drawer">
+    <div class="drawer-content flex flex-col min-h-full">
+    <div class="drawer-controls flex justify-end px-3 pt-3">
+      <button type="button" aria-label="Close navigation"
+        class="drawer-close flex items-center justify-center size-11 rounded-lg color-strong
+          hover:bg-tone-200 focus-visible:outline-2 focus-visible:outline-blue-800 js-component-dashboard-close">
+        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="drawer-icon size-5"><path d="M11.9997 10.5865L16.9495 5.63672L18.3637 7.05093L13.4139 12.0007L18.3637 16.9504L16.9495 18.3646L11.9997 13.4149L7.04996 18.3646L5.63574 16.9504L10.5855 12.0007L5.63574 7.05093L7.04996 5.63672L11.9997 10.5865Z"/></svg>      </button>
+    </div>
+    <div class="sidebar-content flex flex-col flex-1 gap-8 h-full px-2 py-5">
+  <a href="/dashboard/" aria-label="RR Hair Clinic dashboard"
+    class="sidebar-brand inline-flex items-center self-start min-h-11 mx-3 text-lg color-strong
+      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800">
+    <span class="sidebar-brand-mark flex-center w-10 aspect-square rounded-md font-semibold bg-tone-900 text-white">RR</span>
+  </a>
+  <nav aria-label="Dashboard navigation" class="sidebar-navigation flex flex-col flex-1 gap-5">
+      <a href="/dashboard/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Overview  </a>
+            <div class="sidebar-group">
+        <h2 class="sidebar-group-title px-3 text-xs uppercase tracking-normal color-muted">Clinical</h2>
+        <ul class="sidebar-items grid mt-2">
+                      <li class="sidebar-item">  <a href="/dashboard/assessments/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Assessments  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/patients/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Patients  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/follow-ups/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Follow-ups  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/doctors/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Doctors  </a>
+  </li>
+                  </ul>
+      </div>
+          <div class="sidebar-group">
+        <h2 class="sidebar-group-title px-3 text-xs uppercase tracking-normal color-muted">Commerce</h2>
+        <ul class="sidebar-items grid mt-2">
+                      <li class="sidebar-item">  <a href="/dashboard/orders/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Orders  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/products/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Products  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/treatments/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Treatments  </a>
+  </li>
+                  </ul>
+      </div>
+          <div class="sidebar-group">
+        <h2 class="sidebar-group-title px-3 text-xs uppercase tracking-normal color-muted">System</h2>
+        <ul class="sidebar-items grid mt-2">
+                      <li class="sidebar-item">  <a href="/dashboard/ui-overview/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    UI Overview  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/datatable-base/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Datatable Base  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/datatable-thumbnail/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Datatable Thumbnail  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/workflow-list/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Workflow List  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/workflow-list-sidebar/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Workflow List Sidebar  </a>
+  </li>
+                  </ul>
+      </div>
+          <div class="sidebar-group">
+        <h2 class="sidebar-group-title px-3 text-xs uppercase tracking-normal color-muted">Flows</h2>
+        <ul class="sidebar-items grid mt-2">
+                      <li class="sidebar-item">  <a href="/dashboard/flow-assessment/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Assessment Flow  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/flow-dashboard-operations/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Operations Flow  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/flow-follow-ups/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Follow-ups Flow  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/flow-patient-journey/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Patient Journey Flow  </a>
+  </li>
+                  </ul>
+      </div>
+        <div class="sidebar-footer mt-auto">  <a href="/dashboard/settings/" aria-current="page"    class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Settings  </a>
+  </div>
+  </nav>
+  <div class="sidebar-account pt-4">
+    <details class="account-menu relative js-component-dashboard-account">
+      <summary class="account-trigger flex items-center gap-3 min-h-11 p-2 rounded-lg color-strong cursor-pointer list-none
+        hover:bg-tone-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800 [&::-webkit-details-marker]:hidden">
+        <span class="thumbnail thumbnail-avatar thumbnail-32 flex-center aspect-square size-8  relative overflow-hidden rounded-sm bg-tone-200 color-muted account-avatar shrink-0" aria-hidden="true">
+      <img src="/assets/images/avatar-dr-rujhan.webp" alt="" width="96" height="96" loading="lazy"
+      class="thumbnail-image absolute inset-0 size-full object-cover">
+  </span>
+        <span class="account-identity flex-1 min-w-0">
+          <span class="account-name block text-sm font-medium truncate">Your account</span>
+          <span class="account-role block text-xs color-muted">Business owner</span>
+        </span>
+        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="account-indicator size-4 shrink-0 rotate-180"><path d="M11.9999 13.1714L16.9497 8.22168L18.3639 9.63589L11.9999 15.9999L5.63599 9.63589L7.0502 8.22168L11.9999 13.1714Z"/></svg>      </summary>
+      <div class="account-panel absolute inset-x-0 bottom-full z-20 mb-2 p-1 rounded-lg border border-tone-200 bg-white shadow-sm">
+        <a href="#" class="account-action flex items-center w-full min-h-11 px-3 text-left text-sm rounded-md color-default
+          hover:bg-tone-100 hover:color-strong focus-visible:outline-2 focus-visible:outline-blue-800">My profile</a>
+        <div class="account-divider my-1 border-t border-tone-200"></div>
+        <a href="#" class="account-action flex items-center w-full min-h-11 px-3 text-left text-sm rounded-md color-default
+          hover:bg-tone-100 hover:color-strong focus-visible:outline-2 focus-visible:outline-blue-800">Sign out</a>
+      </div>
+    </details>
+  </div>
+</div>
+    </div>
+  </dialog>
+  <div class="demo-nav js-component-demo-nav" data-prev="/dashboard/treatment-edit/?id=TRT-003"
+  data-next="/dashboard/ui-overview/">
+  <button type="button" aria-haspopup="dialog" aria-label="Open demo pages (\\)"
+    class="demo-nav-toggle fixed bottom-4 left-4 z-[60] flex-center size-12 bg-tone-900 text-white rounded-lg
+      shadow-lg hover:bg-tone-700 focus-visible:outline-2 focus-visible:outline-offset-2
+      focus-visible:outline-blue-800 js-component-demo-nav-open">
+    <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="size-5"><path d="M3 4H21V6H3V4ZM3 11H21V13H3V11ZM3 18H21V20H3V18Z"/></svg>  </button>
+
+  <dialog aria-labelledby="demo-nav-title"
+    class="demo-nav-drawer fixed inset-y-0 left-0 flex-col w-80 max-w-[85vw] h-full max-h-none m-0 p-0 bg-white
+      text-sm color-default shadow-xl open:flex backdrop:bg-tone-950/50 backdrop:backdrop-blur-xs
+      js-component-demo-nav-drawer">
+    <div class="demo-nav-header flex items-center justify-between gap-2 px-5 py-4 border-b border-tone-200">
+      <p id="demo-nav-title" class="demo-nav-title font-medium color-strong">UI Design</p>
+      <button type="button" aria-label="Close demo pages"
+        class="demo-nav-close flex-center size-9 rounded-full hover:bg-tone-100 focus-visible:outline-2
+          focus-visible:outline-blue-800 js-component-demo-nav-close">
+        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="size-5"><path d="M11.9997 10.5865L16.9495 5.63672L18.3637 7.05093L13.4139 12.0007L18.3637 16.9504L16.9495 18.3646L11.9997 13.4149L7.04996 18.3646L5.63574 16.9504L10.5855 12.0007L5.63574 7.05093L7.04996 5.63672L11.9997 10.5865Z"/></svg>      </button>
+    </div>
+
+    <nav aria-label="Demo pages" class="demo-nav-content flex-1 overflow-y-auto px-3 py-4">
+              <p class="demo-nav-group px-2 mt-4 mb-1 first:mt-0 text-xs font-medium uppercase color-muted">
+          Consumer        </p>
+        <ul class="demo-nav-list grid border-b border-tone-200">
+                                  <li>
+              <a href="/home/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Home              </a>
+            </li>
+                                  <li>
+              <a href="/home-1/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Home 1              </a>
+            </li>
+                                  <li>
+              <a href="/home-2/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Home 2              </a>
+            </li>
+                                  <li>
+              <a href="/home-3/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Home 3              </a>
+            </li>
+                                  <li>
+              <a href="/home-4/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Home 4              </a>
+            </li>
+                                  <li>
+              <a href="/home-sections/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Home sections              </a>
+            </li>
+                                  <li>
+              <a href="/shop/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Shop              </a>
+            </li>
+                                  <li>
+              <a href="/shop/hair-care/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Shop category              </a>
+            </li>
+                                  <li>
+              <a href="/shop-routine/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Shop Routine              </a>
+            </li>
+                                  <li>
+              <a href="/product/?id=PRD-001"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Product              </a>
+            </li>
+                                  <li>
+              <a href="/product-2/?id=PRD-001"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Product 2              </a>
+            </li>
+                                  <li>
+              <a href="/product-3/?id=PRD-001"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Product 3              </a>
+            </li>
+                                  <li>
+              <a href="/treatment-1/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Treatment              </a>
+            </li>
+                                  <li>
+              <a href="/treatment-2/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Treatment 2              </a>
+            </li>
+                                  <li>
+              <a href="/treatments/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Treatments              </a>
+            </li>
+                                  <li>
+              <a href="/cart/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Cart              </a>
+            </li>
+                                  <li>
+              <a href="/checkout/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Checkout              </a>
+            </li>
+                                  <li>
+              <a href="/order-received/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Order received              </a>
+            </li>
+                  </ul>
+              <p class="demo-nav-group px-2 mt-4 mb-1 first:mt-0 text-xs font-medium uppercase color-muted">
+          Assessment        </p>
+        <ul class="demo-nav-list grid border-b border-tone-200">
+                                  <li>
+              <a href="/assessment/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Assessment              </a>
+            </li>
+                                  <li>
+              <a href="/assessment-quiz/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Quiz              </a>
+            </li>
+                                  <li>
+              <a href="/assessment-quiz-register/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Quiz: register              </a>
+            </li>
+                                  <li>
+              <a href="/assessment-quiz-summary/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Quiz: summary              </a>
+            </li>
+                  </ul>
+              <p class="demo-nav-group px-2 mt-4 mb-1 first:mt-0 text-xs font-medium uppercase color-muted">
+          Auth        </p>
+        <ul class="demo-nav-list grid border-b border-tone-200">
+                                  <li>
+              <a href="/login/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Log in              </a>
+            </li>
+                                  <li>
+              <a href="/register/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Register              </a>
+            </li>
+                  </ul>
+              <p class="demo-nav-group px-2 mt-4 mb-1 first:mt-0 text-xs font-medium uppercase color-muted">
+          Other        </p>
+        <ul class="demo-nav-list grid border-b border-tone-200">
+                                  <li>
+              <a href="/design/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Design guideline              </a>
+            </li>
+                                  <li>
+              <a href="/scope/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Project scope              </a>
+            </li>
+                                  <li>
+              <a href="/404/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                404              </a>
+            </li>
+                  </ul>
+              <p class="demo-nav-group px-2 mt-4 mb-1 first:mt-0 text-xs font-medium uppercase color-muted">
+          Patient account        </p>
+        <ul class="demo-nav-list grid border-b border-tone-200">
+                                  <li>
+              <a href="/account/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Account              </a>
+            </li>
+                                  <li>
+              <a href="/account-2/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Account 2              </a>
+            </li>
+                                  <li>
+              <a href="/account/treatment/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Treatment              </a>
+            </li>
+                                  <li>
+              <a href="/account/treatment/checkin/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Treatment check-in              </a>
+            </li>
+                                  <li>
+              <a href="/account/checkin/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Check-in              </a>
+            </li>
+                                  <li>
+              <a href="/account/assessments/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Assessments              </a>
+            </li>
+                                  <li>
+              <a href="/account/prescriptions/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Prescriptions              </a>
+            </li>
+                                  <li>
+              <a href="/account/renewal/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Renewal              </a>
+            </li>
+                                  <li>
+              <a href="/account/orders/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Orders              </a>
+            </li>
+                                  <li>
+              <a href="/account/profile/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Profile              </a>
+            </li>
+                                  <li>
+              <a href="/account/full/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Full account              </a>
+            </li>
+                  </ul>
+              <p class="demo-nav-group px-2 mt-4 mb-1 first:mt-0 text-xs font-medium uppercase color-muted">
+          Operations        </p>
+        <ul class="demo-nav-list grid border-b border-tone-200">
+                                  <li>
+              <a href="/dashboard/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Overview              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/patients/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Patients              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/patient/?id=PT-1001"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Patient              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/patient-register/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Register patient              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/assessment-workflow/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Assessment workflow              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/follow-ups/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Follow-ups              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/orders/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Orders              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/order/?id=RR-10531"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Order Details              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/doctors/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Doctors              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/doctor/?id=rujhan"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Doctor profile              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/doctor-edit/?id=rujhan"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Edit doctor              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/products/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Products              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/product/?id=PRD-001"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Product              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/product-edit/?id=PRD-001"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Edit product              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/product-categories/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Categories              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/product-category-edit/?id=CAT-001"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Edit category              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/treatments/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Treatments              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/treatment-edit/?id=TRT-003"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Edit treatment              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/settings/" aria-current="page"                class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Settings              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/ui-overview/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                UI Overview              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/datatable-base/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Datatable Base              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/datatable-thumbnail/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Datatable Thumbnail              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/workflow-list/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Workflow List              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/workflow-list-sidebar/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Workflow List Sidebar              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/assessments/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Assessments              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/flow-assessment/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Flow: Assessment              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/flow-dashboard-operations/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Flow: Operations              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/flow-follow-ups/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Flow: Follow-ups              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/flow-patient-journey/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Flow: Patient Journey              </a>
+            </li>
+                  </ul>
+          </nav>
+
+    <div class="demo-nav-footer flex items-center justify-between gap-2 px-5 py-3 border-t border-tone-200
+      text-xs color-muted">
+              <a href="/dashboard/treatment-edit/?id=TRT-003" class="demo-nav-prev flex items-center gap-1 hover:color-strong">
+          <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="size-4"><path d="M10.8284 12.0007L15.7782 16.9504L14.364 18.3646L8 12.0007L14.364 5.63672L15.7782 7.05093L10.8284 12.0007Z"/></svg>Edit treatment        </a>
+                    <a href="/dashboard/ui-overview/" class="demo-nav-next flex items-center gap-1 hover:color-strong">
+          UI Overview<svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="size-4"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"/></svg>        </a>
+          </div>
+  </dialog>
+</div>
+  <script src="/assets/js/demo-nav.js?v=1795137230" defer></script>
+</body>
+</html>

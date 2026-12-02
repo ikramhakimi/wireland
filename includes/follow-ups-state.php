@@ -269,7 +269,8 @@ if (!function_exists('follow_up_self_outcome')) {
 
 if (!function_exists('follow_up_self_note')) {
   /**
-   * Staff note from the check-in answers, one "Question: answer" pair per line.
+   * Staff note from the check-in answers: "Photos: N", then one "Question answer" line per question. The
+   * structured answers are kept on the record too (checkin, photos) for the check-in cards.
    */
   function follow_up_self_note(array $answers, array $questions, int $photo_count): string
   {
@@ -311,12 +312,13 @@ if (!function_exists('follow_up_checkin_of')) {
 if (!function_exists('follow_up_checkins')) {
   /**
    * A patient's self check-ins (/account/treatment/checkin), newest first, shaped for
-   * dashboard/assessment-checkins. $follow_ups is this file's returned state.
+   * dashboard/assessment-checkins. $follow_ups is this file's returned state; $questions are the check-in
+   * questions (includes/checkin-data.php), which label the saved answers.
    * Each check-in carries the doctor record it opened (follow_up_checkin_of; the latest in its run) as request,
    * its kind ('refill' for a prescription refill request, 'review' for a clinical review) and its state as
    * decision: Needs Approval or the due timing while open, then the decision with the doctor and date.
    */
-  function follow_up_checkins(array $follow_ups, string $patient_id): array
+  function follow_up_checkins(array $follow_ups, string $patient_id, array $questions): array
   {
     $config   = $follow_ups['config'];
     $outcomes = $config['outcomes'];
@@ -377,7 +379,26 @@ if (!function_exists('follow_up_checkins')) {
       ];
     };
 
+    // The patient sends the angles in this order.
+    $photo_views = ['Top', 'Front', 'Parting'];
+    // One row per question, in question order: its title and the chosen option labels.
+    $answers     = static function (array $checkin) use ($questions): array {
+      return array_map(static function (array $question) use ($checkin): array {
+        $labels = array_column($question['options'], 'label', 'value');
+
+        return [
+          'label' => $question['title'],
+          'value' => implode(', ', array_map(
+            static fn (string $value): string => $labels[$value] ?? $value,
+            (array) ($checkin[$question['id']] ?? []),
+          )),
+        ];
+      }, $questions);
+    };
+
     return array_map(static fn (array $entry): array => [
+      'answers'  => $answers($entry['checkin'] ?? []),
+      'photos'   => array_slice($photo_views, 0, (int) ($entry['photos'] ?? 0)),
       'id'       => $entry['id'],
       'request'  => $requests[$entry['id']] ?? null,
       'kind'     => isset($requests[$entry['id']])
@@ -391,10 +412,6 @@ if (!function_exists('follow_up_checkins')) {
         'tone'  => $outcomes[$entry['outcome']]['tone'] ?? 'neutral',
       ],
       'refill'   => $config['refills'][$entry['refill']] ?? '',
-      'lines'    => array_values(array_filter(
-        explode("\n", $entry['note']),
-        static fn (string $line): bool => $line !== '',
-      )),
     ], array_values($own));
   }
 }
@@ -499,6 +516,9 @@ if (!function_exists('follow_up_blank')) {
       'request'                => '',
       'refill_order'           => '',
       'refill_prescription_id' => '',
+      // Self check-ins only: answers keyed by question ID (option values) and the number of photos sent.
+      'checkin'                => [],
+      'photos'                 => 0,
     ];
   }
 }
@@ -890,6 +910,8 @@ if (!$read_only && $refill_patient === null && ($_SERVER['REQUEST_METHOD'] ?? 'G
       'outcome' => $outcome,
       'refill'  => $outcome === 'ok' ? $refill : '',
       'note'    => follow_up_self_note($answers, $checkin_questions, $photo_count),
+      'checkin' => $answers,
+      'photos'  => $photo_count,
       'summary' => '',
       'done_by' => 'Patient (self check-in)',
       'done_on' => $today,

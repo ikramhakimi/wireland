@@ -1,0 +1,2395 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create Treatment</title>
+      <meta name="description" content="Manage this treatment page and how it appears in search results. Empty sections are hidden on the website.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/build/app.css?v=1796232949">
+  <script src="/assets/js/toggle-collapse.js?v=1794771677" defer></script>
+  <script src="/assets/js/file-upload.js?v=1796187382" defer></script>
+  <script src="/assets/js/image-field.js?v=1795193045" defer></script>
+          <script src="/assets/js/overlays.js?v=1796087012" defer></script>
+                  <script src="/assets/js/tabs.js?v=1795604925" defer></script>
+          <script src="/assets/js/repeater.js?v=1795193045" defer></script>
+    <script src="/assets/js/list-field.js?v=1796187382" defer></script>
+  <script src="/assets/js/dashboard.js?v=1794245160" defer></script>
+  <script src="/assets/js/sales-chart.js?v=1794401494" defer></script>
+  <script src="/assets/js/product-spotlight.js?v=1794589037" defer></script>
+</head>
+<body class="dashboard-body min-h-screen font-sans text-sm bg-white color-default tracking-tight">
+  <a href="#dashboard-content" class="dashboard-skip sr-only
+    focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:w-auto focus:h-auto focus:p-3 focus:bg-white focus:color-strong focus:not-sr-only">Skip to content</a>
+    <div class="dashboard-shell min-h-screen">
+    <aside class="dashboard-sidebar hidden lg:fixed lg:inset-y-0 lg:left-0 lg:w-64 lg:block lg:overflow-y-auto sm:border-r border-tone-200">
+      <div class="sidebar-content flex flex-col flex-1 gap-8 h-full px-2 py-5">
+  <a href="/dashboard/" aria-label="RR Hair Clinic dashboard"
+    class="sidebar-brand inline-flex items-center self-start min-h-11 mx-3 text-lg color-strong
+      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800">
+    <span class="sidebar-brand-mark flex-center w-10 aspect-square rounded-md font-semibold bg-tone-900 text-white">RR</span>
+  </a>
+  <nav aria-label="Dashboard navigation" class="sidebar-navigation flex flex-col flex-1 gap-5">
+      <a href="/dashboard/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Overview  </a>
+            <div class="sidebar-group">
+        <h2 class="sidebar-group-title px-3 text-xs uppercase tracking-normal color-muted">Clinical</h2>
+        <ul class="sidebar-items grid mt-2">
+                      <li class="sidebar-item">  <a href="/dashboard/assessments/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Assessments  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/patients/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Patients  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/follow-ups/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Follow-ups  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/doctors/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Doctors  </a>
+  </li>
+                  </ul>
+      </div>
+          <div class="sidebar-group">
+        <h2 class="sidebar-group-title px-3 text-xs uppercase tracking-normal color-muted">Commerce</h2>
+        <ul class="sidebar-items grid mt-2">
+                      <li class="sidebar-item">  <a href="/dashboard/orders/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Orders  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/products/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Products  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/treatments/" aria-current="page"    class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Treatments  </a>
+  </li>
+                  </ul>
+      </div>
+          <div class="sidebar-group">
+        <h2 class="sidebar-group-title px-3 text-xs uppercase tracking-normal color-muted">System</h2>
+        <ul class="sidebar-items grid mt-2">
+                      <li class="sidebar-item">  <a href="/dashboard/ui-overview/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    UI Overview  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/datatable-base/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Datatable Base  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/datatable-thumbnail/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Datatable Thumbnail  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/workflow-list/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Workflow List  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/workflow-list-sidebar/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Workflow List Sidebar  </a>
+  </li>
+                  </ul>
+      </div>
+          <div class="sidebar-group">
+        <h2 class="sidebar-group-title px-3 text-xs uppercase tracking-normal color-muted">Flows</h2>
+        <ul class="sidebar-items grid mt-2">
+                      <li class="sidebar-item">  <a href="/dashboard/flow-assessment/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Assessment Flow  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/flow-dashboard-operations/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Operations Flow  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/flow-follow-ups/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Follow-ups Flow  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/flow-patient-journey/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Patient Journey Flow  </a>
+  </li>
+                  </ul>
+      </div>
+        <div class="sidebar-footer mt-auto">  <a href="/dashboard/settings/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Settings  </a>
+  </div>
+  </nav>
+  <div class="sidebar-account pt-4">
+    <details class="account-menu relative js-component-dashboard-account">
+      <summary class="account-trigger flex items-center gap-3 min-h-11 p-2 rounded-lg color-strong cursor-pointer list-none
+        hover:bg-tone-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800 [&::-webkit-details-marker]:hidden">
+        <span class="thumbnail thumbnail-avatar thumbnail-32 flex-center aspect-square size-8  relative overflow-hidden rounded-sm bg-tone-200 color-muted account-avatar shrink-0" aria-hidden="true">
+      <img src="/assets/images/avatar-dr-rujhan.webp" alt="" width="96" height="96" loading="lazy"
+      class="thumbnail-image absolute inset-0 size-full object-cover">
+  </span>
+        <span class="account-identity flex-1 min-w-0">
+          <span class="account-name block text-sm font-medium truncate">Your account</span>
+          <span class="account-role block text-xs color-muted">Business owner</span>
+        </span>
+        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="account-indicator size-4 shrink-0 rotate-180"><path d="M11.9999 13.1714L16.9497 8.22168L18.3639 9.63589L11.9999 15.9999L5.63599 9.63589L7.0502 8.22168L11.9999 13.1714Z"/></svg>      </summary>
+      <div class="account-panel absolute inset-x-0 bottom-full z-20 mb-2 p-1 rounded-lg border border-tone-200 bg-white shadow-sm">
+        <a href="#" class="account-action flex items-center w-full min-h-11 px-3 text-left text-sm rounded-md color-default
+          hover:bg-tone-100 hover:color-strong focus-visible:outline-2 focus-visible:outline-blue-800">My profile</a>
+        <div class="account-divider my-1 border-t border-tone-200"></div>
+        <a href="#" class="account-action flex items-center w-full min-h-11 px-3 text-left text-sm rounded-md color-default
+          hover:bg-tone-100 hover:color-strong focus-visible:outline-2 focus-visible:outline-blue-800">Sign out</a>
+      </div>
+    </details>
+  </div>
+</div>
+    </aside>
+    <main id="dashboard-content" tabindex="-1" class="dashboard-main min-w-0 lg:ml-64">
+      <div class="dashboard-menu hidden px-4 py-5 md:px-8 bg-tone-900 border-b border-tone-200">
+        <div class="flex items-center justify-start gap-1 max-w-6xl mx-auto font-medium text-white px-6">
+          <div class="bg-tone-100 size-6 rounded-md mr-3"></div>
+          <div class="px-3 py-2 hover:bg-white/5 rounded-md flex items-center gap-2 leading-4">
+            <span aria-hidden="true" class="icon size-4 shrink-0 rounded-sm bg-tone-600"></span>
+            <span>Overview</span>
+          </div>
+          <div class="px-3 py-2 hover:bg-white/5 rounded-md flex items-center gap-2 leading-4">
+            <span aria-hidden="true" class="icon size-4 shrink-0 rounded-sm bg-tone-600"></span>
+            <span>Assessment</span>
+          </div>
+          <div class="px-3 py-2 hover:bg-white/5 rounded-md flex items-center gap-2 leading-4">
+            <span aria-hidden="true" class="icon size-4 shrink-0 rounded-sm bg-tone-600"></span>
+            <span>Follow Ups</span>
+          </div>
+          <div class="px-3 py-2 hover:bg-white/5 rounded-md flex items-center gap-2 leading-4">
+            <span aria-hidden="true" class="icon size-4 shrink-0 rounded-sm bg-tone-600"></span>
+            <span>Patients</span>
+          </div>
+          <div class="px-3 py-2 hover:bg-white/5 rounded-md flex items-center gap-2 leading-4">
+            <span aria-hidden="true" class="icon size-4 shrink-0 rounded-sm bg-tone-600"></span>
+            <span>Orders</span>
+          </div>
+        </div>
+      </div>
+      <div class="dashboard-menu hidden! bg-white px-4 py-4 md:px-8 border-b border-tone-200">
+        <div class="lg:hidden">
+        <div class="dashboard-controls lg:hidden">
+  <button type="button" aria-label="Open navigation" aria-controls="dashboard-navigation" aria-expanded="false"
+    class="sidebar-toggle flex items-center justify-center size-11 rounded-lg color-strong
+      hover:bg-tone-200 focus-visible:outline-2 focus-visible:outline-blue-800 js-component-dashboard-menu">
+    <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="sidebar-toggle-icon size-5"><path d="M3 4H21V6H3V4ZM3 11H21V13H3V11ZM3 18H21V20H3V18Z"/></svg>  </button>
+</div>
+        </div>
+        <div class="flex items-center justify-start gap-1 max-w-6xl mx-auto  px-6">
+          <!-- <div class="bg-tone-100 size-6 rounded-md mr-3"></div> -->
+          <div class="font-medium color-strong">Datatable Base</div>
+          <div class="flex-center"><svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="assessment-open-icon size-4 color-muted"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"/></svg></div>
+          <div>Use this layout for records identified by text, such as orders.</div>
+        </div>
+      </div>
+      <div class="dashboard-page w-full max-w-6xl mx-auto px-4 py-6 md:p-6">
+        <section class="section min-w-0 py-0!" aria-labelledby="treatment-title">
+  <header class="dashboard-header min-w-0 mb-6">
+  <div class="dashboard-header-content flex flex-col items-start gap-4
+    md:flex-row md:justify-between">
+    <div class="dashboard-header-heading flex items-center gap-4 min-w-0">
+            <div class="dashboard-header-text min-w-0">
+        <h1 id="treatment-title"          class="dashboard-header-title text-2xl font-semibold color-strong wrap-anywhere
+            ">Create Treatment</h1>
+                  <p class="dashboard-header-description mt-1 text-sm color-muted">Manage this treatment page and how it appears in search results. Empty sections are hidden on the website.</p>
+              </div>
+    </div>
+      </div>
+</header>
+      <form method="dialog" data-treatment-id=""
+      class="treatment-editor grid min-w-0 gap-4 mt-8">
+      <div class="tabs tabs-underline tabs-default min-w-0 js-component-tabs">
+  <div role="tablist" aria-label="Treatment sections" class="tabs-list">
+                <button id="treatment-sections-tab-overview" type="button" role="tab"
+        aria-controls="treatment-sections-panel-overview"
+        aria-selected="true"
+        tabindex="0" class="tabs-trigger">
+        Overview      </button>
+                <button id="treatment-sections-tab-content" type="button" role="tab"
+        aria-controls="treatment-sections-panel-content"
+        aria-selected="false"
+        tabindex="-1" class="tabs-trigger">
+        Content      </button>
+                <button id="treatment-sections-tab-pricing" type="button" role="tab"
+        aria-controls="treatment-sections-panel-pricing"
+        aria-selected="false"
+        tabindex="-1" class="tabs-trigger">
+        Pricing      </button>
+                <button id="treatment-sections-tab-doctors" type="button" role="tab"
+        aria-controls="treatment-sections-panel-doctors"
+        aria-selected="false"
+        tabindex="-1" class="tabs-trigger">
+        Doctors      </button>
+                <button id="treatment-sections-tab-results" type="button" role="tab"
+        aria-controls="treatment-sections-panel-results"
+        aria-selected="false"
+        tabindex="-1" class="tabs-trigger">
+        Results      </button>
+                <button id="treatment-sections-tab-faqs" type="button" role="tab"
+        aria-controls="treatment-sections-panel-faqs"
+        aria-selected="false"
+        tabindex="-1" class="tabs-trigger">
+        FAQs      </button>
+                <button id="treatment-sections-tab-seo" type="button" role="tab"
+        aria-controls="treatment-sections-panel-seo"
+        aria-selected="false"
+        tabindex="-1" class="tabs-trigger">
+        SEO      </button>
+      </div>
+      <div id="treatment-sections-panel-overview" role="tabpanel"
+      aria-labelledby="treatment-sections-tab-overview" tabindex="0"
+       class="tabs-panel">
+                    <div class="treatment-panel grid min-w-0 gap-4">
+                  <article class="card  flex flex-col min-w-0 ring-1 ring-tone-200 shadow-md--shadow-tone-800/5 rounded-lg bg-white">
+      <header class="card-header flex flex-col gap-1 px-6 pt-6">
+            <h3 class="card-title text-base font-medium color-strong">Treatment Information</h3>
+                </header>
+        <div class="card-content flex-1 p-6">
+                  <div class="treatment-fields grid gap-4">
+      <div class="field">
+  <label id="treatment-name-label" for="treatment-name" class="field-label">
+    Treatment Name          <span class="field-required">Required</span>
+      </label>
+      <input id="treatment-name" type="text" value=""
+            name="name"      placeholder="PRP Hair Treatment"                        required                              class="field-control field-input">
+      </div>
+      <div class="field">
+  <label id="treatment-slug-label" for="treatment-slug" class="field-label">
+    URL Slug          <span class="field-required">Required</span>
+      </label>
+      <input id="treatment-slug" type="text" value=""
+            name="slug"      placeholder="prp-hair-treatment"                        required                  aria-describedby="treatment-slug-help"            class="field-control field-input">
+        <p id="treatment-slug-help" class="field-help">
+      Use lowercase letters, numbers and hyphens.    </p>
+    </div>
+      <div class="field">
+  <label id="treatment-type-label" for="treatment-type" class="field-label">
+    Type      </label>
+      <div class="field-select-wrapper">
+      <select id="treatment-type"
+        name="type"                                        class="field-control field-select">
+                  <option value="Medication" >
+            Medication          </option>
+                  <option value="In-clinic procedure" selected>
+            In-clinic procedure          </option>
+                  <option value="Surgical procedure" >
+            Surgical procedure          </option>
+              </select>
+      <span aria-hidden="true" class="field-select-icon">
+        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="field-icon"><path d="M11.9999 13.1714L16.9497 8.22168L18.3639 9.63589L11.9999 15.9999L5.63599 9.63589L7.0502 8.22168L11.9999 13.1714Z"/></svg>      </span>
+    </div>
+      </div>
+      <div class="field">
+  <label id="treatment-summary-label" for="treatment-summary" class="field-label">
+    Summary      </label>
+      <textarea id="treatment-summary" rows="2" style="--field-rows: 2;"
+      name="summary"      placeholder="Your own platelets to support hair growth."                                    aria-describedby="treatment-summary-help"            class="field-control field-textarea min-h-[calc(var(--field-rows)*1lh+var(--spacing)*6+2px)] field-sizing-content"></textarea>
+            <p id="treatment-summary-help" class="field-help">
+      Shown on treatment cards.    </p>
+    </div>
+      <div class="field">
+  <label id="treatment-status-label" for="treatment-status" class="field-label">
+    Status      </label>
+      <div class="field-select-wrapper">
+      <select id="treatment-status"
+        name="status"                        aria-describedby="treatment-status-help"                class="field-control field-select">
+                  <option value="draft" selected>
+            Draft          </option>
+                  <option value="published" >
+            Published          </option>
+              </select>
+      <span aria-hidden="true" class="field-select-icon">
+        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="field-icon"><path d="M11.9999 13.1714L16.9497 8.22168L18.3639 9.63589L11.9999 15.9999L5.63599 9.63589L7.0502 8.22168L11.9999 13.1714Z"/></svg>      </span>
+    </div>
+        <p id="treatment-status-help" class="field-help">
+      Draft treatments are hidden from the website.    </p>
+    </div>
+    </div>
+              </div>
+    </article>
+                  <article class="card  flex flex-col min-w-0 ring-1 ring-tone-200 shadow-md--shadow-tone-800/5 rounded-lg bg-white">
+      <header class="card-header flex flex-col gap-1 px-6 pt-6">
+            <h3 class="card-title text-base font-medium color-strong">Treatment Photo</h3>
+              <p class="card-description text-sm leading-relaxed text-pretty color-muted">1 image · JPEG, PNG or WebP · 1 MB.</p>
+                </header>
+        <div class="card-content flex-1 p-6">
+                  <div class="treatment-fields grid gap-4">
+      <div class="field">
+  <label id="treatment-image-label" for="treatment-image" class="field-label">
+    Photo      </label>
+      <div data-max-size="1048576" data-empty      class="field-image group flex flex-wrap items-center gap-x-4 gap-y-3 js-component-image-field">
+      <input id="treatment-image" type="file" accept="image/jpeg,image/png,image/webp"
+        name="treatment_image"                                        class="sr-only js-component-image-field-input">
+            <div class="field-image-preview flex shrink-0 items-center justify-center size-28 sm:size-16 rounded-md border-overlay
+        bg-tone-50 color-muted overflow-hidden">
+        <img alt="" hidden          class="field-image-thumb size-full object-cover js-component-image-field-thumb">
+        <span aria-hidden="true"           class="field-image-placeholder js-component-image-field-placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="solar-gallery field-icon size-5"><path d="M12 22C7.28595 22 4.92893 22 3.46447 20.5355C2 19.0711 2 16.714 2 12C2 7.28595 2 4.92893 3.46447 3.46447C4.92893 2 7.28595 2 12 2C16.714 2 19.0711 2 20.5355 3.46447C22 4.92893 22 7.28595 22 12C22 16.714 22 19.0711 20.5355 20.5355C19.0711 22 16.714 22 12 22Z" stroke-linecap="round" stroke="currentColor"/><circle cx="16" cy="8" r="2" stroke-linecap="round" stroke="currentColor"/><path d="M2 12.5001L3.75159 10.9675C4.66286 10.1702 6.03628 10.2159 6.89249 11.0721L11.1822 15.3618C11.8694 16.0491 12.9512 16.1428 13.7464 15.5839L14.0446 15.3744C15.1888 14.5702 16.7369 14.6634 17.7765 15.599L21 18.5001" stroke-linecap="round" stroke="currentColor"/></svg>        </span>
+      </div>
+      <div aria-live="polite" class="field-image-info flex-1 min-w-0 max-sm:group-data-[empty]:hidden">
+        <p class="field-image-name text-sm break-all line-clamp-2 js-component-image-field-name">
+          No photo selected        </p>
+        <p class="field-image-meta text-xs color-muted tabular-nums js-component-image-field-meta">
+                  </p>
+      </div>
+      <div class="field-image-actions flex gap-2 w-full sm:w-auto">
+        <button type="button" class="button button-small button-default js-component-image-field-choose"
+          aria-controls="treatment-image"    >
+    <span class="button-label">Choose Photo</span>
+    </button>
+        <button type="button" class="button button-small button-default button-disabled js-component-image-field-clear"
+            disabled  >
+    <span class="button-label">Remove</span>
+    </button>
+      </div>
+    </div>
+          <p id="treatment-image-error" role="alert"      hidden      class="field-help field-error js-component-image-field-error">
+          </p>
+  </div>
+      <div class="field">
+  <label id="treatment-image-alt-label" for="treatment-image-alt" class="field-label">
+    Photo Description      </label>
+      <input id="treatment-image-alt" type="text" value=""
+            name="image_alt"      placeholder="Describe what the photo shows"                                          aria-describedby="treatment-image-alt-help"            class="field-control field-input">
+        <p id="treatment-image-alt-help" class="field-help">
+      Read aloud by screen readers. Required when a photo is added.    </p>
+    </div>
+    </div>
+              </div>
+    </article>
+                  <article class="card  flex flex-col min-w-0 ring-1 ring-tone-200 shadow-md--shadow-tone-800/5 rounded-lg bg-white">
+      <header class="card-header flex flex-col gap-1 px-6 pt-6">
+            <h3 class="card-title text-base font-medium color-strong">Page Intro</h3>
+                </header>
+        <div class="card-content flex-1 p-6">
+                  <div class="treatment-fields grid gap-6">
+              <div class="field">
+  <label id="treatment-intro-topic-label" for="treatment-intro-topic" class="field-label">
+    Topic      </label>
+      <input id="treatment-intro-topic" type="text" value=""
+            name="page[intro][topic]"      placeholder="Hair Transplant"                                          aria-describedby="treatment-intro-topic-help"            class="field-control field-input">
+        <p id="treatment-intro-topic-help" class="field-help">
+      Short label above the page title.    </p>
+    </div>
+              <div class="field">
+  <label id="treatment-intro-title-label" for="treatment-intro-title" class="field-label">
+    Page Title      </label>
+      <input id="treatment-intro-title" type="text" value=""
+            name="page[intro][title]"                                                            class="field-control field-input">
+      </div>
+              <div class="field">
+  <label id="treatment-intro-subtitle-label" for="treatment-intro-subtitle" class="field-label">
+    Subtitle      </label>
+      <textarea id="treatment-intro-subtitle" rows="2" style="--field-rows: 2;"
+      name="page[intro][subtitle]"                                                      class="field-control field-textarea min-h-[calc(var(--field-rows)*1lh+var(--spacing)*6+2px)] field-sizing-content"></textarea>
+          </div>
+          </div>
+              </div>
+    </article>
+                  <article class="card  flex flex-col min-w-0 ring-1 ring-tone-200 shadow-md--shadow-tone-800/5 rounded-lg bg-white">
+      <header class="card-header flex flex-col gap-1 px-6 pt-6">
+            <h3 class="card-title text-base font-medium color-strong">Other Treatments</h3>
+              <p class="card-description text-sm leading-relaxed text-pretty color-muted">Shown at the end of the page.</p>
+                </header>
+        <div class="card-content flex-1 p-6">
+                  <fieldset class="treatment-choices field min-w-0">
+      <legend class="field-label sr-only">Other Treatments</legend>
+      <div class="treatment-options grid gap-3">
+                  <label for="treatment-related-trt-001"
+  class="choice-label">
+  <span class="choice-wrapper">
+    <input id="treatment-related-trt-001" type="checkbox" value="TRT-001"
+      name="page[related][]"                                          class="choice-control ">
+          <span aria-hidden="true" class="checkbox-box">
+        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="choice-icon"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"/></svg>      </span>
+      </span>
+  <span class="choice-text">
+    Hair Regrowth Treatment      </span>
+</label>
+                  <label for="treatment-related-trt-002"
+  class="choice-label">
+  <span class="choice-wrapper">
+    <input id="treatment-related-trt-002" type="checkbox" value="TRT-002"
+      name="page[related][]"                                          class="choice-control ">
+          <span aria-hidden="true" class="checkbox-box">
+        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="choice-icon"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"/></svg>      </span>
+      </span>
+  <span class="choice-text">
+    PRP Hair Treatment      </span>
+</label>
+                  <label for="treatment-related-trt-003"
+  class="choice-label">
+  <span class="choice-wrapper">
+    <input id="treatment-related-trt-003" type="checkbox" value="TRT-003"
+      name="page[related][]"                                          class="choice-control ">
+          <span aria-hidden="true" class="checkbox-box">
+        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="choice-icon"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"/></svg>      </span>
+      </span>
+  <span class="choice-text">
+    Sapphire FUE Hair Transplant      </span>
+</label>
+                  <label for="treatment-related-trt-004"
+  class="choice-label">
+  <span class="choice-wrapper">
+    <input id="treatment-related-trt-004" type="checkbox" value="TRT-004"
+      name="page[related][]"                                          class="choice-control ">
+          <span aria-hidden="true" class="checkbox-box">
+        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="choice-icon"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"/></svg>      </span>
+      </span>
+  <span class="choice-text">
+    Low-Level Laser Therapy      </span>
+</label>
+                  <label for="treatment-related-trt-005"
+  class="choice-label">
+  <span class="choice-wrapper">
+    <input id="treatment-related-trt-005" type="checkbox" value="TRT-005"
+      name="page[related][]"                                          class="choice-control ">
+          <span aria-hidden="true" class="checkbox-box">
+        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="choice-icon"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"/></svg>      </span>
+      </span>
+  <span class="choice-text">
+    Hair Mesotherapy      </span>
+</label>
+                  <label for="treatment-related-trt-006"
+  class="choice-label">
+  <span class="choice-wrapper">
+    <input id="treatment-related-trt-006" type="checkbox" value="TRT-006"
+      name="page[related][]"                                          class="choice-control ">
+          <span aria-hidden="true" class="checkbox-box">
+        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="choice-icon"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"/></svg>      </span>
+      </span>
+  <span class="choice-text">
+    Exosome Hair Therapy (Draft)      </span>
+</label>
+                  <label for="treatment-related-trt-007"
+  class="choice-label">
+  <span class="choice-wrapper">
+    <input id="treatment-related-trt-007" type="checkbox" value="TRT-007"
+      name="page[related][]"                                          class="choice-control ">
+          <span aria-hidden="true" class="checkbox-box">
+        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="choice-icon"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"/></svg>      </span>
+      </span>
+  <span class="choice-text">
+    Scalp Micropigmentation      </span>
+</label>
+                  <label for="treatment-related-trt-008"
+  class="choice-label">
+  <span class="choice-wrapper">
+    <input id="treatment-related-trt-008" type="checkbox" value="TRT-008"
+      name="page[related][]"                                          class="choice-control ">
+          <span aria-hidden="true" class="checkbox-box">
+        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="choice-icon"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"/></svg>      </span>
+      </span>
+  <span class="choice-text">
+    Scalp Care Treatment (Draft)      </span>
+</label>
+                  <label for="treatment-related-trt-009"
+  class="choice-label">
+  <span class="choice-wrapper">
+    <input id="treatment-related-trt-009" type="checkbox" value="TRT-009"
+      name="page[related][]"                                          class="choice-control ">
+          <span aria-hidden="true" class="checkbox-box">
+        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="choice-icon"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"/></svg>      </span>
+      </span>
+  <span class="choice-text">
+    Beard &amp; Eyebrow Transplant      </span>
+</label>
+              </div>
+    </fieldset>
+              </div>
+    </article>
+              </div>
+                </div>
+      <div id="treatment-sections-panel-content" role="tabpanel"
+      aria-labelledby="treatment-sections-tab-content" tabindex="0"
+      hidden class="tabs-panel">
+                    <div class="treatment-panel grid min-w-0 gap-4">
+                  <article class="card  flex flex-col min-w-0 ring-1 ring-tone-200 shadow-md--shadow-tone-800/5 rounded-lg bg-white">
+      <header class="card-header flex flex-col gap-1 px-6 pt-6">
+            <h3 class="card-title text-base font-medium color-strong">Suitability</h3>
+                </header>
+        <div class="card-content flex-1 p-6">
+                  <div class="treatment-fields grid gap-6">
+              <div class="field">
+  <label id="treatment-suitability-body-label" for="treatment-suitability-body" class="field-label">
+    Introduction      </label>
+      <textarea id="treatment-suitability-body" rows="2" style="--field-rows: 2;"
+      name="page[suitability][body]"                                                      class="field-control field-textarea min-h-[calc(var(--field-rows)*1lh+var(--spacing)*6+2px)] field-sizing-content"></textarea>
+          </div>
+              <div class="field">
+  <label id="treatment-suitability-suits-label" for="treatment-suitability-suits" class="field-label">
+    Recommended For      </label>
+      <textarea id="treatment-suitability-suits" rows="3" style="--field-rows: 3;"
+      name="page[suitability][suits]"                                          aria-describedby="treatment-suitability-suits-help"            class="field-control field-textarea min-h-[calc(var(--field-rows)*1lh+var(--spacing)*6+2px)] field-sizing-content js-component-list-field-source"></textarea>
+          <div id="treatment-suitability-suits-editor" hidden contenteditable="true" role="textbox" aria-multiline="true"
+        aria-labelledby="treatment-suitability-suits-label"
+        aria-describedby="treatment-suitability-suits-help"                class="field-control field-textarea break-words js-component-list-field-editor"></div>
+            <p id="treatment-suitability-suits-help" class="field-help">
+      One point per line.    </p>
+    </div>
+              <div class="field">
+  <label id="treatment-suitability-other-label" for="treatment-suitability-other" class="field-label">
+    Requires Assessment      </label>
+      <textarea id="treatment-suitability-other" rows="3" style="--field-rows: 3;"
+      name="page[suitability][other]"                                          aria-describedby="treatment-suitability-other-help"            class="field-control field-textarea min-h-[calc(var(--field-rows)*1lh+var(--spacing)*6+2px)] field-sizing-content js-component-list-field-source"></textarea>
+          <div id="treatment-suitability-other-editor" hidden contenteditable="true" role="textbox" aria-multiline="true"
+        aria-labelledby="treatment-suitability-other-label"
+        aria-describedby="treatment-suitability-other-help"                class="field-control field-textarea break-words js-component-list-field-editor"></div>
+            <p id="treatment-suitability-other-help" class="field-help">
+      One point per line.    </p>
+    </div>
+          </div>
+              </div>
+    </article>
+                  <article class="card  flex flex-col min-w-0 ring-1 ring-tone-200 shadow-md--shadow-tone-800/5 rounded-lg bg-white">
+      <header class="card-header flex flex-col gap-1 px-6 pt-6">
+            <h3 class="card-title text-base font-medium color-strong">Benefits</h3>
+                </header>
+        <div class="card-content flex-1 p-6">
+                  <div class="treatment-fields grid gap-6">
+              <div class="field">
+  <label id="treatment-benefits-body-label" for="treatment-benefits-body" class="field-label">
+    Introduction      </label>
+      <textarea id="treatment-benefits-body" rows="2" style="--field-rows: 2;"
+      name="page[benefits][body]"                                                      class="field-control field-textarea min-h-[calc(var(--field-rows)*1lh+var(--spacing)*6+2px)] field-sizing-content"></textarea>
+          </div>
+              <fieldset id="treatment-benefits" data-repeater-id="treatment-benefits" data-name="page[benefits][items]"
+  data-item-label="Benefit" data-item-label-plural="Benefits"
+  data-min="0" data-max="0"
+    class="repeater min-w-0 js-component-repeater">
+  <legend class="repeater-legend mb-1 text-sm font-medium color-strong">Benefits</legend>
+    <ol class="repeater-items grid divide-y divide-dashed divide-tone-200 mt-3    js-component-repeater-items">
+      </ol>
+  <p     class="repeater-empty text-sm color-muted js-component-repeater-empty">
+    No benefits added.
+  </p>
+  <div class="repeater-footer flex flex-wrap items-center gap-4 mt-5">
+    <button type="button" class="button button-small button-secondary js-component-repeater-add"
+              >
+      <span class="button-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="button-glyph"><path d="M11 11V5H13V11H19V13H13V19H11V13H5V11H11Z"/></svg>    </span>
+    <span class="button-label">Add Benefit</span>
+    </button>
+    <p class="repeater-count text-xs color-muted tabular-nums js-component-repeater-count">0 benefits</p>
+  </div>
+  <p role="status" class="repeater-status sr-only js-component-repeater-status"></p>
+  <template class="js-component-repeater-template">
+      <li class="repeater-item min-w-0 py-4 first:pt-0 last:pb-0 js-component-repeater-item">
+    <div role="group" aria-labelledby="treatment-benefits-__index__-item-title"
+      class="repeater-row flex flex-col min-w-0 gap-3
+        sm:flex-row sm:items-start sm:gap-4">
+      <span id="treatment-benefits-__index__-item-title" class="repeater-item-title sr-only js-component-repeater-item-title">
+        Benefit 1      </span>
+      <div class="repeater-fields grid flex-1 min-w-0 items-start gap-4 md:grid-cols-2">
+                            <div class="repeater-field min-w-0">
+            <div class="field">
+  <label id="treatment-benefits-__index__-title-label" for="treatment-benefits-__index__-title" class="field-label">
+    Title      </label>
+      <input id="treatment-benefits-__index__-title" type="text" value=""
+            name="page[benefits][items][__index__][title]"                                                            class="field-control field-input">
+      </div>
+                      </div>
+                            <div class="repeater-field min-w-0 md:col-span-2">
+            <div class="field">
+  <label id="treatment-benefits-__index__-text-label" for="treatment-benefits-__index__-text" class="field-label">
+    Description      </label>
+      <textarea id="treatment-benefits-__index__-text" rows="2" style="--field-rows: 2;"
+      name="page[benefits][items][__index__][text]"                                                      class="field-control field-textarea min-h-[calc(var(--field-rows)*1lh+var(--spacing)*6+2px)] field-sizing-content"></textarea>
+          </div>
+                      </div>
+              </div>
+      <div class="repeater-actions flex shrink-0 gap-1 sm:mt-8">
+                  <div data-placement="top"
+  class="tooltip inline-flex js-component-tooltip">
+      <button type="button" class="button button-small button-default button-icon-only js-component-tooltip-trigger js-component-repeater-up"
+      title="Move Up"  aria-label="Move Up Benefit 1"      >
+    <span class="button-label">Move Up</span>
+      <span class="button-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="button-glyph"><path d="M11.9999 10.8284L7.0502 15.7782L5.63599 14.364L11.9999 8L18.3639 14.364L16.9497 15.7782L11.9999 10.8284Z"/></svg>    </span>
+    </button>
+    <div id="treatment-benefits-__index__-up-tooltip" role="tooltip" popover="manual"
+    class="tooltip-content fixed inset-auto w-max max-w-[min(16rem,calc(100vw-2rem))] m-0 px-3 py-1.5 text-xs rounded-md border-0 bg-tone-800 color-invert-strong wrap-anywhere overflow-visible
+      js-component-tooltip-content">
+    <span class="tooltip-text">Move Up</span>
+    <span aria-hidden="true" class="tooltip-arrow absolute size-1.5 bg-tone-800 rotate-45 pointer-events-none
+      js-component-tooltip-arrow"></span>
+  </div>
+</div>
+                  <div data-placement="top"
+  class="tooltip inline-flex js-component-tooltip">
+      <button type="button" class="button button-small button-default button-icon-only js-component-tooltip-trigger js-component-repeater-down"
+      title="Move Down"  aria-label="Move Down Benefit 1"      >
+    <span class="button-label">Move Down</span>
+      <span class="button-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="button-glyph"><path d="M11.9999 13.1714L16.9497 8.22168L18.3639 9.63589L11.9999 15.9999L5.63599 9.63589L7.0502 8.22168L11.9999 13.1714Z"/></svg>    </span>
+    </button>
+    <div id="treatment-benefits-__index__-down-tooltip" role="tooltip" popover="manual"
+    class="tooltip-content fixed inset-auto w-max max-w-[min(16rem,calc(100vw-2rem))] m-0 px-3 py-1.5 text-xs rounded-md border-0 bg-tone-800 color-invert-strong wrap-anywhere overflow-visible
+      js-component-tooltip-content">
+    <span class="tooltip-text">Move Down</span>
+    <span aria-hidden="true" class="tooltip-arrow absolute size-1.5 bg-tone-800 rotate-45 pointer-events-none
+      js-component-tooltip-arrow"></span>
+  </div>
+</div>
+                  <div data-placement="top"
+  class="tooltip inline-flex js-component-tooltip">
+      <button type="button" class="button button-small button-default button-icon-only js-component-tooltip-trigger js-component-repeater-remove"
+      title="Remove"  aria-label="Remove Benefit 1"      >
+    <span class="button-label">Remove</span>
+      <span class="button-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="button-glyph"><path d="M11.9997 10.5865L16.9495 5.63672L18.3637 7.05093L13.4139 12.0007L18.3637 16.9504L16.9495 18.3646L11.9997 13.4149L7.04996 18.3646L5.63574 16.9504L10.5855 12.0007L5.63574 7.05093L7.04996 5.63672L11.9997 10.5865Z"/></svg>    </span>
+    </button>
+    <div id="treatment-benefits-__index__-remove-tooltip" role="tooltip" popover="manual"
+    class="tooltip-content fixed inset-auto w-max max-w-[min(16rem,calc(100vw-2rem))] m-0 px-3 py-1.5 text-xs rounded-md border-0 bg-tone-800 color-invert-strong wrap-anywhere overflow-visible
+      js-component-tooltip-content">
+    <span class="tooltip-text">Remove</span>
+    <span aria-hidden="true" class="tooltip-arrow absolute size-1.5 bg-tone-800 rotate-45 pointer-events-none
+      js-component-tooltip-arrow"></span>
+  </div>
+</div>
+              </div>
+    </div>
+  </li>
+    </template>
+</fieldset>
+          </div>
+              </div>
+    </article>
+                  <article class="card  flex flex-col min-w-0 ring-1 ring-tone-200 shadow-md--shadow-tone-800/5 rounded-lg bg-white">
+      <header class="card-header flex flex-col gap-1 px-6 pt-6">
+            <h3 class="card-title text-base font-medium color-strong">How It Works</h3>
+                </header>
+        <div class="card-content flex-1 p-6">
+                  <div class="treatment-fields grid gap-6">
+              <fieldset id="treatment-steps" data-repeater-id="treatment-steps" data-name="page[steps][items]"
+  data-item-label="Step" data-item-label-plural="Steps"
+  data-min="0" data-max="0"
+    class="repeater min-w-0 js-component-repeater">
+  <legend class="repeater-legend mb-1 text-sm font-medium color-strong">Steps</legend>
+    <ol class="repeater-items grid divide-y divide-dashed divide-tone-200 mt-3    js-component-repeater-items">
+      </ol>
+  <p     class="repeater-empty text-sm color-muted js-component-repeater-empty">
+    No steps added.
+  </p>
+  <div class="repeater-footer flex flex-wrap items-center gap-4 mt-5">
+    <button type="button" class="button button-small button-secondary js-component-repeater-add"
+              >
+      <span class="button-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="button-glyph"><path d="M11 11V5H13V11H19V13H13V19H11V13H5V11H11Z"/></svg>    </span>
+    <span class="button-label">Add Step</span>
+    </button>
+    <p class="repeater-count text-xs color-muted tabular-nums js-component-repeater-count">0 steps</p>
+  </div>
+  <p role="status" class="repeater-status sr-only js-component-repeater-status"></p>
+  <template class="js-component-repeater-template">
+      <li class="repeater-item min-w-0 py-4 first:pt-0 last:pb-0 js-component-repeater-item">
+    <div role="group" aria-labelledby="treatment-steps-__index__-item-title"
+      class="repeater-row flex flex-col min-w-0 gap-3
+        sm:flex-row sm:items-start sm:gap-4">
+      <span id="treatment-steps-__index__-item-title" class="repeater-item-title sr-only js-component-repeater-item-title">
+        Step 1      </span>
+      <div class="repeater-fields grid flex-1 min-w-0 items-start gap-4 md:grid-cols-2">
+                            <div class="repeater-field min-w-0">
+            <div class="field">
+  <label id="treatment-steps-__index__-title-label" for="treatment-steps-__index__-title" class="field-label">
+    Title      </label>
+      <input id="treatment-steps-__index__-title" type="text" value=""
+            name="page[steps][items][__index__][title]"                                                            class="field-control field-input">
+      </div>
+                      </div>
+                            <div class="repeater-field min-w-0 md:col-span-2">
+            <div class="field">
+  <label id="treatment-steps-__index__-text-label" for="treatment-steps-__index__-text" class="field-label">
+    Description      </label>
+      <textarea id="treatment-steps-__index__-text" rows="2" style="--field-rows: 2;"
+      name="page[steps][items][__index__][text]"                                                      class="field-control field-textarea min-h-[calc(var(--field-rows)*1lh+var(--spacing)*6+2px)] field-sizing-content"></textarea>
+          </div>
+                      </div>
+              </div>
+      <div class="repeater-actions flex shrink-0 gap-1 sm:mt-8">
+                  <div data-placement="top"
+  class="tooltip inline-flex js-component-tooltip">
+      <button type="button" class="button button-small button-default button-icon-only js-component-tooltip-trigger js-component-repeater-up"
+      title="Move Up"  aria-label="Move Up Step 1"      >
+    <span class="button-label">Move Up</span>
+      <span class="button-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="button-glyph"><path d="M11.9999 10.8284L7.0502 15.7782L5.63599 14.364L11.9999 8L18.3639 14.364L16.9497 15.7782L11.9999 10.8284Z"/></svg>    </span>
+    </button>
+    <div id="treatment-steps-__index__-up-tooltip" role="tooltip" popover="manual"
+    class="tooltip-content fixed inset-auto w-max max-w-[min(16rem,calc(100vw-2rem))] m-0 px-3 py-1.5 text-xs rounded-md border-0 bg-tone-800 color-invert-strong wrap-anywhere overflow-visible
+      js-component-tooltip-content">
+    <span class="tooltip-text">Move Up</span>
+    <span aria-hidden="true" class="tooltip-arrow absolute size-1.5 bg-tone-800 rotate-45 pointer-events-none
+      js-component-tooltip-arrow"></span>
+  </div>
+</div>
+                  <div data-placement="top"
+  class="tooltip inline-flex js-component-tooltip">
+      <button type="button" class="button button-small button-default button-icon-only js-component-tooltip-trigger js-component-repeater-down"
+      title="Move Down"  aria-label="Move Down Step 1"      >
+    <span class="button-label">Move Down</span>
+      <span class="button-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="button-glyph"><path d="M11.9999 13.1714L16.9497 8.22168L18.3639 9.63589L11.9999 15.9999L5.63599 9.63589L7.0502 8.22168L11.9999 13.1714Z"/></svg>    </span>
+    </button>
+    <div id="treatment-steps-__index__-down-tooltip" role="tooltip" popover="manual"
+    class="tooltip-content fixed inset-auto w-max max-w-[min(16rem,calc(100vw-2rem))] m-0 px-3 py-1.5 text-xs rounded-md border-0 bg-tone-800 color-invert-strong wrap-anywhere overflow-visible
+      js-component-tooltip-content">
+    <span class="tooltip-text">Move Down</span>
+    <span aria-hidden="true" class="tooltip-arrow absolute size-1.5 bg-tone-800 rotate-45 pointer-events-none
+      js-component-tooltip-arrow"></span>
+  </div>
+</div>
+                  <div data-placement="top"
+  class="tooltip inline-flex js-component-tooltip">
+      <button type="button" class="button button-small button-default button-icon-only js-component-tooltip-trigger js-component-repeater-remove"
+      title="Remove"  aria-label="Remove Step 1"      >
+    <span class="button-label">Remove</span>
+      <span class="button-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="button-glyph"><path d="M11.9997 10.5865L16.9495 5.63672L18.3637 7.05093L13.4139 12.0007L18.3637 16.9504L16.9495 18.3646L11.9997 13.4149L7.04996 18.3646L5.63574 16.9504L10.5855 12.0007L5.63574 7.05093L7.04996 5.63672L11.9997 10.5865Z"/></svg>    </span>
+    </button>
+    <div id="treatment-steps-__index__-remove-tooltip" role="tooltip" popover="manual"
+    class="tooltip-content fixed inset-auto w-max max-w-[min(16rem,calc(100vw-2rem))] m-0 px-3 py-1.5 text-xs rounded-md border-0 bg-tone-800 color-invert-strong wrap-anywhere overflow-visible
+      js-component-tooltip-content">
+    <span class="tooltip-text">Remove</span>
+    <span aria-hidden="true" class="tooltip-arrow absolute size-1.5 bg-tone-800 rotate-45 pointer-events-none
+      js-component-tooltip-arrow"></span>
+  </div>
+</div>
+              </div>
+    </div>
+  </li>
+    </template>
+</fieldset>
+          </div>
+              </div>
+    </article>
+                  <article class="card  flex flex-col min-w-0 ring-1 ring-tone-200 shadow-md--shadow-tone-800/5 rounded-lg bg-white">
+      <header class="card-header flex flex-col gap-1 px-6 pt-6">
+            <h3 class="card-title text-base font-medium color-strong">Recovery &amp; Progress</h3>
+                </header>
+        <div class="card-content flex-1 p-6">
+                  <div class="treatment-fields grid gap-6">
+              <fieldset id="treatment-timeline" data-repeater-id="treatment-timeline" data-name="page[timeline][items]"
+  data-item-label="Stage" data-item-label-plural="Stages"
+  data-min="0" data-max="0"
+    class="repeater min-w-0 js-component-repeater">
+  <legend class="repeater-legend mb-1 text-sm font-medium color-strong">Stages</legend>
+    <ol class="repeater-items grid divide-y divide-dashed divide-tone-200 mt-3    js-component-repeater-items">
+      </ol>
+  <p     class="repeater-empty text-sm color-muted js-component-repeater-empty">
+    No stages added.
+  </p>
+  <div class="repeater-footer flex flex-wrap items-center gap-4 mt-5">
+    <button type="button" class="button button-small button-secondary js-component-repeater-add"
+              >
+      <span class="button-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="button-glyph"><path d="M11 11V5H13V11H19V13H13V19H11V13H5V11H11Z"/></svg>    </span>
+    <span class="button-label">Add Stage</span>
+    </button>
+    <p class="repeater-count text-xs color-muted tabular-nums js-component-repeater-count">0 stages</p>
+  </div>
+  <p role="status" class="repeater-status sr-only js-component-repeater-status"></p>
+  <template class="js-component-repeater-template">
+      <li class="repeater-item min-w-0 py-4 first:pt-0 last:pb-0 js-component-repeater-item">
+    <div role="group" aria-labelledby="treatment-timeline-__index__-item-title"
+      class="repeater-row flex flex-col min-w-0 gap-3
+        sm:flex-row sm:items-start sm:gap-4">
+      <span id="treatment-timeline-__index__-item-title" class="repeater-item-title sr-only js-component-repeater-item-title">
+        Stage 1      </span>
+      <div class="repeater-fields grid flex-1 min-w-0 items-start gap-4 md:grid-cols-2">
+                            <div class="repeater-field min-w-0">
+            <div class="field">
+  <label id="treatment-timeline-__index__-meta-label" for="treatment-timeline-__index__-meta" class="field-label">
+    Timeframe      </label>
+      <input id="treatment-timeline-__index__-meta" type="text" value=""
+            name="page[timeline][items][__index__][meta]"      placeholder="Days 1–7"                                                      class="field-control field-input">
+      </div>
+                      </div>
+                            <div class="repeater-field min-w-0">
+            <div class="field">
+  <label id="treatment-timeline-__index__-title-label" for="treatment-timeline-__index__-title" class="field-label">
+    Title      </label>
+      <input id="treatment-timeline-__index__-title" type="text" value=""
+            name="page[timeline][items][__index__][title]"                                                            class="field-control field-input">
+      </div>
+                      </div>
+                            <div class="repeater-field min-w-0 md:col-span-2">
+            <div class="field">
+  <label id="treatment-timeline-__index__-text-label" for="treatment-timeline-__index__-text" class="field-label">
+    Description      </label>
+      <textarea id="treatment-timeline-__index__-text" rows="2" style="--field-rows: 2;"
+      name="page[timeline][items][__index__][text]"                                                      class="field-control field-textarea min-h-[calc(var(--field-rows)*1lh+var(--spacing)*6+2px)] field-sizing-content"></textarea>
+          </div>
+                      </div>
+              </div>
+      <div class="repeater-actions flex shrink-0 gap-1 sm:mt-8">
+                  <div data-placement="top"
+  class="tooltip inline-flex js-component-tooltip">
+      <button type="button" class="button button-small button-default button-icon-only js-component-tooltip-trigger js-component-repeater-up"
+      title="Move Up"  aria-label="Move Up Stage 1"      >
+    <span class="button-label">Move Up</span>
+      <span class="button-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="button-glyph"><path d="M11.9999 10.8284L7.0502 15.7782L5.63599 14.364L11.9999 8L18.3639 14.364L16.9497 15.7782L11.9999 10.8284Z"/></svg>    </span>
+    </button>
+    <div id="treatment-timeline-__index__-up-tooltip" role="tooltip" popover="manual"
+    class="tooltip-content fixed inset-auto w-max max-w-[min(16rem,calc(100vw-2rem))] m-0 px-3 py-1.5 text-xs rounded-md border-0 bg-tone-800 color-invert-strong wrap-anywhere overflow-visible
+      js-component-tooltip-content">
+    <span class="tooltip-text">Move Up</span>
+    <span aria-hidden="true" class="tooltip-arrow absolute size-1.5 bg-tone-800 rotate-45 pointer-events-none
+      js-component-tooltip-arrow"></span>
+  </div>
+</div>
+                  <div data-placement="top"
+  class="tooltip inline-flex js-component-tooltip">
+      <button type="button" class="button button-small button-default button-icon-only js-component-tooltip-trigger js-component-repeater-down"
+      title="Move Down"  aria-label="Move Down Stage 1"      >
+    <span class="button-label">Move Down</span>
+      <span class="button-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="button-glyph"><path d="M11.9999 13.1714L16.9497 8.22168L18.3639 9.63589L11.9999 15.9999L5.63599 9.63589L7.0502 8.22168L11.9999 13.1714Z"/></svg>    </span>
+    </button>
+    <div id="treatment-timeline-__index__-down-tooltip" role="tooltip" popover="manual"
+    class="tooltip-content fixed inset-auto w-max max-w-[min(16rem,calc(100vw-2rem))] m-0 px-3 py-1.5 text-xs rounded-md border-0 bg-tone-800 color-invert-strong wrap-anywhere overflow-visible
+      js-component-tooltip-content">
+    <span class="tooltip-text">Move Down</span>
+    <span aria-hidden="true" class="tooltip-arrow absolute size-1.5 bg-tone-800 rotate-45 pointer-events-none
+      js-component-tooltip-arrow"></span>
+  </div>
+</div>
+                  <div data-placement="top"
+  class="tooltip inline-flex js-component-tooltip">
+      <button type="button" class="button button-small button-default button-icon-only js-component-tooltip-trigger js-component-repeater-remove"
+      title="Remove"  aria-label="Remove Stage 1"      >
+    <span class="button-label">Remove</span>
+      <span class="button-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="button-glyph"><path d="M11.9997 10.5865L16.9495 5.63672L18.3637 7.05093L13.4139 12.0007L18.3637 16.9504L16.9495 18.3646L11.9997 13.4149L7.04996 18.3646L5.63574 16.9504L10.5855 12.0007L5.63574 7.05093L7.04996 5.63672L11.9997 10.5865Z"/></svg>    </span>
+    </button>
+    <div id="treatment-timeline-__index__-remove-tooltip" role="tooltip" popover="manual"
+    class="tooltip-content fixed inset-auto w-max max-w-[min(16rem,calc(100vw-2rem))] m-0 px-3 py-1.5 text-xs rounded-md border-0 bg-tone-800 color-invert-strong wrap-anywhere overflow-visible
+      js-component-tooltip-content">
+    <span class="tooltip-text">Remove</span>
+    <span aria-hidden="true" class="tooltip-arrow absolute size-1.5 bg-tone-800 rotate-45 pointer-events-none
+      js-component-tooltip-arrow"></span>
+  </div>
+</div>
+              </div>
+    </div>
+  </li>
+    </template>
+</fieldset>
+          </div>
+              </div>
+    </article>
+                  <article class="card  flex flex-col min-w-0 ring-1 ring-tone-200 shadow-md--shadow-tone-800/5 rounded-lg bg-white">
+      <header class="card-header flex flex-col gap-1 px-6 pt-6">
+            <h3 class="card-title text-base font-medium color-strong">Possible Side Effects</h3>
+                </header>
+        <div class="card-content flex-1 p-6">
+                  <div class="treatment-fields grid gap-6">
+              <div class="field">
+  <label id="treatment-risks-body-label" for="treatment-risks-body" class="field-label">
+    Introduction      </label>
+      <textarea id="treatment-risks-body" rows="2" style="--field-rows: 2;"
+      name="page[risks][body]"                                                      class="field-control field-textarea min-h-[calc(var(--field-rows)*1lh+var(--spacing)*6+2px)] field-sizing-content"></textarea>
+          </div>
+              <div class="field">
+  <label id="treatment-risks-common-label" for="treatment-risks-common" class="field-label">
+    Common      </label>
+      <textarea id="treatment-risks-common" rows="3" style="--field-rows: 3;"
+      name="page[risks][common]"                                          aria-describedby="treatment-risks-common-help"            class="field-control field-textarea min-h-[calc(var(--field-rows)*1lh+var(--spacing)*6+2px)] field-sizing-content js-component-list-field-source"></textarea>
+          <div id="treatment-risks-common-editor" hidden contenteditable="true" role="textbox" aria-multiline="true"
+        aria-labelledby="treatment-risks-common-label"
+        aria-describedby="treatment-risks-common-help"                class="field-control field-textarea break-words js-component-list-field-editor"></div>
+            <p id="treatment-risks-common-help" class="field-help">
+      One point per line.    </p>
+    </div>
+              <div class="field">
+  <label id="treatment-risks-rare-label" for="treatment-risks-rare" class="field-label">
+    Less Common      </label>
+      <textarea id="treatment-risks-rare" rows="3" style="--field-rows: 3;"
+      name="page[risks][rare]"                                          aria-describedby="treatment-risks-rare-help"            class="field-control field-textarea min-h-[calc(var(--field-rows)*1lh+var(--spacing)*6+2px)] field-sizing-content js-component-list-field-source"></textarea>
+          <div id="treatment-risks-rare-editor" hidden contenteditable="true" role="textbox" aria-multiline="true"
+        aria-labelledby="treatment-risks-rare-label"
+        aria-describedby="treatment-risks-rare-help"                class="field-control field-textarea break-words js-component-list-field-editor"></div>
+            <p id="treatment-risks-rare-help" class="field-help">
+      One point per line.    </p>
+    </div>
+          </div>
+              </div>
+    </article>
+              </div>
+                </div>
+      <div id="treatment-sections-panel-pricing" role="tabpanel"
+      aria-labelledby="treatment-sections-tab-pricing" tabindex="0"
+      hidden class="tabs-panel">
+                    <div class="treatment-panel grid min-w-0 gap-4">
+                  <article class="card  flex flex-col min-w-0 ring-1 ring-tone-200 shadow-md--shadow-tone-800/5 rounded-lg bg-white">
+      <header class="card-header flex flex-col gap-1 px-6 pt-6">
+            <h3 class="card-title text-base font-medium color-strong">Page Summary</h3>
+              <p class="card-description text-sm leading-relaxed text-pretty color-muted">Shown beside the page content.</p>
+                </header>
+        <div class="card-content flex-1 p-6">
+                  <div class="treatment-fields grid gap-6">
+              <div class="field">
+  <label id="treatment-summary-price-label" for="treatment-summary-price" class="field-label">
+    Starting Price      </label>
+      <input id="treatment-summary-price" type="text" value=""
+            name="page[summary][price]"      placeholder="From RM 9,000"                                                      class="field-control field-input">
+      </div>
+              <fieldset id="treatment-facts" data-repeater-id="treatment-facts" data-name="page[summary][facts]"
+  data-item-label="Fact" data-item-label-plural="Facts"
+  data-min="0" data-max="0"
+    class="repeater min-w-0 js-component-repeater">
+  <legend class="repeater-legend mb-1 text-sm font-medium color-strong">Key Facts</legend>
+    <ol class="repeater-items grid divide-y divide-dashed divide-tone-200 mt-3    js-component-repeater-items">
+      </ol>
+  <p     class="repeater-empty text-sm color-muted js-component-repeater-empty">
+    No facts added.
+  </p>
+  <div class="repeater-footer flex flex-wrap items-center gap-4 mt-5">
+    <button type="button" class="button button-small button-secondary js-component-repeater-add"
+              >
+      <span class="button-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="button-glyph"><path d="M11 11V5H13V11H19V13H13V19H11V13H5V11H11Z"/></svg>    </span>
+    <span class="button-label">Add Fact</span>
+    </button>
+    <p class="repeater-count text-xs color-muted tabular-nums js-component-repeater-count">0 facts</p>
+  </div>
+  <p role="status" class="repeater-status sr-only js-component-repeater-status"></p>
+  <template class="js-component-repeater-template">
+      <li class="repeater-item min-w-0 py-4 first:pt-0 last:pb-0 js-component-repeater-item">
+    <div role="group" aria-labelledby="treatment-facts-__index__-item-title"
+      class="repeater-row flex flex-col min-w-0 gap-3
+        sm:flex-row sm:items-start sm:gap-4">
+      <span id="treatment-facts-__index__-item-title" class="repeater-item-title sr-only js-component-repeater-item-title">
+        Fact 1      </span>
+      <div class="repeater-fields grid flex-1 min-w-0 items-start gap-4 md:grid-cols-2">
+                            <div class="repeater-field min-w-0">
+            <div class="field">
+  <label id="treatment-facts-__index__-label-label" for="treatment-facts-__index__-label" class="field-label">
+    Label      </label>
+      <input id="treatment-facts-__index__-label" type="text" value=""
+            name="page[summary][facts][__index__][label]"      placeholder="Procedure"                                                      class="field-control field-input">
+      </div>
+                      </div>
+                            <div class="repeater-field min-w-0">
+            <div class="field">
+  <label id="treatment-facts-__index__-value-label" for="treatment-facts-__index__-value" class="field-label">
+    Value      </label>
+      <input id="treatment-facts-__index__-value" type="text" value=""
+            name="page[summary][facts][__index__][value]"      placeholder="6–8 hours"                                                      class="field-control field-input">
+      </div>
+                      </div>
+              </div>
+      <div class="repeater-actions flex shrink-0 gap-1 sm:mt-8">
+                  <div data-placement="top"
+  class="tooltip inline-flex js-component-tooltip">
+      <button type="button" class="button button-small button-default button-icon-only js-component-tooltip-trigger js-component-repeater-up"
+      title="Move Up"  aria-label="Move Up Fact 1"      >
+    <span class="button-label">Move Up</span>
+      <span class="button-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="button-glyph"><path d="M11.9999 10.8284L7.0502 15.7782L5.63599 14.364L11.9999 8L18.3639 14.364L16.9497 15.7782L11.9999 10.8284Z"/></svg>    </span>
+    </button>
+    <div id="treatment-facts-__index__-up-tooltip" role="tooltip" popover="manual"
+    class="tooltip-content fixed inset-auto w-max max-w-[min(16rem,calc(100vw-2rem))] m-0 px-3 py-1.5 text-xs rounded-md border-0 bg-tone-800 color-invert-strong wrap-anywhere overflow-visible
+      js-component-tooltip-content">
+    <span class="tooltip-text">Move Up</span>
+    <span aria-hidden="true" class="tooltip-arrow absolute size-1.5 bg-tone-800 rotate-45 pointer-events-none
+      js-component-tooltip-arrow"></span>
+  </div>
+</div>
+                  <div data-placement="top"
+  class="tooltip inline-flex js-component-tooltip">
+      <button type="button" class="button button-small button-default button-icon-only js-component-tooltip-trigger js-component-repeater-down"
+      title="Move Down"  aria-label="Move Down Fact 1"      >
+    <span class="button-label">Move Down</span>
+      <span class="button-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="button-glyph"><path d="M11.9999 13.1714L16.9497 8.22168L18.3639 9.63589L11.9999 15.9999L5.63599 9.63589L7.0502 8.22168L11.9999 13.1714Z"/></svg>    </span>
+    </button>
+    <div id="treatment-facts-__index__-down-tooltip" role="tooltip" popover="manual"
+    class="tooltip-content fixed inset-auto w-max max-w-[min(16rem,calc(100vw-2rem))] m-0 px-3 py-1.5 text-xs rounded-md border-0 bg-tone-800 color-invert-strong wrap-anywhere overflow-visible
+      js-component-tooltip-content">
+    <span class="tooltip-text">Move Down</span>
+    <span aria-hidden="true" class="tooltip-arrow absolute size-1.5 bg-tone-800 rotate-45 pointer-events-none
+      js-component-tooltip-arrow"></span>
+  </div>
+</div>
+                  <div data-placement="top"
+  class="tooltip inline-flex js-component-tooltip">
+      <button type="button" class="button button-small button-default button-icon-only js-component-tooltip-trigger js-component-repeater-remove"
+      title="Remove"  aria-label="Remove Fact 1"      >
+    <span class="button-label">Remove</span>
+      <span class="button-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="button-glyph"><path d="M11.9997 10.5865L16.9495 5.63672L18.3637 7.05093L13.4139 12.0007L18.3637 16.9504L16.9495 18.3646L11.9997 13.4149L7.04996 18.3646L5.63574 16.9504L10.5855 12.0007L5.63574 7.05093L7.04996 5.63672L11.9997 10.5865Z"/></svg>    </span>
+    </button>
+    <div id="treatment-facts-__index__-remove-tooltip" role="tooltip" popover="manual"
+    class="tooltip-content fixed inset-auto w-max max-w-[min(16rem,calc(100vw-2rem))] m-0 px-3 py-1.5 text-xs rounded-md border-0 bg-tone-800 color-invert-strong wrap-anywhere overflow-visible
+      js-component-tooltip-content">
+    <span class="tooltip-text">Remove</span>
+    <span aria-hidden="true" class="tooltip-arrow absolute size-1.5 bg-tone-800 rotate-45 pointer-events-none
+      js-component-tooltip-arrow"></span>
+  </div>
+</div>
+              </div>
+    </div>
+  </li>
+    </template>
+</fieldset>
+              <div class="field">
+  <label id="treatment-summary-note-label" for="treatment-summary-note" class="field-label">
+    Note      </label>
+      <textarea id="treatment-summary-note" rows="2" style="--field-rows: 2;"
+      name="page[summary][note]"                                          aria-describedby="treatment-summary-note-help"            class="field-control field-textarea min-h-[calc(var(--field-rows)*1lh+var(--spacing)*6+2px)] field-sizing-content"></textarea>
+            <p id="treatment-summary-note-help" class="field-help">
+      Shown below the actions.    </p>
+    </div>
+          </div>
+              </div>
+    </article>
+                  <article class="card  flex flex-col min-w-0 ring-1 ring-tone-200 shadow-md--shadow-tone-800/5 rounded-lg bg-white">
+      <header class="card-header flex flex-col gap-1 px-6 pt-6">
+            <h3 class="card-title text-base font-medium color-strong">Pricing</h3>
+                </header>
+        <div class="card-content flex-1 p-6">
+                  <div class="treatment-fields grid gap-6">
+              <div class="field">
+  <label id="treatment-pricing-body-label" for="treatment-pricing-body" class="field-label">
+    Introduction      </label>
+      <textarea id="treatment-pricing-body" rows="2" style="--field-rows: 2;"
+      name="page[pricing][body]"                                                      class="field-control field-textarea min-h-[calc(var(--field-rows)*1lh+var(--spacing)*6+2px)] field-sizing-content"></textarea>
+          </div>
+              <fieldset id="treatment-tiers" data-repeater-id="treatment-tiers" data-name="page[pricing][tiers]"
+  data-item-label="Tier" data-item-label-plural="Tiers"
+  data-min="0" data-max="0"
+    class="repeater min-w-0 js-component-repeater">
+  <legend class="repeater-legend mb-1 text-sm font-medium color-strong">Price Tiers</legend>
+    <ol class="repeater-items grid divide-y divide-dashed divide-tone-200 mt-3    js-component-repeater-items">
+      </ol>
+  <p     class="repeater-empty text-sm color-muted js-component-repeater-empty">
+    No tiers added.
+  </p>
+  <div class="repeater-footer flex flex-wrap items-center gap-4 mt-5">
+    <button type="button" class="button button-small button-secondary js-component-repeater-add"
+              >
+      <span class="button-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="button-glyph"><path d="M11 11V5H13V11H19V13H13V19H11V13H5V11H11Z"/></svg>    </span>
+    <span class="button-label">Add Tier</span>
+    </button>
+    <p class="repeater-count text-xs color-muted tabular-nums js-component-repeater-count">0 tiers</p>
+  </div>
+  <p role="status" class="repeater-status sr-only js-component-repeater-status"></p>
+  <template class="js-component-repeater-template">
+      <li class="repeater-item min-w-0 py-4 first:pt-0 last:pb-0 js-component-repeater-item">
+    <div role="group" aria-labelledby="treatment-tiers-__index__-item-title"
+      class="repeater-row flex flex-col min-w-0 gap-3
+        sm:flex-row sm:items-start sm:gap-4">
+      <span id="treatment-tiers-__index__-item-title" class="repeater-item-title sr-only js-component-repeater-item-title">
+        Tier 1      </span>
+      <div class="repeater-fields grid flex-1 min-w-0 items-start gap-4 md:grid-cols-2">
+                            <div class="repeater-field min-w-0">
+            <div class="field">
+  <label id="treatment-tiers-__index__-label-label" for="treatment-tiers-__index__-label" class="field-label">
+    Option      </label>
+      <input id="treatment-tiers-__index__-label" type="text" value=""
+            name="page[pricing][tiers][__index__][label]"      placeholder="Up to 1,500 grafts"                                                      class="field-control field-input">
+      </div>
+                      </div>
+                            <div class="repeater-field min-w-0">
+            <div class="field">
+  <label id="treatment-tiers-__index__-price-label" for="treatment-tiers-__index__-price" class="field-label">
+    Price      </label>
+      <input id="treatment-tiers-__index__-price" type="text" value=""
+            name="page[pricing][tiers][__index__][price]"      placeholder="RM 9,000"                                                      class="field-control field-input">
+      </div>
+                      </div>
+              </div>
+      <div class="repeater-actions flex shrink-0 gap-1 sm:mt-8">
+                  <div data-placement="top"
+  class="tooltip inline-flex js-component-tooltip">
+      <button type="button" class="button button-small button-default button-icon-only js-component-tooltip-trigger js-component-repeater-up"
+      title="Move Up"  aria-label="Move Up Tier 1"      >
+    <span class="button-label">Move Up</span>
+      <span class="button-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="button-glyph"><path d="M11.9999 10.8284L7.0502 15.7782L5.63599 14.364L11.9999 8L18.3639 14.364L16.9497 15.7782L11.9999 10.8284Z"/></svg>    </span>
+    </button>
+    <div id="treatment-tiers-__index__-up-tooltip" role="tooltip" popover="manual"
+    class="tooltip-content fixed inset-auto w-max max-w-[min(16rem,calc(100vw-2rem))] m-0 px-3 py-1.5 text-xs rounded-md border-0 bg-tone-800 color-invert-strong wrap-anywhere overflow-visible
+      js-component-tooltip-content">
+    <span class="tooltip-text">Move Up</span>
+    <span aria-hidden="true" class="tooltip-arrow absolute size-1.5 bg-tone-800 rotate-45 pointer-events-none
+      js-component-tooltip-arrow"></span>
+  </div>
+</div>
+                  <div data-placement="top"
+  class="tooltip inline-flex js-component-tooltip">
+      <button type="button" class="button button-small button-default button-icon-only js-component-tooltip-trigger js-component-repeater-down"
+      title="Move Down"  aria-label="Move Down Tier 1"      >
+    <span class="button-label">Move Down</span>
+      <span class="button-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="button-glyph"><path d="M11.9999 13.1714L16.9497 8.22168L18.3639 9.63589L11.9999 15.9999L5.63599 9.63589L7.0502 8.22168L11.9999 13.1714Z"/></svg>    </span>
+    </button>
+    <div id="treatment-tiers-__index__-down-tooltip" role="tooltip" popover="manual"
+    class="tooltip-content fixed inset-auto w-max max-w-[min(16rem,calc(100vw-2rem))] m-0 px-3 py-1.5 text-xs rounded-md border-0 bg-tone-800 color-invert-strong wrap-anywhere overflow-visible
+      js-component-tooltip-content">
+    <span class="tooltip-text">Move Down</span>
+    <span aria-hidden="true" class="tooltip-arrow absolute size-1.5 bg-tone-800 rotate-45 pointer-events-none
+      js-component-tooltip-arrow"></span>
+  </div>
+</div>
+                  <div data-placement="top"
+  class="tooltip inline-flex js-component-tooltip">
+      <button type="button" class="button button-small button-default button-icon-only js-component-tooltip-trigger js-component-repeater-remove"
+      title="Remove"  aria-label="Remove Tier 1"      >
+    <span class="button-label">Remove</span>
+      <span class="button-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="button-glyph"><path d="M11.9997 10.5865L16.9495 5.63672L18.3637 7.05093L13.4139 12.0007L18.3637 16.9504L16.9495 18.3646L11.9997 13.4149L7.04996 18.3646L5.63574 16.9504L10.5855 12.0007L5.63574 7.05093L7.04996 5.63672L11.9997 10.5865Z"/></svg>    </span>
+    </button>
+    <div id="treatment-tiers-__index__-remove-tooltip" role="tooltip" popover="manual"
+    class="tooltip-content fixed inset-auto w-max max-w-[min(16rem,calc(100vw-2rem))] m-0 px-3 py-1.5 text-xs rounded-md border-0 bg-tone-800 color-invert-strong wrap-anywhere overflow-visible
+      js-component-tooltip-content">
+    <span class="tooltip-text">Remove</span>
+    <span aria-hidden="true" class="tooltip-arrow absolute size-1.5 bg-tone-800 rotate-45 pointer-events-none
+      js-component-tooltip-arrow"></span>
+  </div>
+</div>
+              </div>
+    </div>
+  </li>
+    </template>
+</fieldset>
+              <fieldset id="treatment-included" data-repeater-id="treatment-included" data-name="page[pricing][included]"
+  data-item-label="Item" data-item-label-plural="Items"
+  data-min="0" data-max="0"
+    class="repeater min-w-0 js-component-repeater">
+  <legend class="repeater-legend mb-1 text-sm font-medium color-strong">What’s Included</legend>
+    <ol class="repeater-items grid divide-y divide-dashed divide-tone-200 mt-3    js-component-repeater-items">
+      </ol>
+  <p     class="repeater-empty text-sm color-muted js-component-repeater-empty">
+    No items added.
+  </p>
+  <div class="repeater-footer flex flex-wrap items-center gap-4 mt-5">
+    <button type="button" class="button button-small button-secondary js-component-repeater-add"
+              >
+      <span class="button-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="button-glyph"><path d="M11 11V5H13V11H19V13H13V19H11V13H5V11H11Z"/></svg>    </span>
+    <span class="button-label">Add Item</span>
+    </button>
+    <p class="repeater-count text-xs color-muted tabular-nums js-component-repeater-count">0 items</p>
+  </div>
+  <p role="status" class="repeater-status sr-only js-component-repeater-status"></p>
+  <template class="js-component-repeater-template">
+      <li class="repeater-item min-w-0 py-4 first:pt-0 last:pb-0 js-component-repeater-item">
+    <div role="group" aria-labelledby="treatment-included-__index__-item-title"
+      class="repeater-row flex flex-col min-w-0 gap-3
+        sm:flex-row sm:items-start sm:gap-4">
+      <span id="treatment-included-__index__-item-title" class="repeater-item-title sr-only js-component-repeater-item-title">
+        Item 1      </span>
+      <div class="repeater-fields grid flex-1 min-w-0 items-start gap-4 md:grid-cols-2">
+                            <div class="repeater-field min-w-0">
+            <div class="field">
+  <label id="treatment-included-__index__-title-label" for="treatment-included-__index__-title" class="field-label">
+    Title      </label>
+      <input id="treatment-included-__index__-title" type="text" value=""
+            name="page[pricing][included][__index__][title]"                                                            class="field-control field-input">
+      </div>
+                      </div>
+                            <div class="repeater-field min-w-0 md:col-span-2">
+            <div class="field">
+  <label id="treatment-included-__index__-text-label" for="treatment-included-__index__-text" class="field-label">
+    Description      </label>
+      <textarea id="treatment-included-__index__-text" rows="2" style="--field-rows: 2;"
+      name="page[pricing][included][__index__][text]"                                                      class="field-control field-textarea min-h-[calc(var(--field-rows)*1lh+var(--spacing)*6+2px)] field-sizing-content"></textarea>
+          </div>
+                      </div>
+              </div>
+      <div class="repeater-actions flex shrink-0 gap-1 sm:mt-8">
+                  <div data-placement="top"
+  class="tooltip inline-flex js-component-tooltip">
+      <button type="button" class="button button-small button-default button-icon-only js-component-tooltip-trigger js-component-repeater-up"
+      title="Move Up"  aria-label="Move Up Item 1"      >
+    <span class="button-label">Move Up</span>
+      <span class="button-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="button-glyph"><path d="M11.9999 10.8284L7.0502 15.7782L5.63599 14.364L11.9999 8L18.3639 14.364L16.9497 15.7782L11.9999 10.8284Z"/></svg>    </span>
+    </button>
+    <div id="treatment-included-__index__-up-tooltip" role="tooltip" popover="manual"
+    class="tooltip-content fixed inset-auto w-max max-w-[min(16rem,calc(100vw-2rem))] m-0 px-3 py-1.5 text-xs rounded-md border-0 bg-tone-800 color-invert-strong wrap-anywhere overflow-visible
+      js-component-tooltip-content">
+    <span class="tooltip-text">Move Up</span>
+    <span aria-hidden="true" class="tooltip-arrow absolute size-1.5 bg-tone-800 rotate-45 pointer-events-none
+      js-component-tooltip-arrow"></span>
+  </div>
+</div>
+                  <div data-placement="top"
+  class="tooltip inline-flex js-component-tooltip">
+      <button type="button" class="button button-small button-default button-icon-only js-component-tooltip-trigger js-component-repeater-down"
+      title="Move Down"  aria-label="Move Down Item 1"      >
+    <span class="button-label">Move Down</span>
+      <span class="button-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="button-glyph"><path d="M11.9999 13.1714L16.9497 8.22168L18.3639 9.63589L11.9999 15.9999L5.63599 9.63589L7.0502 8.22168L11.9999 13.1714Z"/></svg>    </span>
+    </button>
+    <div id="treatment-included-__index__-down-tooltip" role="tooltip" popover="manual"
+    class="tooltip-content fixed inset-auto w-max max-w-[min(16rem,calc(100vw-2rem))] m-0 px-3 py-1.5 text-xs rounded-md border-0 bg-tone-800 color-invert-strong wrap-anywhere overflow-visible
+      js-component-tooltip-content">
+    <span class="tooltip-text">Move Down</span>
+    <span aria-hidden="true" class="tooltip-arrow absolute size-1.5 bg-tone-800 rotate-45 pointer-events-none
+      js-component-tooltip-arrow"></span>
+  </div>
+</div>
+                  <div data-placement="top"
+  class="tooltip inline-flex js-component-tooltip">
+      <button type="button" class="button button-small button-default button-icon-only js-component-tooltip-trigger js-component-repeater-remove"
+      title="Remove"  aria-label="Remove Item 1"      >
+    <span class="button-label">Remove</span>
+      <span class="button-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="button-glyph"><path d="M11.9997 10.5865L16.9495 5.63672L18.3637 7.05093L13.4139 12.0007L18.3637 16.9504L16.9495 18.3646L11.9997 13.4149L7.04996 18.3646L5.63574 16.9504L10.5855 12.0007L5.63574 7.05093L7.04996 5.63672L11.9997 10.5865Z"/></svg>    </span>
+    </button>
+    <div id="treatment-included-__index__-remove-tooltip" role="tooltip" popover="manual"
+    class="tooltip-content fixed inset-auto w-max max-w-[min(16rem,calc(100vw-2rem))] m-0 px-3 py-1.5 text-xs rounded-md border-0 bg-tone-800 color-invert-strong wrap-anywhere overflow-visible
+      js-component-tooltip-content">
+    <span class="tooltip-text">Remove</span>
+    <span aria-hidden="true" class="tooltip-arrow absolute size-1.5 bg-tone-800 rotate-45 pointer-events-none
+      js-component-tooltip-arrow"></span>
+  </div>
+</div>
+              </div>
+    </div>
+  </li>
+    </template>
+</fieldset>
+              <div class="field">
+  <label id="treatment-pricing-note-label" for="treatment-pricing-note" class="field-label">
+    Note      </label>
+      <textarea id="treatment-pricing-note" rows="2" style="--field-rows: 2;"
+      name="page[pricing][note]"                                                      class="field-control field-textarea min-h-[calc(var(--field-rows)*1lh+var(--spacing)*6+2px)] field-sizing-content"></textarea>
+          </div>
+          </div>
+              </div>
+    </article>
+              </div>
+                </div>
+      <div id="treatment-sections-panel-doctors" role="tabpanel"
+      aria-labelledby="treatment-sections-tab-doctors" tabindex="0"
+      hidden class="tabs-panel">
+                    <div class="treatment-panel grid min-w-0 gap-4">
+                  <article class="card  flex flex-col min-w-0 ring-1 ring-tone-200 shadow-md--shadow-tone-800/5 rounded-lg bg-white">
+      <header class="card-header flex flex-col gap-1 px-6 pt-6">
+            <h3 class="card-title text-base font-medium color-strong">Doctors</h3>
+                </header>
+        <div class="card-content flex-1 p-6">
+                  <div class="treatment-fields grid gap-6">
+      <div class="field">
+  <label id="treatment-doctors-body-label" for="treatment-doctors-body" class="field-label">
+    Introduction      </label>
+      <textarea id="treatment-doctors-body" rows="2" style="--field-rows: 2;"
+      name="page[doctors][body]"                                                      class="field-control field-textarea min-h-[calc(var(--field-rows)*1lh+var(--spacing)*6+2px)] field-sizing-content"></textarea>
+          </div>
+      <fieldset aria-describedby="treatment-doctors-help" class="treatment-choices field min-w-0">
+        <legend class="field-label mb-2">Doctors on This Page</legend>
+        <div class="treatment-options grid gap-3">
+                      <label for="treatment-doctor-rujhan"
+  class="choice-label">
+  <span class="choice-wrapper">
+    <input id="treatment-doctor-rujhan" type="checkbox" value="rujhan"
+      name="page[doctors][ids][]"                                          class="choice-control ">
+          <span aria-hidden="true" class="checkbox-box">
+        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="choice-icon"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"/></svg>      </span>
+      </span>
+  <span class="choice-text">
+    Dr Rujhan Raqibi · Lead Hair Specialist      </span>
+</label>
+                      <label for="treatment-doctor-safwan"
+  class="choice-label">
+  <span class="choice-wrapper">
+    <input id="treatment-doctor-safwan" type="checkbox" value="safwan"
+      name="page[doctors][ids][]"                                          class="choice-control ">
+          <span aria-hidden="true" class="checkbox-box">
+        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="choice-icon"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"/></svg>      </span>
+      </span>
+  <span class="choice-text">
+    Dr Safwan Jamael · Hair and Scalp Doctor      </span>
+</label>
+                  </div>
+        <p id="treatment-doctors-help" class="field-help">
+          Draft doctors are hidden from the website. Profiles are edited in Doctors.
+        </p>
+      </fieldset>
+    </div>
+              </div>
+    </article>
+              </div>
+                </div>
+      <div id="treatment-sections-panel-results" role="tabpanel"
+      aria-labelledby="treatment-sections-tab-results" tabindex="0"
+      hidden class="tabs-panel">
+                    <div class="treatment-panel grid min-w-0 gap-4">
+                  <article class="card  flex flex-col min-w-0 ring-1 ring-tone-200 shadow-md--shadow-tone-800/5 rounded-lg bg-white">
+      <header class="card-header flex flex-col gap-1 px-6 pt-6">
+            <h3 class="card-title text-base font-medium color-strong">Results</h3>
+                </header>
+        <div class="card-content flex-1 p-6">
+                  <div class="treatment-fields grid gap-6">
+              <div class="field">
+  <label id="treatment-results-title-label" for="treatment-results-title" class="field-label">
+    Section Title      </label>
+      <input id="treatment-results-title" type="text" value=""
+            name="page[results][title]"                                                            class="field-control field-input">
+      </div>
+              <div class="field">
+  <label id="treatment-results-subtitle-label" for="treatment-results-subtitle" class="field-label">
+    Subtitle      </label>
+      <textarea id="treatment-results-subtitle" rows="2" style="--field-rows: 2;"
+      name="page[results][subtitle]"                                                      class="field-control field-textarea min-h-[calc(var(--field-rows)*1lh+var(--spacing)*6+2px)] field-sizing-content"></textarea>
+          </div>
+              <fieldset id="treatment-cases" data-repeater-id="treatment-cases" data-name="page[results][cases]"
+  data-item-label="Case" data-item-label-plural="Cases"
+  data-min="0" data-max="0"
+  aria-describedby="treatment-cases-help"  class="repeater min-w-0 js-component-repeater">
+  <legend class="repeater-legend mb-1 text-sm font-medium color-strong">Cases</legend>
+      <p id="treatment-cases-help" class="repeater-help mb-4 text-xs leading-5 color-muted">Photos: JPEG, PNG or WebP · 1 MB each.</p>
+    <ol class="repeater-items grid divide-y divide-dashed divide-tone-200    js-component-repeater-items">
+      </ol>
+  <p     class="repeater-empty text-sm color-muted js-component-repeater-empty">
+    No cases added.
+  </p>
+  <div class="repeater-footer flex flex-wrap items-center gap-4 mt-5">
+    <button type="button" class="button button-small button-secondary js-component-repeater-add"
+              >
+      <span class="button-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="button-glyph"><path d="M11 11V5H13V11H19V13H13V19H11V13H5V11H11Z"/></svg>    </span>
+    <span class="button-label">Add Case</span>
+    </button>
+    <p class="repeater-count text-xs color-muted tabular-nums js-component-repeater-count">0 cases</p>
+  </div>
+  <p role="status" class="repeater-status sr-only js-component-repeater-status"></p>
+  <template class="js-component-repeater-template">
+      <li class="repeater-item min-w-0 py-4 first:pt-0 last:pb-0 js-component-repeater-item">
+    <div role="group" aria-labelledby="treatment-cases-__index__-item-title"
+      class="repeater-row flex flex-col min-w-0 gap-3
+        sm:flex-row sm:items-start sm:gap-4">
+      <span id="treatment-cases-__index__-item-title" class="repeater-item-title sr-only js-component-repeater-item-title">
+        Case 1      </span>
+      <div class="repeater-fields grid flex-1 min-w-0 items-start gap-4 md:grid-cols-2">
+                            <div class="repeater-field min-w-0 md:col-span-2">
+            <div class="field">
+  <label id="treatment-cases-__index__-title-label" for="treatment-cases-__index__-title" class="field-label">
+    Area Treated      </label>
+      <input id="treatment-cases-__index__-title" type="text" value=""
+            name="page[results][cases][__index__][title]"      placeholder="Frontal Hairline"                                                      class="field-control field-input">
+      </div>
+                      </div>
+                            <div class="repeater-field min-w-0">
+            <div class="field">
+  <label id="treatment-cases-__index__-treatment-label" for="treatment-cases-__index__-treatment" class="field-label">
+    Treatment      </label>
+      <input id="treatment-cases-__index__-treatment" type="text" value=""
+            name="page[results][cases][__index__][treatment]"      placeholder="Around 2,500 grafts"                                                      class="field-control field-input">
+      </div>
+                      </div>
+                            <div class="repeater-field min-w-0">
+            <div class="field">
+  <label id="treatment-cases-__index__-timeframe-label" for="treatment-cases-__index__-timeframe" class="field-label">
+    Timeframe      </label>
+      <input id="treatment-cases-__index__-timeframe" type="text" value=""
+            name="page[results][cases][__index__][timeframe]"      placeholder="12 months"                                                      class="field-control field-input">
+      </div>
+                      </div>
+                            <div class="repeater-field min-w-0 md:col-span-2">
+            <div class="field">
+  <label id="treatment-cases-__index__-before-label" for="treatment-cases-__index__-before" class="field-label">
+    Before Photo      </label>
+      <div data-max-size="1048576" data-empty      class="field-image group flex flex-wrap items-center gap-x-4 gap-y-3 js-component-image-field">
+      <input id="treatment-cases-__index__-before" type="file" accept="image/jpeg,image/png,image/webp"
+        name="page[results][cases][__index__][before]"                                        class="sr-only js-component-image-field-input">
+            <div class="field-image-preview flex shrink-0 items-center justify-center size-28 sm:size-16 rounded-md border-overlay
+        bg-tone-50 color-muted overflow-hidden">
+        <img alt="" hidden          class="field-image-thumb size-full object-cover js-component-image-field-thumb">
+        <span aria-hidden="true"           class="field-image-placeholder js-component-image-field-placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="solar-gallery field-icon size-5"><path d="M12 22C7.28595 22 4.92893 22 3.46447 20.5355C2 19.0711 2 16.714 2 12C2 7.28595 2 4.92893 3.46447 3.46447C4.92893 2 7.28595 2 12 2C16.714 2 19.0711 2 20.5355 3.46447C22 4.92893 22 7.28595 22 12C22 16.714 22 19.0711 20.5355 20.5355C19.0711 22 16.714 22 12 22Z" stroke-linecap="round" stroke="currentColor"/><circle cx="16" cy="8" r="2" stroke-linecap="round" stroke="currentColor"/><path d="M2 12.5001L3.75159 10.9675C4.66286 10.1702 6.03628 10.2159 6.89249 11.0721L11.1822 15.3618C11.8694 16.0491 12.9512 16.1428 13.7464 15.5839L14.0446 15.3744C15.1888 14.5702 16.7369 14.6634 17.7765 15.599L21 18.5001" stroke-linecap="round" stroke="currentColor"/></svg>        </span>
+      </div>
+      <div aria-live="polite" class="field-image-info flex-1 min-w-0 max-sm:group-data-[empty]:hidden">
+        <p class="field-image-name text-sm break-all line-clamp-2 js-component-image-field-name">
+          No photo selected        </p>
+        <p class="field-image-meta text-xs color-muted tabular-nums js-component-image-field-meta">
+                  </p>
+      </div>
+      <div class="field-image-actions flex gap-2 w-full sm:w-auto">
+        <button type="button" class="button button-small button-default js-component-image-field-choose"
+          aria-controls="treatment-cases-__index__-before"    >
+    <span class="button-label">Choose Photo</span>
+    </button>
+        <button type="button" class="button button-small button-default button-disabled js-component-image-field-clear"
+            disabled  >
+    <span class="button-label">Remove</span>
+    </button>
+      </div>
+    </div>
+          <p id="treatment-cases-__index__-before-error" role="alert"      hidden      class="field-help field-error js-component-image-field-error">
+          </p>
+  </div>
+                      </div>
+                            <div class="repeater-field min-w-0 md:col-span-2">
+            <div class="field">
+  <label id="treatment-cases-__index__-after-label" for="treatment-cases-__index__-after" class="field-label">
+    After Photo      </label>
+      <div data-max-size="1048576" data-empty      class="field-image group flex flex-wrap items-center gap-x-4 gap-y-3 js-component-image-field">
+      <input id="treatment-cases-__index__-after" type="file" accept="image/jpeg,image/png,image/webp"
+        name="page[results][cases][__index__][after]"                                        class="sr-only js-component-image-field-input">
+            <div class="field-image-preview flex shrink-0 items-center justify-center size-28 sm:size-16 rounded-md border-overlay
+        bg-tone-50 color-muted overflow-hidden">
+        <img alt="" hidden          class="field-image-thumb size-full object-cover js-component-image-field-thumb">
+        <span aria-hidden="true"           class="field-image-placeholder js-component-image-field-placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="solar-gallery field-icon size-5"><path d="M12 22C7.28595 22 4.92893 22 3.46447 20.5355C2 19.0711 2 16.714 2 12C2 7.28595 2 4.92893 3.46447 3.46447C4.92893 2 7.28595 2 12 2C16.714 2 19.0711 2 20.5355 3.46447C22 4.92893 22 7.28595 22 12C22 16.714 22 19.0711 20.5355 20.5355C19.0711 22 16.714 22 12 22Z" stroke-linecap="round" stroke="currentColor"/><circle cx="16" cy="8" r="2" stroke-linecap="round" stroke="currentColor"/><path d="M2 12.5001L3.75159 10.9675C4.66286 10.1702 6.03628 10.2159 6.89249 11.0721L11.1822 15.3618C11.8694 16.0491 12.9512 16.1428 13.7464 15.5839L14.0446 15.3744C15.1888 14.5702 16.7369 14.6634 17.7765 15.599L21 18.5001" stroke-linecap="round" stroke="currentColor"/></svg>        </span>
+      </div>
+      <div aria-live="polite" class="field-image-info flex-1 min-w-0 max-sm:group-data-[empty]:hidden">
+        <p class="field-image-name text-sm break-all line-clamp-2 js-component-image-field-name">
+          No photo selected        </p>
+        <p class="field-image-meta text-xs color-muted tabular-nums js-component-image-field-meta">
+                  </p>
+      </div>
+      <div class="field-image-actions flex gap-2 w-full sm:w-auto">
+        <button type="button" class="button button-small button-default js-component-image-field-choose"
+          aria-controls="treatment-cases-__index__-after"    >
+    <span class="button-label">Choose Photo</span>
+    </button>
+        <button type="button" class="button button-small button-default button-disabled js-component-image-field-clear"
+            disabled  >
+    <span class="button-label">Remove</span>
+    </button>
+      </div>
+    </div>
+          <p id="treatment-cases-__index__-after-error" role="alert"      hidden      class="field-help field-error js-component-image-field-error">
+          </p>
+  </div>
+                      </div>
+              </div>
+      <div class="repeater-actions flex shrink-0 gap-1 sm:mt-8">
+                  <div data-placement="top"
+  class="tooltip inline-flex js-component-tooltip">
+      <button type="button" class="button button-small button-default button-icon-only js-component-tooltip-trigger js-component-repeater-up"
+      title="Move Up"  aria-label="Move Up Case 1"      >
+    <span class="button-label">Move Up</span>
+      <span class="button-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="button-glyph"><path d="M11.9999 10.8284L7.0502 15.7782L5.63599 14.364L11.9999 8L18.3639 14.364L16.9497 15.7782L11.9999 10.8284Z"/></svg>    </span>
+    </button>
+    <div id="treatment-cases-__index__-up-tooltip" role="tooltip" popover="manual"
+    class="tooltip-content fixed inset-auto w-max max-w-[min(16rem,calc(100vw-2rem))] m-0 px-3 py-1.5 text-xs rounded-md border-0 bg-tone-800 color-invert-strong wrap-anywhere overflow-visible
+      js-component-tooltip-content">
+    <span class="tooltip-text">Move Up</span>
+    <span aria-hidden="true" class="tooltip-arrow absolute size-1.5 bg-tone-800 rotate-45 pointer-events-none
+      js-component-tooltip-arrow"></span>
+  </div>
+</div>
+                  <div data-placement="top"
+  class="tooltip inline-flex js-component-tooltip">
+      <button type="button" class="button button-small button-default button-icon-only js-component-tooltip-trigger js-component-repeater-down"
+      title="Move Down"  aria-label="Move Down Case 1"      >
+    <span class="button-label">Move Down</span>
+      <span class="button-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="button-glyph"><path d="M11.9999 13.1714L16.9497 8.22168L18.3639 9.63589L11.9999 15.9999L5.63599 9.63589L7.0502 8.22168L11.9999 13.1714Z"/></svg>    </span>
+    </button>
+    <div id="treatment-cases-__index__-down-tooltip" role="tooltip" popover="manual"
+    class="tooltip-content fixed inset-auto w-max max-w-[min(16rem,calc(100vw-2rem))] m-0 px-3 py-1.5 text-xs rounded-md border-0 bg-tone-800 color-invert-strong wrap-anywhere overflow-visible
+      js-component-tooltip-content">
+    <span class="tooltip-text">Move Down</span>
+    <span aria-hidden="true" class="tooltip-arrow absolute size-1.5 bg-tone-800 rotate-45 pointer-events-none
+      js-component-tooltip-arrow"></span>
+  </div>
+</div>
+                  <div data-placement="top"
+  class="tooltip inline-flex js-component-tooltip">
+      <button type="button" class="button button-small button-default button-icon-only js-component-tooltip-trigger js-component-repeater-remove"
+      title="Remove"  aria-label="Remove Case 1"      >
+    <span class="button-label">Remove</span>
+      <span class="button-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="button-glyph"><path d="M11.9997 10.5865L16.9495 5.63672L18.3637 7.05093L13.4139 12.0007L18.3637 16.9504L16.9495 18.3646L11.9997 13.4149L7.04996 18.3646L5.63574 16.9504L10.5855 12.0007L5.63574 7.05093L7.04996 5.63672L11.9997 10.5865Z"/></svg>    </span>
+    </button>
+    <div id="treatment-cases-__index__-remove-tooltip" role="tooltip" popover="manual"
+    class="tooltip-content fixed inset-auto w-max max-w-[min(16rem,calc(100vw-2rem))] m-0 px-3 py-1.5 text-xs rounded-md border-0 bg-tone-800 color-invert-strong wrap-anywhere overflow-visible
+      js-component-tooltip-content">
+    <span class="tooltip-text">Remove</span>
+    <span aria-hidden="true" class="tooltip-arrow absolute size-1.5 bg-tone-800 rotate-45 pointer-events-none
+      js-component-tooltip-arrow"></span>
+  </div>
+</div>
+              </div>
+    </div>
+  </li>
+    </template>
+</fieldset>
+          </div>
+              </div>
+    </article>
+              </div>
+                </div>
+      <div id="treatment-sections-panel-faqs" role="tabpanel"
+      aria-labelledby="treatment-sections-tab-faqs" tabindex="0"
+      hidden class="tabs-panel">
+                    <div class="treatment-panel grid min-w-0 gap-4">
+                  <article class="card  flex flex-col min-w-0 ring-1 ring-tone-200 shadow-md--shadow-tone-800/5 rounded-lg bg-white">
+      <header class="card-header flex flex-col gap-1 px-6 pt-6">
+            <h3 class="card-title text-base font-medium color-strong">FAQs</h3>
+                </header>
+        <div class="card-content flex-1 p-6">
+                  <div class="treatment-fields grid gap-6">
+              <fieldset id="treatment-faqs" data-repeater-id="treatment-faqs" data-name="page[faqs][items]"
+  data-item-label="FAQ" data-item-label-plural="FAQs"
+  data-min="0" data-max="0"
+    class="repeater min-w-0 js-component-repeater">
+  <legend class="repeater-legend mb-1 text-sm font-medium color-strong">Questions</legend>
+    <ol class="repeater-items grid divide-y divide-dashed divide-tone-200 mt-3    js-component-repeater-items">
+      </ol>
+  <p     class="repeater-empty text-sm color-muted js-component-repeater-empty">
+    No FAQs added.
+  </p>
+  <div class="repeater-footer flex flex-wrap items-center gap-4 mt-5">
+    <button type="button" class="button button-small button-secondary js-component-repeater-add"
+              >
+      <span class="button-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="button-glyph"><path d="M11 11V5H13V11H19V13H13V19H11V13H5V11H11Z"/></svg>    </span>
+    <span class="button-label">Add FAQ</span>
+    </button>
+    <p class="repeater-count text-xs color-muted tabular-nums js-component-repeater-count">0 FAQs</p>
+  </div>
+  <p role="status" class="repeater-status sr-only js-component-repeater-status"></p>
+  <template class="js-component-repeater-template">
+      <li class="repeater-item min-w-0 py-4 first:pt-0 last:pb-0 js-component-repeater-item">
+    <div role="group" aria-labelledby="treatment-faqs-__index__-item-title"
+      class="repeater-row flex flex-col min-w-0 gap-3
+        sm:flex-row sm:items-start sm:gap-4">
+      <span id="treatment-faqs-__index__-item-title" class="repeater-item-title sr-only js-component-repeater-item-title">
+        FAQ 1      </span>
+      <div class="repeater-fields grid flex-1 min-w-0 items-start gap-4 md:grid-cols-2">
+                            <div class="repeater-field min-w-0 md:col-span-2">
+            <div class="field">
+  <label id="treatment-faqs-__index__-question-label" for="treatment-faqs-__index__-question" class="field-label">
+    Question      </label>
+      <input id="treatment-faqs-__index__-question" type="text" value=""
+            name="page[faqs][items][__index__][question]"                                                            class="field-control field-input">
+      </div>
+                      </div>
+                            <div class="repeater-field min-w-0 md:col-span-2">
+            <div class="field">
+  <label id="treatment-faqs-__index__-answer-label" for="treatment-faqs-__index__-answer" class="field-label">
+    Answer      </label>
+      <textarea id="treatment-faqs-__index__-answer" rows="3" style="--field-rows: 3;"
+      name="page[faqs][items][__index__][answer]"                                                      class="field-control field-textarea min-h-[calc(var(--field-rows)*1lh+var(--spacing)*6+2px)] field-sizing-content"></textarea>
+          </div>
+                      </div>
+              </div>
+      <div class="repeater-actions flex shrink-0 gap-1 sm:mt-8">
+                  <div data-placement="top"
+  class="tooltip inline-flex js-component-tooltip">
+      <button type="button" class="button button-small button-default button-icon-only js-component-tooltip-trigger js-component-repeater-up"
+      title="Move Up"  aria-label="Move Up FAQ 1"      >
+    <span class="button-label">Move Up</span>
+      <span class="button-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="button-glyph"><path d="M11.9999 10.8284L7.0502 15.7782L5.63599 14.364L11.9999 8L18.3639 14.364L16.9497 15.7782L11.9999 10.8284Z"/></svg>    </span>
+    </button>
+    <div id="treatment-faqs-__index__-up-tooltip" role="tooltip" popover="manual"
+    class="tooltip-content fixed inset-auto w-max max-w-[min(16rem,calc(100vw-2rem))] m-0 px-3 py-1.5 text-xs rounded-md border-0 bg-tone-800 color-invert-strong wrap-anywhere overflow-visible
+      js-component-tooltip-content">
+    <span class="tooltip-text">Move Up</span>
+    <span aria-hidden="true" class="tooltip-arrow absolute size-1.5 bg-tone-800 rotate-45 pointer-events-none
+      js-component-tooltip-arrow"></span>
+  </div>
+</div>
+                  <div data-placement="top"
+  class="tooltip inline-flex js-component-tooltip">
+      <button type="button" class="button button-small button-default button-icon-only js-component-tooltip-trigger js-component-repeater-down"
+      title="Move Down"  aria-label="Move Down FAQ 1"      >
+    <span class="button-label">Move Down</span>
+      <span class="button-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="button-glyph"><path d="M11.9999 13.1714L16.9497 8.22168L18.3639 9.63589L11.9999 15.9999L5.63599 9.63589L7.0502 8.22168L11.9999 13.1714Z"/></svg>    </span>
+    </button>
+    <div id="treatment-faqs-__index__-down-tooltip" role="tooltip" popover="manual"
+    class="tooltip-content fixed inset-auto w-max max-w-[min(16rem,calc(100vw-2rem))] m-0 px-3 py-1.5 text-xs rounded-md border-0 bg-tone-800 color-invert-strong wrap-anywhere overflow-visible
+      js-component-tooltip-content">
+    <span class="tooltip-text">Move Down</span>
+    <span aria-hidden="true" class="tooltip-arrow absolute size-1.5 bg-tone-800 rotate-45 pointer-events-none
+      js-component-tooltip-arrow"></span>
+  </div>
+</div>
+                  <div data-placement="top"
+  class="tooltip inline-flex js-component-tooltip">
+      <button type="button" class="button button-small button-default button-icon-only js-component-tooltip-trigger js-component-repeater-remove"
+      title="Remove"  aria-label="Remove FAQ 1"      >
+    <span class="button-label">Remove</span>
+      <span class="button-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="button-glyph"><path d="M11.9997 10.5865L16.9495 5.63672L18.3637 7.05093L13.4139 12.0007L18.3637 16.9504L16.9495 18.3646L11.9997 13.4149L7.04996 18.3646L5.63574 16.9504L10.5855 12.0007L5.63574 7.05093L7.04996 5.63672L11.9997 10.5865Z"/></svg>    </span>
+    </button>
+    <div id="treatment-faqs-__index__-remove-tooltip" role="tooltip" popover="manual"
+    class="tooltip-content fixed inset-auto w-max max-w-[min(16rem,calc(100vw-2rem))] m-0 px-3 py-1.5 text-xs rounded-md border-0 bg-tone-800 color-invert-strong wrap-anywhere overflow-visible
+      js-component-tooltip-content">
+    <span class="tooltip-text">Remove</span>
+    <span aria-hidden="true" class="tooltip-arrow absolute size-1.5 bg-tone-800 rotate-45 pointer-events-none
+      js-component-tooltip-arrow"></span>
+  </div>
+</div>
+              </div>
+    </div>
+  </li>
+    </template>
+</fieldset>
+          </div>
+              </div>
+    </article>
+              </div>
+                </div>
+      <div id="treatment-sections-panel-seo" role="tabpanel"
+      aria-labelledby="treatment-sections-tab-seo" tabindex="0"
+      hidden class="tabs-panel">
+                    <div class="treatment-panel grid min-w-0 gap-4">
+                  <article class="card  flex flex-col min-w-0 ring-1 ring-tone-200 shadow-md--shadow-tone-800/5 rounded-lg bg-white">
+      <header class="card-header flex flex-col gap-1 px-6 pt-6">
+            <h3 class="card-title text-base font-medium color-strong">Search Appearance</h3>
+              <p class="card-description text-sm leading-relaxed text-pretty color-muted">Leave empty to use the treatment name and summary.</p>
+                </header>
+        <div class="card-content flex-1 p-6">
+                  <div class="treatment-fields grid gap-4">
+      <div class="field">
+  <label id="treatment-meta-title-label" for="treatment-meta-title" class="field-label">
+    Meta Title      </label>
+      <input id="treatment-meta-title" type="text" value=""
+            name="meta_title"      placeholder="Uses the treatment name"                  maxlength="60"                        aria-describedby="treatment-meta-title-help"            class="field-control field-input">
+        <p id="treatment-meta-title-help" class="field-help">
+      Up to 60 characters.    </p>
+    </div>
+      <div class="field">
+  <label id="treatment-meta-description-label" for="treatment-meta-description" class="field-label">
+    Meta Description      </label>
+      <textarea id="treatment-meta-description" rows="3" style="--field-rows: 3;"
+      name="meta_description"      placeholder="Uses the summary"            maxlength="160"                        aria-describedby="treatment-meta-description-help"            class="field-control field-textarea min-h-[calc(var(--field-rows)*1lh+var(--spacing)*6+2px)] field-sizing-content"></textarea>
+            <p id="treatment-meta-description-help" class="field-help">
+      Up to 160 characters.    </p>
+    </div>
+    </div>
+              </div>
+    </article>
+              </div>
+                </div>
+  </div>
+      <footer class="treatment-actions flex flex-wrap items-center gap-3 py-4">
+        <button type="submit" class="button button-medium button-primary"
+              >
+    <span class="button-label">Create Treatment</span>
+    </button>
+        <a href="/dashboard/treatments/" class="button button-medium button-default"
+      >
+    <span class="button-label">Cancel</span>
+  </a>
+      </footer>
+    </form>
+  </section>
+      </div>
+    </main>
+  </div>
+  <dialog id="dashboard-navigation" aria-label="Dashboard navigation"
+    class="dashboard-drawer fixed inset-y-0 left-0 w-72 max-w-[calc(100%-2rem)] h-dvh max-h-none m-0 border-0 bg-tone-100 overflow-y-auto
+      backdrop:bg-tone-800/30 js-component-dashboard-drawer">
+    <div class="drawer-content flex flex-col min-h-full">
+    <div class="drawer-controls flex justify-end px-3 pt-3">
+      <button type="button" aria-label="Close navigation"
+        class="drawer-close flex items-center justify-center size-11 rounded-lg color-strong
+          hover:bg-tone-200 focus-visible:outline-2 focus-visible:outline-blue-800 js-component-dashboard-close">
+        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="drawer-icon size-5"><path d="M11.9997 10.5865L16.9495 5.63672L18.3637 7.05093L13.4139 12.0007L18.3637 16.9504L16.9495 18.3646L11.9997 13.4149L7.04996 18.3646L5.63574 16.9504L10.5855 12.0007L5.63574 7.05093L7.04996 5.63672L11.9997 10.5865Z"/></svg>      </button>
+    </div>
+    <div class="sidebar-content flex flex-col flex-1 gap-8 h-full px-2 py-5">
+  <a href="/dashboard/" aria-label="RR Hair Clinic dashboard"
+    class="sidebar-brand inline-flex items-center self-start min-h-11 mx-3 text-lg color-strong
+      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800">
+    <span class="sidebar-brand-mark flex-center w-10 aspect-square rounded-md font-semibold bg-tone-900 text-white">RR</span>
+  </a>
+  <nav aria-label="Dashboard navigation" class="sidebar-navigation flex flex-col flex-1 gap-5">
+      <a href="/dashboard/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Overview  </a>
+            <div class="sidebar-group">
+        <h2 class="sidebar-group-title px-3 text-xs uppercase tracking-normal color-muted">Clinical</h2>
+        <ul class="sidebar-items grid mt-2">
+                      <li class="sidebar-item">  <a href="/dashboard/assessments/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Assessments  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/patients/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Patients  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/follow-ups/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Follow-ups  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/doctors/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Doctors  </a>
+  </li>
+                  </ul>
+      </div>
+          <div class="sidebar-group">
+        <h2 class="sidebar-group-title px-3 text-xs uppercase tracking-normal color-muted">Commerce</h2>
+        <ul class="sidebar-items grid mt-2">
+                      <li class="sidebar-item">  <a href="/dashboard/orders/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Orders  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/products/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Products  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/treatments/" aria-current="page"    class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Treatments  </a>
+  </li>
+                  </ul>
+      </div>
+          <div class="sidebar-group">
+        <h2 class="sidebar-group-title px-3 text-xs uppercase tracking-normal color-muted">System</h2>
+        <ul class="sidebar-items grid mt-2">
+                      <li class="sidebar-item">  <a href="/dashboard/ui-overview/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    UI Overview  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/datatable-base/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Datatable Base  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/datatable-thumbnail/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Datatable Thumbnail  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/workflow-list/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Workflow List  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/workflow-list-sidebar/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Workflow List Sidebar  </a>
+  </li>
+                  </ul>
+      </div>
+          <div class="sidebar-group">
+        <h2 class="sidebar-group-title px-3 text-xs uppercase tracking-normal color-muted">Flows</h2>
+        <ul class="sidebar-items grid mt-2">
+                      <li class="sidebar-item">  <a href="/dashboard/flow-assessment/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Assessment Flow  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/flow-dashboard-operations/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Operations Flow  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/flow-follow-ups/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Follow-ups Flow  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/flow-patient-journey/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Patient Journey Flow  </a>
+  </li>
+                  </ul>
+      </div>
+        <div class="sidebar-footer mt-auto">  <a href="/dashboard/settings/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Settings  </a>
+  </div>
+  </nav>
+  <div class="sidebar-account pt-4">
+    <details class="account-menu relative js-component-dashboard-account">
+      <summary class="account-trigger flex items-center gap-3 min-h-11 p-2 rounded-lg color-strong cursor-pointer list-none
+        hover:bg-tone-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800 [&::-webkit-details-marker]:hidden">
+        <span class="thumbnail thumbnail-avatar thumbnail-32 flex-center aspect-square size-8  relative overflow-hidden rounded-sm bg-tone-200 color-muted account-avatar shrink-0" aria-hidden="true">
+      <img src="/assets/images/avatar-dr-rujhan.webp" alt="" width="96" height="96" loading="lazy"
+      class="thumbnail-image absolute inset-0 size-full object-cover">
+  </span>
+        <span class="account-identity flex-1 min-w-0">
+          <span class="account-name block text-sm font-medium truncate">Your account</span>
+          <span class="account-role block text-xs color-muted">Business owner</span>
+        </span>
+        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="account-indicator size-4 shrink-0 rotate-180"><path d="M11.9999 13.1714L16.9497 8.22168L18.3639 9.63589L11.9999 15.9999L5.63599 9.63589L7.0502 8.22168L11.9999 13.1714Z"/></svg>      </summary>
+      <div class="account-panel absolute inset-x-0 bottom-full z-20 mb-2 p-1 rounded-lg border border-tone-200 bg-white shadow-sm">
+        <a href="#" class="account-action flex items-center w-full min-h-11 px-3 text-left text-sm rounded-md color-default
+          hover:bg-tone-100 hover:color-strong focus-visible:outline-2 focus-visible:outline-blue-800">My profile</a>
+        <div class="account-divider my-1 border-t border-tone-200"></div>
+        <a href="#" class="account-action flex items-center w-full min-h-11 px-3 text-left text-sm rounded-md color-default
+          hover:bg-tone-100 hover:color-strong focus-visible:outline-2 focus-visible:outline-blue-800">Sign out</a>
+      </div>
+    </details>
+  </div>
+</div>
+    </div>
+  </dialog>
+  <div class="demo-nav js-component-demo-nav" data-prev="/dashboard/treatments/"
+  data-next="/dashboard/settings/">
+  <button type="button" aria-haspopup="dialog" aria-label="Open demo pages (\\)"
+    class="demo-nav-toggle fixed bottom-4 left-4 z-[60] flex-center size-12 bg-tone-900 text-white rounded-lg
+      shadow-lg hover:bg-tone-700 focus-visible:outline-2 focus-visible:outline-offset-2
+      focus-visible:outline-blue-800 js-component-demo-nav-open">
+    <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="size-5"><path d="M3 4H21V6H3V4ZM3 11H21V13H3V11ZM3 18H21V20H3V18Z"/></svg>  </button>
+
+  <dialog aria-labelledby="demo-nav-title"
+    class="demo-nav-drawer fixed inset-y-0 left-0 flex-col w-80 max-w-[85vw] h-full max-h-none m-0 p-0 bg-white
+      text-sm color-default shadow-xl open:flex backdrop:bg-tone-950/50 backdrop:backdrop-blur-xs
+      js-component-demo-nav-drawer">
+    <div class="demo-nav-header flex items-center justify-between gap-2 px-5 py-4 border-b border-tone-200">
+      <p id="demo-nav-title" class="demo-nav-title font-medium color-strong">UI Design</p>
+      <button type="button" aria-label="Close demo pages"
+        class="demo-nav-close flex-center size-9 rounded-full hover:bg-tone-100 focus-visible:outline-2
+          focus-visible:outline-blue-800 js-component-demo-nav-close">
+        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="size-5"><path d="M11.9997 10.5865L16.9495 5.63672L18.3637 7.05093L13.4139 12.0007L18.3637 16.9504L16.9495 18.3646L11.9997 13.4149L7.04996 18.3646L5.63574 16.9504L10.5855 12.0007L5.63574 7.05093L7.04996 5.63672L11.9997 10.5865Z"/></svg>      </button>
+    </div>
+
+    <nav aria-label="Demo pages" class="demo-nav-content flex-1 overflow-y-auto px-3 py-4">
+              <p class="demo-nav-group px-2 mt-4 mb-1 first:mt-0 text-xs font-medium uppercase color-muted">
+          Consumer        </p>
+        <ul class="demo-nav-list grid border-b border-tone-200">
+                                  <li>
+              <a href="/home/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Home              </a>
+            </li>
+                                  <li>
+              <a href="/home-1/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Home 1              </a>
+            </li>
+                                  <li>
+              <a href="/home-2/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Home 2              </a>
+            </li>
+                                  <li>
+              <a href="/home-3/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Home 3              </a>
+            </li>
+                                  <li>
+              <a href="/home-4/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Home 4              </a>
+            </li>
+                                  <li>
+              <a href="/home-sections/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Home sections              </a>
+            </li>
+                                  <li>
+              <a href="/shop/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Shop              </a>
+            </li>
+                                  <li>
+              <a href="/shop/hair-care/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Shop category              </a>
+            </li>
+                                  <li>
+              <a href="/shop-routine/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Shop Routine              </a>
+            </li>
+                                  <li>
+              <a href="/product/?id=PRD-001"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Product              </a>
+            </li>
+                                  <li>
+              <a href="/product-2/?id=PRD-001"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Product 2              </a>
+            </li>
+                                  <li>
+              <a href="/product-3/?id=PRD-001"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Product 3              </a>
+            </li>
+                                  <li>
+              <a href="/treatment-1/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Treatment              </a>
+            </li>
+                                  <li>
+              <a href="/treatment-2/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Treatment 2              </a>
+            </li>
+                                  <li>
+              <a href="/treatments/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Treatments              </a>
+            </li>
+                                  <li>
+              <a href="/cart/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Cart              </a>
+            </li>
+                                  <li>
+              <a href="/checkout/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Checkout              </a>
+            </li>
+                                  <li>
+              <a href="/order-received/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Order received              </a>
+            </li>
+                  </ul>
+              <p class="demo-nav-group px-2 mt-4 mb-1 first:mt-0 text-xs font-medium uppercase color-muted">
+          Assessment        </p>
+        <ul class="demo-nav-list grid border-b border-tone-200">
+                                  <li>
+              <a href="/assessment/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Assessment              </a>
+            </li>
+                                  <li>
+              <a href="/assessment-quiz/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Quiz              </a>
+            </li>
+                                  <li>
+              <a href="/assessment-quiz-register/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Quiz: register              </a>
+            </li>
+                                  <li>
+              <a href="/assessment-quiz-summary/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Quiz: summary              </a>
+            </li>
+                  </ul>
+              <p class="demo-nav-group px-2 mt-4 mb-1 first:mt-0 text-xs font-medium uppercase color-muted">
+          Auth        </p>
+        <ul class="demo-nav-list grid border-b border-tone-200">
+                                  <li>
+              <a href="/login/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Log in              </a>
+            </li>
+                                  <li>
+              <a href="/register/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Register              </a>
+            </li>
+                  </ul>
+              <p class="demo-nav-group px-2 mt-4 mb-1 first:mt-0 text-xs font-medium uppercase color-muted">
+          Other        </p>
+        <ul class="demo-nav-list grid border-b border-tone-200">
+                                  <li>
+              <a href="/design/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Design guideline              </a>
+            </li>
+                                  <li>
+              <a href="/scope/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Project scope              </a>
+            </li>
+                                  <li>
+              <a href="/404/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                404              </a>
+            </li>
+                  </ul>
+              <p class="demo-nav-group px-2 mt-4 mb-1 first:mt-0 text-xs font-medium uppercase color-muted">
+          Patient account        </p>
+        <ul class="demo-nav-list grid border-b border-tone-200">
+                                  <li>
+              <a href="/account/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Account              </a>
+            </li>
+                                  <li>
+              <a href="/account-2/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Account 2              </a>
+            </li>
+                                  <li>
+              <a href="/account/treatment/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Treatment              </a>
+            </li>
+                                  <li>
+              <a href="/account/treatment/checkin/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Treatment check-in              </a>
+            </li>
+                                  <li>
+              <a href="/account/checkin/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Check-in              </a>
+            </li>
+                                  <li>
+              <a href="/account/assessments/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Assessments              </a>
+            </li>
+                                  <li>
+              <a href="/account/prescriptions/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Prescriptions              </a>
+            </li>
+                                  <li>
+              <a href="/account/renewal/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Renewal              </a>
+            </li>
+                                  <li>
+              <a href="/account/orders/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Orders              </a>
+            </li>
+                                  <li>
+              <a href="/account/profile/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Profile              </a>
+            </li>
+                                  <li>
+              <a href="/account/full/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Full account              </a>
+            </li>
+                  </ul>
+              <p class="demo-nav-group px-2 mt-4 mb-1 first:mt-0 text-xs font-medium uppercase color-muted">
+          Operations        </p>
+        <ul class="demo-nav-list grid border-b border-tone-200">
+                                  <li>
+              <a href="/dashboard/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Overview              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/patients/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Patients              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/patient/?id=PT-1001"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Patient              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/patient-register/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Register patient              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/assessment-workflow/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Assessment workflow              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/follow-ups/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Follow-ups              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/orders/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Orders              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/order/?id=RR-10531"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Order Details              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/doctors/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Doctors              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/doctor/?id=rujhan"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Doctor profile              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/doctor-edit/?id=rujhan"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Edit doctor              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/products/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Products              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/product/?id=PRD-001"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Product              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/product-edit/?id=PRD-001"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Edit product              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/product-categories/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Categories              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/product-category-edit/?id=CAT-001"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Edit category              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/treatments/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Treatments              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/treatment-edit/?id=TRT-003" aria-current="page"                class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Edit treatment              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/settings/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Settings              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/ui-overview/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                UI Overview              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/datatable-base/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Datatable Base              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/datatable-thumbnail/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Datatable Thumbnail              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/workflow-list/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Workflow List              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/workflow-list-sidebar/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Workflow List Sidebar              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/assessments/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Assessments              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/flow-assessment/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Flow: Assessment              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/flow-dashboard-operations/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Flow: Operations              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/flow-follow-ups/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Flow: Follow-ups              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/flow-patient-journey/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Flow: Patient Journey              </a>
+            </li>
+                  </ul>
+          </nav>
+
+    <div class="demo-nav-footer flex items-center justify-between gap-2 px-5 py-3 border-t border-tone-200
+      text-xs color-muted">
+              <a href="/dashboard/treatments/" class="demo-nav-prev flex items-center gap-1 hover:color-strong">
+          <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="size-4"><path d="M10.8284 12.0007L15.7782 16.9504L14.364 18.3646L8 12.0007L14.364 5.63672L15.7782 7.05093L10.8284 12.0007Z"/></svg>Treatments        </a>
+                    <a href="/dashboard/settings/" class="demo-nav-next flex items-center gap-1 hover:color-strong">
+          Settings<svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="size-4"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"/></svg>        </a>
+          </div>
+  </dialog>
+</div>
+  <script src="/assets/js/demo-nav.js?v=1795137230" defer></script>
+</body>
+</html>

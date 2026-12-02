@@ -93,6 +93,10 @@ flowchart TD
   cases opens on Open.
 - **Team**: Open (New and released Awaiting Patient, oldest first), All Active (every active case,
   filterable by owner, with a workload line) and Reviewed (decisions from the last 14 days).
+  Workflow List adds an **Activity** tab: submitted, claimed, released, patient replied and decided events
+  from the last 14 days, newest first, grouped by day, each with its time ("2:05 PM"). It reads each round's
+  dates and `times` (actions record the current time; seeded rounds get stable demo times in case order),
+  not an event log, so a case released and claimed again shows only its latest claim.
 - **Search** covers listed cases by patient name, assessment ID or patient ID.
 - The Workflow List and Workflow List Sidebar prototypes read the same state and return to their own
   queue through `?queue=`.

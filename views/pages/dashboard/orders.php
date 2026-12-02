@@ -107,18 +107,18 @@ $rx_switch = [
 $filter_button = ['label' => 'Filter', 'element' => 'button', 'type' => 'submit', 'color' => 'default'];
 
 $columns = [
-  'Order'     => 'w-28 shrink-0',
-  'Items'     => 'flex-1 min-w-0',
-  'Placed'    => 'w-24 shrink-0 text-right',
-  'Delivery'  => 'w-24 shrink-0 text-right',
-  'Follow-up' => 'w-24 shrink-0 text-right',
-  'Total'     => 'w-24 shrink-0 text-right',
-  'Actions'   => 'w-20 shrink-0 text-right',
+  'Order'            => 'w-28 shrink-0',
+  'Patient & Items'  => 'flex-1 min-w-0',
+  'Placed'           => 'w-32 shrink-0 text-right',
+  'Delivery'         => 'w-28 shrink-0 text-right',
+  'Total'            => 'w-28 shrink-0 text-right',
+  'Actions'          => 'w-20 shrink-0 text-right',
 ];
 
+// One line per product so multi-product orders list every item with its quantity and Rx flag.
 $render_items = static function (array $items) use ($order_state): void {
   ?>
-  <ul class="data-table-items grid gap-1" role="list">
+  <ul class="data-table-items grid gap-1 mt-0.5 color-muted" role="list">
     <?php foreach ($items as $item): ?>
       <li class="data-table-item flex flex-wrap items-center gap-1">
         <span class="data-table-product wrap-anywhere">
@@ -131,35 +131,6 @@ $render_items = static function (array $items) use ($order_state): void {
     <?php endforeach; ?>
   </ul>
   <?php
-};
-
-$follow_ups = ($order_state['follow_ups'])();
-$follow_up_status = static function (array $order) use ($order_state, $follow_ups): string {
-  if ($order['delivery'] !== 'delivered') {
-    return '—';
-  }
-
-  $latest = null;
-  foreach ($order['items'] as $item) {
-    $history = ($order_state['chain'])($order, $item['product_id']);
-    $record  = follow_up_chain_latest($history);
-    if ($record !== null && ($latest === null || $record['delivered'] > $latest['delivered'])) {
-      $latest = $record;
-    }
-  }
-
-  if ($latest === null) {
-    return '—';
-  }
-  if ($latest['outcome'] !== '') {
-    return 'Done';
-  }
-  if ($latest['team'] === 'doctor') {
-    return 'With doctor';
-  }
-
-  return $latest['due'] < $follow_ups['today'] ? 'Overdue'
-    : ($latest['due'] === $follow_ups['today'] ? 'Due today' : 'Upcoming');
 };
 ?>
 <section class="section section-orders py-0!" aria-labelledby="orders-title">
@@ -193,12 +164,13 @@ $follow_up_status = static function (array $order) use ($order_state, $follow_up
       </p>
     <?php endif; ?>
 
-    <div class="data-table-header hidden @3xl:flex">
-      <div class="data-table-header-row flex items-center gap-4 w-full px-4 py-3 text-xs font-medium color-muted
-        border-b border-tone-200">
-        <?php foreach ($columns as $label => $class): ?>
-          <span aria-hidden="true" class="data-table-heading <?= e($class); ?>"><?= e($label); ?></span>
-        <?php endforeach; ?>
+    <div class="data-table-header hidden @3xl:flex bg-tone-100 rounded-md">
+      <div class="data-table-header-row flex items-center gap-6 w-full px-4 py-3 text-xs font-medium color-muted">
+        <div aria-hidden="true" class="data-table-headings hidden gap-6 flex-1 min-w-0 @3xl:flex">
+          <?php foreach ($columns as $label => $class): ?>
+            <span class="data-table-heading <?= e($class); ?>"><?= e($label); ?></span>
+          <?php endforeach; ?>
+        </div>
       </div>
     </div>
 
@@ -214,92 +186,85 @@ $follow_up_status = static function (array $order) use ($order_state, $follow_up
         $patient_href = isset($order_state['directory'][$order['patient_id']]) ? patient_url($order['patient_id']) : '';
         $placed       = ($order_state['label_date'])($order['placed']);
         $badge        = $order_state['delivery_badges'][$order['delivery']];
-        $status       = $follow_up_status($order);
         $total        = ($order_state['label_total'])($order_state['totals'][$id]);
         $view_button  = [
-          'label'      => 'View',
+          'label'      => 'View Order',
           'aria_label' => 'View order ' . $id,
           'href'       => $order_url . '?id=' . rawurlencode($id),
+          'variant'    => 'icon-only',
+          'icon'       => 'eye-line',
           'color'      => 'default',
           'size'       => 'small',
         ];
+        $view_tooltip = [
+          'id'              => 'orders-view-tooltip-' . $id,
+          'label'           => 'View Order',
+          'text'            => 'View Order',
+          'trigger_content' => static function () use ($view_button): void {
+            component('button', $view_button);
+          },
+        ];
         ?>
         <li class="data-table-row">
-          <details class="data-table-record group<?= $index === 0 ? '' : ' mt-3'; ?> p-4
+          <div class="data-table-record<?= $index === 0 ? '' : ' mt-3'; ?> grid gap-2 p-4
             rounded-lg border border-tone-200 bg-white @3xl:hidden">
-            <summary class="data-table-summary grid gap-2 cursor-pointer list-none
-              focus-visible:outline-2 focus-visible:outline-blue-800 [&::-webkit-details-marker]:hidden">
-              <span class="data-table-identity flex items-start justify-between gap-3">
-                <span class="data-table-identity-content grid min-w-0">
-                  <span class="data-table-reference font-medium tabular-nums color-strong"><?= e($id); ?></span>
-                  <span class="data-table-name color-muted wrap-anywhere"><?= e($patient); ?></span>
-                </span>
-                <?php svg('arrow-down-s-line', 'data-table-indicator size-4 shrink-0 group-open:rotate-180'); ?>
-              </span>
-              <span class="data-table-meta flex flex-wrap items-center gap-2">
-                <?php component('badge', $badge); ?>
-                <span class="data-table-amount ml-auto font-medium tabular-nums color-strong"><?= e($total); ?></span>
-              </span>
-            </summary>
-            <div class="data-table-content grid gap-3 mt-3 pt-3 border-t border-tone-100">
-              <div class="data-table-cell data-table-cell-items">
-                <p class="data-table-label mb-3 text-xs color-muted">Items</p>
+            <div class="data-table-heading flex items-start justify-between gap-3">
+              <div class="data-table-identity-content min-w-0">
+                <p class="data-table-name font-medium color-strong wrap-anywhere"><?= e($patient); ?></p>
                 <?php $render_items($order['items']); ?>
               </div>
-              <?php component('facts', [
-                'layout' => 'inline',
-                'items'  => [
-                  ['label' => 'Patient', 'value' => $patient, 'href' => $patient_href],
-                  ['label' => 'Placed', 'value' => $placed],
-                  ['label' => 'Follow-up', 'value' => $status],
-                ],
-              ]); ?>
-              <div class="data-table-actions flex justify-end">
-                <?php component('button', $view_button); ?>
-              </div>
-            </div>
-          </details>
-
-          <div class="data-table-columns hidden items-center gap-4 min-w-0 px-4 py-4
-            <?= $index === 0 ? '' : 'border-t border-tone-100'; ?> hover:bg-tone-50 @3xl:flex">
-            <div class="data-table-cell data-table-cell-order <?= $columns['Order']; ?>">
-              <p class="data-table-label sr-only">Order</p>
-              <p class="data-table-reference font-medium tabular-nums color-strong"><?= e($id); ?></p>
-              <p class="data-table-name mt-1 color-muted wrap-anywhere">
-                <?php if ($patient_href !== ''): ?>
-                  <a href="<?= e($patient_href); ?>"
-                    class="data-table-link hover:underline focus-visible:outline-2 focus-visible:outline-blue-800">
-                    <?= e($patient); ?>
-                  </a>
-                <?php else: ?>
-                  <?= e($patient); ?>
-                <?php endif; ?>
-              </p>
-            </div>
-            <div class="data-table-cell data-table-cell-items <?= $columns['Items']; ?>">
-              <p class="data-table-label sr-only">Items</p>
-              <?php $render_items($order['items']); ?>
-            </div>
-            <div class="data-table-cell data-table-cell-date <?= $columns['Placed']; ?>">
-              <p class="data-table-label sr-only">Placed</p>
-              <time datetime="<?= e($order['placed']); ?>" class="data-table-value tabular-nums">
-                <?= e($placed); ?>
-              </time>
-            </div>
-            <div class="data-table-cell data-table-cell-status <?= $columns['Delivery']; ?>">
-              <p class="data-table-label sr-only">Delivery</p>
-              <?php component('badge', $badge); ?>
-            </div>
-            <div class="data-table-cell data-table-cell-follow-up <?= $columns['Follow-up']; ?>">
-              <p class="data-table-label sr-only">Follow-up</p>
-              <p class="data-table-value"><?= e($status); ?></p>
-            </div>
-            <div class="data-table-cell data-table-cell-amount <?= $columns['Total']; ?>">
-              <p class="data-table-label sr-only">Total</p>
-              <p class="data-table-value font-medium tabular-nums color-strong"><?= e($total); ?></p>
-            </div>
-            <div class="data-table-cell data-table-cell-actions <?= $columns['Actions']; ?>">
               <?php component('button', $view_button); ?>
+            </div>
+            <div class="data-table-meta flex flex-wrap items-end gap-2 pt-2">
+              <p class="data-table-reference flex flex-wrap items-center gap-3 min-w-0 text-xs color-muted">
+                <?php component('badge', $badge); ?>
+                <span class="tabular-nums"><?= e($id); ?></span>
+                <time datetime="<?= e($order['placed']); ?>"><?= e($placed); ?></time>
+              </p>
+              <p class="data-table-amount ml-auto font-medium tabular-nums color-strong"><?= e($total); ?></p>
+            </div>
+          </div>
+
+          <div class="data-table-columns hidden items-center gap-6 min-w-0 px-4 py-4
+            <?= $index === 0 ? '' : 'border-t border-tone-100'; ?> hover:bg-tone-50 @3xl:flex">
+            <div class="data-table-content hidden gap-6 flex-1 min-w-0 @3xl:flex @3xl:items-center">
+              <div class="data-table-cell data-table-cell-order <?= $columns['Order']; ?>">
+                <p class="data-table-label sr-only">Order</p>
+                <p class="data-table-value tabular-nums color-muted truncate"><?= e($id); ?></p>
+              </div>
+              <div class="data-table-cell data-table-cell-patient <?= $columns['Patient & Items']; ?>">
+                <p class="data-table-label sr-only">Patient</p>
+                <h4 class="data-table-name font-medium color-strong wrap-anywhere">
+                  <?php if ($patient_href !== ''): ?>
+                    <a href="<?= e($patient_href); ?>"
+                      class="data-table-link hover:underline focus-visible:outline-2 focus-visible:outline-blue-800">
+                      <?= e($patient); ?>
+                    </a>
+                  <?php else: ?>
+                    <?= e($patient); ?>
+                  <?php endif; ?>
+                </h4>
+                <p class="data-table-label sr-only">Items</p>
+                <?php $render_items($order['items']); ?>
+              </div>
+              <div class="data-table-cell data-table-cell-date <?= $columns['Placed']; ?>">
+                <p class="data-table-label sr-only">Placed</p>
+                <time datetime="<?= e($order['placed']); ?>" class="data-table-value tabular-nums color-default">
+                  <?= e($placed); ?>
+                </time>
+              </div>
+              <div class="data-table-cell data-table-cell-status <?= $columns['Delivery']; ?>">
+                <p class="data-table-label sr-only">Delivery</p>
+                <?php component('badge', $badge); ?>
+              </div>
+              <div class="data-table-cell data-table-cell-amount <?= $columns['Total']; ?>">
+                <p class="data-table-label sr-only">Total</p>
+                <p class="data-table-value font-medium tabular-nums color-strong"><?= e($total); ?></p>
+              </div>
+              <div class="data-table-cell data-table-cell-actions flex items-center justify-end gap-1
+                <?= $columns['Actions']; ?>">
+                <?php component('tooltip', $view_tooltip); ?>
+              </div>
             </div>
           </div>
         </li>

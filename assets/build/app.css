@@ -774,6 +774,9 @@
   .hidden {
     display: none;
   }
+  .hidden\! {
+    display: none !important;
+  }
   .inline {
     display: inline;
   }
@@ -1138,6 +1141,9 @@
   }
   .w-14 {
     width: calc(var(--spacing) * 14);
+  }
+  .w-16 {
+    width: calc(var(--spacing) * 16);
   }
   .w-20 {
     width: calc(var(--spacing) * 20);
@@ -2461,6 +2467,10 @@
   .text-lg {
     font-size: var(--text-lg);
     line-height: var(--tw-leading, var(--text-lg--line-height));
+  }
+  .text-lg\/7 {
+    font-size: var(--text-lg);
+    line-height: calc(var(--spacing) * 7);
   }
   .text-sm {
     font-size: var(--text-sm);
@@ -4732,6 +4742,11 @@
       padding-inline: calc(var(--spacing) * 12);
     }
   }
+  .md\:py-2 {
+    @media (width >= 48rem) {
+      padding-block: calc(var(--spacing) * 2);
+    }
+  }
   .md\:pt-15 {
     @media (width >= 48rem) {
       padding-top: calc(var(--spacing) * 15);
@@ -5608,6 +5623,11 @@
       margin-top: calc(var(--spacing) * 1.5);
     }
   }
+  .\@3xl\:mr-0 {
+    @container (width >= 48rem) {
+      margin-right: calc(var(--spacing) * 0);
+    }
+  }
   .\@3xl\:flex {
     @container (width >= 48rem) {
       display: flex;
@@ -5711,6 +5731,17 @@
   .\@3xl\:gap-3 {
     @container (width >= 48rem) {
       gap: calc(var(--spacing) * 3);
+    }
+  }
+  .\@3xl\:border-t-0 {
+    @container (width >= 48rem) {
+      border-top-style: var(--tw-border-style);
+      border-top-width: 0px;
+    }
+  }
+  .\@3xl\:pt-0 {
+    @container (width >= 48rem) {
+      padding-top: calc(var(--spacing) * 0);
     }
   }
   .\@3xl\:text-right {

@@ -9,8 +9,8 @@
  *            AS-… or Open in Follow-ups; a decided refill links to Follow-ups, as does the flash after it), then one
  *            card: Conversation (only when asked), a dashed divider, and Case Details (dashboard/assessment-story:
  *            the answers as one paragraph,
- *            each phrase ticks into Ask the Patient; flags as alerts; then Photos, with the earlier assessment's
- *            photos on a renewal). Then Patient History (View Patient Record; collapsed), Internal Notes (Add Note
+ *            each phrase ticks into Ask the Patient; flags as alerts; then Photos: the previous round's on a
+ *            renewal or concern, whose own photos sit in its Check-in). Then Patient History (View Patient Record; collapsed), Internal Notes (Add Note
  *            for the claiming doctor; collapsed) and All Answers (every question in full; collapsed).
  *            Pad (right sidebar from lg, top to bottom of the screen with a left border, no card; on mobile between
  *            that card and Patient History): the one task the case allows now:
@@ -355,11 +355,19 @@ if ($record !== null) {
         . 'first quiz.' : '',
       // Concern: what the patient wrote, '' when they left it blank.
       'patient_note'  => $record['patient_note'] ?? '',
+      // Photos sent with this check-in; Case Details keeps the previous round's.
+      'photos'        => $photo_views,
     ];
   }
 
-  // A later round compares its photos with the previous round's.
-  if ($previous_round !== null && $record['photos'] > 0) {
+  // A Renewal or Concern round shows its photos in the check-in, so Case Details keeps the previous round's.
+  // Another later round compares its photos with the previous round's.
+  if ($previous_round !== null && $renewal_view !== null) {
+    $photo_sets = [[
+      'label' => 'Round ' . $previous_round['round'] . ' · ' . assessment_label_date($previous_round['submitted']),
+      'views' => array_slice($config['photo_views'], 0, $previous_round['photos']),
+    ]];
+  } elseif ($previous_round !== null && $record['photos'] > 0) {
     $photo_sets = [
       ['label' => 'Round ' . $record['round'] . ' · ' . assessment_label_date($record['submitted']), 'views' => $photo_views],
       [
@@ -398,7 +406,7 @@ if ($record !== null) {
     ];
   }, array_reverse($record['rounds']));
   $follow_ups    = $follow_ups_state();
-  $checkins      = follow_up_checkins($follow_ups, $record['patient_id']);
+  $checkins      = follow_up_checkins($follow_ups, $record['patient_id'], $checkin_questions);
   $refill_notice = $follow_ups['flash'];
   // Each check-in ends with the doctor record it opened. While it is open: Review Refill or Review Check-in opens
   // the queue drawer in place where this assessment can decide it ($follow_ups['can_decide']; the href is the
@@ -839,9 +847,24 @@ if ($record !== null) {
       <?php
     },
   ];
+  // Photo placeholders: one tile per view, labelled. Used by the check-in and Case Details.
+  $render_photos = static function (array $views): void {
+    ?>
+    <ul class="assessment-photos grid grid-cols-3 gap-3" role="list">
+      <?php foreach ($views as $view): ?>
+        <li class="assessment-photo grid gap-2">
+          <div class="assessment-photo-frame flex-center aspect-square rounded-lg bg-tone-200 color-muted">
+            <?php svg('image-line', 'size-6'); ?>
+          </div>
+          <p class="assessment-photo-label text-xs color-muted"><?= e($view); ?></p>
+        </li>
+      <?php endforeach; ?>
+    </ul>
+    <?php
+  };
   $renewal_card = $renewal_view === null ? [] : [
     'title'   => $renewal_view['title'],
-    'content' => static function () use ($renewal_view): void {
+    'content' => static function () use ($renewal_view, $render_photos, $record): void {
       ?>
       <div class="assessment-renewal grid gap-6">
         <?php if ($renewal_view['source'] !== []): ?>
@@ -884,9 +907,8 @@ if ($record !== null) {
         <?php endif; ?>
         <?php if ($renewal_view['patient_note'] !== ''): ?>
           <div class="assessment-renewal-patient-note">
-            <h4 class="assessment-renewal-title text-sm font-medium color-strong">From the patient</h4>
-            <p class="assessment-renewal-patient-text mt-2 text-sm text-pretty color-default">
-              “<?= e($renewal_view['patient_note']); ?>”
+            <p class="assessment-renewal-patient-text text-lg/7 text-pretty color-strong max-w-2xl">
+              <?= e($renewal_view['patient_note']); ?>
             </p>
           </div>
         <?php endif; ?>
@@ -897,6 +919,12 @@ if ($record !== null) {
             'class'  => 'mt-2',
             'items'  => $renewal_view['checkin'],
           ]); ?>
+          <?php if ($renewal_view['photos'] !== []): ?>
+            <p class="assessment-photo-set-label mt-4 mb-2 text-xs font-medium color-default">
+              Photos · <?= e(assessment_label_date($record['submitted'])); ?>
+            </p>
+            <?php $render_photos($renewal_view['photos']); ?>
+          <?php endif; ?>
         </div>
         <?php if ($renewal_view['note'] !== ''): ?>
           <p class="assessment-renewal-note text-xs text-pretty color-muted"><?= e($renewal_view['note']); ?></p>
@@ -938,7 +966,7 @@ if ($record !== null) {
   $story_card = [
     'content' => static function () use (
       $answer_items, $story_templates, $can_ask, $ask_note, $photo_sets, $record, $doctor_name, $about_labels,
-      $patient_name, $profile_label
+      $patient_name, $profile_label, $render_photos
     ): void {
       if ($record['thread'] !== []) {
         ?>
@@ -958,7 +986,7 @@ if ($record !== null) {
         <?php
       }
       ?>
-      <h3 class="assessment-section-title mb-4 text-base font-medium color-strong">Case Details</h3>
+      <h3 class="assessment-section-title mb-4 text-base font-semibold color-strong">Case Details</h3>
       <?php
       component('dashboard/assessment-story', [
         'items'     => array_values($answer_items),
@@ -976,16 +1004,7 @@ if ($record !== null) {
                 <?= e($set['label']); ?>
               </p>
             <?php endif; ?>
-            <ul class="assessment-photos grid grid-cols-3 gap-3" role="list">
-              <?php foreach ($set['views'] as $view): ?>
-                <li class="assessment-photo grid gap-2">
-                  <div class="assessment-photo-frame flex-center aspect-square rounded-lg bg-tone-200 color-muted">
-                    <?php svg('image-line', 'size-6'); ?>
-                  </div>
-                  <p class="assessment-photo-label text-xs color-muted"><?= e($view); ?></p>
-                </li>
-              <?php endforeach; ?>
-            </ul>
+            <?php $render_photos($set['views']); ?>
           </div>
         <?php endforeach; ?>
       </div>
@@ -1028,7 +1047,7 @@ if ($record !== null) {
     'content_flush' => true,
     'content'       => static function () use ($round_items): void {
       ?>
-      <h3 class="assessment-rounds-heading text-base color-strong">
+      <h3 class="assessment-rounds-heading text-base font-semibold color-strong">
         <?php component('toggle-collapse', [
           'label'    => 'Earlier Rounds (' . count($round_items) . ')',
           'controls' => 'assessment-rounds-panel',
@@ -1088,7 +1107,7 @@ if ($record !== null) {
     ?>
     <section class="assessment-section <?= $flush ? 'py-4 first:pt-0' : 'py-6 first:pt-0'; ?> border-t border-tone-200 first:border-0">
       <?php if ($title !== ''): ?>
-        <h3 class="assessment-section-title mb-4 text-base font-medium color-strong"><?= e($title); ?></h3>
+        <h3 class="assessment-section-title mb-4 text-base font-semibold color-warning"><?= e($title); ?></h3>
       <?php endif; ?>
       <?php $section['content'](); ?>
       <?php if (is_callable($actions)): ?>

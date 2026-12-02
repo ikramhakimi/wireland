@@ -28,7 +28,7 @@ $assessment_cta = [
 $treatment_copy = [
   'summary' => [
     'actions' => [
-      array_merge($assessment_cta, ['class' => $assessment_cta['class'] . ' w-full']),
+      array_merge($assessment_cta, ['class' => 'w-full']),
       ['label' => 'See Pricing', 'href' => '#pricing', 'class' => 'w-full bg-tone-200 color-strong'],
     ],
   ],

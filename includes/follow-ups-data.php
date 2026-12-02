@@ -246,6 +246,13 @@ return [
       'note'          => "Photos: 3\nHow often have you used your plan? Every day, as directed\n"
         . "How does your hair look since you started? About the same\nHow is your hair shedding? Less than before\n"
         . 'Have you noticed any of these? None of these',
+      'checkin'       => [
+        'usage'        => ['directed'],
+        'change'       => ['same'],
+        'shedding'     => ['less'],
+        'side_effects' => ['none'],
+      ],
+      'photos'        => 3,
       'done_by'       => 'Patient (self check-in)',
       'done_on'       => -1,
       'source'        => 'self',

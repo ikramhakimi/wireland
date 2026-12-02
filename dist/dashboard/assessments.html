@@ -1,0 +1,1673 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Assessments</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/build/app.css?v=1796232949">
+  <script src="/assets/js/toggle-collapse.js?v=1794771677" defer></script>
+  <script src="/assets/js/file-upload.js?v=1796187382" defer></script>
+  <script src="/assets/js/image-field.js?v=1795193045" defer></script>
+          <script src="/assets/js/overlays.js?v=1796087012" defer></script>
+        <script src="/assets/js/modal.js?v=1794630917" defer></script>
+                  <script src="/assets/js/list-field.js?v=1796187382" defer></script>
+  <script src="/assets/js/dashboard.js?v=1794245160" defer></script>
+  <script src="/assets/js/sales-chart.js?v=1794401494" defer></script>
+  <script src="/assets/js/product-spotlight.js?v=1794589037" defer></script>
+</head>
+<body class="dashboard-body min-h-screen font-sans text-sm bg-white color-default tracking-tight">
+  <a href="#dashboard-content" class="dashboard-skip sr-only
+    focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:w-auto focus:h-auto focus:p-3 focus:bg-white focus:color-strong focus:not-sr-only">Skip to content</a>
+    <div class="dashboard-shell min-h-screen">
+    <aside class="dashboard-sidebar hidden lg:fixed lg:inset-y-0 lg:left-0 lg:w-64 lg:block lg:overflow-y-auto sm:border-r border-tone-200">
+      <div class="sidebar-content flex flex-col flex-1 gap-8 h-full px-2 py-5">
+  <a href="/dashboard/" aria-label="RR Hair Clinic dashboard"
+    class="sidebar-brand inline-flex items-center self-start min-h-11 mx-3 text-lg color-strong
+      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800">
+    <span class="sidebar-brand-mark flex-center w-10 aspect-square rounded-md font-semibold bg-tone-900 text-white">RR</span>
+  </a>
+  <nav aria-label="Dashboard navigation" class="sidebar-navigation flex flex-col flex-1 gap-5">
+      <a href="/dashboard/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Overview  </a>
+            <div class="sidebar-group">
+        <h2 class="sidebar-group-title px-3 text-xs uppercase tracking-normal color-muted">Clinical</h2>
+        <ul class="sidebar-items grid mt-2">
+                      <li class="sidebar-item">  <a href="/dashboard/assessments/" aria-current="page"    class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Assessments  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/patients/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Patients  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/follow-ups/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Follow-ups  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/doctors/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Doctors  </a>
+  </li>
+                  </ul>
+      </div>
+          <div class="sidebar-group">
+        <h2 class="sidebar-group-title px-3 text-xs uppercase tracking-normal color-muted">Commerce</h2>
+        <ul class="sidebar-items grid mt-2">
+                      <li class="sidebar-item">  <a href="/dashboard/orders/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Orders  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/products/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Products  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/treatments/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Treatments  </a>
+  </li>
+                  </ul>
+      </div>
+          <div class="sidebar-group">
+        <h2 class="sidebar-group-title px-3 text-xs uppercase tracking-normal color-muted">System</h2>
+        <ul class="sidebar-items grid mt-2">
+                      <li class="sidebar-item">  <a href="/dashboard/ui-overview/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    UI Overview  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/datatable-base/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Datatable Base  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/datatable-thumbnail/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Datatable Thumbnail  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/workflow-list/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Workflow List  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/workflow-list-sidebar/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Workflow List Sidebar  </a>
+  </li>
+                  </ul>
+      </div>
+          <div class="sidebar-group">
+        <h2 class="sidebar-group-title px-3 text-xs uppercase tracking-normal color-muted">Flows</h2>
+        <ul class="sidebar-items grid mt-2">
+                      <li class="sidebar-item">  <a href="/dashboard/flow-assessment/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Assessment Flow  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/flow-dashboard-operations/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Operations Flow  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/flow-follow-ups/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Follow-ups Flow  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/flow-patient-journey/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Patient Journey Flow  </a>
+  </li>
+                  </ul>
+      </div>
+        <div class="sidebar-footer mt-auto">  <a href="/dashboard/settings/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Settings  </a>
+  </div>
+  </nav>
+  <div class="sidebar-account pt-4">
+    <details class="account-menu relative js-component-dashboard-account">
+      <summary class="account-trigger flex items-center gap-3 min-h-11 p-2 rounded-lg color-strong cursor-pointer list-none
+        hover:bg-tone-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800 [&::-webkit-details-marker]:hidden">
+        <span class="thumbnail thumbnail-avatar thumbnail-32 flex-center aspect-square size-8  relative overflow-hidden rounded-sm bg-tone-200 color-muted account-avatar shrink-0" aria-hidden="true">
+      <img src="/assets/images/avatar-dr-rujhan.webp" alt="" width="96" height="96" loading="lazy"
+      class="thumbnail-image absolute inset-0 size-full object-cover">
+  </span>
+        <span class="account-identity flex-1 min-w-0">
+          <span class="account-name block text-sm font-medium truncate">Your account</span>
+          <span class="account-role block text-xs color-muted">Business owner</span>
+        </span>
+        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="account-indicator size-4 shrink-0 rotate-180"><path d="M11.9999 13.1714L16.9497 8.22168L18.3639 9.63589L11.9999 15.9999L5.63599 9.63589L7.0502 8.22168L11.9999 13.1714Z"/></svg>      </summary>
+      <div class="account-panel absolute inset-x-0 bottom-full z-20 mb-2 p-1 rounded-lg border border-tone-200 bg-white shadow-sm">
+        <a href="#" class="account-action flex items-center w-full min-h-11 px-3 text-left text-sm rounded-md color-default
+          hover:bg-tone-100 hover:color-strong focus-visible:outline-2 focus-visible:outline-blue-800">My profile</a>
+        <div class="account-divider my-1 border-t border-tone-200"></div>
+        <a href="#" class="account-action flex items-center w-full min-h-11 px-3 text-left text-sm rounded-md color-default
+          hover:bg-tone-100 hover:color-strong focus-visible:outline-2 focus-visible:outline-blue-800">Sign out</a>
+      </div>
+    </details>
+  </div>
+</div>
+    </aside>
+    <main id="dashboard-content" tabindex="-1" class="dashboard-main min-w-0 lg:ml-64">
+      <div class="dashboard-menu hidden px-4 py-5 md:px-8 bg-tone-900 border-b border-tone-200">
+        <div class="flex items-center justify-start gap-1 max-w-6xl mx-auto font-medium text-white px-6">
+          <div class="bg-tone-100 size-6 rounded-md mr-3"></div>
+          <div class="px-3 py-2 hover:bg-white/5 rounded-md flex items-center gap-2 leading-4">
+            <span aria-hidden="true" class="icon size-4 shrink-0 rounded-sm bg-tone-600"></span>
+            <span>Overview</span>
+          </div>
+          <div class="px-3 py-2 hover:bg-white/5 rounded-md flex items-center gap-2 leading-4">
+            <span aria-hidden="true" class="icon size-4 shrink-0 rounded-sm bg-tone-600"></span>
+            <span>Assessment</span>
+          </div>
+          <div class="px-3 py-2 hover:bg-white/5 rounded-md flex items-center gap-2 leading-4">
+            <span aria-hidden="true" class="icon size-4 shrink-0 rounded-sm bg-tone-600"></span>
+            <span>Follow Ups</span>
+          </div>
+          <div class="px-3 py-2 hover:bg-white/5 rounded-md flex items-center gap-2 leading-4">
+            <span aria-hidden="true" class="icon size-4 shrink-0 rounded-sm bg-tone-600"></span>
+            <span>Patients</span>
+          </div>
+          <div class="px-3 py-2 hover:bg-white/5 rounded-md flex items-center gap-2 leading-4">
+            <span aria-hidden="true" class="icon size-4 shrink-0 rounded-sm bg-tone-600"></span>
+            <span>Orders</span>
+          </div>
+        </div>
+      </div>
+      <div class="dashboard-menu hidden! bg-white px-4 py-4 md:px-8 border-b border-tone-200">
+        <div class="lg:hidden">
+        <div class="dashboard-controls lg:hidden">
+  <button type="button" aria-label="Open navigation" aria-controls="dashboard-navigation" aria-expanded="false"
+    class="sidebar-toggle flex items-center justify-center size-11 rounded-lg color-strong
+      hover:bg-tone-200 focus-visible:outline-2 focus-visible:outline-blue-800 js-component-dashboard-menu">
+    <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="sidebar-toggle-icon size-5"><path d="M3 4H21V6H3V4ZM3 11H21V13H3V11ZM3 18H21V20H3V18Z"/></svg>  </button>
+</div>
+        </div>
+        <div class="flex items-center justify-start gap-1 max-w-6xl mx-auto  px-6">
+          <!-- <div class="bg-tone-100 size-6 rounded-md mr-3"></div> -->
+          <div class="font-medium color-strong">Datatable Base</div>
+          <div class="flex-center"><svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="assessment-open-icon size-4 color-muted"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"/></svg></div>
+          <div>Use this layout for records identified by text, such as orders.</div>
+        </div>
+      </div>
+      <div class="dashboard-page w-full max-w-6xl mx-auto px-4 py-6 md:p-6">
+        <section class="section section-queue py-0!" aria-labelledby="workflow-brief-title">
+  <div class="queue lg:flex lg:gap-8 lg:min-h-dvh lg:-my-6">
+    <aside class="queue-sidebar hidden lg:block lg:w-80 lg:shrink-0 lg:py-6 lg:pr-6 lg:border-r lg:border-tone-200"
+      aria-label="Review queue">
+      <div class="queue-sidebar-inner lg:sticky lg:top-6">
+          <form method="get" action="/dashboard/assessments/" class="queue-search mb-6" role="search">
+          <input type="hidden" name="view" value="replies">
+        <div class="field input-group min-w-0">
+  <label for="workflow-brief-nav-search" class="field-label sr-only">
+    Search name or ID      </label>
+  <div data-disabled="false" data-readonly="false"
+        class="input-group-outline field-control flex items-center gap-2 min-w-0 h-8 px-2      focus-within:border-blue-600 focus-within:ring-2 focus-within:ring-blue-600/40
+      data-[disabled=true]:border-tone-200 data-[disabled=true]:bg-tone-100 data-[readonly=true]:bg-tone-100">
+          <button type="submit" aria-label="Search"         class="input-group-search flex shrink-0 items-center color-muted">
+        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="size-4"><path d="M18.031 16.6168L22.3137 20.8995L20.8995 22.3137L16.6168 18.031C15.0769 19.263 13.124 20 11 20C6.032 20 2 15.968 2 11C2 6.032 6.032 2 11 2C15.968 2 20 6.032 20 11C20 13.124 19.263 15.0769 18.031 16.6168ZM16.0247 15.8748C17.2475 14.6146 18 12.8956 18 11C18 7.1325 14.8675 4 11 4C7.1325 4 4 7.1325 4 11C4 14.8675 7.1325 18 11 18C12.8956 18 14.6146 17.2475 15.8748 16.0247L16.0247 15.8748Z"/></svg>      </button>
+            <input id="workflow-brief-nav-search" type="search" value=""
+      name="q"      placeholder="Search name or ID"                                          class="input-group-control flex-1 min-w-0 w-full h-8 font-normal border-0 bg-transparent color-strong
+        placeholder:color-muted focus:outline-none disabled:color-muted disabled:cursor-not-allowed">
+              </div>
+    </div>
+  </form>
+
+  <nav class="queue-nav grid gap-6" aria-label="Review queue sections">
+                <div class="queue-nav-group">
+        <h2 id="workflow-brief-nav-mine" class="queue-nav-title flex justify-between gap-2 px-3 text-xs uppercase color-muted">
+          Mine                      <span class="queue-nav-meta normal-case tabular-nums">19 assigned</span>
+                  </h2>
+        <ul class="queue-links grid gap-0.5 mt-2" role="list" aria-labelledby="workflow-brief-nav-mine">
+                      <li class="queue-item">
+              <a href="/dashboard/assessments/?view=replies"
+                class="queue-link flex items-center gap-2 min-h-7 px-3 text-sm rounded-md color-default
+  hover:bg-tone-100 hover:color-strong
+  focus-visible:outline-2 focus-visible:outline-blue-800
+  aria-[current=page]:bg-tone-100 aria-[current=page]:font-medium aria-[current=page]:color-strong"
+                aria-current="page">
+                                                      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="queue-icon size-4 shrink-0 opacity-50"><path d="M12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22C10.298 22 8.69525 21.5748 7.29229 20.8248L2 22L3.17629 16.7097C2.42562 15.3063 2 13.7028 2 12C2 6.47715 6.47715 2 12 2ZM12 4C7.58172 4 4 7.58172 4 12C4 13.3347 4.32563 14.6181 4.93987 15.7664L5.28952 16.4201L4.63445 19.3663L7.58189 18.7118L8.23518 19.061C9.38315 19.6747 10.6659 20 12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4ZM13 7V12H17V14H11V7H13Z"/></svg>                                    <span class="queue-name min-w-0 flex-1 truncate">Patient Replies</span>
+                                      <span class="queue-count tabular-nums color-muted">4</span>
+                                                </a>
+            </li>
+                      <li class="queue-item">
+              <a href="/dashboard/assessments/?view=review"
+                class="queue-link flex items-center gap-2 min-h-7 px-3 text-sm rounded-md color-default
+  hover:bg-tone-100 hover:color-strong
+  focus-visible:outline-2 focus-visible:outline-blue-800
+  aria-[current=page]:bg-tone-100 aria-[current=page]:font-medium aria-[current=page]:color-strong"
+                >
+                                                      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="queue-icon size-4 shrink-0 opacity-50"><path d="M6.9998 6V3C6.9998 2.44772 7.44752 2 7.9998 2H19.9998C20.5521 2 20.9998 2.44772 20.9998 3V17C20.9998 17.5523 20.5521 18 19.9998 18H16.9998V20.9991C16.9998 21.5519 16.5499 22 15.993 22H4.00666C3.45059 22 3 21.5554 3 20.9991L3.0026 7.00087C3.0027 6.44811 3.45264 6 4.00942 6H6.9998ZM5.00242 8L5.00019 20H14.9998V8H5.00242ZM8.9998 6H16.9998V16H18.9998V4H8.9998V6Z"/></svg>                                    <span class="queue-name min-w-0 flex-1 truncate">In Review</span>
+                                      <span class="queue-count tabular-nums color-muted">4</span>
+                                                </a>
+            </li>
+                      <li class="queue-item">
+              <a href="/dashboard/assessments/?view=waiting"
+                class="queue-link flex items-center gap-2 min-h-7 px-3 text-sm rounded-md color-default
+  hover:bg-tone-100 hover:color-strong
+  focus-visible:outline-2 focus-visible:outline-blue-800
+  aria-[current=page]:bg-tone-100 aria-[current=page]:font-medium aria-[current=page]:color-strong"
+                >
+                                                      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="queue-icon size-4 shrink-0 opacity-50"><path d="M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4C7.58172 4 4 7.58172 4 12C4 16.4183 7.58172 20 12 20ZM13 12H17V14H11V7H13V12Z"/></svg>                                    <span class="queue-name min-w-0 flex-1 truncate">Awaiting Patient</span>
+                                      <span class="queue-count tabular-nums color-muted">4</span>
+                                                </a>
+            </li>
+                      <li class="queue-item">
+              <a href="/dashboard/assessments/?view=consults"
+                class="queue-link flex items-center gap-2 min-h-7 px-3 text-sm rounded-md color-default
+  hover:bg-tone-100 hover:color-strong
+  focus-visible:outline-2 focus-visible:outline-blue-800
+  aria-[current=page]:bg-tone-100 aria-[current=page]:font-medium aria-[current=page]:color-strong"
+                >
+                                                      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="queue-icon size-4 shrink-0 opacity-50"><path d="M9 1V3H15V1H17V3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3H7V1H9ZM20 11H4V19H20V11ZM7 5H4V9H20V5H17V7H15V5H9V7H7V5Z"/></svg>                                    <span class="queue-name min-w-0 flex-1 truncate">Pending Consult</span>
+                                      <span class="queue-count tabular-nums color-muted">7</span>
+                                                </a>
+            </li>
+                      <li class="queue-item">
+              <a href="/dashboard/follow-ups/?team=doctor"
+                class="queue-link flex items-center gap-2 min-h-7 px-3 text-sm rounded-md color-default
+  hover:bg-tone-100 hover:color-strong
+  focus-visible:outline-2 focus-visible:outline-blue-800
+  aria-[current=page]:bg-tone-100 aria-[current=page]:font-medium aria-[current=page]:color-strong"
+                >
+                                                      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="queue-icon size-4 shrink-0 opacity-50"><path d="M12 4C14.7486 4 17.1749 5.38626 18.6156 7.5H16V9.5H22V3.5H20V5.99936C18.1762 3.57166 15.2724 2 12 2C6.47715 2 2 6.47715 2 12H4C4 7.58172 7.58172 4 12 4ZM20 12C20 16.4183 16.4183 20 12 20C9.25144 20 6.82508 18.6137 5.38443 16.5H8V14.5H2V20.5H4V18.0006C5.82381 20.4283 8.72764 22 12 22C17.5228 22 22 17.5228 22 12H20Z"/></svg>                                    <span class="queue-name min-w-0 flex-1 truncate">Follow-ups</span>
+                                      <span class="queue-count tabular-nums color-muted">4</span>
+                                                </a>
+            </li>
+                  </ul>
+      </div>
+                <div class="queue-nav-group">
+        <h2 id="workflow-brief-nav-team" class="queue-nav-title flex justify-between gap-2 px-3 text-xs uppercase color-muted">
+          Team                  </h2>
+        <ul class="queue-links grid gap-0.5 mt-2" role="list" aria-labelledby="workflow-brief-nav-team">
+                      <li class="queue-item">
+              <a href="/dashboard/assessments/?view=open"
+                class="queue-link flex items-center gap-2 min-h-7 px-3 text-sm rounded-md color-default
+  hover:bg-tone-100 hover:color-strong
+  focus-visible:outline-2 focus-visible:outline-blue-800
+  aria-[current=page]:bg-tone-100 aria-[current=page]:font-medium aria-[current=page]:color-strong"
+                >
+                                                      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="queue-icon size-4 shrink-0 opacity-50"><path d="M20.0833 15.1999L21.2854 15.9212C21.5221 16.0633 21.5989 16.3704 21.4569 16.6072C21.4146 16.6776 21.3557 16.7365 21.2854 16.7787L12.5144 22.0412C12.1977 22.2313 11.8021 22.2313 11.4854 22.0412L2.71451 16.7787C2.47772 16.6366 2.40093 16.3295 2.54301 16.0927C2.58523 16.0223 2.64413 15.9634 2.71451 15.9212L3.9166 15.1999L11.9999 20.0499L20.0833 15.1999ZM20.0833 10.4999L21.2854 11.2212C21.5221 11.3633 21.5989 11.6704 21.4569 11.9072C21.4146 11.9776 21.3557 12.0365 21.2854 12.0787L11.9999 17.6499L2.71451 12.0787C2.47772 11.9366 2.40093 11.6295 2.54301 11.3927C2.58523 11.3223 2.64413 11.2634 2.71451 11.2212L3.9166 10.4999L11.9999 15.3499L20.0833 10.4999ZM12.5144 1.30864L21.2854 6.5712C21.5221 6.71327 21.5989 7.0204 21.4569 7.25719C21.4146 7.32757 21.3557 7.38647 21.2854 7.42869L11.9999 12.9999L2.71451 7.42869C2.47772 7.28662 2.40093 6.97949 2.54301 6.7427C2.58523 6.67232 2.64413 6.61343 2.71451 6.5712L11.4854 1.30864C11.8021 1.11864 12.1977 1.11864 12.5144 1.30864ZM11.9999 3.33233L5.88723 6.99995L11.9999 10.6676L18.1126 6.99995L11.9999 3.33233Z"/></svg>                                    <span class="queue-name min-w-0 flex-1 truncate">Open</span>
+                                      <span class="queue-count tabular-nums color-muted">8</span>
+                                                </a>
+            </li>
+                      <li class="queue-item">
+              <a href="/dashboard/assessments/?view=all"
+                class="queue-link flex items-center gap-2 min-h-7 px-3 text-sm rounded-md color-default
+  hover:bg-tone-100 hover:color-strong
+  focus-visible:outline-2 focus-visible:outline-blue-800
+  aria-[current=page]:bg-tone-100 aria-[current=page]:font-medium aria-[current=page]:color-strong"
+                >
+                                                      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="queue-icon size-4 shrink-0 opacity-50"><path d="M14 21C13.4477 21 13 20.5523 13 20V12C13 11.4477 13.4477 11 14 11H20C20.5523 11 21 11.4477 21 12V20C21 20.5523 20.5523 21 20 21H14ZM4 13C3.44772 13 3 12.5523 3 12V4C3 3.44772 3.44772 3 4 3H10C10.5523 3 11 3.44772 11 4V12C11 12.5523 10.5523 13 10 13H4ZM9 11V5H5V11H9ZM4 21C3.44772 21 3 20.5523 3 20V16C3 15.4477 3.44772 15 4 15H10C10.5523 15 11 15.4477 11 16V20C11 20.5523 10.5523 21 10 21H4ZM5 19H9V17H5V19ZM15 19H19V13H15V19ZM13 4C13 3.44772 13.4477 3 14 3H20C20.5523 3 21 3.44772 21 4V8C21 8.55228 20.5523 9 20 9H14C13.4477 9 13 8.55228 13 8V4ZM15 5V7H19V5H15Z"/></svg>                                    <span class="queue-name min-w-0 flex-1 truncate">All Active</span>
+                                      <span class="queue-count tabular-nums color-muted">35</span>
+                                                </a>
+            </li>
+                      <li class="queue-item">
+              <a href="/dashboard/assessments/?view=reviewed"
+                class="queue-link flex items-center gap-2 min-h-7 px-3 text-sm rounded-md color-default
+  hover:bg-tone-100 hover:color-strong
+  focus-visible:outline-2 focus-visible:outline-blue-800
+  aria-[current=page]:bg-tone-100 aria-[current=page]:font-medium aria-[current=page]:color-strong"
+                >
+                                                      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="queue-icon size-4 shrink-0 opacity-50"><path d="M4 12C4 7.58172 7.58172 4 12 4C16.4183 4 20 7.58172 20 12C20 16.4183 16.4183 20 12 20C7.58172 20 4 16.4183 4 12ZM12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2ZM17.4571 9.45711L16.0429 8.04289L11 13.0858L8.20711 10.2929L6.79289 11.7071L11 15.9142L17.4571 9.45711Z"/></svg>                                    <span class="queue-name min-w-0 flex-1 truncate">Reviewed</span>
+                                      <span class="queue-count tabular-nums color-muted">13</span>
+                                                </a>
+            </li>
+                  </ul>
+      </div>
+                <div class="queue-nav-group">
+        <h2 id="workflow-brief-nav-owners" class="queue-nav-title flex justify-between gap-2 px-3 text-xs uppercase color-muted">
+          Active by Owner                  </h2>
+        <ul class="queue-links grid gap-0.5 mt-2" role="list" aria-labelledby="workflow-brief-nav-owners">
+                      <li class="queue-item">
+              <a href="/dashboard/assessments/?view=all&amp;owner=rujhan"
+                class="queue-owner-link grid gap-1.5 px-3 py-2 text-sm rounded-md color-default
+  hover:bg-tone-100 hover:color-strong
+  focus-visible:outline-2 focus-visible:outline-blue-800
+  aria-[current=page]:bg-tone-100 aria-[current=page]:font-medium aria-[current=page]:color-strong"
+                >
+                                  <span class="queue-owner-row flex justify-between gap-2">
+                    <span class="queue-owner-name min-w-0 truncate">You</span>
+                    <span class="queue-count tabular-nums color-muted">19</span>
+                  </span>
+                  <span class="queue-owner-bar relative block h-1 rounded-full overflow-hidden bg-tone-200"
+                    aria-hidden="true">
+                    <span class="queue-owner-fill absolute inset-y-0 left-0 rounded-full bg-tone-900"
+                  style="width: 54%"></span>
+                  </span>
+                              </a>
+            </li>
+                      <li class="queue-item">
+              <a href="/dashboard/assessments/?view=all&amp;owner=safwan"
+                class="queue-owner-link grid gap-1.5 px-3 py-2 text-sm rounded-md color-default
+  hover:bg-tone-100 hover:color-strong
+  focus-visible:outline-2 focus-visible:outline-blue-800
+  aria-[current=page]:bg-tone-100 aria-[current=page]:font-medium aria-[current=page]:color-strong"
+                >
+                                  <span class="queue-owner-row flex justify-between gap-2">
+                    <span class="queue-owner-name min-w-0 truncate">Dr Safwan</span>
+                    <span class="queue-count tabular-nums color-muted">8</span>
+                  </span>
+                  <span class="queue-owner-bar relative block h-1 rounded-full overflow-hidden bg-tone-200"
+                    aria-hidden="true">
+                    <span class="queue-owner-fill absolute inset-y-0 left-0 rounded-full bg-tone-900"
+                  style="width: 23%"></span>
+                  </span>
+                              </a>
+            </li>
+                      <li class="queue-item">
+              <a href="/dashboard/assessments/?view=all&amp;owner=unclaimed"
+                class="queue-owner-link grid gap-1.5 px-3 py-2 text-sm rounded-md color-default
+  hover:bg-tone-100 hover:color-strong
+  focus-visible:outline-2 focus-visible:outline-blue-800
+  aria-[current=page]:bg-tone-100 aria-[current=page]:font-medium aria-[current=page]:color-strong"
+                >
+                                  <span class="queue-owner-row flex justify-between gap-2">
+                    <span class="queue-owner-name min-w-0 truncate">Unclaimed</span>
+                    <span class="queue-count tabular-nums color-muted">8</span>
+                  </span>
+                  <span class="queue-owner-bar relative block h-1 rounded-full overflow-hidden bg-tone-200"
+                    aria-hidden="true">
+                    <span class="queue-owner-fill absolute inset-y-0 left-0 rounded-full bg-tone-900"
+                  style="width: 23%"></span>
+                  </span>
+                              </a>
+            </li>
+                  </ul>
+      </div>
+      </nav>
+
+  <div class="queue-reset mt-6 px-3">
+    <a href="/dashboard/assessments/?reset=1" class="button button-small button-default"
+      >
+    <span class="button-label">Reset Demo</span>
+  </a>
+  </div>
+        </div>
+    </aside>
+
+    <details class="queue-disclosure group mb-6 rounded-lg border border-tone-200 bg-white lg:hidden">
+      <summary class="queue-summary flex items-center justify-between gap-2 min-h-11 px-4
+        text-sm font-medium color-strong cursor-pointer list-none
+        focus-visible:outline-2 focus-visible:outline-blue-800 [&::-webkit-details-marker]:hidden">
+        Browse Queue
+        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="queue-indicator size-4 shrink-0 group-open:rotate-180"><path d="M11.9999 13.1714L16.9497 8.22168L18.3639 9.63589L11.9999 15.9999L5.63599 9.63589L7.0502 8.22168L11.9999 13.1714Z"/></svg>      </summary>
+      <div class="queue-disclosure-panel px-1 pb-4">
+          <form method="get" action="/dashboard/assessments/" class="queue-search mb-6" role="search">
+          <input type="hidden" name="view" value="replies">
+        <div class="field input-group min-w-0">
+  <label for="workflow-brief-menu-search" class="field-label sr-only">
+    Search name or ID      </label>
+  <div data-disabled="false" data-readonly="false"
+        class="input-group-outline field-control flex items-center gap-2 min-w-0 h-8 px-2      focus-within:border-blue-600 focus-within:ring-2 focus-within:ring-blue-600/40
+      data-[disabled=true]:border-tone-200 data-[disabled=true]:bg-tone-100 data-[readonly=true]:bg-tone-100">
+          <button type="submit" aria-label="Search"         class="input-group-search flex shrink-0 items-center color-muted">
+        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="size-4"><path d="M18.031 16.6168L22.3137 20.8995L20.8995 22.3137L16.6168 18.031C15.0769 19.263 13.124 20 11 20C6.032 20 2 15.968 2 11C2 6.032 6.032 2 11 2C15.968 2 20 6.032 20 11C20 13.124 19.263 15.0769 18.031 16.6168ZM16.0247 15.8748C17.2475 14.6146 18 12.8956 18 11C18 7.1325 14.8675 4 11 4C7.1325 4 4 7.1325 4 11C4 14.8675 7.1325 18 11 18C12.8956 18 14.6146 17.2475 15.8748 16.0247L16.0247 15.8748Z"/></svg>      </button>
+            <input id="workflow-brief-menu-search" type="search" value=""
+      name="q"      placeholder="Search name or ID"                                          class="input-group-control flex-1 min-w-0 w-full h-8 font-normal border-0 bg-transparent color-strong
+        placeholder:color-muted focus:outline-none disabled:color-muted disabled:cursor-not-allowed">
+              </div>
+    </div>
+  </form>
+
+  <nav class="queue-nav grid gap-6" aria-label="Review queue sections">
+                <div class="queue-nav-group">
+        <h2 id="workflow-brief-menu-mine" class="queue-nav-title flex justify-between gap-2 px-3 text-xs uppercase color-muted">
+          Mine                      <span class="queue-nav-meta normal-case tabular-nums">19 assigned</span>
+                  </h2>
+        <ul class="queue-links grid gap-0.5 mt-2" role="list" aria-labelledby="workflow-brief-menu-mine">
+                      <li class="queue-item">
+              <a href="/dashboard/assessments/?view=replies"
+                class="queue-link flex items-center gap-2 min-h-7 px-3 text-sm rounded-md color-default
+  hover:bg-tone-100 hover:color-strong
+  focus-visible:outline-2 focus-visible:outline-blue-800
+  aria-[current=page]:bg-tone-100 aria-[current=page]:font-medium aria-[current=page]:color-strong"
+                aria-current="page">
+                                                      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="queue-icon size-4 shrink-0 opacity-50"><path d="M12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22C10.298 22 8.69525 21.5748 7.29229 20.8248L2 22L3.17629 16.7097C2.42562 15.3063 2 13.7028 2 12C2 6.47715 6.47715 2 12 2ZM12 4C7.58172 4 4 7.58172 4 12C4 13.3347 4.32563 14.6181 4.93987 15.7664L5.28952 16.4201L4.63445 19.3663L7.58189 18.7118L8.23518 19.061C9.38315 19.6747 10.6659 20 12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4ZM13 7V12H17V14H11V7H13Z"/></svg>                                    <span class="queue-name min-w-0 flex-1 truncate">Patient Replies</span>
+                                      <span class="queue-count tabular-nums color-muted">4</span>
+                                                </a>
+            </li>
+                      <li class="queue-item">
+              <a href="/dashboard/assessments/?view=review"
+                class="queue-link flex items-center gap-2 min-h-7 px-3 text-sm rounded-md color-default
+  hover:bg-tone-100 hover:color-strong
+  focus-visible:outline-2 focus-visible:outline-blue-800
+  aria-[current=page]:bg-tone-100 aria-[current=page]:font-medium aria-[current=page]:color-strong"
+                >
+                                                      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="queue-icon size-4 shrink-0 opacity-50"><path d="M6.9998 6V3C6.9998 2.44772 7.44752 2 7.9998 2H19.9998C20.5521 2 20.9998 2.44772 20.9998 3V17C20.9998 17.5523 20.5521 18 19.9998 18H16.9998V20.9991C16.9998 21.5519 16.5499 22 15.993 22H4.00666C3.45059 22 3 21.5554 3 20.9991L3.0026 7.00087C3.0027 6.44811 3.45264 6 4.00942 6H6.9998ZM5.00242 8L5.00019 20H14.9998V8H5.00242ZM8.9998 6H16.9998V16H18.9998V4H8.9998V6Z"/></svg>                                    <span class="queue-name min-w-0 flex-1 truncate">In Review</span>
+                                      <span class="queue-count tabular-nums color-muted">4</span>
+                                                </a>
+            </li>
+                      <li class="queue-item">
+              <a href="/dashboard/assessments/?view=waiting"
+                class="queue-link flex items-center gap-2 min-h-7 px-3 text-sm rounded-md color-default
+  hover:bg-tone-100 hover:color-strong
+  focus-visible:outline-2 focus-visible:outline-blue-800
+  aria-[current=page]:bg-tone-100 aria-[current=page]:font-medium aria-[current=page]:color-strong"
+                >
+                                                      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="queue-icon size-4 shrink-0 opacity-50"><path d="M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4C7.58172 4 4 7.58172 4 12C4 16.4183 7.58172 20 12 20ZM13 12H17V14H11V7H13V12Z"/></svg>                                    <span class="queue-name min-w-0 flex-1 truncate">Awaiting Patient</span>
+                                      <span class="queue-count tabular-nums color-muted">4</span>
+                                                </a>
+            </li>
+                      <li class="queue-item">
+              <a href="/dashboard/assessments/?view=consults"
+                class="queue-link flex items-center gap-2 min-h-7 px-3 text-sm rounded-md color-default
+  hover:bg-tone-100 hover:color-strong
+  focus-visible:outline-2 focus-visible:outline-blue-800
+  aria-[current=page]:bg-tone-100 aria-[current=page]:font-medium aria-[current=page]:color-strong"
+                >
+                                                      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="queue-icon size-4 shrink-0 opacity-50"><path d="M9 1V3H15V1H17V3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3H7V1H9ZM20 11H4V19H20V11ZM7 5H4V9H20V5H17V7H15V5H9V7H7V5Z"/></svg>                                    <span class="queue-name min-w-0 flex-1 truncate">Pending Consult</span>
+                                      <span class="queue-count tabular-nums color-muted">7</span>
+                                                </a>
+            </li>
+                      <li class="queue-item">
+              <a href="/dashboard/follow-ups/?team=doctor"
+                class="queue-link flex items-center gap-2 min-h-7 px-3 text-sm rounded-md color-default
+  hover:bg-tone-100 hover:color-strong
+  focus-visible:outline-2 focus-visible:outline-blue-800
+  aria-[current=page]:bg-tone-100 aria-[current=page]:font-medium aria-[current=page]:color-strong"
+                >
+                                                      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="queue-icon size-4 shrink-0 opacity-50"><path d="M12 4C14.7486 4 17.1749 5.38626 18.6156 7.5H16V9.5H22V3.5H20V5.99936C18.1762 3.57166 15.2724 2 12 2C6.47715 2 2 6.47715 2 12H4C4 7.58172 7.58172 4 12 4ZM20 12C20 16.4183 16.4183 20 12 20C9.25144 20 6.82508 18.6137 5.38443 16.5H8V14.5H2V20.5H4V18.0006C5.82381 20.4283 8.72764 22 12 22C17.5228 22 22 17.5228 22 12H20Z"/></svg>                                    <span class="queue-name min-w-0 flex-1 truncate">Follow-ups</span>
+                                      <span class="queue-count tabular-nums color-muted">4</span>
+                                                </a>
+            </li>
+                  </ul>
+      </div>
+                <div class="queue-nav-group">
+        <h2 id="workflow-brief-menu-team" class="queue-nav-title flex justify-between gap-2 px-3 text-xs uppercase color-muted">
+          Team                  </h2>
+        <ul class="queue-links grid gap-0.5 mt-2" role="list" aria-labelledby="workflow-brief-menu-team">
+                      <li class="queue-item">
+              <a href="/dashboard/assessments/?view=open"
+                class="queue-link flex items-center gap-2 min-h-7 px-3 text-sm rounded-md color-default
+  hover:bg-tone-100 hover:color-strong
+  focus-visible:outline-2 focus-visible:outline-blue-800
+  aria-[current=page]:bg-tone-100 aria-[current=page]:font-medium aria-[current=page]:color-strong"
+                >
+                                                      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="queue-icon size-4 shrink-0 opacity-50"><path d="M20.0833 15.1999L21.2854 15.9212C21.5221 16.0633 21.5989 16.3704 21.4569 16.6072C21.4146 16.6776 21.3557 16.7365 21.2854 16.7787L12.5144 22.0412C12.1977 22.2313 11.8021 22.2313 11.4854 22.0412L2.71451 16.7787C2.47772 16.6366 2.40093 16.3295 2.54301 16.0927C2.58523 16.0223 2.64413 15.9634 2.71451 15.9212L3.9166 15.1999L11.9999 20.0499L20.0833 15.1999ZM20.0833 10.4999L21.2854 11.2212C21.5221 11.3633 21.5989 11.6704 21.4569 11.9072C21.4146 11.9776 21.3557 12.0365 21.2854 12.0787L11.9999 17.6499L2.71451 12.0787C2.47772 11.9366 2.40093 11.6295 2.54301 11.3927C2.58523 11.3223 2.64413 11.2634 2.71451 11.2212L3.9166 10.4999L11.9999 15.3499L20.0833 10.4999ZM12.5144 1.30864L21.2854 6.5712C21.5221 6.71327 21.5989 7.0204 21.4569 7.25719C21.4146 7.32757 21.3557 7.38647 21.2854 7.42869L11.9999 12.9999L2.71451 7.42869C2.47772 7.28662 2.40093 6.97949 2.54301 6.7427C2.58523 6.67232 2.64413 6.61343 2.71451 6.5712L11.4854 1.30864C11.8021 1.11864 12.1977 1.11864 12.5144 1.30864ZM11.9999 3.33233L5.88723 6.99995L11.9999 10.6676L18.1126 6.99995L11.9999 3.33233Z"/></svg>                                    <span class="queue-name min-w-0 flex-1 truncate">Open</span>
+                                      <span class="queue-count tabular-nums color-muted">8</span>
+                                                </a>
+            </li>
+                      <li class="queue-item">
+              <a href="/dashboard/assessments/?view=all"
+                class="queue-link flex items-center gap-2 min-h-7 px-3 text-sm rounded-md color-default
+  hover:bg-tone-100 hover:color-strong
+  focus-visible:outline-2 focus-visible:outline-blue-800
+  aria-[current=page]:bg-tone-100 aria-[current=page]:font-medium aria-[current=page]:color-strong"
+                >
+                                                      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="queue-icon size-4 shrink-0 opacity-50"><path d="M14 21C13.4477 21 13 20.5523 13 20V12C13 11.4477 13.4477 11 14 11H20C20.5523 11 21 11.4477 21 12V20C21 20.5523 20.5523 21 20 21H14ZM4 13C3.44772 13 3 12.5523 3 12V4C3 3.44772 3.44772 3 4 3H10C10.5523 3 11 3.44772 11 4V12C11 12.5523 10.5523 13 10 13H4ZM9 11V5H5V11H9ZM4 21C3.44772 21 3 20.5523 3 20V16C3 15.4477 3.44772 15 4 15H10C10.5523 15 11 15.4477 11 16V20C11 20.5523 10.5523 21 10 21H4ZM5 19H9V17H5V19ZM15 19H19V13H15V19ZM13 4C13 3.44772 13.4477 3 14 3H20C20.5523 3 21 3.44772 21 4V8C21 8.55228 20.5523 9 20 9H14C13.4477 9 13 8.55228 13 8V4ZM15 5V7H19V5H15Z"/></svg>                                    <span class="queue-name min-w-0 flex-1 truncate">All Active</span>
+                                      <span class="queue-count tabular-nums color-muted">35</span>
+                                                </a>
+            </li>
+                      <li class="queue-item">
+              <a href="/dashboard/assessments/?view=reviewed"
+                class="queue-link flex items-center gap-2 min-h-7 px-3 text-sm rounded-md color-default
+  hover:bg-tone-100 hover:color-strong
+  focus-visible:outline-2 focus-visible:outline-blue-800
+  aria-[current=page]:bg-tone-100 aria-[current=page]:font-medium aria-[current=page]:color-strong"
+                >
+                                                      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="queue-icon size-4 shrink-0 opacity-50"><path d="M4 12C4 7.58172 7.58172 4 12 4C16.4183 4 20 7.58172 20 12C20 16.4183 16.4183 20 12 20C7.58172 20 4 16.4183 4 12ZM12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2ZM17.4571 9.45711L16.0429 8.04289L11 13.0858L8.20711 10.2929L6.79289 11.7071L11 15.9142L17.4571 9.45711Z"/></svg>                                    <span class="queue-name min-w-0 flex-1 truncate">Reviewed</span>
+                                      <span class="queue-count tabular-nums color-muted">13</span>
+                                                </a>
+            </li>
+                  </ul>
+      </div>
+                <div class="queue-nav-group">
+        <h2 id="workflow-brief-menu-owners" class="queue-nav-title flex justify-between gap-2 px-3 text-xs uppercase color-muted">
+          Active by Owner                  </h2>
+        <ul class="queue-links grid gap-0.5 mt-2" role="list" aria-labelledby="workflow-brief-menu-owners">
+                      <li class="queue-item">
+              <a href="/dashboard/assessments/?view=all&amp;owner=rujhan"
+                class="queue-owner-link grid gap-1.5 px-3 py-2 text-sm rounded-md color-default
+  hover:bg-tone-100 hover:color-strong
+  focus-visible:outline-2 focus-visible:outline-blue-800
+  aria-[current=page]:bg-tone-100 aria-[current=page]:font-medium aria-[current=page]:color-strong"
+                >
+                                  <span class="queue-owner-row flex justify-between gap-2">
+                    <span class="queue-owner-name min-w-0 truncate">You</span>
+                    <span class="queue-count tabular-nums color-muted">19</span>
+                  </span>
+                  <span class="queue-owner-bar relative block h-1 rounded-full overflow-hidden bg-tone-200"
+                    aria-hidden="true">
+                    <span class="queue-owner-fill absolute inset-y-0 left-0 rounded-full bg-tone-900"
+                  style="width: 54%"></span>
+                  </span>
+                              </a>
+            </li>
+                      <li class="queue-item">
+              <a href="/dashboard/assessments/?view=all&amp;owner=safwan"
+                class="queue-owner-link grid gap-1.5 px-3 py-2 text-sm rounded-md color-default
+  hover:bg-tone-100 hover:color-strong
+  focus-visible:outline-2 focus-visible:outline-blue-800
+  aria-[current=page]:bg-tone-100 aria-[current=page]:font-medium aria-[current=page]:color-strong"
+                >
+                                  <span class="queue-owner-row flex justify-between gap-2">
+                    <span class="queue-owner-name min-w-0 truncate">Dr Safwan</span>
+                    <span class="queue-count tabular-nums color-muted">8</span>
+                  </span>
+                  <span class="queue-owner-bar relative block h-1 rounded-full overflow-hidden bg-tone-200"
+                    aria-hidden="true">
+                    <span class="queue-owner-fill absolute inset-y-0 left-0 rounded-full bg-tone-900"
+                  style="width: 23%"></span>
+                  </span>
+                              </a>
+            </li>
+                      <li class="queue-item">
+              <a href="/dashboard/assessments/?view=all&amp;owner=unclaimed"
+                class="queue-owner-link grid gap-1.5 px-3 py-2 text-sm rounded-md color-default
+  hover:bg-tone-100 hover:color-strong
+  focus-visible:outline-2 focus-visible:outline-blue-800
+  aria-[current=page]:bg-tone-100 aria-[current=page]:font-medium aria-[current=page]:color-strong"
+                >
+                                  <span class="queue-owner-row flex justify-between gap-2">
+                    <span class="queue-owner-name min-w-0 truncate">Unclaimed</span>
+                    <span class="queue-count tabular-nums color-muted">8</span>
+                  </span>
+                  <span class="queue-owner-bar relative block h-1 rounded-full overflow-hidden bg-tone-200"
+                    aria-hidden="true">
+                    <span class="queue-owner-fill absolute inset-y-0 left-0 rounded-full bg-tone-900"
+                  style="width: 23%"></span>
+                  </span>
+                              </a>
+            </li>
+                  </ul>
+      </div>
+      </nav>
+
+  <div class="queue-reset mt-6 px-3">
+    <a href="/dashboard/assessments/?reset=1" class="button button-small button-default"
+      >
+    <span class="button-label">Reset Demo</span>
+  </a>
+  </div>
+        </div>
+    </details>
+
+    <div class="queue-content @container min-w-0 flex-1 lg:py-6">
+      
+      <header class="queue-page-header flex min-w-0 items-baseline gap-4 mb-6">
+        <h1 id="workflow-brief-title" class="queue-title text-2xl font-semibold color-strong">
+          Patient Replies        </h1>
+        <p class="queue-page-meta mt-1 text-sm color-muted">
+          4 assessments                  </p>
+      </header>
+
+                  <div class="queue-group-content">  <ul class="queue-cards grid gap-3" role="list">
+          <li class="queue-entry min-w-0">
+  <article class="card queue-card group/row flex flex-col min-w-0 ring-1 ring-tone-200 shadow-md--shadow-tone-800/5 rounded-lg bg-white">
+              <div class="queue-layout p-4">
+        <header class="queue-header flex items-start justify-between gap-3">
+          <div class="queue-patient flex items-center gap-2 min-w-0">
+            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="queue-patient-icon size-4 shrink-0 text-pink-500"><path d="M11 15.9339C7.33064 15.445 4.5 12.3031 4.5 8.5C4.5 4.35786 7.85786 1 12 1C16.1421 1 19.5 4.35786 19.5 8.5C19.5 12.3031 16.6694 15.445 13 15.9339V18H18V20H13V24H11V20H6V18H11V15.9339ZM12 14C15.0376 14 17.5 11.5376 17.5 8.5C17.5 5.46243 15.0376 3 12 3C8.96243 3 6.5 5.46243 6.5 8.5C6.5 11.5376 8.96243 14 12 14Z"/></svg>            <h3 class="queue-patient-name min-w-0 text-base font-semibold color-strong leading-6 truncate"
+              title="Syafiqah binti Mohd Nor">
+                              <a href="/dashboard/assessment/?id=AS-3109&amp;tab=review#assessment-reply-latest"
+                  class="queue-title-link link link-subtle group-hover/row:text-blue-700">Syafiqah binti Mohd Nor</a>
+                          </h3>
+          </div>
+                      <div class="queue-status shrink-0">
+                              <span class="queue-age flex flex-row-reverse items-center  gap-2 shrink-0 text-sm font-semibold tabular-nums
+  color-negative">
+  <span>7d<span class="sr-only"> waiting</span></span>
+      <span class="queue-age-heat block w-7 h-1 rounded-full bg-tone-200 overflow-hidden" aria-hidden="true">
+      <span class="queue-age-heat-fill block h-full rounded-full w-full bg-red-600"></span>
+    </span>
+  </span>
+                          </div>
+                  </header>
+        <div class="queue-thread-preview grid gap-1 mt-2 py-2 px-3 bg-tone-100 rounded-md">
+  <p class="queue-thread-question text-xs text-pretty color-muted">
+    <span class="sr-only">Question: </span>When did you first notice the change?  </p>
+      <p class="queue-thread-reply text-base font-medium text-pretty color-strong">
+      <span class="sr-only">Patient reply: </span>I first noticed it three months ago.    </p>
+  </div>
+      <div class="queue-details mt-2 min-w-0">
+        <p class="queue-changes text-sm leading-5 text-pretty color-strong">
+          Round or patchy bald spots.
+            <span class="queue-context color-muted">Onset 6–12m</span>
+                  </p>
+                  <ul class="queue-flags my-1 pl-8 leading-6 list-[square] color-muted border-l border-tone-300"
+            role="list">
+                          <li>Thyroid condition</li>
+                      </ul>
+                      </div>
+              <footer class="queue-footer flex flex-wrap items-center justify-between gap-x-4 gap-y-3 pt-4">
+          <p class="queue-meta min-w-0 text-xs color-muted truncate">
+            AS-3109        · <span class="sr-only">Doctor: </span>You                  </p>
+          <div class="queue-actions flex items-center gap-4 ml-auto shrink-0">
+                    <button type="button" aria-controls="workflow-brief-release-AS-3109"
+          aria-label="Release assessment for Syafiqah binti Mohd Nor"
+          class="queue-action-release link text-sm font-medium js-component-modal-open">
+          Release
+        </button>
+              <a href="/dashboard/assessment/?id=AS-3109&amp;tab=review#assessment-reply-latest" aria-label="Review assessment for Syafiqah binti Mohd Nor"
+        class="queue-action-open link text-sm font-medium">Review</a>
+                </div>
+        </footer>
+      </div>
+          </article>
+      <dialog id="workflow-brief-release-AS-3109" aria-labelledby="workflow-brief-release-AS-3109-title"
+    class="modal fixed inset-0 w-[calc(100%-2rem)] max-w-lg max-h-[calc(100dvh-2rem)] m-auto p-0 rounded-lg border-0 bg-white color-default overflow-hidden
+    backdrop:bg-tone-950/50 backdrop:backdrop-blur-xs
+    js-component-modal">
+  <div class="modal-panel flex flex-col max-h-[calc(100dvh-2rem)]">
+    <header class="modal-header flex shrink-0 items-start justify-between gap-4 p-5">
+      <div class="modal-heading flex-1 min-w-0">
+        <h2 id="workflow-brief-release-AS-3109-title" class="modal-title text-base font-medium text-pretty color-strong wrap-anywhere">Release the assessment for Syafiqah binti Mohd Nor?</h2>
+              </div>
+      <button type="button" aria-label="Close modal" autofocus
+        class="modal-close flex shrink-0 items-center justify-center size-8 rounded-lg color-strong cursor-pointer
+          hover:bg-tone-100 active:bg-tone-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800
+          js-component-modal-close">
+        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="modal-icon size-5"><path d="M11.9997 10.5865L16.9495 5.63672L18.3637 7.05093L13.4139 12.0007L18.3637 16.9504L16.9495 18.3646L11.9997 13.4149L7.04996 18.3646L5.63574 16.9504L10.5855 12.0007L5.63574 7.05093L7.04996 5.63672L11.9997 10.5865Z"/></svg>      </button>
+    </header>
+    <div tabindex="0" role="region" aria-labelledby="workflow-brief-release-AS-3109-title"
+      class="modal-content flex-1 min-h-0 p-5 text-sm leading-relaxed wrap-anywhere overflow-y-auto overscroll-contain
+        focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-800">
+                  <p class="assessment-release-text text-pretty color-default">
+      It goes back to Open as New, for any doctor to claim. Your notes stay with the case.
+    </p>
+              </div>
+          <footer class="modal-actions flex shrink-0 flex-wrap items-center justify-end gap-2 p-5">
+            <form action="/dashboard/assessments/" method="post"
+      class="assessment-release-form flex flex-wrap items-center justify-end gap-2">
+      <input type="hidden" name="token" value="2185ab558637bce2dac96b4b7d27889ce737007a851935cb6dae8cc16ef2d40c">
+      <input type="hidden" name="action" value="release">
+      <input type="hidden" name="assessment_id" value="AS-3109">
+            <button type="button" class="button button-medium button-default js-component-modal-close"
+              >
+    <span class="button-label">Cancel</span>
+    </button>
+      <button type="submit" class="button button-medium button-primary"
+              >
+    <span class="button-label">Release Assessment</span>
+    </button>
+    </form>
+          </footer>
+      </div>
+</dialog>
+  </li>
+          <li class="queue-entry min-w-0">
+  <article class="card queue-card group/row flex flex-col min-w-0 ring-1 ring-tone-200 shadow-md--shadow-tone-800/5 rounded-lg bg-white">
+              <div class="queue-layout p-4">
+        <header class="queue-header flex items-start justify-between gap-3">
+          <div class="queue-patient flex items-center gap-2 min-w-0">
+            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="queue-patient-icon size-4 shrink-0 text-blue-600"><path d="M15.0491 8.53666L18.5858 5H14V3H22V11H20V6.41421L16.4633 9.95088C17.4274 11.2127 18 12.7895 18 14.5C18 18.6421 14.6421 22 10.5 22C6.35786 22 3 18.6421 3 14.5C3 10.3579 6.35786 7 10.5 7C12.2105 7 13.7873 7.57264 15.0491 8.53666ZM10.5 20C13.5376 20 16 17.5376 16 14.5C16 11.4624 13.5376 9 10.5 9C7.46243 9 5 11.4624 5 14.5C5 17.5376 7.46243 20 10.5 20Z"/></svg>            <h3 class="queue-patient-name min-w-0 text-base font-semibold color-strong leading-6 truncate"
+              title="Lim Jia Hao">
+                              <a href="/dashboard/assessment/?id=AS-3108&amp;tab=review#assessment-reply-latest"
+                  class="queue-title-link link link-subtle group-hover/row:text-blue-700">Lim Jia Hao</a>
+                          </h3>
+          </div>
+                      <div class="queue-status shrink-0">
+                              <span class="queue-age flex flex-row-reverse items-center  gap-2 shrink-0 text-sm font-semibold tabular-nums
+  color-warning">
+  <span>6d<span class="sr-only"> waiting</span></span>
+      <span class="queue-age-heat block w-7 h-1 rounded-full bg-tone-200 overflow-hidden" aria-hidden="true">
+      <span class="queue-age-heat-fill block h-full rounded-full w-3/4 bg-amber-600"></span>
+    </span>
+  </span>
+                          </div>
+                  </header>
+        <div class="queue-thread-preview grid gap-1 mt-2 py-2 px-3 bg-tone-100 rounded-md">
+  <p class="queue-thread-question text-xs text-pretty color-muted">
+    <span class="sr-only">Question: </span>When did you first notice the change?  </p>
+      <p class="queue-thread-reply text-base font-medium text-pretty color-strong">
+      <span class="sr-only">Patient reply: </span>I first noticed it three months ago.    </p>
+  </div>
+      <div class="queue-details mt-2 min-w-0">
+        <p class="queue-changes text-sm leading-5 text-pretty color-strong">
+          Thinning at the crown.
+            <span class="queue-context color-muted">Onset 1–3y</span>
+                  </p>
+                      </div>
+              <footer class="queue-footer flex flex-wrap items-center justify-between gap-x-4 gap-y-3 pt-4">
+          <p class="queue-meta min-w-0 text-xs color-muted truncate">
+            AS-3108        · <span class="sr-only">Doctor: </span>You                  </p>
+          <div class="queue-actions flex items-center gap-4 ml-auto shrink-0">
+                    <button type="button" aria-controls="workflow-brief-release-AS-3108"
+          aria-label="Release assessment for Lim Jia Hao"
+          class="queue-action-release link text-sm font-medium js-component-modal-open">
+          Release
+        </button>
+              <a href="/dashboard/assessment/?id=AS-3108&amp;tab=review#assessment-reply-latest" aria-label="Review assessment for Lim Jia Hao"
+        class="queue-action-open link text-sm font-medium">Review</a>
+                </div>
+        </footer>
+      </div>
+          </article>
+      <dialog id="workflow-brief-release-AS-3108" aria-labelledby="workflow-brief-release-AS-3108-title"
+    class="modal fixed inset-0 w-[calc(100%-2rem)] max-w-lg max-h-[calc(100dvh-2rem)] m-auto p-0 rounded-lg border-0 bg-white color-default overflow-hidden
+    backdrop:bg-tone-950/50 backdrop:backdrop-blur-xs
+    js-component-modal">
+  <div class="modal-panel flex flex-col max-h-[calc(100dvh-2rem)]">
+    <header class="modal-header flex shrink-0 items-start justify-between gap-4 p-5">
+      <div class="modal-heading flex-1 min-w-0">
+        <h2 id="workflow-brief-release-AS-3108-title" class="modal-title text-base font-medium text-pretty color-strong wrap-anywhere">Release the assessment for Lim Jia Hao?</h2>
+              </div>
+      <button type="button" aria-label="Close modal" autofocus
+        class="modal-close flex shrink-0 items-center justify-center size-8 rounded-lg color-strong cursor-pointer
+          hover:bg-tone-100 active:bg-tone-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800
+          js-component-modal-close">
+        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="modal-icon size-5"><path d="M11.9997 10.5865L16.9495 5.63672L18.3637 7.05093L13.4139 12.0007L18.3637 16.9504L16.9495 18.3646L11.9997 13.4149L7.04996 18.3646L5.63574 16.9504L10.5855 12.0007L5.63574 7.05093L7.04996 5.63672L11.9997 10.5865Z"/></svg>      </button>
+    </header>
+    <div tabindex="0" role="region" aria-labelledby="workflow-brief-release-AS-3108-title"
+      class="modal-content flex-1 min-h-0 p-5 text-sm leading-relaxed wrap-anywhere overflow-y-auto overscroll-contain
+        focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-800">
+                  <p class="assessment-release-text text-pretty color-default">
+      It goes back to Open as New, for any doctor to claim. Your notes stay with the case.
+    </p>
+              </div>
+          <footer class="modal-actions flex shrink-0 flex-wrap items-center justify-end gap-2 p-5">
+            <form action="/dashboard/assessments/" method="post"
+      class="assessment-release-form flex flex-wrap items-center justify-end gap-2">
+      <input type="hidden" name="token" value="2185ab558637bce2dac96b4b7d27889ce737007a851935cb6dae8cc16ef2d40c">
+      <input type="hidden" name="action" value="release">
+      <input type="hidden" name="assessment_id" value="AS-3108">
+            <button type="button" class="button button-medium button-default js-component-modal-close"
+              >
+    <span class="button-label">Cancel</span>
+    </button>
+      <button type="submit" class="button button-medium button-primary"
+              >
+    <span class="button-label">Release Assessment</span>
+    </button>
+    </form>
+          </footer>
+      </div>
+</dialog>
+  </li>
+          <li class="queue-entry min-w-0">
+  <article class="card queue-card group/row flex flex-col min-w-0 ring-1 ring-tone-200 shadow-md--shadow-tone-800/5 rounded-lg bg-white">
+              <div class="queue-layout p-4">
+        <header class="queue-header flex items-start justify-between gap-3">
+          <div class="queue-patient flex items-center gap-2 min-w-0">
+            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="queue-patient-icon size-4 shrink-0 text-pink-500"><path d="M11 15.9339C7.33064 15.445 4.5 12.3031 4.5 8.5C4.5 4.35786 7.85786 1 12 1C16.1421 1 19.5 4.35786 19.5 8.5C19.5 12.3031 16.6694 15.445 13 15.9339V18H18V20H13V24H11V20H6V18H11V15.9339ZM12 14C15.0376 14 17.5 11.5376 17.5 8.5C17.5 5.46243 15.0376 3 12 3C8.96243 3 6.5 5.46243 6.5 8.5C6.5 11.5376 8.96243 14 12 14Z"/></svg>            <h3 class="queue-patient-name min-w-0 text-base font-semibold color-strong leading-6 truncate"
+              title="Priya Devi Subramaniam">
+                              <a href="/dashboard/assessment/?id=AS-3107&amp;tab=review#assessment-reply-latest"
+                  class="queue-title-link link link-subtle group-hover/row:text-blue-700">Priya Devi Subramaniam</a>
+                          </h3>
+          </div>
+                      <div class="queue-status shrink-0">
+                              <span class="queue-age flex flex-row-reverse items-center  gap-2 shrink-0 text-sm font-semibold tabular-nums
+  color-warning">
+  <span>5d<span class="sr-only"> waiting</span></span>
+      <span class="queue-age-heat block w-7 h-1 rounded-full bg-tone-200 overflow-hidden" aria-hidden="true">
+      <span class="queue-age-heat-fill block h-full rounded-full w-3/4 bg-amber-600"></span>
+    </span>
+  </span>
+                          </div>
+                  </header>
+        <div class="queue-thread-preview grid gap-1 mt-2 py-2 px-3 bg-tone-100 rounded-md">
+  <p class="queue-thread-question text-xs text-pretty color-muted">
+    <span class="sr-only">Question: </span>When did you first notice the change?  </p>
+      <p class="queue-thread-reply text-base font-medium text-pretty color-strong">
+      <span class="sr-only">Patient reply: </span>I first noticed it three months ago.    </p>
+  </div>
+      <div class="queue-details mt-2 min-w-0">
+        <p class="queue-changes text-sm leading-5 text-pretty color-strong">
+          More hair falling out.
+            <span class="queue-context color-muted">Onset &lt;6m</span>
+                  </p>
+                  <ul class="queue-flags my-1 pl-8 leading-6 list-[square] color-muted border-l border-tone-300"
+            role="list">
+                          <li>High stress in the past 6 months</li>
+                      </ul>
+                      </div>
+              <footer class="queue-footer flex flex-wrap items-center justify-between gap-x-4 gap-y-3 pt-4">
+          <p class="queue-meta min-w-0 text-xs color-muted truncate">
+            AS-3107        · <span class="sr-only">Doctor: </span>You                  </p>
+          <div class="queue-actions flex items-center gap-4 ml-auto shrink-0">
+                    <button type="button" aria-controls="workflow-brief-release-AS-3107"
+          aria-label="Release assessment for Priya Devi Subramaniam"
+          class="queue-action-release link text-sm font-medium js-component-modal-open">
+          Release
+        </button>
+              <a href="/dashboard/assessment/?id=AS-3107&amp;tab=review#assessment-reply-latest" aria-label="Review assessment for Priya Devi Subramaniam"
+        class="queue-action-open link text-sm font-medium">Review</a>
+                </div>
+        </footer>
+      </div>
+          </article>
+      <dialog id="workflow-brief-release-AS-3107" aria-labelledby="workflow-brief-release-AS-3107-title"
+    class="modal fixed inset-0 w-[calc(100%-2rem)] max-w-lg max-h-[calc(100dvh-2rem)] m-auto p-0 rounded-lg border-0 bg-white color-default overflow-hidden
+    backdrop:bg-tone-950/50 backdrop:backdrop-blur-xs
+    js-component-modal">
+  <div class="modal-panel flex flex-col max-h-[calc(100dvh-2rem)]">
+    <header class="modal-header flex shrink-0 items-start justify-between gap-4 p-5">
+      <div class="modal-heading flex-1 min-w-0">
+        <h2 id="workflow-brief-release-AS-3107-title" class="modal-title text-base font-medium text-pretty color-strong wrap-anywhere">Release the assessment for Priya Devi Subramaniam?</h2>
+              </div>
+      <button type="button" aria-label="Close modal" autofocus
+        class="modal-close flex shrink-0 items-center justify-center size-8 rounded-lg color-strong cursor-pointer
+          hover:bg-tone-100 active:bg-tone-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800
+          js-component-modal-close">
+        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="modal-icon size-5"><path d="M11.9997 10.5865L16.9495 5.63672L18.3637 7.05093L13.4139 12.0007L18.3637 16.9504L16.9495 18.3646L11.9997 13.4149L7.04996 18.3646L5.63574 16.9504L10.5855 12.0007L5.63574 7.05093L7.04996 5.63672L11.9997 10.5865Z"/></svg>      </button>
+    </header>
+    <div tabindex="0" role="region" aria-labelledby="workflow-brief-release-AS-3107-title"
+      class="modal-content flex-1 min-h-0 p-5 text-sm leading-relaxed wrap-anywhere overflow-y-auto overscroll-contain
+        focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-800">
+                  <p class="assessment-release-text text-pretty color-default">
+      It goes back to Open as New, for any doctor to claim. Your notes stay with the case.
+    </p>
+              </div>
+          <footer class="modal-actions flex shrink-0 flex-wrap items-center justify-end gap-2 p-5">
+            <form action="/dashboard/assessments/" method="post"
+      class="assessment-release-form flex flex-wrap items-center justify-end gap-2">
+      <input type="hidden" name="token" value="2185ab558637bce2dac96b4b7d27889ce737007a851935cb6dae8cc16ef2d40c">
+      <input type="hidden" name="action" value="release">
+      <input type="hidden" name="assessment_id" value="AS-3107">
+            <button type="button" class="button button-medium button-default js-component-modal-close"
+              >
+    <span class="button-label">Cancel</span>
+    </button>
+      <button type="submit" class="button button-medium button-primary"
+              >
+    <span class="button-label">Release Assessment</span>
+    </button>
+    </form>
+          </footer>
+      </div>
+</dialog>
+  </li>
+          <li class="queue-entry min-w-0">
+  <article class="card queue-card group/row flex flex-col min-w-0 ring-1 ring-tone-200 shadow-md--shadow-tone-800/5 rounded-lg bg-white">
+              <div class="queue-layout p-4">
+        <header class="queue-header flex items-start justify-between gap-3">
+          <div class="queue-patient flex items-center gap-2 min-w-0">
+            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="queue-patient-icon size-4 shrink-0 text-blue-600"><path d="M15.0491 8.53666L18.5858 5H14V3H22V11H20V6.41421L16.4633 9.95088C17.4274 11.2127 18 12.7895 18 14.5C18 18.6421 14.6421 22 10.5 22C6.35786 22 3 18.6421 3 14.5C3 10.3579 6.35786 7 10.5 7C12.2105 7 13.7873 7.57264 15.0491 8.53666ZM10.5 20C13.5376 20 16 17.5376 16 14.5C16 11.4624 13.5376 9 10.5 9C7.46243 9 5 11.4624 5 14.5C5 17.5376 7.46243 20 10.5 20Z"/></svg>            <h3 class="queue-patient-name min-w-0 text-base font-semibold color-strong leading-6 truncate"
+              title="Jonathan Lim Wei Han">
+                              <a href="/dashboard/assessment/?id=AS-2998&amp;tab=review#assessment-reply-latest"
+                  class="queue-title-link link link-subtle group-hover/row:text-blue-700">Jonathan Lim Wei Han</a>
+                          </h3>
+          </div>
+                      <div class="queue-status shrink-0">
+                              <span class="queue-age flex flex-row-reverse items-center  gap-2 shrink-0 text-sm font-semibold tabular-nums
+  color-strong">
+  <span>3d<span class="sr-only"> waiting</span></span>
+      <span class="queue-age-heat block w-7 h-1 rounded-full bg-tone-200 overflow-hidden" aria-hidden="true">
+      <span class="queue-age-heat-fill block h-full rounded-full w-1/2 bg-amber-400"></span>
+    </span>
+  </span>
+                          </div>
+                  </header>
+        <div class="queue-thread-preview grid gap-1 mt-2 py-2 px-3 bg-tone-100 rounded-md">
+  <p class="queue-thread-question text-xs text-pretty color-muted">
+    <span class="sr-only">Question: </span>What was the illness or surgery, and when did the shedding start compared with it?  </p>
+      <p class="queue-thread-reply text-base font-medium text-pretty color-strong">
+      <span class="sr-only">Patient reply: </span>I had dengue in August and was in hospital for 5 days. The shedding started about 2 months later.    </p>
+  </div>
+      <div class="queue-details mt-2 min-w-0">
+        <p class="queue-changes text-sm leading-5 text-pretty color-strong">
+          More hair falling out.
+            <span class="queue-context color-muted">Onset &lt;6m</span>
+                  </p>
+                  <ul class="queue-flags my-1 pl-8 leading-6 list-[square] color-muted border-l border-tone-300"
+            role="list">
+                          <li>Major illness or surgery in the past 6 months</li>
+                          <li>High stress in the past 6 months</li>
+                      </ul>
+                      </div>
+              <footer class="queue-footer flex flex-wrap items-center justify-between gap-x-4 gap-y-3 pt-4">
+          <p class="queue-meta min-w-0 text-xs color-muted truncate">
+            AS-2998        · <span class="sr-only">Doctor: </span>You                  </p>
+          <div class="queue-actions flex items-center gap-4 ml-auto shrink-0">
+                    <button type="button" aria-controls="workflow-brief-release-AS-2998"
+          aria-label="Release assessment for Jonathan Lim Wei Han"
+          class="queue-action-release link text-sm font-medium js-component-modal-open">
+          Release
+        </button>
+              <a href="/dashboard/assessment/?id=AS-2998&amp;tab=review#assessment-reply-latest" aria-label="Review assessment for Jonathan Lim Wei Han"
+        class="queue-action-open link text-sm font-medium">Review</a>
+                </div>
+        </footer>
+      </div>
+          </article>
+      <dialog id="workflow-brief-release-AS-2998" aria-labelledby="workflow-brief-release-AS-2998-title"
+    class="modal fixed inset-0 w-[calc(100%-2rem)] max-w-lg max-h-[calc(100dvh-2rem)] m-auto p-0 rounded-lg border-0 bg-white color-default overflow-hidden
+    backdrop:bg-tone-950/50 backdrop:backdrop-blur-xs
+    js-component-modal">
+  <div class="modal-panel flex flex-col max-h-[calc(100dvh-2rem)]">
+    <header class="modal-header flex shrink-0 items-start justify-between gap-4 p-5">
+      <div class="modal-heading flex-1 min-w-0">
+        <h2 id="workflow-brief-release-AS-2998-title" class="modal-title text-base font-medium text-pretty color-strong wrap-anywhere">Release the assessment for Jonathan Lim Wei Han?</h2>
+              </div>
+      <button type="button" aria-label="Close modal" autofocus
+        class="modal-close flex shrink-0 items-center justify-center size-8 rounded-lg color-strong cursor-pointer
+          hover:bg-tone-100 active:bg-tone-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800
+          js-component-modal-close">
+        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="modal-icon size-5"><path d="M11.9997 10.5865L16.9495 5.63672L18.3637 7.05093L13.4139 12.0007L18.3637 16.9504L16.9495 18.3646L11.9997 13.4149L7.04996 18.3646L5.63574 16.9504L10.5855 12.0007L5.63574 7.05093L7.04996 5.63672L11.9997 10.5865Z"/></svg>      </button>
+    </header>
+    <div tabindex="0" role="region" aria-labelledby="workflow-brief-release-AS-2998-title"
+      class="modal-content flex-1 min-h-0 p-5 text-sm leading-relaxed wrap-anywhere overflow-y-auto overscroll-contain
+        focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-800">
+                  <p class="assessment-release-text text-pretty color-default">
+      It goes back to Open as New, for any doctor to claim. Your notes stay with the case.
+    </p>
+              </div>
+          <footer class="modal-actions flex shrink-0 flex-wrap items-center justify-end gap-2 p-5">
+            <form action="/dashboard/assessments/" method="post"
+      class="assessment-release-form flex flex-wrap items-center justify-end gap-2">
+      <input type="hidden" name="token" value="2185ab558637bce2dac96b4b7d27889ce737007a851935cb6dae8cc16ef2d40c">
+      <input type="hidden" name="action" value="release">
+      <input type="hidden" name="assessment_id" value="AS-2998">
+            <button type="button" class="button button-medium button-default js-component-modal-close"
+              >
+    <span class="button-label">Cancel</span>
+    </button>
+      <button type="submit" class="button button-medium button-primary"
+              >
+    <span class="button-label">Release Assessment</span>
+    </button>
+    </form>
+          </footer>
+      </div>
+</dialog>
+  </li>
+      </ul>
+  </div>
+              </div>
+  </div>
+</section>
+      </div>
+    </main>
+  </div>
+  <dialog id="dashboard-navigation" aria-label="Dashboard navigation"
+    class="dashboard-drawer fixed inset-y-0 left-0 w-72 max-w-[calc(100%-2rem)] h-dvh max-h-none m-0 border-0 bg-tone-100 overflow-y-auto
+      backdrop:bg-tone-800/30 js-component-dashboard-drawer">
+    <div class="drawer-content flex flex-col min-h-full">
+    <div class="drawer-controls flex justify-end px-3 pt-3">
+      <button type="button" aria-label="Close navigation"
+        class="drawer-close flex items-center justify-center size-11 rounded-lg color-strong
+          hover:bg-tone-200 focus-visible:outline-2 focus-visible:outline-blue-800 js-component-dashboard-close">
+        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="drawer-icon size-5"><path d="M11.9997 10.5865L16.9495 5.63672L18.3637 7.05093L13.4139 12.0007L18.3637 16.9504L16.9495 18.3646L11.9997 13.4149L7.04996 18.3646L5.63574 16.9504L10.5855 12.0007L5.63574 7.05093L7.04996 5.63672L11.9997 10.5865Z"/></svg>      </button>
+    </div>
+    <div class="sidebar-content flex flex-col flex-1 gap-8 h-full px-2 py-5">
+  <a href="/dashboard/" aria-label="RR Hair Clinic dashboard"
+    class="sidebar-brand inline-flex items-center self-start min-h-11 mx-3 text-lg color-strong
+      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800">
+    <span class="sidebar-brand-mark flex-center w-10 aspect-square rounded-md font-semibold bg-tone-900 text-white">RR</span>
+  </a>
+  <nav aria-label="Dashboard navigation" class="sidebar-navigation flex flex-col flex-1 gap-5">
+      <a href="/dashboard/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Overview  </a>
+            <div class="sidebar-group">
+        <h2 class="sidebar-group-title px-3 text-xs uppercase tracking-normal color-muted">Clinical</h2>
+        <ul class="sidebar-items grid mt-2">
+                      <li class="sidebar-item">  <a href="/dashboard/assessments/" aria-current="page"    class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Assessments  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/patients/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Patients  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/follow-ups/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Follow-ups  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/doctors/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Doctors  </a>
+  </li>
+                  </ul>
+      </div>
+          <div class="sidebar-group">
+        <h2 class="sidebar-group-title px-3 text-xs uppercase tracking-normal color-muted">Commerce</h2>
+        <ul class="sidebar-items grid mt-2">
+                      <li class="sidebar-item">  <a href="/dashboard/orders/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Orders  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/products/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Products  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/treatments/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Treatments  </a>
+  </li>
+                  </ul>
+      </div>
+          <div class="sidebar-group">
+        <h2 class="sidebar-group-title px-3 text-xs uppercase tracking-normal color-muted">System</h2>
+        <ul class="sidebar-items grid mt-2">
+                      <li class="sidebar-item">  <a href="/dashboard/ui-overview/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    UI Overview  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/datatable-base/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Datatable Base  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/datatable-thumbnail/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Datatable Thumbnail  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/workflow-list/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Workflow List  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/workflow-list-sidebar/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Workflow List Sidebar  </a>
+  </li>
+                  </ul>
+      </div>
+          <div class="sidebar-group">
+        <h2 class="sidebar-group-title px-3 text-xs uppercase tracking-normal color-muted">Flows</h2>
+        <ul class="sidebar-items grid mt-2">
+                      <li class="sidebar-item">  <a href="/dashboard/flow-assessment/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Assessment Flow  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/flow-dashboard-operations/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Operations Flow  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/flow-follow-ups/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Follow-ups Flow  </a>
+  </li>
+                      <li class="sidebar-item">  <a href="/dashboard/flow-patient-journey/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Patient Journey Flow  </a>
+  </li>
+                  </ul>
+      </div>
+        <div class="sidebar-footer mt-auto">  <a href="/dashboard/settings/"     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
+      hover:bg-tone-200 hover:color-strong
+      focus-visible:outline-2 focus-visible:outline-blue-800
+      aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    Settings  </a>
+  </div>
+  </nav>
+  <div class="sidebar-account pt-4">
+    <details class="account-menu relative js-component-dashboard-account">
+      <summary class="account-trigger flex items-center gap-3 min-h-11 p-2 rounded-lg color-strong cursor-pointer list-none
+        hover:bg-tone-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800 [&::-webkit-details-marker]:hidden">
+        <span class="thumbnail thumbnail-avatar thumbnail-32 flex-center aspect-square size-8  relative overflow-hidden rounded-sm bg-tone-200 color-muted account-avatar shrink-0" aria-hidden="true">
+      <img src="/assets/images/avatar-dr-rujhan.webp" alt="" width="96" height="96" loading="lazy"
+      class="thumbnail-image absolute inset-0 size-full object-cover">
+  </span>
+        <span class="account-identity flex-1 min-w-0">
+          <span class="account-name block text-sm font-medium truncate">Your account</span>
+          <span class="account-role block text-xs color-muted">Business owner</span>
+        </span>
+        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="account-indicator size-4 shrink-0 rotate-180"><path d="M11.9999 13.1714L16.9497 8.22168L18.3639 9.63589L11.9999 15.9999L5.63599 9.63589L7.0502 8.22168L11.9999 13.1714Z"/></svg>      </summary>
+      <div class="account-panel absolute inset-x-0 bottom-full z-20 mb-2 p-1 rounded-lg border border-tone-200 bg-white shadow-sm">
+        <a href="#" class="account-action flex items-center w-full min-h-11 px-3 text-left text-sm rounded-md color-default
+          hover:bg-tone-100 hover:color-strong focus-visible:outline-2 focus-visible:outline-blue-800">My profile</a>
+        <div class="account-divider my-1 border-t border-tone-200"></div>
+        <a href="#" class="account-action flex items-center w-full min-h-11 px-3 text-left text-sm rounded-md color-default
+          hover:bg-tone-100 hover:color-strong focus-visible:outline-2 focus-visible:outline-blue-800">Sign out</a>
+      </div>
+    </details>
+  </div>
+</div>
+    </div>
+  </dialog>
+  <div class="demo-nav js-component-demo-nav" data-prev="/dashboard/workflow-list-sidebar/"
+  data-next="/dashboard/flow-assessment/">
+  <button type="button" aria-haspopup="dialog" aria-label="Open demo pages (\\)"
+    class="demo-nav-toggle fixed bottom-4 left-4 z-[60] flex-center size-12 bg-tone-900 text-white rounded-lg
+      shadow-lg hover:bg-tone-700 focus-visible:outline-2 focus-visible:outline-offset-2
+      focus-visible:outline-blue-800 js-component-demo-nav-open">
+    <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="size-5"><path d="M3 4H21V6H3V4ZM3 11H21V13H3V11ZM3 18H21V20H3V18Z"/></svg>  </button>
+
+  <dialog aria-labelledby="demo-nav-title"
+    class="demo-nav-drawer fixed inset-y-0 left-0 flex-col w-80 max-w-[85vw] h-full max-h-none m-0 p-0 bg-white
+      text-sm color-default shadow-xl open:flex backdrop:bg-tone-950/50 backdrop:backdrop-blur-xs
+      js-component-demo-nav-drawer">
+    <div class="demo-nav-header flex items-center justify-between gap-2 px-5 py-4 border-b border-tone-200">
+      <p id="demo-nav-title" class="demo-nav-title font-medium color-strong">UI Design</p>
+      <button type="button" aria-label="Close demo pages"
+        class="demo-nav-close flex-center size-9 rounded-full hover:bg-tone-100 focus-visible:outline-2
+          focus-visible:outline-blue-800 js-component-demo-nav-close">
+        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="size-5"><path d="M11.9997 10.5865L16.9495 5.63672L18.3637 7.05093L13.4139 12.0007L18.3637 16.9504L16.9495 18.3646L11.9997 13.4149L7.04996 18.3646L5.63574 16.9504L10.5855 12.0007L5.63574 7.05093L7.04996 5.63672L11.9997 10.5865Z"/></svg>      </button>
+    </div>
+
+    <nav aria-label="Demo pages" class="demo-nav-content flex-1 overflow-y-auto px-3 py-4">
+              <p class="demo-nav-group px-2 mt-4 mb-1 first:mt-0 text-xs font-medium uppercase color-muted">
+          Consumer        </p>
+        <ul class="demo-nav-list grid border-b border-tone-200">
+                                  <li>
+              <a href="/home/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Home              </a>
+            </li>
+                                  <li>
+              <a href="/home-1/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Home 1              </a>
+            </li>
+                                  <li>
+              <a href="/home-2/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Home 2              </a>
+            </li>
+                                  <li>
+              <a href="/home-3/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Home 3              </a>
+            </li>
+                                  <li>
+              <a href="/home-4/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Home 4              </a>
+            </li>
+                                  <li>
+              <a href="/home-sections/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Home sections              </a>
+            </li>
+                                  <li>
+              <a href="/shop/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Shop              </a>
+            </li>
+                                  <li>
+              <a href="/shop/hair-care/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Shop category              </a>
+            </li>
+                                  <li>
+              <a href="/shop-routine/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Shop Routine              </a>
+            </li>
+                                  <li>
+              <a href="/product/?id=PRD-001"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Product              </a>
+            </li>
+                                  <li>
+              <a href="/product-2/?id=PRD-001"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Product 2              </a>
+            </li>
+                                  <li>
+              <a href="/product-3/?id=PRD-001"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Product 3              </a>
+            </li>
+                                  <li>
+              <a href="/treatment-1/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Treatment              </a>
+            </li>
+                                  <li>
+              <a href="/treatment-2/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Treatment 2              </a>
+            </li>
+                                  <li>
+              <a href="/treatments/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Treatments              </a>
+            </li>
+                                  <li>
+              <a href="/cart/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Cart              </a>
+            </li>
+                                  <li>
+              <a href="/checkout/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Checkout              </a>
+            </li>
+                                  <li>
+              <a href="/order-received/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Order received              </a>
+            </li>
+                  </ul>
+              <p class="demo-nav-group px-2 mt-4 mb-1 first:mt-0 text-xs font-medium uppercase color-muted">
+          Assessment        </p>
+        <ul class="demo-nav-list grid border-b border-tone-200">
+                                  <li>
+              <a href="/assessment/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Assessment              </a>
+            </li>
+                                  <li>
+              <a href="/assessment-quiz/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Quiz              </a>
+            </li>
+                                  <li>
+              <a href="/assessment-quiz-register/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Quiz: register              </a>
+            </li>
+                                  <li>
+              <a href="/assessment-quiz-summary/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Quiz: summary              </a>
+            </li>
+                  </ul>
+              <p class="demo-nav-group px-2 mt-4 mb-1 first:mt-0 text-xs font-medium uppercase color-muted">
+          Auth        </p>
+        <ul class="demo-nav-list grid border-b border-tone-200">
+                                  <li>
+              <a href="/login/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Log in              </a>
+            </li>
+                                  <li>
+              <a href="/register/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Register              </a>
+            </li>
+                  </ul>
+              <p class="demo-nav-group px-2 mt-4 mb-1 first:mt-0 text-xs font-medium uppercase color-muted">
+          Other        </p>
+        <ul class="demo-nav-list grid border-b border-tone-200">
+                                  <li>
+              <a href="/design/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Design guideline              </a>
+            </li>
+                                  <li>
+              <a href="/scope/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Project scope              </a>
+            </li>
+                                  <li>
+              <a href="/404/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                404              </a>
+            </li>
+                  </ul>
+              <p class="demo-nav-group px-2 mt-4 mb-1 first:mt-0 text-xs font-medium uppercase color-muted">
+          Patient account        </p>
+        <ul class="demo-nav-list grid border-b border-tone-200">
+                                  <li>
+              <a href="/account/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Account              </a>
+            </li>
+                                  <li>
+              <a href="/account-2/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Account 2              </a>
+            </li>
+                                  <li>
+              <a href="/account/treatment/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Treatment              </a>
+            </li>
+                                  <li>
+              <a href="/account/treatment/checkin/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Treatment check-in              </a>
+            </li>
+                                  <li>
+              <a href="/account/checkin/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Check-in              </a>
+            </li>
+                                  <li>
+              <a href="/account/assessments/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Assessments              </a>
+            </li>
+                                  <li>
+              <a href="/account/prescriptions/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Prescriptions              </a>
+            </li>
+                                  <li>
+              <a href="/account/renewal/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Renewal              </a>
+            </li>
+                                  <li>
+              <a href="/account/orders/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Orders              </a>
+            </li>
+                                  <li>
+              <a href="/account/profile/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Profile              </a>
+            </li>
+                                  <li>
+              <a href="/account/full/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Full account              </a>
+            </li>
+                  </ul>
+              <p class="demo-nav-group px-2 mt-4 mb-1 first:mt-0 text-xs font-medium uppercase color-muted">
+          Operations        </p>
+        <ul class="demo-nav-list grid border-b border-tone-200">
+                                  <li>
+              <a href="/dashboard/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Overview              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/patients/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Patients              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/patient/?id=PT-1001"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Patient              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/patient-register/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Register patient              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/assessment-workflow/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Assessment workflow              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/follow-ups/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Follow-ups              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/orders/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Orders              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/order/?id=RR-10531"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Order Details              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/doctors/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Doctors              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/doctor/?id=rujhan"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Doctor profile              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/doctor-edit/?id=rujhan"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Edit doctor              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/products/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Products              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/product/?id=PRD-001"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Product              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/product-edit/?id=PRD-001"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Edit product              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/product-categories/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Categories              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/product-category-edit/?id=CAT-001"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Edit category              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/treatments/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Treatments              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/treatment-edit/?id=TRT-003"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Edit treatment              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/settings/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Settings              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/ui-overview/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                UI Overview              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/datatable-base/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Datatable Base              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/datatable-thumbnail/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Datatable Thumbnail              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/workflow-list/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Workflow List              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/workflow-list-sidebar/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Workflow List Sidebar              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/assessments/" aria-current="page"                class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Assessments              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/flow-assessment/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Flow: Assessment              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/flow-dashboard-operations/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Flow: Operations              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/flow-follow-ups/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Flow: Follow-ups              </a>
+            </li>
+                                  <li>
+              <a href="/dashboard/flow-patient-journey/"                 class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-tone-100 focus-visible:outline-2
+                  focus-visible:outline-blue-800 aria-[current=page]:bg-tone-900
+                  aria-[current=page]:text-white">
+                Flow: Patient Journey              </a>
+            </li>
+                  </ul>
+          </nav>
+
+    <div class="demo-nav-footer flex items-center justify-between gap-2 px-5 py-3 border-t border-tone-200
+      text-xs color-muted">
+              <a href="/dashboard/workflow-list-sidebar/" class="demo-nav-prev flex items-center gap-1 hover:color-strong">
+          <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="size-4"><path d="M10.8284 12.0007L15.7782 16.9504L14.364 18.3646L8 12.0007L14.364 5.63672L15.7782 7.05093L10.8284 12.0007Z"/></svg>Workflow List Sidebar        </a>
+                    <a href="/dashboard/flow-assessment/" class="demo-nav-next flex items-center gap-1 hover:color-strong">
+          Flow: Assessment<svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="size-4"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"/></svg>        </a>
+          </div>
+  </dialog>
+</div>
+  <script src="/assets/js/demo-nav.js?v=1795137230" defer></script>
+</body>
+</html>

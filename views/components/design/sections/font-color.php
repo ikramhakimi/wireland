@@ -11,11 +11,11 @@
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Light Surface</h3>
 
       <p class="color-sample mt-4 font-medium color-strong">Heading, name, price, navigation</p>
-      <code class="color-code block mt-1 text-xs color-muted">color-strong / zinc-800</code>
+      <code class="color-code block mt-1 text-xs color-muted">color-strong / tone-800</code>
       <p class="color-sample mt-4 color-default">Body text and primary descriptions</p>
-      <code class="color-code block mt-1 text-xs color-muted">color-default / zinc-600</code>
+      <code class="color-code block mt-1 text-xs color-muted">color-default / tone-600</code>
       <p class="color-sample mt-4 text-sm color-muted">Metadata, helper text, and disclaimers</p>
-      <code class="color-code block mt-1 text-xs color-muted">color-muted / zinc-500</code>
+      <code class="color-code block mt-1 text-xs color-muted">color-muted / tone-500</code>
     </div>
     <div class="section-demo p-10 text-base rounded-md border border-tone-200 bg-white">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Dark Surface</h3>
@@ -23,9 +23,9 @@
         <p class="color-sample mt-4 font-medium color-invert-strong">Heading and primary emphasis</p>
         <code class="color-code block mt-1 text-xs color-invert-muted">color-invert-strong / white</code>
         <p class="color-sample mt-4 color-invert-default">Questions, answers, and body text</p>
-        <code class="color-code block mt-1 text-xs color-invert-muted">color-invert-default / zinc-300</code>
+        <code class="color-code block mt-1 text-xs color-invert-muted">color-invert-default / tone-300</code>
         <p class="color-sample mt-4 text-sm color-invert-muted">Speaker labels and supporting notes</p>
-        <code class="color-code block mt-1 text-xs color-invert-muted">color-invert-muted / zinc-400</code>
+        <code class="color-code block mt-1 text-xs color-invert-muted">color-invert-muted / tone-400</code>
       </div>
     </div>
     <div class="section-demo p-10 text-base rounded-md border border-tone-200 bg-white">
@@ -34,7 +34,9 @@
       <code class="color-code block mt-1 text-xs color-muted">color-primary / blue-700</code>
 
       <p class="color-sample mt-4 text-sm color-positive">Your changes have been saved.</p>
-      <code class="color-code block mt-1 text-xs color-muted">color-positive / green-700</code>
+      <code class="color-code block mt-1 text-xs color-muted">color-positive / emerald-700</code>
+      <p class="color-sample mt-4 text-sm color-warning">Your session will expire in 5 minutes.</p>
+      <code class="color-code block mt-1 text-xs color-muted">color-warning / amber-700</code>
       <p class="color-sample mt-4 text-sm color-negative">Enter a valid email address.</p>
       <code class="color-code block mt-1 text-xs color-muted">color-negative / red-700</code>
     </div>
