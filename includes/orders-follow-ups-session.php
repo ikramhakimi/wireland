@@ -22,21 +22,11 @@ if (!function_exists('orders_follow_ups_restore_prescription_use')) {
       return $assessments;
     }
 
-    $seeds     = array_merge(
-      (static fn (): array => require __DIR__ . '/assessments-data.php')()['records'],
-      (static fn (): array => require __DIR__ . '/workflow-assessments-demo.php')(),
-    );
-    $seed_used = [];
-    foreach ($seeds as $seed) {
-      if (isset($seed['prescription'])) {
-        $seed_used['RX-' . preg_replace('/^AS-/', '', $seed['id'])] = $seed['prescription']['used'] ?? 0;
-      }
-    }
-
+    // Each prescription keeps the used count it was seeded or issued with (seed_used).
     foreach ($assessments as $id => $record) {
-      $prescription_id = $record['prescription']['id'] ?? '';
-      if (in_array($prescription_id, $approved, true)) {
-        $assessments[$id]['prescription']['used'] = $seed_used[$prescription_id] ?? 0;
+      foreach (array_intersect(array_keys($record['prescriptions'] ?? []), $approved) as $prescription_id) {
+        $prescription = $record['prescriptions'][$prescription_id];
+        $assessments[$id]['prescriptions'][$prescription_id]['used'] = $prescription['seed_used'] ?? 0;
       }
     }
 

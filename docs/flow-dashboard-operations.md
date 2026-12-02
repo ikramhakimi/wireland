@@ -27,7 +27,7 @@ Status: ✅ built · ⚠️ partial · ❌ missing
 ## Flow
 
 ```mermaid
-flowchart LR
+flowchart TD
   subgraph products[Products]
     basic[Basic product]
     rx_product[Prescription Required product]
@@ -76,7 +76,7 @@ flowchart LR
   new_assessment --> care_plan
 ```
 
-Read it left to right: a product is sold, the order is delivered, the follow-up chain starts from the delivery
+Read it top to bottom: a product is sold, the order is delivered, the follow-up chain starts from the delivery
 date, and an assessment is only needed when the product is prescription-controlled, the prescription can no
 longer cover a refill, or a care product isn't working.
 
@@ -112,11 +112,13 @@ each item. Staff can simulate a refill purchase from a completed follow-up. Real
 | Refill request → Order | Approve Refill, then Place Refill Order (Demo) | Approval counts one prescription use. Placement checks the approved prescription again (`follow_up_refill_placement`): stopped or past its date blocks it with a reason; reaching the limit through that approval doesn't. Placement never counts another use. Delivery opens the next chain | ✅ Demo stand-in |
 | Refill request → Assessment | Needs Renewal | The renewal link carries the follow-up (`/account/renewal?from=FU-…`). The `renewal` assessment covers that follow-up's product, links back to it, and opens once per follow-up. With no earlier prescription for the product, it still opens with a note for the doctor | ✅ |
 | Follow-up → Assessment (care product) | Self check-in shows little progress (`suggest`) | `/account` offers Start Assessment; not shown in the dashboard | ⚠️ Patient side only |
-| Assessment → Follow-ups | Care plan issued | Review pad lists the plan products' latest chains, with View Follow-ups | ✅ |
+| Assessment → Follow-ups | Care plan issued | Review pad lists the plan products' latest chains, with View Follow-ups. A latest record that this assessment can decide from Check-ins also gets Review Refill or Review Check-in (same drawer) | ✅ |
+| Check-in → Doctor decision (Assessment) | Self check-in opened a refill request or clinical review | The check-in card shows the record's state and opens the queue drawer where `can_decide` allows (handler enforces it): refill on the issuing assessment; clinical review on any assessment for a prescription product, or on one recommending a care product. Open in Follow-ups once a refill is decided | ✅ |
 | Follow-up → Assessment | Refill request | Drawer shows the prescription with a link to its assessment | ✅ |
 | Follow-up row → Assessment | Any prescription row | Row links to the assessment that issued the order item's prescription | ✅ |
 | Patient → Order | Staff open a patient | Orders card lists the patient's orders, newest first, with delivery status and View | ✅ |
 | Patient → Follow-up | Staff open a patient | Follow-ups card shows the current record per order and product (by parent link, `follow_up_chain_latest`); Open in Follow-ups filters the queue by order | ✅ |
+| Patient → Check-ins | Staff open a patient | Check-ins card lists the patient's self check-ins, newest first, with outcome, refill choice, answers and the refill request's decision (`follow_up_checkins`, shared with the assessment review); read only | ✅ |
 | Patient → Assessment | Staff open a patient | Assessments and Prescriptions cards link to each review | ✅ |
 | Order, Assessment, Doctor → Patient | Staff select the patient | Opens the patient page | ✅ |
 | Follow-up, Orders list → Patient | Staff select the patient | Names in rows and cards, and the drawer's Patient row, open the patient page. The demo `/account` patient has no patient page | ✅ |

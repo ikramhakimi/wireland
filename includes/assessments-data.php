@@ -20,8 +20,10 @@
  *            prescription (decision prescription): items (product_id, dosage, supply_days), refills, valid_months,
  *            used (orders placed; default 0); issued on decided_on. products: recommended product IDs (any plan).
  *            consultation: mode (clinic | video), status (pending | done), done_on offset, message (outcome).
- *            Renewals (created from /account/renewal) add type 'renewal', renewal_of (assessment ID) and checkin
- *            (check-in answers by question ID).
+ *            One record per patient (docs/flow-assessment.md, Target model). The top level is the current round;
+ *            rounds lists earlier rounds (same round fields, plus the answers they were decided on), oldest first.
+ *            round_reason: new (default), concern, renewal or returning. A Reviewed round becomes the next plan
+ *            version, and its prescription is RX-<number> for Plan v1, RX-<number>-<version> after.
  * Flow and rules: docs/flow-assessment.md.
  * Used by: includes/assessments-state.php.
  */
@@ -100,6 +102,13 @@ return [
       'crown' => ['label' => 'Crown', 'hint' => 'The back of the top of your head. Ask someone to help.'],
     ],
   ],
+  // Why a round opened, shown as a badge on queue cards and on the review page. new has no badge.
+  'round_reasons'   => [
+    'new'       => 'New Patient',
+    'concern'   => 'Concern',
+    'renewal'   => 'Renewal',
+    'returning' => 'Returning',
+  ],
   'consultation'    => [
     'modes'    => ['clinic' => 'Clinic Visit', 'video' => 'Video Call'],
     'whatsapp' => [
@@ -142,47 +151,47 @@ return [
   // Demo only: stands in for the patient's answer until /account replies reach the dashboard.
   'demo_reply'      => 'Thanks, doctor. Here is the extra information you asked for.',
   'records'         => [
-    // The /account patient's earlier plan: its prescription expired, so she can renew it from
-    // /account/renewal. Matches the expired sample prescription in includes/account-data.php.
+    // The /account patient: one assessment, two rounds. Round 1's prescription has expired (matches the expired
+    // sample in includes/account-data.php); round 2 is her new quiz. Claim it, ask a question, reply from /account.
     [
       'id'           => 'AS-2950',
       'patient_id'   => 'PT-2001',
-      'submitted'    => -268,
-      'status'       => 'reviewed',
-      'doctor'       => 'safwan',
-      'claimed_on'   => -268,
-      'decided_on'   => -266,
-      'decision'     => 'prescription',
-      'message'      => 'Apply 1 ml to a dry scalp twice a day. Shedding in the first weeks is normal.',
-      'prescription' => [
-        'items'        => [
-          ['product_id' => 'PRD-008', 'dosage' => '1 ml on a dry scalp, twice a day.', 'supply_days' => 30],
+      'rounds'       => [
+        [
+          'submitted'    => -268,
+          'status'       => 'reviewed',
+          'doctor'       => 'safwan',
+          'claimed_on'   => -268,
+          'decided_on'   => -266,
+          'decision'     => 'prescription',
+          'message'      => 'Apply 1 ml to a dry scalp twice a day. Shedding in the first weeks is normal.',
+          'prescription' => [
+            'items'        => [
+              ['product_id' => 'PRD-008', 'dosage' => '1 ml on a dry scalp, twice a day.', 'supply_days' => 30],
+            ],
+            'refills'      => 6,
+            'valid_months' => 6,
+            'used'         => 6,
+          ],
+          'answers'      => [
+            'sex'      => 'female',
+            'age'      => '25-34',
+            'changes'  => ['part'],
+            'duration' => '6-12m',
+            'progress' => 'slow',
+            'family'   => ['mother'],
+            'scalp'    => ['oily'],
+            'tried'    => ['shampoo'],
+            'health'   => ['none'],
+            'goal'     => 'regrow',
+          ],
+          'photos'       => 3,
         ],
-        'refills'      => 6,
-        'valid_months' => 6,
-        'used'         => 6,
       ],
+      'round_reason' => 'returning',
+      'submitted'    => 0,
+      'status'       => 'new',
       'answers'      => [
-        'sex'      => 'female',
-        'age'      => '25-34',
-        'changes'  => ['part'],
-        'duration' => '6-12m',
-        'progress' => 'slow',
-        'family'   => ['mother'],
-        'scalp'    => ['oily'],
-        'tried'    => ['shampoo'],
-        'health'   => ['none'],
-        'goal'     => 'regrow',
-      ],
-      'photos'       => 3,
-    ],
-    // The /account patient: claim it, ask a question, and reply from /account.
-    [
-      'id'         => 'AS-3004',
-      'patient_id' => 'PT-2001',
-      'submitted'  => 0,
-      'status'     => 'new',
-      'answers'    => [
         'sex'      => 'female',
         'age'      => '25-34',
         'changes'  => ['part', 'shedding'],
@@ -194,7 +203,7 @@ return [
         'health'   => ['stress'],
         'goal'     => 'regrow',
       ],
-      'photos'     => 2,
+      'photos'       => 2,
     ],
     [
       'id'         => 'AS-3001',
@@ -348,17 +357,47 @@ return [
         ],
       ],
     ],
+    // Amir: round 1's prescription ran out (every order used); his renewal in round 2 became Plan v2, a video call
+    // before deciding on a new prescription.
     [
       'id'           => 'AS-2992',
       'patient_id'   => 'PT-1006',
+      'rounds'       => [
+        [
+          'submitted'    => -214,
+          'status'       => 'reviewed',
+          'doctor'       => 'safwan',
+          'claimed_on'   => -213,
+          'decided_on'   => -212,
+          'decision'     => 'prescription',
+          'message'      => 'Apply the solution to a dry scalp twice a day. We’ll check in after 4 weeks.',
+          'prescription' => [
+            'items'        => [
+              ['product_id' => 'PRD-006', 'dosage' => '1 ml on a dry scalp, twice a day.', 'supply_days' => 30],
+            ],
+            'refills'      => 6,
+            'valid_months' => 12,
+            'used'         => 6,
+          ],
+          'photos'       => 3,
+        ],
+      ],
+      'round_reason' => 'renewal',
+      'renewal_of'   => 'RX-2992',
+      'checkin'      => [
+        'usage'        => 'most',
+        'change'       => 'same',
+        'shedding'     => 'same',
+        'side_effects' => ['none'],
+      ],
       'submitted'    => -2,
       'status'       => 'reviewed',
       'doctor'       => 'rujhan',
       'claimed_on'   => -2,
       'decided_on'   => -1,
       'decision'     => 'consultation',
-      'message'      => 'I’d like to see your scalp on a short video call before we choose a treatment. Book a '
-        . 'time that suits you.',
+      'message'      => 'Your hair has held steady but hasn’t improved. I’d like to see your scalp on a short video call '
+        . 'before we choose the next treatment. Book a time that suits you.',
       'consultation' => ['mode' => 'video', 'status' => 'pending'],
       'answers'      => [
         'sex'      => 'male',
@@ -431,18 +470,36 @@ return [
       ],
       'photos'     => 3,
     ],
+    // Michelle: Plan v1 recommended care products; she now reports an itchy, red scalp, so her assessment is back
+    // in Open as a Concern.
     [
-      'id'         => 'AS-2984',
-      'patient_id' => 'PT-1011',
-      'submitted'  => -5,
-      'status'     => 'reviewed',
-      'doctor'     => 'safwan',
-      'claimed_on' => -4,
-      'decided_on' => -3,
-      'decision'   => 'basic',
-      'message'    => 'Your scalp looks healthy. Use the shampoo and mask 3 times a week to reduce breakage.',
-      'products'   => ['PRD-002', 'PRD-010'],
-      'answers'    => [
+      'id'           => 'AS-2984',
+      'patient_id'   => 'PT-1011',
+      'rounds'       => [
+        [
+          'submitted'  => -42,
+          'status'     => 'reviewed',
+          'doctor'     => 'safwan',
+          'claimed_on' => -41,
+          'decided_on' => -40,
+          'decision'   => 'basic',
+          'message'    => 'Your scalp looks healthy. Use the shampoo and mask 3 times a week to reduce breakage.',
+          'products'   => ['PRD-002', 'PRD-010'],
+          'photos'     => 2,
+        ],
+      ],
+      'round_reason' => 'concern',
+      'submitted'    => 0,
+      'status'       => 'new',
+      'checkin'      => [
+        'usage'        => 'directed',
+        'change'       => 'worse',
+        'shedding'     => 'more',
+        'side_effects' => ['itch', 'redness'],
+      ],
+      'patient_note' => 'My scalp has been itchy and red for about a week. It started after I began using the mask '
+        . 'every day instead of 3 times a week.',
+      'answers'      => [
         'sex'      => 'female',
         'age'      => '25-34',
         'changes'  => ['breakage'],
@@ -454,7 +511,7 @@ return [
         'health'   => ['none'],
         'goal'     => 'scalp',
       ],
-      'photos'     => 2,
+      'photos'       => 2,
     ],
   ],
 ];

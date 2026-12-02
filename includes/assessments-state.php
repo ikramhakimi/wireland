@@ -10,25 +10,29 @@
  *            products and a consultation; not_suitable), consult_outcome (after the consultation: optional
  *            prescription and products, message), note, demo_reply, patient_reply, stop (any doctor ends a
  *            ready or active prescription with a reason);
- *            renewal_submit (from /account/renewal: creates a New renewal assessment for the account patient,
- *            from a Needs Renewal follow-up (from, once per follow-up, even with no earlier prescription for its
- *            product) or when their latest prescription has expired or been stopped; errors go back to the page
- *            in renewal_error)
+ *            concern_submit (from /account/concern: reopens the account patient's assessment as a Concern round,
+ *            or joins its open round; one open Concern at a time; errors go back in concern_error);
+ *            renewal_submit (from /account/renewal: reopens the account patient's assessment as a Renewal round, or
+ *            joins its open round, from a Needs Renewal follow-up (from, once per follow-up, even with no earlier
+ *            prescription for its product) or when their latest prescription has expired or been stopped; errors
+ *            go back to the page in renewal_error)
  *            (from /account; 422 on error, no flash);
  *            queue groups (unclaimed, mine (also reviewed plans with a pending consultation), reviewed,
  *            all (every active case from all doctors: New, In Review, Awaiting Patient, pending consultation)).
  * Data: returns config, records, queue, patients, doctors, questions (quiz questions by ID), products (catalog by
  *       ID), signed_in, today, token, flash, queue_url, review_url (callable: assessment ID => URL), old (last
- *       rejected decide input). A record's prescription (Prescription plan) is id, issued_on, valid_until,
- *       refills, used, items (product_id, dosage, supply_days) and, once stopped, stopped_on, stopped_by and
- *       stop_reason; products lists recommended product IDs;
+ *       rejected decide input). One record per patient: id, patient_id, created, answers (latest), notes,
+ *       prescriptions (by ID: id, plan_version, issued_on, valid_until, refills, used, seed_used, items
+ *       (product_id, dosage, supply_days) and, once stopped, stopped_on, stopped_by and stop_reason), rounds
+ *       (earlier rounds, oldest first) and the current round's fields (assessment_round_blank: round,
+ *       round_reason, status, doctor, previous_doctor, plan_version, prescription_id, products, consultation,
+ *       renewal_of (prescription ID), source_follow_up, source_order, renewal_product, checkin, photos, thread,
+ *       joined, …). prescription is the current round's own prescription or null (assessment_sync).
  *       consultation is mode (clinic | video), status (pending | done), done_on and message (outcome), or null.
- *       type is 'assessment' or 'renewal'; a renewal has renewal_of (assessment ID, '' when no earlier
- *       prescription covered the product), checkin (answers), and from a follow-up source_follow_up,
- *       source_order, renewal_product and answers_from.
- *       Also returns renewal (for /account/renewal: from, product_id, previous [assessment ID, prescription] or
- *       null, existing, can_start, is_open, error, url) and renewal_for (callable: follow-up ID => the same
- *       context without error).
+ *       Also returns renewal (for /account/renewal: assessment_id, from, product_id, previous [assessment ID,
+ *       prescription] or null, existing, can_start, is_open, error, url) and renewal_for (callable: follow-up ID
+ *       => the same context without error), and concern (assessment_id, can_start, is_open, joins, url,
+ *       error).
  * Flow and rules: docs/flow-assessment.md.
  */
 
@@ -76,24 +80,180 @@ if (!function_exists('assessment_date')) {
     return patient_avatar($record['answers']['sex'] ?? '', $size, $class);
   }
 
-  // One prescription per assessment, issued with its Prescription care plan. ID follows the assessment number.
-  // refills: orders allowed, including the first. used: orders placed or refills approved so far.
+  // A prescription, issued with a care plan. The ID follows the assessment number and the plan version: Plan v1
+  // is RX-2990, Plan v2 is RX-2990-2. refills: orders allowed, including the first. used: orders placed or refills
+  // approved so far. seed_used: the used count Reset Demo restores (0 for one issued in the session).
   function assessment_prescription(
     string $assessment_id,
     string $issued_on,
     array $items,
     int $refills,
     int $months,
-    int $used = 0
+    int $used = 0,
+    int $plan_version = 1
   ): array {
     return [
-      'id'          => 'RX-' . preg_replace('/^AS-/', '', $assessment_id),
-      'issued_on'   => $issued_on,
-      'valid_until' => (new DateTimeImmutable($issued_on))->modify('+' . $months . ' months')->format('Y-m-d'),
-      'refills'     => $refills,
-      'used'        => $used,
-      'items'       => $items,
+      'id'           => 'RX-' . preg_replace('/^AS-/', '', $assessment_id)
+        . ($plan_version > 1 ? '-' . $plan_version : ''),
+      'plan_version' => $plan_version,
+      'issued_on'    => $issued_on,
+      'valid_until'  => (new DateTimeImmutable($issued_on))->modify('+' . $months . ' months')->format('Y-m-d'),
+      'refills'      => $refills,
+      'used'         => $used,
+      'seed_used'    => $used,
+      'items'        => $items,
     ];
+  }
+
+  // Fields of one review round. The assessment keeps id, patient_id, created, answers (latest), notes,
+  // prescriptions (every prescription issued on it, by ID) and rounds (earlier rounds, oldest first); the current
+  // round sits at the top level. round_reason: new (first quiz), concern, renewal or returning (a later quiz).
+  // joined: check-ins sent while the round was open. renewal_of: the prescription ID being renewed.
+  function assessment_round_blank(): array
+  {
+    return [
+      'round'            => 1,
+      'round_reason'     => 'new',
+      'submitted'        => '',
+      'status'           => 'new',
+      'doctor'           => null,
+      'previous_doctor'  => null,
+      'claimed_on'       => '',
+      'released_by'      => null,
+      'released_on'      => '',
+      'asked_on'         => '',
+      'replied'          => false,
+      'decided_on'       => '',
+      'decision'         => '',
+      'message'          => '',
+      'plan_version'     => 0,
+      'prescription_id'  => '',
+      'products'         => [],
+      'consultation'     => null,
+      'renewal_of'       => '',
+      'source_follow_up' => '',
+      'source_order'     => '',
+      'renewal_product'  => '',
+      'checkin'          => [],
+      // Concern round: what the patient wrote about their concern ('' when they left it blank).
+      'patient_note'     => '',
+      'photos'           => 0,
+      'thread'           => [],
+      'joined'           => [],
+    ];
+  }
+
+  // The current round's prescription as prescription (null when its plan has none or it is undecided), so views
+  // read the round's plan in one place. Call after any change to prescriptions or prescription_id.
+  function assessment_sync(array $record): array
+  {
+    $record['prescription'] = $record['prescriptions'][$record['prescription_id']] ?? null;
+
+    return $record;
+  }
+
+  // Open: a doctor still has work on the current round (undecided, or a consultation waiting for its outcome).
+  function assessment_is_open(array $record): bool
+  {
+    return in_array($record['status'], ['new', 'in_review', 'awaiting'], true)
+      || assessment_consultation_pending($record);
+  }
+
+  function assessment_next_plan_version(array $record): int
+  {
+    return max(array_merge([$record['plan_version']], array_column($record['rounds'], 'plan_version'))) + 1;
+  }
+
+  // The latest decided care plan: the current round once Reviewed, else the newest earlier Reviewed round. Its
+  // prescription is resolved from prescriptions. null before the first plan.
+  function assessment_current_plan(array $record): ?array
+  {
+    $rounds = array_merge($record['rounds'], [$record]);
+
+    foreach (array_reverse($rounds) as $round) {
+      if ($round['status'] === 'reviewed') {
+        return array_merge($round, [
+          'prescription' => $record['prescriptions'][$round['prescription_id']] ?? null,
+        ]);
+      }
+    }
+
+    return null;
+  }
+
+  // Starts a new round on a decided assessment: the current round moves to rounds (with the answers it was decided
+  // on) and a blank round opens in New with $reason. The last deciding doctor shows as previous_doctor. $round
+  // sets fields of the new round (checkin, photos, renewal source).
+  function assessment_reopen(array $record, string $reason, string $today, array $round = []): array
+  {
+    $round_keys = array_keys(assessment_round_blank());
+    $archived   = array_intersect_key($record, array_flip($round_keys)) + ['answers' => $record['answers']];
+
+    $record['rounds'][] = $archived;
+
+    return assessment_sync(array_merge($record, assessment_round_blank(), [
+      'round'           => $record['round'] + 1,
+      'round_reason'    => $reason,
+      'submitted'       => $today,
+      'previous_doctor' => $record['doctor'] ?? $record['previous_doctor'],
+    ], $round));
+  }
+
+  // A new prescription replaces the patient's earlier ones for the same products: any still Ready or Active that
+  // covers one of its products is stopped with the reason "Replaced by RX-…".
+  function assessment_replace_prescriptions(array $record, array $prescription, string $doctor, string $today): array
+  {
+    $product_ids = array_column($prescription['items'], 'product_id');
+
+    foreach ($record['prescriptions'] as $id => $earlier) {
+      $is_live = in_array(assessment_prescription_status($earlier, $today), ['ready', 'active'], true);
+      $overlap = array_intersect($product_ids, array_column($earlier['items'], 'product_id')) !== [];
+
+      if ($id !== $prescription['id'] && $is_live && $overlap) {
+        $record['prescriptions'][$id] = array_merge($earlier, [
+          'stopped_on'  => $today,
+          'stopped_by'  => $doctor,
+          'stop_reason' => 'Replaced by ' . $prescription['id'],
+        ]);
+      }
+    }
+
+    $record['prescriptions'][$prescription['id']] = $prescription;
+
+    return $record;
+  }
+
+  // The patient's one assessment ID, or '' before their first quiz.
+  function assessment_of_patient(array $records, string $patient_id): string
+  {
+    foreach ($records as $record) {
+      if ($record['patient_id'] === $patient_id) {
+        return $record['id'];
+      }
+    }
+
+    return '';
+  }
+
+  // Every renewal on an assessment, current round last: the rounds opened by one and the renewals that joined an
+  // open round. Each has source_follow_up and round.
+  function assessment_renewals(array $record): array
+  {
+    $renewals = [];
+
+    foreach (array_merge($record['rounds'], [$record]) as $round) {
+      if ($round['round_reason'] === 'renewal') {
+        $renewals[] = ['source_follow_up' => $round['source_follow_up'], 'round' => $round['round']];
+      }
+
+      foreach ($round['joined'] ?? [] as $joined) {
+        if ($joined['reason'] === 'renewal') {
+          $renewals[] = ['source_follow_up' => $joined['source_follow_up'], 'round' => $round['round']];
+        }
+      }
+    }
+
+    return $renewals;
   }
 
   // Plan type from its parts: prescription items first, then recommended products, then a consultation alone.
@@ -150,13 +310,18 @@ if (!function_exists('assessment_date')) {
     $found = null;
 
     foreach ($records as $record) {
-      $prescription = $record['prescription'] ?? null;
-      $covers       = $prescription !== null && $record['patient_id'] === $patient_id
-        && ($prescription_id === '' || $prescription['id'] === $prescription_id)
-        && ($product_id === '' || in_array($product_id, array_column($prescription['items'], 'product_id'), true));
+      if ($record['patient_id'] !== $patient_id) {
+        continue;
+      }
 
-      if ($covers && ($found === null || $prescription['issued_on'] > $found[1]['issued_on'])) {
-        $found = [$record['id'], $prescription];
+      foreach ($record['prescriptions'] as $prescription) {
+        $covers = ($prescription_id === '' || $prescription['id'] === $prescription_id)
+          && ($product_id === '' || in_array($product_id, array_column($prescription['items'], 'product_id'), true));
+
+        if ($covers && ($found === null || [$prescription['issued_on'], $prescription['plan_version']]
+          > [$found[1]['issued_on'], $found[1]['plan_version']])) {
+          $found = [$record['id'], $prescription];
+        }
       }
     }
 
@@ -166,8 +331,10 @@ if (!function_exists('assessment_date')) {
   // What a renewal can start from. With a follow-up ID ($from, a refill request closed as Needs Renewal for this
   // patient): that follow-up's product and the patient's prescription for it (null when none exists: the renewal
   // still opens), once per follow-up. Without one: the patient's latest prescription, once it has expired or been
-  // stopped and no renewal is open. Returns from, product_id, previous ([assessment ID, prescription] or null),
-  // existing (renewal already sent for this follow-up), is_open and can_start.
+  // stopped and no renewal is waiting on the open round. A renewal sent while the assessment is open joins that
+  // round. Returns assessment_id, from, product_id, previous ([assessment ID, prescription] or null), existing
+  // (assessment ID when this renewal was sent already), is_open (that renewal is still being reviewed) and
+  // can_start.
   function assessment_renewal_context(
     array $records,
     string $patient_id,
@@ -175,75 +342,82 @@ if (!function_exists('assessment_date')) {
     ?array $follow_up,
     string $today
   ): array {
-    $open_statuses = ['new', 'in_review', 'awaiting'];
-    $renewals      = array_filter(
-      $records,
-      static fn (array $record): bool => $record['patient_id'] === $patient_id && $record['type'] === 'renewal',
-    );
+    $assessment_id = assessment_of_patient($records, $patient_id);
+    $record        = $records[$assessment_id] ?? null;
+    $is_open       = $record !== null && assessment_is_open($record);
+    $renewals      = $record !== null ? assessment_renewals($record) : [];
+    $base          = ['assessment_id' => $assessment_id];
 
     if ($from === '') {
       $previous = assessment_prescription_for($records, $patient_id);
-      $is_open  = array_filter(
-        $renewals,
-        static fn (array $record): bool => in_array($record['status'], $open_statuses, true),
-      ) !== [];
+      $pending  = $is_open && in_array($record['round'], array_column($renewals, 'round'), true);
 
-      return [
+      return $base + [
         'from'       => '',
         'product_id' => '',
         'previous'   => $previous,
-        'existing'   => '',
-        'is_open'    => $is_open,
-        'can_start'  => $previous !== null && !$is_open
+        'existing'   => $pending ? $assessment_id : '',
+        'is_open'    => $pending,
+        'can_start'  => $record !== null && $previous !== null && !$pending
           && in_array(assessment_prescription_status($previous[1], $today), ['expired', 'stopped'], true),
       ];
     }
 
-    $is_valid   = $follow_up !== null && $follow_up['patient_id'] === $patient_id
+    $is_valid   = $record !== null && $follow_up !== null && $follow_up['patient_id'] === $patient_id
       && $follow_up['outcome'] === 'renewal';
     $product_id = $is_valid ? $follow_up['product_id'] : '';
-    $existing   = '';
-    foreach ($renewals as $record) {
-      if (($record['source_follow_up'] ?? '') === $from) {
-        $existing = $record['id'];
-      }
-    }
+    $sent       = array_values(array_filter(
+      $renewals,
+      static fn (array $renewal): bool => $renewal['source_follow_up'] === $from,
+    ));
 
-    return [
+    return $base + [
       'from'       => $is_valid ? $from : '',
       'product_id' => $product_id,
       'previous'   => $is_valid ? assessment_prescription_for($records, $patient_id, $product_id) : null,
-      'existing'   => $existing,
-      'is_open'    => $existing !== '' && in_array($records[$existing]['status'], $open_statuses, true),
-      'can_start'  => $is_valid && $existing === '',
+      'existing'   => $sent !== [] ? $assessment_id : '',
+      'is_open'    => $sent !== [] && $is_open && end($sent)['round'] === $record['round'],
+      'can_start'  => $is_valid && $sent === [],
     ];
   }
 
-  // The patient's most recent full assessment with answers, for a renewal with no earlier prescription.
-  function assessment_latest_answers_id(array $records, string $patient_id): string
+  // What a Concern check-in can do for a patient. Open to anyone whose assessment has had a decision (Reviewed or
+  // Not Suitable, in this round or an earlier one). One open Concern at a time: while the open round already has
+  // one, the patient is told it is with the doctor. Sent while another round is open, it joins that round.
+  // Returns assessment_id, can_start, is_open (a Concern is waiting for the doctor) and joins (it would join).
+  function assessment_concern_context(array $records, string $patient_id): array
   {
-    $found = null;
-    foreach ($records as $record) {
-      $is_match = $record['patient_id'] === $patient_id && $record['type'] === 'assessment'
-        && !empty($record['answers']);
-      if ($is_match && ($found === null || $record['submitted'] > $found['submitted'])) {
-        $found = $record;
-      }
-    }
+    $assessment_id = assessment_of_patient($records, $patient_id);
+    $record        = $records[$assessment_id] ?? null;
+    $is_decided    = $record !== null && (in_array($record['status'], ['reviewed', 'not_suitable'], true)
+      || array_intersect(array_column($record['rounds'], 'status'), ['reviewed', 'not_suitable']) !== []);
+    $is_open       = $record !== null && assessment_is_open($record);
+    $is_pending    = $is_open && ($record['round_reason'] === 'concern'
+      || in_array('concern', array_column($record['joined'], 'reason'), true));
 
-    return $found['id'] ?? '';
+    return [
+      'assessment_id' => $assessment_id,
+      'can_start'     => $is_decided && !$is_pending,
+      'is_open'       => $is_pending,
+      'joins'         => $is_open && !$is_pending,
+    ];
   }
 
   // After a stop: closes the patient's open refill requests (follow-ups session, seeded on first use) for the
   // products this prescription covers as their latest prescription, as Needs Renewal with the stop reason.
-  // $records already holds the stopped record. Returns how many were closed.
-  function assessment_close_refill_requests(array $records, array $record, string $doctor, string $today): int
-  {
-    $prescription = $record['prescription'];
-    $product_ids  = array_values(array_filter(
+  // $records already holds the stopped prescription. Returns how many were closed.
+  function assessment_close_refill_requests(
+    array $records,
+    array $record,
+    array $prescription,
+    string $doctor,
+    string $today
+  ): int {
+    $product_ids = array_values(array_filter(
       array_column($prescription['items'], 'product_id'),
       static fn (string $product_id): bool
-        => (assessment_prescription_for($records, $record['patient_id'], $product_id)[0] ?? '') === $record['id'],
+        => (assessment_prescription_for($records, $record['patient_id'], $product_id)[1]['id'] ?? '')
+          === $prescription['id'],
     ));
 
     if ($product_ids === []) {
@@ -294,89 +468,114 @@ $return_urls = [
   'account' => asset_url('account/'),
 ];
 
-$assessment_blank = [
-  'doctor'           => null,
-  'claimed_on'       => '',
-  'released_by'      => null,
-  'released_on'      => '',
-  'asked_on'         => '',
-  'replied'          => false,
-  'decided_on'       => '',
-  'decision'         => '',
-  'message'          => '',
-  'prescription'     => null,
-  'products'         => [],
-  'consultation'     => null,
-  'type'             => 'assessment',
-  'renewal_of'       => '',
-  // Renewal from a Needs Renewal follow-up: that follow-up, its order and product, and the assessment whose
-  // profile and hair answers were reused.
-  'source_follow_up' => '',
-  'source_order'     => '',
-  'renewal_product'  => '',
-  'answers_from'     => '',
-  'checkin'          => [],
-  'thread'           => [],
-  'notes'            => [],
-];
-
 // Seed new sessions and restore missing demo records. Offsets in the seed become dates.
-$read_only    = $assessment_read_only ?? false;
-$seed_version = md5(serialize($assessment_config['records']));
+$read_only     = $assessment_read_only ?? false;
+// Own scope: the demo file sets its own $patients and $records.
+$workflow_demo = (static fn (): array => require __DIR__ . '/workflow-assessments-demo.php')();
+$patients      = array_merge($patients, $workflow_demo['patients']);
+$seed_records  = array_merge($assessment_config['records'], $workflow_demo['records']);
+$seed_version  = md5(serialize($seed_records));
 
 if (!isset($_SESSION['assessments']) || (!$read_only && isset($_GET['reset']))
   || ($_SESSION['assessments_seed'] ?? '') !== $seed_version) {
   $_SESSION['assessments']      = [];
   $_SESSION['assessments_seed'] = $seed_version;
-} elseif (!empty($_SESSION['assessments']) && isset($_SESSION['assessments'][0])) {
-  // Older Workflow Board visits could save a queue slice with numeric keys.
-  $_SESSION['assessments'] = array_column($_SESSION['assessments'], null, 'id');
 }
 
-$workflow_demo_records = require __DIR__ . '/workflow-assessments-demo.php';
-foreach (array_merge($assessment_config['records'], $workflow_demo_records) as $seed) {
-  if (isset($_SESSION['assessments'][$seed['id']])) {
-    continue;
-  }
-
-  $record = array_merge($assessment_blank, $seed);
+// One seeded round: offsets become dates; a Reviewed round gets the next plan version and, with a prescription,
+// issues it on its decision date. Returns [round, prescription or null].
+$seed_round = static function (array $seed, string $assessment_id, int $number, int $plan_version) use ($today): array {
+  $blank = assessment_round_blank();
+  $round = array_merge($blank, array_intersect_key($seed, $blank), ['round' => $number]);
 
   foreach (['submitted', 'claimed_on', 'asked_on', 'decided_on'] as $key) {
     if (isset($seed[$key])) {
-      $record[$key] = assessment_date($today, $seed[$key]);
+      $round[$key] = assessment_date($today, $seed[$key]);
     }
   }
 
   if (isset($seed['consultation'])) {
-    $record['consultation'] = ['done_on' => '', 'message' => ''] + $seed['consultation'];
+    $round['consultation'] = ['done_on' => '', 'message' => ''] + $seed['consultation'];
   }
 
-  if (isset($seed['prescription'])) {
-    $record['prescription'] = assessment_prescription(
-      $record['id'],
-      $record['decided_on'],
-      $seed['prescription']['items'],
-      $seed['prescription']['refills'],
-      $seed['prescription']['valid_months'],
-      $seed['prescription']['used'] ?? 0,
-    );
-  }
-
-  $record['thread'] = array_map(static fn (array $entry): array => [
+  $round['thread'] = array_map(static fn (array $entry): array => [
     'question'     => $entry['question'],
     'about'        => array_values(array_filter((array) ($entry['about'] ?? []))),
     'asked_on'     => assessment_date($today, $entry['asked_on']),
     'reply'        => $entry['reply'] ?? '',
     'reply_photos' => 0,
     'replied_on'   => isset($entry['replied_on']) ? assessment_date($today, $entry['replied_on']) : '',
-  ], $record['thread']);
-  $record['notes']  = array_map(static fn (array $note): array => [
+  ], $round['thread']);
+
+  $prescription = null;
+  if ($round['status'] === 'reviewed') {
+    $round['plan_version'] = $plan_version;
+  }
+  if (isset($seed['prescription'])) {
+    $prescription = assessment_prescription(
+      $assessment_id,
+      $round['decided_on'],
+      $seed['prescription']['items'],
+      $seed['prescription']['refills'],
+      $seed['prescription']['valid_months'],
+      $seed['prescription']['used'] ?? 0,
+      $plan_version,
+    );
+    $round['prescription_id'] = $prescription['id'];
+  }
+
+  return [$round, $prescription];
+};
+
+foreach ($seed_records as $seed) {
+  if (isset($_SESSION['assessments'][$seed['id']])) {
+    continue;
+  }
+
+  // Earlier rounds first, then the current round (the seed's top level).
+  $record = [
+    'id'            => $seed['id'],
+    'patient_id'    => $seed['patient_id'],
+    'created'       => '',
+    'answers'       => $seed['answers'],
+    'notes'         => [],
+    'prescriptions' => [],
+    'rounds'        => [],
+  ];
+  $round_seeds = array_merge($seed['rounds'] ?? [], [$seed]);
+  $plan_count  = 0;
+  $previous    = null;
+
+  foreach ($round_seeds as $index => $round_seed) {
+    $plan_count += ($round_seed['status'] ?? 'new') === 'reviewed' ? 1 : 0;
+    [$round, $prescription] = $seed_round($round_seed, $seed['id'], $index + 1, $plan_count);
+    $round['previous_doctor'] = $previous;
+    $previous                 = $round['doctor'] ?? $previous;
+
+    if ($prescription !== null) {
+      $record['prescriptions'][$prescription['id']] = $prescription;
+    }
+
+    if ($index < count($round_seeds) - 1) {
+      $record['rounds'][] = $round + ['answers' => $round_seed['answers'] ?? $seed['answers']];
+    } else {
+      $record = array_merge($record, $round);
+    }
+  }
+
+  $record['created'] = $record['rounds'][0]['submitted'] ?? $record['submitted'];
+  $record['notes']   = array_map(static fn (array $note): array => [
     'text' => $note['text'],
     'on'   => assessment_date($today, $note['on']),
     'by'   => $record['doctor'],
-  ], $record['notes']);
+  ], $seed['notes'] ?? []);
 
-  $_SESSION['assessments'][$record['id']] = $record;
+  $_SESSION['assessments'][$record['id']] = assessment_sync($record);
+}
+
+// Prescription changes from other pages (refill approvals) write to prescriptions; keep each round's copy current.
+foreach ($_SESSION['assessments'] as $id => $record) {
+  $_SESSION['assessments'][$id] = assessment_sync($record);
 }
 
 if (!isset($_SESSION['assessments_token'])) {
@@ -446,33 +645,27 @@ if (!$read_only && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && ($_POST['
     || count(array_filter($renewal_answers)) !== count($renewal_questions)) {
     $_SESSION['renewal_error'] = 'Some answers or photos were missing. Start your renewal again.';
   } else {
-    $previous_id  = $renewal['previous'][0] ?? '';
-    $answers_from = $previous_id !== '' ? $previous_id : assessment_latest_answers_id($records, $renewal_patient);
-    $follow_up    = $renewal['from'] !== '' ? $_SESSION['follow_ups'][$renewal['from']] : null;
-    $renewal_id   = 'AS-' . (max(array_map(
-      static fn (string $id): int => (int) substr($id, 3),
-      array_keys($records),
-    )) + 1);
-    // Profile and hair answers come from the assessment being renewed (or the patient's latest assessment when
-    // no earlier prescription covers the product); Health is answered again.
-    $records[$renewal_id] = array_merge($assessment_blank, [
-      'id'               => $renewal_id,
-      'patient_id'       => $renewal_patient,
-      'submitted'        => $today,
-      'status'           => 'new',
-      'type'             => 'renewal',
-      'renewal_of'       => $previous_id,
+    // The renewal reopens the patient's one assessment (round reason Renewal), or joins its open round. Health is
+    // answered again and replaces the earlier answer; profile and hair answers stay.
+    $follow_up = $renewal['from'] !== '' ? $_SESSION['follow_ups'][$renewal['from']] : null;
+    $record    = $records[$renewal['assessment_id']];
+    $source    = [
+      'renewal_of'       => $renewal['previous'][1]['id'] ?? '',
       'source_follow_up' => $renewal['from'],
       'source_order'     => $follow_up['order_id'] ?? '',
       'renewal_product'  => $renewal['product_id'],
-      'answers_from'     => $answers_from,
-      'answers'          => array_merge(
-        $records[$answers_from]['answers'] ?? [],
-        ['health' => $renewal_answers['health']],
-      ),
       'checkin'          => array_diff_key($renewal_answers, ['health' => true]),
       'photos'           => $photo_count,
-    ]);
+    ];
+
+    $record['answers']['health'] = $renewal_answers['health'];
+    if (assessment_is_open($record)) {
+      $record['joined'][] = $source + ['reason' => 'renewal', 'submitted' => $today];
+      $record['replied']  = $record['replied'] || $record['status'] === 'in_review';
+    } else {
+      $record = assessment_reopen($record, 'renewal', $today, $source);
+    }
+    $records[$record['id']] = $record;
     $_SESSION['treatment_flash'] = [
       'tone'  => 'positive',
       'title' => 'Thanks. Your doctor will review your renewal, usually within 24 hours.',
@@ -483,6 +676,68 @@ if (!$read_only && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && ($_POST['
   }
 
   header('Location: ' . $renewal['url'], true, 303);
+  exit;
+}
+
+// Concern check-in for the account patient (/account/concern): photos, the check-in questions and an optional
+// note. It reopens their assessment as a Concern round, or joins the open round.
+$concern = assessment_concern_context($records, $renewal_patient) + ['url' => asset_url('account/concern')];
+
+if (!$read_only && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && ($_POST['action'] ?? '') === 'concern_submit') {
+  require __DIR__ . '/checkin-data.php';
+
+  $concern_answers = [];
+  $photo_count     = count(array_filter(
+    array_keys($checkin_photos),
+    static fn (string $key): bool => ($_FILES[$key]['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_OK,
+  ));
+  foreach ($checkin_questions as $question) {
+    $values = array_values(array_intersect(
+      array_filter((array) ($_POST[$question['id']] ?? []), 'is_string'),
+      array_column($question['options'], 'value'),
+    ));
+    $concern_answers[$question['id']] = $question['type'] === 'multiple' ? $values : array_slice($values, 0, 1);
+  }
+  $concern_note = is_string($_POST['patient_note'] ?? null)
+    ? mb_substr(trim($_POST['patient_note']), 0, $assessment_config['rules']['text_max']) : '';
+  $token_ok     = hash_equals(
+    $_SESSION['assessments_token'],
+    is_string($_POST['token'] ?? null) ? $_POST['token'] : '',
+  );
+
+  if (!$token_ok) {
+    $_SESSION['concern_error'] = 'This form has expired. Start again.';
+  } elseif (!$concern['can_start']) {
+    $_SESSION['treatment_flash'] = [
+      'tone'  => 'neutral',
+      'title' => 'Your doctor is already reviewing your concern. They’ll message you on WhatsApp.',
+    ];
+
+    header('Location: ' . asset_url('account/'), true, 303);
+    exit;
+  } elseif ($photo_count < $checkin_photo_min || count(array_filter($concern_answers)) !== count($checkin_questions)) {
+    $_SESSION['concern_error'] = 'Some answers or photos were missing. Start again.';
+  } else {
+    $record = $records[$concern['assessment_id']];
+    $round  = ['checkin' => $concern_answers, 'patient_note' => $concern_note, 'photos' => $photo_count];
+
+    if ($concern['joins']) {
+      $record['joined'][] = $round + ['reason' => 'concern', 'submitted' => $today, 'source_follow_up' => ''];
+      $record['replied']  = $record['replied'] || $record['status'] === 'in_review';
+    } else {
+      $record = assessment_reopen($record, 'concern', $today, $round);
+    }
+    $records[$record['id']]      = $record;
+    $_SESSION['treatment_flash'] = [
+      'tone'  => 'positive',
+      'title' => 'Thanks. Your doctor will review your concern, usually within 24 hours.',
+    ];
+
+    header('Location: ' . asset_url('account/'), true, 303);
+    exit;
+  }
+
+  header('Location: ' . $concern['url'], true, 303);
   exit;
 }
 
@@ -606,8 +861,8 @@ if (!$read_only && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_P
     return '';
   };
 
-  // The prescription from a valid Care Plan input, or null when Prescription is off.
-  $plan_prescription = static function (array $input, string $assessment_id) use ($today): ?array {
+  // The prescription from a valid Care Plan input for a plan version, or null when Prescription is off.
+  $plan_prescription = static function (array $input, string $assessment_id, int $plan_version) use ($today): ?array {
     if (!$input['rx']) {
       return null;
     }
@@ -622,7 +877,20 @@ if (!$read_only && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_P
       ], $input['rx_items']),
       (int) $input['refills'],
       (int) $input['valid_months'],
+      0,
+      $plan_version,
     );
+  };
+  // Adds a new prescription to the assessment as the round's own, replacing earlier ones for its products.
+  $issue_prescription = static function (array $record, ?array $prescription) use ($signed_in, $today): array {
+    if ($prescription === null) {
+      return $record;
+    }
+
+    $record                    = assessment_replace_prescriptions($record, $prescription, $signed_in, $today);
+    $record['prescription_id'] = $prescription['id'];
+
+    return assessment_sync($record);
   };
 
   if (!hash_equals($_SESSION['assessments_token'], $post('token'))) {
@@ -752,22 +1020,23 @@ if (!$read_only && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_P
         $message = 'Question sent. The assessment waits for the patient’s reply.';
       } else {
         $is_plan      = $input['outcome'] === 'plan';
-        $prescription = $is_plan ? $plan_prescription($input, $record['id']) : null;
+        $plan_version = $is_plan ? assessment_next_plan_version($record) : 0;
+        $prescription = $is_plan ? $plan_prescription($input, $record['id'], $plan_version) : null;
         $products     = $is_plan && $input['with_products'] ? $input['products'] : [];
         $consultation = $is_plan && $input['consultation']
           ? ['mode' => $input['consult_mode'], 'status' => 'pending', 'done_on' => '', 'message' => '']
           : null;
-        $record       = array_merge($record, [
+        $record       = $issue_prescription(array_merge($record, [
           'status'       => $is_plan ? 'reviewed' : 'not_suitable',
           'decision'     => $is_plan ? assessment_plan_decision($prescription, $products, $consultation) : '',
           'message'      => $input['message'],
           'decided_on'   => $today,
           'replied'      => false,
-          'prescription' => $prescription,
+          'plan_version' => $plan_version,
           'products'     => $products,
           'consultation' => $consultation,
-        ]);
-        $message      = $is_plan ? 'Care plan recorded.' : 'Marked as not suitable.';
+        ]), $prescription);
+        $message      = $is_plan ? 'Care plan recorded as Plan v' . $plan_version . '.' : 'Marked as not suitable.';
       }
     } else {
       $_SESSION['assessments_old'] = $input + ['action' => $action];
@@ -790,7 +1059,9 @@ if (!$read_only && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_P
     }
 
     if ($error === '') {
-      $prescription = $record['prescription'] ?? $plan_prescription($input, $record['id']);
+      $new_rx       = $record['prescription'] === null
+        ? $plan_prescription($input, $record['id'], $record['plan_version'])
+        : null;
       $products     = array_values(array_unique(array_merge(
         $record['products'],
         $input['with_products'] ? $input['products'] : [],
@@ -800,20 +1071,21 @@ if (!$read_only && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_P
         'done_on' => $today,
         'message' => $input['message'],
       ]);
-      $record       = array_merge($record, [
-        'prescription' => $prescription,
+      $record       = $issue_prescription(array_merge($record, [
         'products'     => $products,
         'consultation' => $consultation,
-        'decision'     => assessment_plan_decision($prescription, $products, $consultation),
-      ]);
+        'decision'     => assessment_plan_decision($record['prescription'] ?? $new_rx, $products, $consultation),
+      ]), $new_rx);
       $message      = 'Consultation outcome recorded.';
     } else {
       $_SESSION['assessments_old'] = $input + ['action' => $action];
     }
   } elseif ($action === 'stop') {
-    // Any doctor can stop an issued prescription; no edits after issue, so a new plan follows on a new assessment.
-    $rx_status = $record['prescription'] !== null
-      ? assessment_prescription_status($record['prescription'], $today) : '';
+    // Any doctor can stop an issued prescription (prescription_id, default the round's own); no edits after issue,
+    // so a new plan follows in a new round.
+    $rx_id     = $post('prescription_id') !== '' ? $post('prescription_id') : $record['prescription_id'];
+    $stopping  = $record['prescriptions'][$rx_id] ?? null;
+    $rx_status = $stopping !== null ? assessment_prescription_status($stopping, $today) : '';
 
     if (!in_array($rx_status, ['ready', 'active'], true)) {
       $error = 'This prescription can’t be stopped. It has already ended.';
@@ -821,17 +1093,20 @@ if (!$read_only && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_P
       $error = 'The reason is missing. Write why you’re stopping this prescription.';
       $_SESSION['assessments_old'] = $input + ['action' => $action];
     } else {
-      $record['prescription'] = array_merge($record['prescription'], [
+      $stopping = array_merge($stopping, [
         'stopped_on'  => $today,
         'stopped_by'  => $signed_in,
         'stop_reason' => $input['stop_reason'],
       ]);
-      $message = 'Prescription ' . $record['prescription']['id'] . ' stopped. No more refills can be ordered.';
+      $record['prescriptions'][$rx_id] = $stopping;
+      $record  = assessment_sync($record);
+      $message = 'Prescription ' . $rx_id . ' stopped. No more refills can be ordered.';
 
       // Open refill requests this prescription covered close as Needs Renewal, with the stop reason as the note.
       $closed_requests = assessment_close_refill_requests(
         array_merge($records, [$record['id'] => $record]),
         $record,
+        $stopping,
         $doctors[$signed_in]['name'] ?? $signed_in,
         $today,
       );
@@ -876,8 +1151,10 @@ if (!$read_only && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_P
 $flash         = $read_only ? null : ($_SESSION['assessments_flash'] ?? null);
 $old           = $read_only ? [] : ($_SESSION['assessments_old'] ?? []);
 $renewal_error = $read_only ? '' : ($_SESSION['renewal_error'] ?? '');
+$concern_error = $read_only ? '' : ($_SESSION['concern_error'] ?? '');
 if (!$read_only) {
-  unset($_SESSION['assessments_flash'], $_SESSION['assessments_old'], $_SESSION['renewal_error']);
+  unset($_SESSION['assessments_flash'], $_SESSION['assessments_old'], $_SESSION['renewal_error'],
+    $_SESSION['concern_error']);
 }
 
 // Unclaimed: New, and Awaiting Patient cases released by their doctor; oldest first. Mine: patient replies, then In Review (oldest first), then Awaiting Patient, then
@@ -931,4 +1208,5 @@ return [
   'old'         => $old,
   'renewal'     => $renewal + ['error' => $renewal_error],
   'renewal_for' => $renewal_for,
+  'concern'     => $concern + ['error' => $concern_error],
 ];

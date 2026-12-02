@@ -132,14 +132,19 @@ if (isset($item)) {
     $details  = static function () use ($item, $record): void {
       ?>
       <div class="queue-details">
-        <p class="queue-product text-sm color-strong"><?= e($item['product']['name']); ?></p>
-        <p class="queue-order mt-1 text-xs color-muted">
-          <a href="<?= e($item['order_href']); ?>"
-            class="queue-order-link underline decoration-gray-300 underline-offset-4
-              hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-2
-              focus-visible:outline-blue-800"><?= e($record['order_id']); ?></a> ·
-          Order <?= e($record['cycle']); ?> · Delivered <?= e(follow_up_label_date($record['delivered'])); ?>
-        </p>
+        <div class="queue-product flex items-start gap-3">
+          <div class="queue-product-thumbnail size-10 bg-neutral-200 rounded-md"></div>
+          <div class="queue-product-details">
+            <p class="queue-product-name text-sm color-strong"><?= e($item['product']['name']); ?></p>
+            <p class="queue-product-order mt-0.5 text-xs color-muted">
+              <a href="<?= e($item['order_href']); ?>"
+                class="queue-order-link underline decoration-gray-300 underline-offset-4
+                  hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-2
+                  focus-visible:outline-blue-800"><?= e($record['order_id']); ?></a> ·
+              Order <?= e($record['cycle']); ?> · Delivered <?= e(follow_up_label_date($record['delivered'])); ?>
+            </p>
+          </div>
+        </div>
         <?php if ($item['source_rx'] !== null): ?>
           <p class="queue-source mt-1 text-xs color-muted">
             <a href="<?= e($item['source_rx']['href']); ?>"

@@ -20,7 +20,7 @@ Status: ✅ built · ⚠️ partial · ❌ missing
 Solid = built. Dotted = missing.
 
 ```mermaid
-flowchart LR
+flowchart TD
   new --> pending
   pending --> needs_info --> pending
   pending --> plan_ready

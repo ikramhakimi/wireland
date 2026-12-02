@@ -4,10 +4,13 @@
  * Page: Dashboard assessment review
  * Purpose: One assessment: what the patient answered, their photos and history, and the doctor's decision.
  * Structure: Back link, header (IDs), status badges, flash. Below, two columns from lg:
- *            Main: Renewal (renewals only), then one card: Conversation (dashboard/assessment-thread as a chat, only
- *            when asked), a dashed divider, and Case Details (dashboard/assessment-story: the answers as one paragraph,
+ *            Main: Renewal (renewals only), Check-ins (each card ends with the doctor record it opened: Review
+ *            Refill or Review Check-in opens the queue drawer where $follow_ups['can_decide'] allows, else Review on
+ *            AS-… or Open in Follow-ups; a decided refill links to Follow-ups, as does the flash after it), then one
+ *            card: Conversation (only when asked), a dashed divider, and Case Details (dashboard/assessment-story:
+ *            the answers as one paragraph,
  *            each phrase ticks into Ask the Patient; flags as alerts; then Photos, with the earlier assessment's
- *            photos on a renewal). Then Patient History (View Patient Record; collapsed), Check-ins, Internal Notes (Add Note
+ *            photos on a renewal). Then Patient History (View Patient Record; collapsed), Internal Notes (Add Note
  *            for the claiming doctor; collapsed) and All Answers (every question in full; collapsed).
  *            Pad (right sidebar from lg, top to bottom of the screen with a left border, no card; on mobile between
  *            that card and Patient History): the one task the case allows now:
@@ -25,7 +28,7 @@
  * Data: includes/assessments-state.php (session demo records, POST actions). ?id=<assessment id>.
  *       Optional ?queue=workflow-list keeps the return link and review forms tied to the alternate queue.
  *       includes/checkin-data.php (renewal check-in questions).
- *       includes/follow-ups-state.php (self check-ins, read only).
+ *       includes/follow-ups-state.php (self check-ins and refill decisions).
  * Flow and rules: docs/flow-assessment.md.
  */
 
@@ -123,6 +126,7 @@ $history_items  = [];
 $photo_views    = [];
 $decision_pad   = [];
 $checkins       = [];
+$checkin_reviews = [];
 $ask_note       = '';
 $can_ask        = false;
 $notes_card     = [];
@@ -150,41 +154,25 @@ $consultation    = null;
 $consult_value   = '';
 $renewal_view    = null;
 $photo_sets      = [];
+$round_items     = [];
+$rounds_card     = [];
+$round_label     = '';
+$previous_name   = '';
 
-// Follow-ups session, read only and loaded once. Read in its own scope so the follow-ups state variables stay out
-// of this page.
-$follow_ups_state = static function (): array {
+// Reuse the follow-up decision handler for this patient and return to this assessment after saving.
+$follow_ups_state = static function () use ($record, $from_list, $queue_key, $preview_key): array {
   static $state = null;
-  $state ??= (static fn (): array => require __DIR__ . '/../../../includes/follow-ups-state.php')();
+  $state ??= (static function () use ($record, $from_list, $queue_key, $preview_key): array {
+    $follow_up_queue_path        = 'dashboard/assessment/';
+    $follow_up_queue_params      = ['id' => $record['id']] + ($from_list ? ['queue' => $queue_key] : []);
+    $follow_up_refill_patient    = $record['patient_id'];
+    $follow_up_refill_assessment = $record['id'];
+    $follow_up_read_only         = $preview_key !== 'live';
+
+    return require __DIR__ . '/../../../includes/follow-ups-state.php';
+  })();
 
   return $state;
-};
-
-// Self check-ins from the follow-ups session (/account/treatment/checkin), newest first.
-$load_checkins = static function (string $patient_id) use ($follow_ups_state): array {
-  $follow_ups = $follow_ups_state();
-  $outcomes   = $follow_ups['config']['outcomes'];
-  $own        = array_filter(
-    $follow_ups['records'],
-    static fn (array $entry): bool => $entry['patient_id'] === $patient_id && ($entry['source'] ?? '') === 'self',
-  );
-
-  usort($own, static fn (array $a, array $b): int => [$b['done_on'], $b['id']] <=> [$a['done_on'], $a['id']]);
-
-  return array_map(static fn (array $entry): array => [
-    'product' => $follow_ups['products'][$entry['product_id']]['name'] ?? $entry['product_id'],
-    'order'   => $entry['order_id'] . ' · Order ' . $entry['cycle'],
-    'date'    => assessment_label_date($entry['done_on']),
-    'outcome' => [
-      'label' => $outcomes[$entry['outcome']]['label'] ?? '',
-      'tone'  => $outcomes[$entry['outcome']]['tone'] ?? 'neutral',
-    ],
-    'refill'  => $follow_ups['config']['refills'][$entry['refill']] ?? '',
-    'lines'   => array_values(array_filter(
-      explode("\n", $entry['note']),
-      static fn (string $line): bool => $line !== '',
-    )),
-  ], $own);
 };
 
 // Care plan follow-ups: for each plan product, the latest record of its newest follow-up chain. href opens the
@@ -204,6 +192,7 @@ $load_follow_ups = static function (string $patient_id, array $product_ids) use 
 
     if ($latest === null) {
       $items[] = [
+        'id'     => '',
         'name'   => $products[$product_id]['name'] ?? $product_id,
         'detail' => 'No follow-ups for this product yet.',
         'badge'  => [],
@@ -218,6 +207,7 @@ $load_follow_ups = static function (string $patient_id, array $product_ids) use 
         : ['label' => 'Upcoming', 'tone' => 'neutral']);
 
     $items[] = [
+      'id'     => $latest['id'],
       'name'   => $item['product']['name'],
       'detail' => implode(' · ', array_filter([
         'Order ' . $latest['cycle'],
@@ -322,25 +312,29 @@ if ($record !== null) {
   $photo_views   = array_slice($config['photo_views'], 0, $record['photos']);
   $photo_sets    = [['label' => '', 'views' => $photo_views]];
 
-  // Renewal: the assessment and prescription it renews, the check-in answers, and earlier photos to compare.
-  if ($record['type'] === 'renewal') {
-    $previous     = $assessments['records'][$record['renewal_of']] ?? null;
-    $previous_rx  = $previous['prescription'] ?? null;
-    $source_id    = $record['source_follow_up'] ?? '';
+  // Renewal or Concern round: the prescription being renewed, the check-in answers, and the previous round's
+  // photos to compare.
+  $previous_round = end($record['rounds']) ?: null;
+  // Header: why a later round opened ("Renewal · Round 2") and who decided the round before it.
+  $round_label    = $record['round'] > 1
+    ? $config['round_reasons'][$record['round_reason']] . ' · Round ' . $record['round'] : '';
+  $previous_name  = $assessments['doctors'][$record['previous_doctor'] ?? '']['name'] ?? '';
+  if (in_array($record['round_reason'], ['renewal', 'concern'], true)) {
+    $previous_rx  = $record['prescriptions'][$record['renewal_of']] ?? null;
+    $source_id    = $record['source_follow_up'];
+    $is_renewal   = $record['round_reason'] === 'renewal';
     $renewal_view = [
-      'previous_id'   => $record['renewal_of'],
-      'previous_href' => ($assessments['review_url'])($record['renewal_of']),
+      'title'         => $config['round_reasons'][$record['round_reason']],
       // No earlier prescription covered the follow-up's product: reviewed like a first prescription.
-      'missing_note'  => $record['renewal_of'] === '' ? 'No earlier prescription found for '
-        . ($assessments['products'][$record['renewal_product'] ?? '']['name'] ?? 'this product')
+      'missing_note'  => $is_renewal && $previous_rx === null ? 'No earlier prescription found for '
+        . ($assessments['products'][$record['renewal_product']]['name'] ?? 'this product')
         . '. Review it as a new prescription.' : '',
       // The Needs Renewal follow-up that prompted it, in its order-filtered queue.
       'source'        => $source_id === '' ? [] : [
         'id'    => $source_id,
-        'order' => $record['source_order'] ?? '',
-        'href'  => asset_url('dashboard/follow-ups/') . '?order=' . rawurlencode($record['source_order'] ?? ''),
+        'order' => $record['source_order'],
+        'href'  => asset_url('dashboard/follow-ups/') . '?order=' . rawurlencode($record['source_order']),
       ],
-      'answers_from'  => $record['renewal_of'] !== '' ? $record['renewal_of'] : ($record['answers_from'] ?? ''),
       'prescription'  => $previous_rx === null ? [] : [
         'id'    => $previous_rx['id'],
         'items' => array_map(static fn (array $item): array => [
@@ -357,19 +351,116 @@ if ($record !== null) {
         'label' => $question['title'],
         'value' => implode(', ', assessment_answer_labels($question, $record['checkin'][$question['id']] ?? [])),
       ], $checkin_questions),
+      'note'          => $is_renewal ? 'Health was answered again for this renewal. The other answers are from the '
+        . 'first quiz.' : '',
+      // Concern: what the patient wrote, '' when they left it blank.
+      'patient_note'  => $record['patient_note'] ?? '',
     ];
-
-    if ($previous !== null) {
-      $photo_sets = [
-        ['label' => 'This renewal · ' . assessment_label_date($record['submitted']), 'views' => $photo_views],
-        [
-          'label' => $previous['id'] . ' · ' . assessment_label_date($previous['submitted']),
-          'views' => array_slice($config['photo_views'], 0, $previous['photos']),
-        ],
-      ];
-    }
   }
-  $checkins      = $load_checkins($record['patient_id']);
+
+  // A later round compares its photos with the previous round's.
+  if ($previous_round !== null && $record['photos'] > 0) {
+    $photo_sets = [
+      ['label' => 'Round ' . $record['round'] . ' · ' . assessment_label_date($record['submitted']), 'views' => $photo_views],
+      [
+        'label' => 'Round ' . $previous_round['round'] . ' · ' . assessment_label_date($previous_round['submitted']),
+        'views' => array_slice($config['photo_views'], 0, $previous_round['photos']),
+      ],
+    ];
+  }
+
+  // Earlier rounds, newest first: why each opened, the decision (plan version and parts, or Not Suitable), the
+  // deciding doctor and the round's prescription with its status now.
+  $round_items = array_map(static function (array $round) use ($record, $assessments, $config): array {
+    $round_rx = $record['prescriptions'][$round['prescription_id']] ?? null;
+    $plan     = $round['status'] === 'reviewed'
+      ? 'Plan v' . $round['plan_version'] . ' · ' . assessment_plan_label($round + ['prescription' => $round_rx], $config)
+      : $config['statuses'][$round['status']]['label'];
+
+    return [
+      'title'  => 'Round ' . $round['round'] . ' · ' . $config['round_reasons'][$round['round_reason']],
+      'meta'   => implode(' · ', array_filter([
+        'Submitted ' . assessment_label_date($round['submitted']),
+        $round['decided_on'] !== '' ? 'Decided ' . assessment_label_date($round['decided_on']) : '',
+        $assessments['doctors'][$round['doctor'] ?? '']['name'] ?? '',
+      ])),
+      'plan'   => $plan,
+      'rx'     => $round_rx === null ? null : [
+        'id'     => $round_rx['id'],
+        'status' => $config['prescription']['statuses'][
+          assessment_prescription_status($round_rx, $assessments['today'])
+        ],
+      ],
+      'message' => $round['message'],
+      // The plan in effect while a later round is undecided.
+      'current' => $record['status'] !== 'reviewed'
+        && (assessment_current_plan($record)['round'] ?? 0) === $round['round'],
+    ];
+  }, array_reverse($record['rounds']));
+  $follow_ups    = $follow_ups_state();
+  $checkins      = follow_up_checkins($follow_ups, $record['patient_id']);
+  $refill_notice = $follow_ups['flash'];
+  // Each check-in ends with the doctor record it opened. While it is open: Review Refill or Review Check-in opens
+  // the queue drawer in place where this assessment can decide it ($follow_ups['can_decide']; the href is the
+  // no-JS fallback), otherwise a refill links to its prescription's assessment and a review to the queue. Once
+  // a refill is decided: Open in Follow-ups, where the refill link, refill order or renewal link is sent.
+  $review_item = (static fn (array $follow_ups) => require __DIR__
+    . '/../../../includes/follow-up-item.php')($follow_ups);
+  $queue_link  = static fn (array $request, string $product): array => [
+    'label'      => 'Open in Follow-ups',
+    'href'       => asset_url('dashboard/follow-ups/') . '?order=' . rawurlencode($request['order_id']),
+    'size'       => 'small',
+    'color'      => 'default',
+    'aria_label' => 'Open ' . $product . ' (' . $request['order_id'] . ') in Follow-ups',
+  ];
+  $checkins    = array_map(static function (array $checkin) use (
+    $follow_ups,
+    $preview_key,
+    $review_item,
+    $queue_link,
+    &$checkin_reviews
+  ): array {
+    $request = $checkin['request'];
+    if ($request === null) {
+      return $checkin;
+    }
+
+    if ($request['outcome'] !== '') {
+      return $checkin + ['action' => $checkin['kind'] === 'refill'
+        ? $queue_link($request, $checkin['product']) : []];
+    }
+
+    if ($preview_key !== 'live') {
+      return $checkin;
+    }
+
+    $item = $review_item($request);
+    if (!($follow_ups['can_decide'])($request)) {
+      $source_id = $item['prescription']['assessment_id'] ?? '';
+
+      return $checkin + ['action' => $checkin['kind'] === 'refill' && $source_id !== '' ? [
+        'label' => 'Review on ' . $source_id,
+        'href'  => $item['prescription']['href'],
+        'size'  => 'small',
+        'color' => 'default',
+      ] : $queue_link($request, $checkin['product'])];
+    }
+
+    $label                           = $checkin['kind'] === 'refill' ? 'Review Refill' : 'Review Check-in';
+    $checkin_reviews[$request['id']] = $item + ['button' => [
+      'label'         => $label,
+      'href'          => asset_url('dashboard/follow-ups/') . '?' . http_build_query(['q' => $request['id']]
+        + ($request['due'] > $follow_ups['today'] ? ['view' => 'upcoming'] : [])),
+      'size'          => 'small',
+      'color'         => 'default',
+      'aria_label'    => $label . ' for ' . $checkin['product'] . ' (' . $request['order_id'] . ')',
+      'aria_controls' => $item['drawer_id'],
+      'js_hook'       => 'js-component-drawer-open',
+    ]];
+
+    return $checkin + ['action' => $checkin_reviews[$request['id']]['button']];
+  }, $checkins);
+
   // Saved care plan parts: the prescription (items with dosage and supply, then status, refills and validity)
   // and the recommended products. Both can be on one plan.
   $prescription = $record['prescription'] ?? null;
@@ -418,8 +509,8 @@ if ($record !== null) {
   $plan_follow_ups  = $record['status'] === 'reviewed' && $plan_product_ids !== []
     ? $load_follow_ups($record['patient_id'], $plan_product_ids) : null;
 
-  // Stop Prescription: no edits after issue, so the doctor stops it with a reason and issues a new plan on a
-  // new assessment or renewal. The reason is shown to the patient.
+  // Stop Prescription: no edits after issue, so the doctor stops it with a reason and issues a new plan in a
+  // later round. The reason is shown to the patient.
   if ($prescription !== null && $can_stop) {
     $stop_reason    = ($assessments['old']['action'] ?? '') === 'stop' ? ($assessments['old']['stop_reason'] ?? '') : '';
     // Open refill requests for this prescription's products close as Needs Renewal on stop; the modal says so.
@@ -436,8 +527,8 @@ if ($record !== null) {
     $stop_modal     = [
       'id'          => 'assessment-stop-modal',
       'title'       => 'Stop Prescription ' . $prescription['id'],
-      'description' => 'The patient can’t order refills once it’s stopped. To change the dose, issue a new plan on '
-        . 'a new assessment or renewal.',
+      'description' => 'The patient can’t order refills once it’s stopped. To change the dose, issue a new plan '
+        . 'when the patient checks in or renews.',
       'content'     => static function () use (
         $record,
         $token,
@@ -543,7 +634,7 @@ if ($record !== null) {
     } : null,
     'content' => static function () use ($record, $config, $assessments, $doctor_name, $is_mine, $is_done,
       $is_open, $release_item, $action_form, $token, $action_url, $plan_groups, $plan_follow_ups, $consultation,
-      $consult_value, $ask_form): void {
+      $consult_value, $ask_form, $checkin_reviews): void {
       if ($is_done) {
         component('facts', [
           'layout' => 'rows',
@@ -596,6 +687,11 @@ if ($record !== null) {
                     <?php component('badge', $item['badge'] + ['class' => 'shrink-0']); ?>
                   <?php endif; ?>
                 </li>
+                <?php if (isset($checkin_reviews[$item['id']])): ?>
+                  <li class="assessment-follow-ups-review -mt-1">
+                    <?php component('button', $checkin_reviews[$item['id']]['button']); ?>
+                  </li>
+                <?php endif; ?>
               <?php endforeach; ?>
             </ul>
             <div class="assessment-follow-ups-actions mt-3">
@@ -744,7 +840,7 @@ if ($record !== null) {
     },
   ];
   $renewal_card = $renewal_view === null ? [] : [
-    'title'   => 'Renewal',
+    'title'   => $renewal_view['title'],
     'content' => static function () use ($renewal_view): void {
       ?>
       <div class="assessment-renewal grid gap-6">
@@ -772,18 +868,9 @@ if ($record !== null) {
         <?php endif; ?>
         <?php if ($renewal_view['prescription'] !== []): ?>
           <div class="assessment-renewal-prescription grid gap-3 p-4 rounded-lg bg-gray-50">
-            <div class="assessment-renewal-header flex flex-wrap items-center justify-between gap-2">
-              <p class="assessment-renewal-id text-sm font-medium tabular-nums color-strong">
-                Renewing <?= e($renewal_view['prescription']['id']); ?>
-              </p>
-              <?php component('button', [
-                'label'      => 'View ' . $renewal_view['previous_id'],
-                'href'       => $renewal_view['previous_href'],
-                'size'       => 'small',
-                'color'      => 'default',
-                'aria_label' => 'View assessment ' . $renewal_view['previous_id'],
-              ]); ?>
-            </div>
+            <p class="assessment-renewal-id text-sm font-medium tabular-nums color-strong">
+              Renewing <?= e($renewal_view['prescription']['id']); ?>
+            </p>
             <ul class="assessment-renewal-items grid gap-2" role="list">
               <?php foreach ($renewal_view['prescription']['items'] as $item): ?>
                 <li class="assessment-renewal-item text-sm">
@@ -795,6 +882,14 @@ if ($record !== null) {
             <?php component('facts', ['layout' => 'inline', 'items' => $renewal_view['prescription']['facts']]); ?>
           </div>
         <?php endif; ?>
+        <?php if ($renewal_view['patient_note'] !== ''): ?>
+          <div class="assessment-renewal-patient-note">
+            <h4 class="assessment-renewal-title text-sm font-medium color-strong">From the patient</h4>
+            <p class="assessment-renewal-patient-text mt-2 text-sm text-pretty color-default">
+              “<?= e($renewal_view['patient_note']); ?>”
+            </p>
+          </div>
+        <?php endif; ?>
         <div class="assessment-renewal-checkin">
           <h4 class="assessment-renewal-title text-sm font-medium color-strong">Check-in</h4>
           <?php component('facts', [
@@ -803,12 +898,9 @@ if ($record !== null) {
             'items'  => $renewal_view['checkin'],
           ]); ?>
         </div>
-        <p class="assessment-renewal-note text-xs text-pretty color-muted">
-          Health was answered again for this renewal.
-          <?php if ($renewal_view['answers_from'] !== ''): ?>
-            The other answers are from <?= e($renewal_view['answers_from']); ?>.
-          <?php endif; ?>
-        </p>
+        <?php if ($renewal_view['note'] !== ''): ?>
+          <p class="assessment-renewal-note text-xs text-pretty color-muted"><?= e($renewal_view['note']); ?></p>
+        <?php endif; ?>
       </div>
       <?php
     },
@@ -931,10 +1023,59 @@ if ($record !== null) {
       <?php
     },
   ];
-  $checkins_card = $checkins === [] ? [] : [
+  // Earlier rounds of this assessment, collapsed by default.
+  $rounds_card = $round_items === [] ? [] : [
+    'content_flush' => true,
+    'content'       => static function () use ($round_items): void {
+      ?>
+      <h3 class="assessment-rounds-heading text-base color-strong">
+        <?php component('toggle-collapse', [
+          'label'    => 'Earlier Rounds (' . count($round_items) . ')',
+          'controls' => 'assessment-rounds-panel',
+          'expanded' => false,
+        ]); ?>
+      </h3>
+      <div id="assessment-rounds-panel" hidden class="assessment-rounds-panel pt-3">
+        <ol class="assessment-rounds grid gap-3" role="list">
+          <?php foreach ($round_items as $round): ?>
+            <li class="assessment-round grid gap-1 p-4 rounded-lg bg-gray-50">
+              <div class="assessment-round-header flex flex-wrap items-center gap-2">
+                <p class="assessment-round-title text-sm font-medium color-strong"><?= e($round['title']); ?></p>
+                <?php if ($round['current']): ?>
+                  <?php component('badge', ['label' => 'Current Plan', 'tone' => 'positive']); ?>
+                <?php endif; ?>
+              </div>
+              <p class="assessment-round-meta text-xs color-muted"><?= e($round['meta']); ?></p>
+              <p class="assessment-round-plan mt-1 text-sm color-default"><?= e($round['plan']); ?></p>
+              <?php if ($round['rx'] !== null): ?>
+                <div class="assessment-round-rx flex flex-wrap items-center gap-2 text-xs tabular-nums color-muted">
+                  <?= e($round['rx']['id']); ?>
+                  <?php component('badge', $round['rx']['status']); ?>
+                </div>
+              <?php endif; ?>
+              <?php if ($round['message'] !== ''): ?>
+                <p class="assessment-round-message mt-1 text-xs text-pretty color-muted"><?= e($round['message']); ?></p>
+              <?php endif; ?>
+            </li>
+          <?php endforeach; ?>
+        </ol>
+      </div>
+      <?php
+    },
+  ];
+  $checkins_card = $checkins === [] && $refill_notice === null ? [] : [
     'title'   => 'Check-ins',
-    'content' => static function () use ($checkins): void {
-      component('dashboard/assessment-checkins', ['checkins' => $checkins]);
+    'content' => static function () use ($checkins, $refill_notice): void {
+      ?>
+      <div class="assessment-checkin-content grid gap-4">
+        <?php if ($refill_notice !== null): ?>
+          <?php component('alert', $refill_notice + [
+            'role' => $refill_notice['tone'] === 'negative' ? 'alert' : 'status',
+          ]); ?>
+        <?php endif; ?>
+        <?php component('dashboard/assessment-checkins', ['checkins' => $checkins]); ?>
+      </div>
+      <?php
     },
   ];
 
@@ -1136,6 +1277,9 @@ if ($record !== null) {
     <?php if ($record !== null): ?>
       <div class="assessment-badges flex flex-wrap items-center gap-2 mb-3">
         <?php component('badge', $config['statuses'][$record['status']]); ?>
+        <?php if ($round_label !== ''): ?>
+          <?php component('badge', ['label' => $round_label, 'tone' => 'info']); ?>
+        <?php endif; ?>
         <?php if ($record['replied']): ?>
           <?php component('badge', ['label' => 'Patient Replied', 'tone' => 'info', 'variant' => 'solid']); ?>
           <a href="#assessment-reply-latest"
@@ -1145,6 +1289,8 @@ if ($record !== null) {
           <span class="assessment-owner text-xs color-muted">
             <?= e(($is_done ? 'Decided by ' : ($is_mine ? 'Claimed by you · ' : 'Claimed by ')) . $doctor_name); ?>
           </span>
+        <?php elseif ($previous_name !== ''): ?>
+          <span class="assessment-previous text-xs color-muted">Last reviewed by <?= e($previous_name); ?></span>
         <?php endif; ?>
       </div>
     <?php endif; ?>
@@ -1175,6 +1321,9 @@ if ($record !== null) {
       <?php if ($renewal_card !== []): ?>
         <?php $render_section($renewal_card); ?>
       <?php endif; ?>
+      <?php if ($checkins_card !== []): ?>
+        <?php $render_section($checkins_card); ?>
+      <?php endif; ?>
       <?php $render_section($story_card); ?>
     </div>
 
@@ -1202,15 +1351,19 @@ if ($record !== null) {
     </aside>
 
     <div class="assessment-details lg:col-start-1 lg:row-start-3 lg:pr-6 lg:pb-6">
-      <?php $render_section($history_card); ?>
-      <?php if ($checkins_card !== []): ?>
-        <?php $render_section($checkins_card); ?>
+      <?php if ($rounds_card !== []): ?>
+        <?php $render_section($rounds_card); ?>
       <?php endif; ?>
+      <?php $render_section($history_card); ?>
       <?php if ($show_notes): ?>
         <?php $render_section($notes_card); ?>
       <?php endif; ?>
       <?php $render_section($answers_card); ?>
     </div>
+
+    <?php foreach ($checkin_reviews as $item): ?>
+      <?php component('dashboard/queue-drawer', ['item' => $item, 'follow_ups' => $follow_ups]); ?>
+    <?php endforeach; ?>
 
     <?php if ($stop_modal !== null): ?>
       <?php component('modal', $stop_modal); ?>

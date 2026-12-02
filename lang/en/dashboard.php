@@ -36,6 +36,13 @@ return [
       'workflow_list'         => 'Workflow List',
       'workflow_list_sidebar' => 'Workflow List Sidebar',
     ],
+    'flows'      => [
+      'title'           => 'Flows',
+      'assessment'      => 'Assessment Flow',
+      'operations'      => 'Operations Flow',
+      'follow_ups'      => 'Follow-ups Flow',
+      'patient_journey' => 'Patient Journey Flow',
+    ],
     'settings'   => 'Settings',
   ],
 

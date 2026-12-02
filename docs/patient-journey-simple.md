@@ -82,11 +82,11 @@ Status: ✅ built · ⚠️ partial · ❌ missing
 ## The loop
 
 ```mermaid
-flowchart LR
+flowchart TD
   purchase --> delivered
   delivered -->|"+ interval"| follow_up_ops
-  follow_up_ops -->|Going Well| refill
   follow_up_ops -->|Needs Doctor| follow_up_doctor
+  follow_up_ops -->|Going Well| refill
   follow_up_ops -->|"No Reply (< 3)"| follow_up_ops
   follow_up_doctor -->|Going Well| refill
   follow_up_doctor -->|"Review Again (7/14/30 d)"| follow_up_doctor

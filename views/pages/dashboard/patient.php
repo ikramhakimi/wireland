@@ -8,9 +8,11 @@
  *            follow-up, progress and latest purchase from the live stages through the directory row), Orders card
  *            (newest
  *            first: ID, placed, items, total, delivery, View), Follow-ups card (latest record per order and
- *            product: order, team or done by, due or recorded date, badge, Open in Follow-ups), Assessments card
- *            (newest first: ID, date, status, care plan, doctor, Review/View link), Prescriptions card (newest
- *            first: ID, status, items with dosage, issued, valid until, refills, source assessment link); empty
+ *            product: order, team or done by, due or recorded date, badge, Open in Follow-ups), Check-ins card
+ *            (dashboard/assessment-checkins: the patient's self check-ins with answers, newest first), Assessment card
+ *            (the patient's one assessment: its rounds, current first, with reason, date, plan version, doctor and
+ *            status; Review/View link), Prescriptions card (every prescription on the assessment, newest first: ID,
+ *            status, items with dosage, plan version, issued, valid until, refills, source assessment link); empty
  *            text when there are none.
  * Data: includes/dashboard-patients-state.php (patient), includes/assessments-state.php, includes/orders-state.php
  *       and its follow-ups session (all read only). ?id=<patient id>, ?from= (set by patient_url()).
@@ -59,55 +61,70 @@ foreach ($back_pages as $path => $label) {
   }
 }
 
-// The patient's assessments and the prescriptions issued with them, newest first. Read in its own scope so the
-// assessments state (and the variables its seed files set, such as $patient_id) stays out of this function.
+// The patient's one assessment as its rounds (current first) and every prescription issued on it, newest first.
+// Read in its own scope so the assessments state (and the variables its seed files set, such as $patient_id) stays
+// out of this function.
 $load_assessments = static function (string $patient_id): array {
   $assessments = (static fn (): array => require __DIR__ . '/../../../includes/assessments-state.php')();
   $config      = $assessments['config'];
-  $own         = array_filter(
-    $assessments['records'],
-    static fn (array $record): bool => $record['patient_id'] === $patient_id,
-  );
+  $record      = $assessments['records'][assessment_of_patient($assessments['records'], $patient_id)] ?? null;
 
-  usort($own, static fn (array $a, array $b): int => strcmp($b['submitted'], $a['submitted']));
+  if ($record === null) {
+    return ['assessment' => null, 'rounds' => [], 'prescriptions' => []];
+  }
 
-  $product_name  = static fn (string $id): string => $assessments['products'][$id]['name'] ?? $id;
-  $rx_status     = static fn (array $record): string => assessment_prescription_status(
-    $record['prescription'],
-    $assessments['today'],
-  );
-  $prescriptions = array_map(static fn (array $record): array => [
-    'id'         => $record['prescription']['id'],
-    'status'     => $config['prescription']['statuses'][$rx_status($record)],
-    'items'      => array_map(static fn (array $item): array => [
-      'name'   => $product_name($item['product_id']),
-      'detail' => $item['dosage'] . ' ' . $item['supply_days'] . ' days per order.',
-    ], $record['prescription']['items']),
-    'facts'      => [
-      ['label' => 'Issued', 'value' => assessment_label_date($record['prescription']['issued_on'])],
-      ['label' => 'Valid Until', 'value' => assessment_label_date($record['prescription']['valid_until'])],
-      ['label' => 'Orders', 'value' => ($record['prescription']['used'] ?? 0) . ' of '
-        . $record['prescription']['refills'] . ' used'],
-      ['label' => 'Doctor', 'value' => $assessments['doctors'][$record['doctor'] ?? '']['name'] ?? ''],
-      ['label' => 'Stopped', 'value' => assessment_label_date($record['prescription']['stopped_on'] ?? '')],
-      ['label' => 'Reason', 'value' => $record['prescription']['stop_reason'] ?? ''],
-    ],
-    'assessment' => $record['id'],
-    'href'       => ($assessments['review_url'])($record['id']),
-  ], array_values(array_filter($own, static fn (array $record): bool => ($record['prescription'] ?? null) !== null)));
+  $product_name = static fn (string $id): string => $assessments['products'][$id]['name'] ?? $id;
+  $doctor_name  = static fn (?string $id): string => $assessments['doctors'][$id ?? '']['name'] ?? '';
+  $rounds       = array_reverse(array_merge($record['rounds'], [$record]));
+  // Deciding doctor per plan version, for the prescription it issued.
+  $plan_doctors = array_column($rounds, 'doctor', 'plan_version');
 
-  $rows = array_map(static fn (array $record): array => [
-    'id'      => $record['id'],
-    'meta'    => 'Submitted ' . assessment_label_date($record['submitted']),
-    'status'  => $config['statuses'][$record['status']],
-    'plan'    => $record['status'] === 'reviewed' ? assessment_plan_label($record, $config) : '',
-    'doctor'  => $assessments['doctors'][$record['doctor'] ?? '']['name'] ?? '',
-    'href'    => ($assessments['review_url'])($record['id']),
-    'is_done' => in_array($record['status'], ['reviewed', 'not_suitable'], true),
-  ], $own);
+  $prescriptions = array_map(static function (array $rx) use ($assessments, $config, $product_name, $doctor_name,
+    $plan_doctors, $record): array {
+    $status = assessment_prescription_status($rx, $assessments['today']);
+
+    return [
+      'id'         => $rx['id'],
+      'status'     => $config['prescription']['statuses'][$status],
+      'items'      => array_map(static fn (array $item): array => [
+        'name'   => $product_name($item['product_id']),
+        'detail' => $item['dosage'] . ' ' . $item['supply_days'] . ' days per order.',
+      ], $rx['items']),
+      'facts'      => [
+        ['label' => 'Plan', 'value' => 'v' . $rx['plan_version']],
+        ['label' => 'Issued', 'value' => assessment_label_date($rx['issued_on'])],
+        ['label' => 'Valid Until', 'value' => assessment_label_date($rx['valid_until'])],
+        ['label' => 'Orders', 'value' => ($rx['used'] ?? 0) . ' of ' . $rx['refills'] . ' used'],
+        ['label' => 'Doctor', 'value' => $doctor_name($plan_doctors[$rx['plan_version']] ?? null)],
+        ['label' => 'Stopped', 'value' => assessment_label_date($rx['stopped_on'] ?? '')],
+        ['label' => 'Reason', 'value' => $rx['stop_reason'] ?? ''],
+      ],
+      'assessment' => $record['id'],
+      'href'       => ($assessments['review_url'])($record['id']),
+    ];
+  }, array_reverse(array_values($record['prescriptions'])));
+
+  $round_rows = array_map(static fn (array $round): array => [
+    'title'   => 'Round ' . $round['round'] . ' · ' . $config['round_reasons'][$round['round_reason']],
+    'meta'    => implode(' · ', array_filter([
+      'Submitted ' . assessment_label_date($round['submitted']),
+      $round['status'] === 'reviewed' ? 'Plan v' . $round['plan_version'] . ' · ' . assessment_plan_label(
+        $round + ['prescription' => $record['prescriptions'][$round['prescription_id']] ?? null],
+        $config,
+      ) : '',
+      $doctor_name($round['doctor']),
+    ])),
+    'status'  => $config['statuses'][$round['status']],
+    'current' => $round['round'] === $record['round'],
+  ], $rounds);
 
   return [
-    'assessments'   => $rows,
+    'assessment'    => [
+      'id'      => $record['id'],
+      'href'    => ($assessments['review_url'])($record['id']),
+      'is_done' => !assessment_is_open($record),
+    ],
+    'rounds'        => $round_rows,
     'prescriptions' => $prescriptions,
   ];
 };
@@ -162,19 +179,22 @@ $load_orders = static function (string $patient_id): array {
   return [
     'orders'     => $orders,
     'follow_ups' => $follow_up_rows,
+    'checkins'   => follow_up_checkins($follow_ups, $patient_id),
   ];
 };
 
 $patient_records       = $selected_patient !== null
   ? $load_assessments($selected_patient['id'])
-  : ['assessments' => [], 'prescriptions' => []];
+  : ['assessment' => null, 'rounds' => [], 'prescriptions' => []];
 $patient_activity      = $selected_patient !== null
   ? $load_orders($selected_patient['id'])
-  : ['orders' => [], 'follow_ups' => []];
-$patient_assessments   = $patient_records['assessments'];
+  : ['orders' => [], 'follow_ups' => [], 'checkins' => []];
+$patient_assessment    = $patient_records['assessment'];
+$patient_rounds        = $patient_records['rounds'];
 $patient_prescriptions = $patient_records['prescriptions'];
 $patient_orders        = $patient_activity['orders'];
 $patient_follow_ups    = $patient_activity['follow_ups'];
+$patient_checkins      = $patient_activity['checkins'];
 
 // Patient Record: the directory row already carries the live stage values (includes/dashboard-patients-live.php).
 $record_card = $selected_patient !== null ? [
@@ -252,34 +272,44 @@ $follow_ups_card = [
     <?php
   },
 ];
+$checkins_card       = [
+  'title'   => 'Check-ins',
+  'content' => static function () use ($patient_checkins): void {
+    component('dashboard/assessment-checkins', ['checkins' => $patient_checkins]);
+  },
+];
 $assessments_card    = [
-  'title'   => 'Assessments',
-  'content' => static function () use ($patient_assessments): void {
-    if ($patient_assessments === []) {
+  'title'   => $patient_assessment !== null ? 'Assessment ' . $patient_assessment['id'] : 'Assessment',
+  'actions' => $patient_assessment === null ? null : static function () use ($patient_assessment): void {
+    component('button', [
+      'label'      => $patient_assessment['is_done'] ? 'View' : 'Review',
+      'href'       => $patient_assessment['href'],
+      'size'       => 'small',
+      'color'      => 'default',
+      'aria_label' => ($patient_assessment['is_done'] ? 'View assessment ' : 'Review assessment ')
+        . $patient_assessment['id'],
+    ]);
+  },
+  'content' => static function () use ($patient_rounds): void {
+    if ($patient_rounds === []) {
       ?>
-      <p class="patient-assessments-empty text-sm text-pretty color-muted">No assessments submitted.</p>
+      <p class="patient-assessments-empty text-sm text-pretty color-muted">No assessment submitted.</p>
       <?php
       return;
     }
     ?>
     <ol class="patient-assessments grid gap-3" role="list">
-      <?php foreach ($patient_assessments as $item): ?>
+      <?php foreach ($patient_rounds as $item): ?>
         <li class="patient-assessment flex flex-wrap items-center justify-between gap-3 p-4 rounded-lg bg-gray-50">
           <div class="patient-assessment-heading min-w-0">
-            <p class="patient-assessment-id text-sm font-medium tabular-nums color-strong"><?= e($item['id']); ?></p>
-            <p class="patient-assessment-meta mt-1 text-xs color-muted">
-              <?= e(implode(' · ', array_filter([$item['meta'], $item['plan'], $item['doctor']]))); ?>
-            </p>
+            <p class="patient-assessment-id text-sm font-medium color-strong"><?= e($item['title']); ?></p>
+            <p class="patient-assessment-meta mt-1 text-xs color-muted"><?= e($item['meta']); ?></p>
           </div>
           <div class="patient-assessment-actions flex items-center gap-2">
+            <?php if ($item['current']): ?>
+              <span class="patient-assessment-current text-xs color-muted">Current</span>
+            <?php endif; ?>
             <?php component('badge', $item['status']); ?>
-            <?php component('button', [
-              'label'      => $item['is_done'] ? 'View' : 'Review',
-              'href'       => $item['href'],
-              'size'       => 'small',
-              'color'      => 'default',
-              'aria_label' => ($item['is_done'] ? 'View assessment ' : 'Review assessment ') . $item['id'],
-            ]); ?>
           </div>
         </li>
       <?php endforeach; ?>
@@ -349,6 +379,7 @@ $prescriptions_card = [
       <?php component('card', $record_card); ?>
       <?php component('card', $orders_card); ?>
       <?php component('card', $follow_ups_card); ?>
+      <?php component('card', $checkins_card); ?>
       <?php component('card', $assessments_card); ?>
       <?php component('card', $prescriptions_card); ?>
     </div>

@@ -2,7 +2,10 @@
 
 /**
  * Additional demo assessments for the workflow queue, including two active cases claimed by another doctor.
- * Dates are relative to the seed date.
+ * Dates are relative to the seed date. One assessment per patient: each case has its own demo patient (PT-1101
+ * onwards, fictional, not in the Patients directory). AS-3100 has two rounds: an expired prescription, then a
+ * renewal waiting in Open.
+ * Returns patients (by ID, same fields as includes/assessments-data.php patients) and records.
  */
 
 $claimed = ['doctor' => 'rujhan', 'claimed_on' => -4];
@@ -53,19 +56,70 @@ $answer_sets = [
   ['changes' => ['crown'], 'duration' => '1-3y', 'health' => ['none']],
   ['changes' => ['patches'], 'duration' => '6-12m', 'health' => ['thyroid']],
 ];
-// Sex answer follows the patient (dashboard-patients-data.php), so the card avatar matches the name.
-$female_patients = ['PT-1002', 'PT-1004', 'PT-1008', 'PT-1009', 'PT-1011', 'PT-1014', 'PT-1015'];
-$records         = [];
+// Demo patients in case order: name and sex (the sex answer follows the patient, so the card avatar matches).
+$people = [
+  ['Haziq Iskandar bin Roslan', 'male'],
+  ['Kelvin Ong Wei Jie', 'male'],
+  ['Nurul Huda binti Kamarudin', 'female'],
+  ['Suresh Nair Gopal', 'male'],
+  ['Tan Mei Xuan', 'female'],
+  ['Faris Aiman bin Zulkifli', 'male'],
+  ['Priya Devi Subramaniam', 'female'],
+  ['Lim Jia Hao', 'male'],
+  ['Syafiqah binti Mohd Nor', 'female'],
+  ['Hafizuddin bin Ismail', 'male'],
+  ['Grace Chong Hui Min', 'female'],
+  ['Arif Hakimi bin Yusof', 'male'],
+  ['Kavitha Ramasamy', 'female'],
+  ['Marcus Teoh Kah Seng', 'male'],
+  ['Aina Batrisyia binti Azlan', 'female'],
+  ['Zulhilmi bin Abdul Aziz', 'male'],
+  ['Joanne Yap Siew Ling', 'female'],
+  ['Vikram Pillai Menon', 'male'],
+  ['Hidayah binti Salleh', 'female'],
+  ['Ng Chee Keong', 'male'],
+  ['Irdina Sofea binti Rahim', 'female'],
+  ['Shahrul Nizam bin Othman', 'male'],
+  ['Rachel Goh Pei Shan', 'female'],
+  ['Ganesh Murugan', 'male'],
+  ['Balqis binti Mohd Shukri', 'female'],
+  ['Wong Kar Lok', 'male'],
+  ['Farhana binti Abdullah', 'female'],
+  ['Adrian Chew Zhi Yang', 'male'],
+  ['Deepa Lakshmi Naidu', 'female'],
+  ['Khairul Anuar bin Hassan', 'male'],
+  ['Elaine Koh Shu Fen', 'female'],
+  ['Danial Haikal bin Fauzi', 'male'],
+];
+$patients = [];
+foreach ($people as $index => [$name, $sex]) {
+  $id            = 'PT-' . (1101 + $index);
+  $patients[$id] = [
+    'id'                 => $id,
+    'name'               => $name,
+    'sex'                => $sex,
+    'email'              => '',
+    'phone'              => '',
+    'last_visit'         => '',
+    'clinic_visits'      => 0,
+    'treatment'          => '',
+    'purchase'           => '',
+    'purchase_date'      => '',
+    'products_purchased' => 0,
+  ];
+}
+$patient_ids = array_keys($patients);
+$records     = [];
 foreach ($scenarios as $scenario) {
   foreach ($answer_sets as $index => $answers) {
     $offset     = count($records);
-    $patient_id = 'PT-' . (1001 + $offset % 15);
+    $patient_id = $patient_ids[$offset];
     $records[]  = $scenario + [
       'id'         => 'AS-' . (3101 + $offset),
       'patient_id' => $patient_id,
       'submitted'  => -5 - $index,
       'answers'    => $answers + [
-        'sex'      => in_array($patient_id, $female_patients, true) ? 'female' : 'male',
+        'sex'      => $patients[$patient_id]['sex'],
         'age'      => '25-34',
         'progress' => 'slow',
         'family'   => ['none'],
@@ -78,53 +132,56 @@ foreach ($scenarios as $scenario) {
   }
 }
 
-// One Open case renews an older prescription outside the Reviewed queue's history window.
-$records[0]['type']       = 'renewal';
-$records[0]['renewal_of'] = 'AS-3100';
-$records[0]['checkin']    = [
-  'usage'        => 'directed',
-  'change'       => 'better',
-  'shedding'     => 'less',
-  'side_effects' => ['none'],
-];
-$records[] = [
+// AS-3100: round 1 prescribed in the past (all orders used); round 2 is a renewal in Open, outside the Reviewed
+// queue's history window.
+$records[0] = [
   'id'           => 'AS-3100',
-  'patient_id'   => $records[0]['patient_id'],
-  'submitted'    => -250,
-  'status'       => 'reviewed',
-  'doctor'       => 'safwan',
-  'claimed_on'   => -249,
-  'decided_on'   => -248,
-  'decision'     => 'prescription',
-  'answers'      => $records[0]['answers'],
-  'photos'       => 3,
-  'prescription' => [
-    'items'        => [
-      ['product_id' => 'PRD-006', 'dosage' => '1 ml on a dry scalp, twice a day.', 'supply_days' => 30],
+  'rounds'       => [
+    [
+      'submitted'    => -250,
+      'status'       => 'reviewed',
+      'doctor'       => 'safwan',
+      'claimed_on'   => -249,
+      'decided_on'   => -248,
+      'decision'     => 'prescription',
+      'photos'       => 3,
+      'prescription' => [
+        'items'        => [
+          ['product_id' => 'PRD-006', 'dosage' => '1 ml on a dry scalp, twice a day.', 'supply_days' => 30],
+        ],
+        'refills'      => 5,
+        'valid_months' => 6,
+        'used'         => 5,
+      ],
     ],
-    'refills'      => 5,
-    'valid_months' => 6,
-    'used'         => 5,
   ],
-];
+  'round_reason' => 'renewal',
+  'renewal_of'   => 'RX-3100',
+  'checkin'      => [
+    'usage'        => 'directed',
+    'change'       => 'better',
+    'shedding'     => 'less',
+    'side_effects' => ['none'],
+  ],
+] + $records[0];
 
 // Active cases claimed by another doctor, so All Active shows who holds each case.
 $other_doctor = ['doctor' => 'safwan', 'claimed_on' => -2];
 $other_cases  = [
-  'AS-3131' => $other_doctor + ['status' => 'in_review', 'patient_id' => 'PT-1006'],
+  'AS-3131' => $other_doctor + ['status' => 'in_review'],
   'AS-3132' => $other_doctor + [
-    'status'     => 'awaiting',
-    'patient_id' => 'PT-1012',
-    'asked_on'   => -1,
-    'thread'     => [['asked_on' => -1] + $question],
+    'status'   => 'awaiting',
+    'asked_on' => -1,
+    'thread'   => [['asked_on' => -1] + $question],
   ],
 ];
 // Answers, submitted date and photos come from the second and third New cases.
 $other_base = [$records[1], $records[2]];
 foreach (array_keys($other_cases) as $index => $id) {
-  $record                   = ['id' => $id] + $other_cases[$id] + $other_base[$index];
-  $record['answers']['sex'] = in_array($record['patient_id'], $female_patients, true) ? 'female' : 'male';
+  $patient_id               = $patient_ids[count($records)];
+  $record                   = ['id' => $id, 'patient_id' => $patient_id] + $other_cases[$id] + $other_base[$index];
+  $record['answers']['sex'] = $patients[$patient_id]['sex'];
   $records[]                = $record;
 }
 
-return $records;
+return ['patients' => $patients, 'records' => $records];

@@ -98,6 +98,10 @@ return [
       ['path' => 'dashboard/workflow-list',         'label' => 'Workflow List'],
       ['path' => 'dashboard/workflow-list-sidebar', 'label' => 'Workflow List Sidebar'],
       ['path' => 'dashboard/assessments',           'label' => 'Assessments'],
+      ['path' => 'dashboard/flow-assessment',       'label' => 'Flow: Assessment'],
+      ['path' => 'dashboard/flow-dashboard-operations', 'label' => 'Flow: Operations'],
+      ['path' => 'dashboard/flow-follow-ups',       'label' => 'Flow: Follow-ups'],
+      ['path' => 'dashboard/flow-patient-journey',  'label' => 'Flow: Patient Journey'],
     ],
   ],
 ];

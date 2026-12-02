@@ -45,10 +45,14 @@
     || in_array($page_current ?? '', ['assessments', 'workflow-list', 'workflow-list-sidebar', 'workflow-brief'], true)): ?>
     <script src="<?= asset_url('assets/js/modal.js'); ?>?v=<?= filemtime(__DIR__ . '/assets/js/modal.js'); ?>" defer></script>
   <?php endif; ?>
+  <?php if (strpos($page_current ?? '', 'flow-') === 0): ?>
+    <script src="<?= asset_url('assets/vendor/mermaid/mermaid.min.js'); ?>" defer></script>
+    <script src="<?= asset_url('assets/js/flow-diagram.js'); ?>?v=<?= filemtime(__DIR__ . '/assets/js/flow-diagram.js'); ?>" defer></script>
+  <?php endif; ?>
   <?php if (($page_current ?? '') === 'patients'): ?>
     <script src="<?= asset_url('assets/js/patients.js'); ?>?v=<?= filemtime(__DIR__ . '/assets/js/patients.js'); ?>" defer></script>
   <?php endif; ?>
-  <?php if (in_array($page_current ?? '', ['patients', 'follow-ups'], true)): ?>
+  <?php if (!empty($refill_reviews) || in_array($page_current ?? '', ['patients', 'follow-ups'], true)): ?>
     <script src="<?= asset_url('assets/js/drawer.js'); ?>?v=<?= filemtime(__DIR__ . '/assets/js/drawer.js'); ?>" defer></script>
   <?php endif; ?>
   <?php if (in_array($page_current ?? '', ['ui-overview', 'datatable-base', 'datatable-thumbnail'], true)): ?>
@@ -72,6 +76,10 @@
 <body class="dashboard-body min-h-screen font-sans text-sm bg-white color-default tracking-tight">
   <a href="#dashboard-content" class="dashboard-skip sr-only
     focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:w-auto focus:h-auto focus:p-3 focus:bg-white focus:color-strong focus:not-sr-only">Skip to content</a>
+  <?php
+  // Pages set $page_full_width = true to drop the centred content width (e.g. wide flow diagrams).
+  $page_width_class = empty($page_full_width) ? 'max-w-6xl' : '';
+  ?>
   <div class="dashboard-shell min-h-screen">
     <aside class="dashboard-sidebar hidden lg:fixed lg:inset-y-0 lg:left-0 lg:w-64 lg:block lg:overflow-y-auto sm:border-r border-gray-200">
       <?php component('components/dashboard/sidebar', ['page_current' => $page_nav_current ?? $page_current ?? '']); ?>
@@ -106,14 +114,14 @@
         <div class="lg:hidden">
         <?php component('components/dashboard/menu-toggle'); ?>
         </div>
-        <div class="flex items-center justify-start gap-1 max-w-6xl mx-auto  px-6">
+        <div class="flex items-center justify-start gap-1 <?= $page_width_class; ?> mx-auto  px-6">
           <!-- <div class="bg-gray-100 size-6 rounded-md mr-3"></div> -->
           <div class="font-medium color-strong">Datatable Base</div>
           <div class="flex-center"><?php svg('arrow-right-s-line', 'assessment-open-icon size-4 color-muted'); ?></div>
           <div>Use this layout for records identified by text, such as orders.</div>
         </div>
       </div>
-      <div class="dashboard-page w-full max-w-6xl mx-auto px-4 py-6 md:p-6">
+      <div class="dashboard-page w-full <?= $page_width_class; ?> mx-auto px-4 py-6 md:p-6">
         <?= $content ?? ''; ?>
       </div>
     </main>

@@ -16,7 +16,7 @@ and `.queue-note-text`.
 | `queue-age.php` | `queue-card.php`, `queue-row.php` | Both queue cards and Workflow List rows |
 | `queue-action.php` | `queue-card.php` (assessment), `queue-row.php` | Claim, Review and View |
 | `queue-row.php` | [Workflow List](../views/pages/dashboard/workflow-list.php), [Workflow List Sidebar](../views/pages/dashboard/workflow-list-sidebar.php) | Assessment list rows |
-| `queue-drawer.php` | Follow-ups | Follow-up record drawer |
+| `queue-drawer.php` | Follow-ups, Assessment detail | Follow-up record drawer |
 | `queue-record.php` | `queue-drawer.php` | Follow-up history and outcome form inside the drawer |
 | `queue-refill-order.php` | `queue-card.php` (follow-up), `queue-drawer.php` | Refill order controls in the card and drawer |
 

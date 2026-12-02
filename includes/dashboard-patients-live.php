@@ -7,8 +7,8 @@
  * Structure: loads the assessments, orders and follow-ups states once (read only) and returns
  *            callable(string $patient_id): array. Require it in its own scope.
  * Data: assessment (Pending Review | Reviewed | Not Submitted, mapping in docs/flow-assessment.md), assessment_detail
- *       (status · ID · submitted), treatment, reviewing_doctor (claiming doctor of the latest assessment, '' when
- *       unclaimed), next_follow_up (Y-m-d of the earliest open follow-up, or null), follow_up_status (Overdue | Due |
+ *       (status · ID · submitted, of the current round), treatment, reviewing_doctor (claiming doctor of the current
+ *       round, '' when unclaimed), next_follow_up (Y-m-d of the earliest open follow-up, or null), follow_up_status (Overdue | Due |
  *       Upcoming | Not Scheduled), progress, purchase, purchase_date, purchase_total, purchase_status.
  */
 
@@ -26,8 +26,8 @@ return static function (string $patient_id) use (
   $config       = $live_assessments['config'];
   $today        = $live_follow_ups['today'];
   $product_name = static fn (string $id): string => $live_assessments['products'][$id]['name'] ?? $id;
-  $rx_status    = static fn (array $record): string => assessment_prescription_status(
-    $record['prescription'],
+  $rx_status    = static fn (array $prescription): string => assessment_prescription_status(
+    $prescription,
     $live_assessments['today'],
   );
   $directory_status = [
@@ -38,36 +38,29 @@ return static function (string $patient_id) use (
     'not_suitable' => 'Reviewed',
   ];
 
-  // Assessments: the latest one, and the treatment it gave (a prescription that can still be ordered, else the
-  // latest reviewed care plan).
-  $own = array_values(array_filter(
-    $live_assessments['records'],
-    static fn (array $record): bool => $record['patient_id'] === $patient_id,
-  ));
-  usort($own, static fn (array $a, array $b): int => strcmp($b['submitted'], $a['submitted']));
-
-  $latest  = $own[0] ?? null;
-  $current = array_values(array_filter(
-    $own,
-    static fn (array $record): bool => ($record['prescription'] ?? null) !== null
-      && in_array($rx_status($record), ['ready', 'active'], true),
-  ))[0] ?? null;
-  $planned = array_values(array_filter(
-    $own,
-    static fn (array $record): bool => $record['status'] === 'reviewed',
-  ))[0] ?? null;
+  // The patient's one assessment (its current round), and the treatment it gave: the newest prescription that
+  // can still be ordered, else the current care plan.
+  $latest  = $live_assessments['records'][assessment_of_patient($live_assessments['records'], $patient_id)] ?? null;
+  $current = null;
+  foreach (array_reverse($latest['prescriptions'] ?? []) as $prescription) {
+    if (in_array($rx_status($prescription), ['ready', 'active'], true)) {
+      $current = $prescription;
+      break;
+    }
+  }
+  $planned = $latest !== null ? assessment_current_plan($latest) : null;
 
   if ($current !== null) {
     $treatment = implode(' · ', [
       implode(', ', array_map(
         static fn (array $item): string => $product_name($item['product_id']),
-        $current['prescription']['items'],
+        $current['items'],
       )),
-      $current['prescription']['id'],
+      $current['id'],
       $config['prescription']['statuses'][$rx_status($current)]['label'],
     ]);
   } elseif ($planned !== null) {
-    $treatment = assessment_plan_label($planned, $config) . ' · ' . $planned['id'];
+    $treatment = assessment_plan_label($planned, $config) . ' · Plan v' . $planned['plan_version'];
   } else {
     $treatment = 'No treatment recorded';
   }

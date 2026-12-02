@@ -32,18 +32,29 @@ return static function (array $record) use (
     '1-3y'     => '1–3y',
     'over-3y'  => '3y+',
   ];
-  // Renewal: the patient's check-in answer for one question, as its label.
-  $is_renewal    = $record['type'] === 'renewal';
+  // Round reason. A Renewal or Concern round reports the patient's check-in answers instead of the quiz.
+  $reason        = $record['round_reason'];
+  $is_renewal    = $reason === 'renewal';
+  $is_checkin    = in_array($reason, ['renewal', 'concern'], true);
   $checkin_label = static function (string $question_id) use ($record, $checkin_questions): string {
     $question = array_column($checkin_questions, null, 'id')[$question_id];
 
     return implode(', ', assessment_answer_labels($question, $record['checkin'][$question_id] ?? []));
   };
+  // Concern: the side effects reported ("Side effects: itchy scalp, redness or irritation"), else the change.
+  $side_effects    = array_diff((array) ($record['checkin']['side_effects'] ?? []), ['none']);
+  $concern_summary = $side_effects !== []
+    ? 'Side effects: ' . mb_strtolower(implode(', ', assessment_answer_labels(
+      array_column($checkin_questions, null, 'id')['side_effects'],
+      $side_effects,
+    )))
+    : 'Hair ' . mb_strtolower($checkin_label('change')) . ', shedding ' . mb_strtolower($checkin_label('shedding'));
   $doctor      = $assessments['doctors'][$record['doctor'] ?? '']['name'] ?? '';
   $is_mine     = ($record['doctor'] ?? '') === $assessments['signed_in'];
   // Unclaimed: New, or Awaiting Patient after the claiming doctor released it.
   $is_open     = ($record['doctor'] ?? null) === null && in_array($record['status'], ['new', 'awaiting'], true);
   $released_by = $assessments['doctors'][$record['released_by'] ?? '']['name'] ?? '';
+  $previous    = $assessments['doctors'][$record['previous_doctor'] ?? '']['name'] ?? '';
   $waiting     = assessment_days_between($record['submitted'], $today);
   $waiting_days = $config['rules']['waiting_days'];
   // Heat level for a number of days waited, shared by submitted age and patient reply age.
@@ -98,20 +109,23 @@ return static function (array $record) use (
     'patient'     => $assessments['patients'][$record['patient_id']] ?? ['name' => $record['patient_id']],
     'status'      => $status,
     'changes'     => $is_renewal
-      ? 'Renewing '
-        . ($assessments['records'][$record['renewal_of']]['prescription']['id']
-          ?? $assessments['products'][$record['renewal_product'] ?? '']['name'] ?? $record['renewal_of'])
-      : implode(', ', $changes),
-    'duration'    => $is_renewal
+      ? 'Renewing ' . ($record['renewal_of'] !== '' ? $record['renewal_of']
+        : $assessments['products'][$record['renewal_product']]['name'] ?? 'treatment')
+      : ($reason === 'concern' ? $concern_summary : implode(', ', $changes)),
+    'duration'    => $is_checkin
       ? 'Since last plan: ' . lcfirst($checkin_label('change'))
       : 'Noticed '
         . lcfirst(assessment_answer_labels($questions['duration'], $record['answers']['duration'] ?? '')[0] ?? ''),
-    // Short context for the Workflow List row: "Onset <6m", or "Since last plan better" for a renewal.
-    'context'     => $is_renewal
+    // Short context for the Workflow List row: "Onset <6m", or "Since last plan better" for a Renewal or Concern
+    // round; an unclaimed later round adds who decided the last one.
+    'context'     => ($is_checkin
       ? 'Since last plan ' . lcfirst($checkin_label('change'))
-      : 'Onset ' . ($onset_labels[$record['answers']['duration'] ?? ''] ?? ''),
-    // Renewal badge, and the prescription being renewed in place of the reported changes.
-    'renewal'     => $is_renewal ? $config['renewal']['label'] : '',
+      : 'Onset ' . ($onset_labels[$record['answers']['duration'] ?? ''] ?? ''))
+      . ($is_open && $previous !== '' ? ' · Last reviewed by ' . $previous : ''),
+    // Round reason badge (Concern, Renewal, Returning; '' for a first round), before the reported changes.
+    'renewal'     => $reason !== 'new' ? $config['round_reasons'][$reason] : '',
+    // Doctor who decided the previous round, '' for a first round.
+    'previous'    => $previous,
     'flags'       => array_values($flags),
     'age'         => $waiting <= 0 ? 'Today' : $waiting . 'd',
     'heat'        => $heat,

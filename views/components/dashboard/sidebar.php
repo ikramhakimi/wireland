@@ -57,6 +57,31 @@ $nav_groups   = [
       ],
     ],
   ],
+  [
+    'title' => t('dashboard.nav.flows.title'),
+    'links' => [
+      [
+        'label'   => t('dashboard.nav.flows.assessment'),
+        'href'    => asset_url('dashboard/flow-assessment/'),
+        'current' => ['flow-assessment'],
+      ],
+      [
+        'label'   => t('dashboard.nav.flows.operations'),
+        'href'    => asset_url('dashboard/flow-dashboard-operations/'),
+        'current' => ['flow-dashboard-operations'],
+      ],
+      [
+        'label'   => t('dashboard.nav.flows.follow_ups'),
+        'href'    => asset_url('dashboard/flow-follow-ups/'),
+        'current' => ['flow-follow-ups'],
+      ],
+      [
+        'label'   => t('dashboard.nav.flows.patient_journey'),
+        'href'    => asset_url('dashboard/flow-patient-journey/'),
+        'current' => ['flow-patient-journey'],
+      ],
+    ],
+  ],
 ];
 $nav_settings = ['label' => t('dashboard.nav.settings'), 'href' => asset_url('dashboard/settings/'), 'current' => ['settings']];
 

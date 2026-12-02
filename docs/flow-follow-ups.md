@@ -6,6 +6,32 @@ needed across Orders, Treatment, Assessments and checkout.
 
 ## Current flow
 
+```mermaid
+flowchart TD
+  delivered[Order delivered] -->|"+ product interval or 23 d default"| ops[Operations follow-up]
+  ops -->|"No Reply (attempt 1–2), + 3 d"| ops
+  ops -->|"No Reply (attempt 3)"| chain_ended[Chain ended, no reply]
+  ops -->|"Needs Doctor + note"| doctor_review["Doctor review · due today"]
+  ops -->|Going Well| going_well["Going Well: Wants Refill, Not Yet or Stopping"]
+  ops -.->|"Contact due or overdue"| checkin[Patient self check-in]
+  chain_ended -.->|Patient checks in| checkin
+  checkin -->|"Stopped, worse or side effects"| doctor_review
+  checkin -->|"Prescription refill, no issue"| needs_approval["Doctor · Needs Approval"]
+  doctor_review -->|"Review Again (7/14/30 d)"| doctor_review
+  doctor_review -->|"No Reply (attempt 1–2), + 3 d"| doctor_review
+  doctor_review -->|Going Well| going_well
+  needs_approval -->|"Review Again (7/14/30 d), request kept"| needs_approval
+  needs_approval -->|"Approve Refill, 1 prescription use"| approved[Refill approved]
+  needs_approval -->|"Needs Renewal + note"| renewal_link[Send Renewal Link]
+  going_well -->|"Prescription, refill pending"| checkin
+  going_well -->|"Basic, Wants Refill or Not Yet"| refill_order["Place Refill Order (Demo)"]
+  going_well -->|Stopping| chain_closed[Chain closed]
+  approved --> refill_order
+  refill_order -->|"Packing, then delivered: new chain, cycle + 1"| delivered
+  renewal_link --> renewal[Renewal form]
+  renewal --> assessments[Assessments queue]
+```
+
 1. **Delivery opens the chain.** Operations marks a Packing order Shipped, then confirms delivery.
    Delivery creates one Operations record per distinct order and product, regardless of quantity.
    The first due date is delivery plus the positive product-specific interval or the 23-day clinic
@@ -29,6 +55,24 @@ needed across Orders, Treatment, Assessments and checkout.
    choice and at least two photos. The dashboard receives the answers and photo count. Stopped use,
    worsening or reported side effects create a doctor review due today. A prescription refill
    requested without a flagged issue creates a doctor record labelled Needs Approval.
+5. **Doctors can decide check-ins from Assessment.** Each self check-in under Check-ins ends with the
+   doctor record it opened, following Review Again and No Reply successors to the latest one. A refill
+   request shows Needs Approval while open. A clinical review (worse, side effects, stopped) shows its due
+   timing. A decided record shows the decision with the doctor and date. The action opens the same drawer
+   as the Follow-ups queue: Review Refill or Review Check-in. Where it can be decided
+   (`can_decide`, enforced by the handler):
+
+   | Doctor record | Assessments that can decide it | Elsewhere |
+   |---|---|---|
+   | Refill request | The one that issued the covering prescription | Review on AS-… |
+   | Clinical review, prescription product | Any of the patient's assessments, since it is urgent | — |
+   | Clinical review, care product | One whose care plan recommends the product | Open in Follow-ups |
+
+   The pad's Follow-ups row for that record opens the same drawer. Save Decision returns to the assessment
+   and updates the shared follow-up record. After Approve Refill or Needs Renewal, the flash and the
+   check-in offer Open in Follow-ups (`?order=`), where Completed holds the refill link, refill order and
+   renewal link. Doctor records not opened by a check-in (Needs Doctor from Operations) stay in the queue.
+   The patient record shows the same check-ins and decisions, read only.
 
 ### Outcome and handoff
 
@@ -58,6 +102,47 @@ needed across Orders, Treatment, Assessments and checkout.
   clears Orders and Follow-ups together and restores the usage baseline for prescriptions touched by
   those approvals. Treat the seeded WhatsApp links and patient records as demo data.
 
+### Target: one assessment per patient
+
+Agreed 2026-12-02. Renewal reopening, the Concern check-in (`/account/concern`), `can_decide` and refill usage
+are built; the Health-only renewal is not. See [Assessment flow, Target model](flow-assessment.md#target-model-one-assessment-per-patient).
+
+- **Check-ins become the only way back to a doctor.** Progress keeps the rules in step 4. A Concern
+  check-in can be sent any time from Treatment and reopens the assessment. A Renewal check-in replaces the
+  renewal submission and reopens the assessment with the reason Renewal, instead of creating a new one.
+- **Every doctor record is decided on the patient's one assessment.** The `can_decide` table in step 5
+  collapses to a single row, and Review on AS-… always points to the same assessment.
+- **Renewal reuses the latest check-in.** After Needs Renewal, the renewal form asks Health only and
+  takes progress answers and photos from that check-in. Without a check-in from the last 14 days, it asks
+  them too. A second renewal while the assessment is open joins the open round.
+
+### Check-in routing
+
+Where each check-in goes, as built. Progress check-ins stay in Follow-ups; Concern and Renewal check-ins
+go to the patient's one assessment. Rules: step 4 above and
+[Assessment flow, Target model](flow-assessment.md#target-model-one-assessment-per-patient).
+
+```mermaid
+flowchart TD
+  start[Patient on /account] --> type{Which check-in?}
+  type -->|"Contact due, refill pending after Going Well, or chain ended with No Reply"| progress[Progress check-in]
+  type -->|"Any time after a decision"| concern[Concern check-in]
+  type -->|"Renewal link after Needs Renewal"| renewal[Renewal check-in]
+
+  progress --> progress_answer{"Stopped, worse or side effects?"}
+  progress_answer -->|Yes| doctor_review["Doctor review · due today"]
+  progress_answer -->|"No, prescription refill wanted"| needs_approval["Doctor · Needs Approval"]
+  progress_answer -->|"No, no prescription refill"| going_well[Going Well, record closed]
+  going_well -.->|"Care product, little progress"| suggest[Assessment offer on the card]
+  doctor_review --> decide["Doctor decides in Follow-ups or the assessment's Check-ins"]
+  needs_approval --> decide
+
+  concern --> is_open{Assessment open?}
+  renewal --> is_open
+  is_open -->|No| reopen["Reopens the assessment: New · Open, reason Concern or Renewal"]
+  is_open -->|Yes| join["Joins the open round, shown like a patient reply"]
+```
+
 ## Gaps and proposed changes
 
 P0 blocks use as a real prescription refill workflow. P1 can lose or misroute work. P2 improves
@@ -78,6 +163,7 @@ operational clarity. These are implementation proposals with acceptance criteria
 
 | Topic | Decision |
 |---|---|
+| One assessment per patient | Agreed 2026-12-02. Check-ins (Progress, Concern, Renewal) reopen the patient's one assessment instead of creating new ones. Resolves the renewal deduplication part of the P1 renewal provenance gap. Same decision in [Assessment flow](flow-assessment.md) |
 | Queue layout | Built 2026-12-01. The `follow-ups-alt` layout (views sidebar, team links, search) replaced the old grouped list at `/dashboard/follow-ups/`, with the `?order=` filter kept. `follow-ups-alt` redirects to it. Same decision in [Assessment flow](flow-assessment.md) |
 
 ## Verification and source map

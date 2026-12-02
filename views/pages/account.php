@@ -350,6 +350,20 @@ $renewal_of    = static function (array $record) use ($renewal_state): array {
     ? ['can_start' => true, 'is_open' => false, 'url' => asset_url('account/renewal')]
     : ($renewal_state['renewal_for'])($record['id']);
 };
+// Concern check-in (live only, the session patient): Tell Your Doctor once their assessment has a decision, or a
+// note while a Concern is with the doctor. [] hides the callout.
+$concern       = $preview === 'live' && $renewal_state !== null ? $renewal_state['concern'] : null;
+$concern_entry = $concern === null || (!$concern['can_start'] && !$concern['is_open']) ? [] : [
+  'text'   => $concern['is_open']
+    ? 'Your doctor is reviewing what you sent. They’ll message you on WhatsApp, usually within 24 hours.'
+    : 'Side effects, more shedding or no change? Tell your doctor and they’ll review your treatment.',
+  'button' => $concern['can_start'] ? [
+    'label' => 'Tell Your Doctor',
+    'href'  => $concern['url'],
+    'color' => 'default',
+    'class' => 'account-concern-button w-full sm:w-auto',
+  ] : null,
+];
 $renewal_text  = static fn (array $renewal): string => $renewal['is_open']
   ? 'Thanks for sending your renewal. Your doctor will review it and message you on WhatsApp.'
   : ($renewal['can_start']
@@ -613,7 +627,8 @@ $account_layout = [
     $assessment_offer,
     $popular_cards,
     $status_view,
-    $mode_title
+    $mode_title,
+    $concern_entry
   ): void {
     $flash = $follow_ups['treatment_flash'];
     ?>
@@ -640,6 +655,23 @@ $account_layout = [
           'role'  => $flash['tone'] === 'negative' ? 'alert' : 'status',
           'class' => 'account-notice mt-8',
         ]); ?>
+      <?php endif; ?>
+
+      <?php if ($concern_entry !== []): ?>
+        <section class="account-concern flex flex-col gap-4 mt-8 p-5 rounded-xl border border-gray-200 bg-white
+          sm:flex-row sm:items-center sm:justify-between sm:p-6" aria-labelledby="account-concern-title">
+          <div class="account-concern-text">
+            <h2 id="account-concern-title" class="account-concern-title text-sm font-semibold color-strong">
+              Something not right?
+            </h2>
+            <p class="account-concern-description mt-1 max-w-lg text-sm text-pretty color-muted">
+              <?= e($concern_entry['text']); ?>
+            </p>
+          </div>
+          <?php if ($concern_entry['button'] !== null): ?>
+            <?php component('button', $concern_entry['button']); ?>
+          <?php endif; ?>
+        </section>
       <?php endif; ?>
 
       <?php if ($status_view !== null): ?>
