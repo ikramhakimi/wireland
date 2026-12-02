@@ -7,7 +7,7 @@
     const lines = (value) => value.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
     const render = () => {
       const list = document.createElement('ul');
-      list.className = 'field-list pl-6 list-[square] divide-y divide-dashed divide-gray-200 marker:color-muted';
+      list.className = 'field-list pl-6 list-[square] divide-y divide-dashed divide-tone-200 marker:color-muted';
       const items = lines(source.value).map((line) => line.replace(/^\d+\.\s+/, ''));
       source.value = items.join('\n');
       (items.length ? items : ['']).forEach((text) => {

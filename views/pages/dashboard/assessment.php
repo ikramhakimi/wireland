@@ -711,7 +711,7 @@ if ($record !== null) {
         ]);
         foreach ($messages as $message_label => $message_text) {
           ?>
-          <div class="assessment-message mt-4 p-3 rounded-lg bg-gray-50">
+          <div class="assessment-message mt-4 p-3 rounded-lg bg-tone-50">
             <p class="assessment-message-label text-xs color-muted"><?= e($message_label); ?></p>
             <p class="assessment-message-text mt-1 text-sm text-pretty whitespace-pre-line color-strong"><?= e($message_text); ?></p>
           </div>
@@ -719,7 +719,7 @@ if ($record !== null) {
         }
         if ($is_mine && assessment_consultation_pending($record)) {
           ?>
-          <div class="assessment-outcome grid gap-4 mt-6 pt-6 border-t border-dashed border-gray-300">
+          <div class="assessment-outcome grid gap-4 mt-6 pt-6 border-t border-dashed border-tone-300">
             <div class="assessment-outcome-header">
               <h4 class="assessment-outcome-title text-base font-semibold color-strong">Consultation Outcome</h4>
               <p class="assessment-outcome-text mt-1 text-sm text-pretty color-default">
@@ -773,7 +773,7 @@ if ($record !== null) {
         $last_round = $record['thread'] !== [] ? $record['thread'][count($record['thread']) - 1] : null;
         ?>
         <?php if ($last_round !== null): ?>
-          <div class="assessment-waiting p-3 rounded-lg bg-gray-50">
+          <div class="assessment-waiting p-3 rounded-lg bg-tone-50">
             <p class="assessment-waiting-question text-sm text-pretty whitespace-pre-line color-strong">
               <?= e($last_round['question']); ?>
             </p>
@@ -867,7 +867,7 @@ if ($record !== null) {
           ]); ?>
         <?php endif; ?>
         <?php if ($renewal_view['prescription'] !== []): ?>
-          <div class="assessment-renewal-prescription grid gap-3 p-4 rounded-lg bg-gray-50">
+          <div class="assessment-renewal-prescription grid gap-3 p-4 rounded-lg bg-tone-50">
             <p class="assessment-renewal-id text-sm font-medium tabular-nums color-strong">
               Renewing <?= e($renewal_view['prescription']['id']); ?>
             </p>
@@ -942,7 +942,7 @@ if ($record !== null) {
     ): void {
       if ($record['thread'] !== []) {
         ?>
-        <section class="assessment-questions mb-6 p-6 bg-gray-50 rounded-md"
+        <section class="assessment-questions mb-6 p-6 bg-tone-50 rounded-md"
           aria-labelledby="assessment-questions-title">
           <h3 id="assessment-questions-title" class="hidden assessment-section-title mb-4 text-base font-medium color-strong">
             Conversation
@@ -979,7 +979,7 @@ if ($record !== null) {
             <ul class="assessment-photos grid grid-cols-3 gap-3" role="list">
               <?php foreach ($set['views'] as $view): ?>
                 <li class="assessment-photo grid gap-2">
-                  <div class="assessment-photo-frame flex-center aspect-square rounded-lg bg-gray-200 color-muted">
+                  <div class="assessment-photo-frame flex-center aspect-square rounded-lg bg-tone-200 color-muted">
                     <?php svg('image-line', 'size-6'); ?>
                   </div>
                   <p class="assessment-photo-label text-xs color-muted"><?= e($view); ?></p>
@@ -1038,7 +1038,7 @@ if ($record !== null) {
       <div id="assessment-rounds-panel" hidden class="assessment-rounds-panel pt-3">
         <ol class="assessment-rounds grid gap-3" role="list">
           <?php foreach ($round_items as $round): ?>
-            <li class="assessment-round grid gap-1 p-4 rounded-lg bg-gray-50">
+            <li class="assessment-round grid gap-1 p-4 rounded-lg bg-tone-50">
               <div class="assessment-round-header flex flex-wrap items-center gap-2">
                 <p class="assessment-round-title text-sm font-medium color-strong"><?= e($round['title']); ?></p>
                 <?php if ($round['current']): ?>
@@ -1086,7 +1086,7 @@ if ($record !== null) {
     $flush   = $section['content_flush'] ?? false;
     $actions = $section['actions'] ?? null;
     ?>
-    <section class="assessment-section <?= $flush ? 'py-4 first:pt-0' : 'py-6 first:pt-0'; ?> border-t border-gray-200 first:border-0">
+    <section class="assessment-section <?= $flush ? 'py-4 first:pt-0' : 'py-6 first:pt-0'; ?> border-t border-tone-200 first:border-0">
       <?php if ($title !== ''): ?>
         <h3 class="assessment-section-title mb-4 text-base font-medium color-strong"><?= e($title); ?></h3>
       <?php endif; ?>
@@ -1269,7 +1269,7 @@ if ($record !== null) {
   lg:min-h-dvh lg:-my-6" aria-labelledby="assessment-title">
   <?php // Content column surface: white, bleeds to the sidebar edge, border on the pad side. ?>
   <div class="assessment-content-surface hidden lg:block lg:col-start-1 lg:row-start-1 lg:row-span-4 lg:-ml-6
-    border-r border-gray-200" aria-hidden="true"></div>
+    border-r border-tone-200" aria-hidden="true"></div>
   <div class="assessment-top lg:col-start-1 lg:row-start-1 lg:pt-6 lg:pr-6">
     <a href="<?= e($assessments['queue_url']); ?>" class="assessment-back link inline-block mb-4 text-sm font-medium">
       Back to <?= e($queue_label); ?>
@@ -1327,19 +1327,19 @@ if ($record !== null) {
       <?php $render_section($story_card); ?>
     </div>
 
-    <aside class="assessment-pad py-6 border-t border-gray-200 lg:col-start-2 lg:row-start-1 lg:row-span-4 lg:pl-6
+    <aside class="assessment-pad py-6 border-t border-tone-200 lg:col-start-2 lg:row-start-1 lg:row-span-4 lg:pl-6
       lg:border-t-0" aria-labelledby="assessment-pad-title">
       <h2 id="assessment-pad-title" class="assessment-pad-title text-base font-medium color-strong">
         <?= e($decision_pad['title']); ?>
       </h2>
       <div class="assessment-pad-content mt-6"><?php $decision_pad['content'](); ?></div>
       <?php if (is_callable($decision_pad['actions'])): ?>
-        <div class="assessment-pad-actions flex flex-wrap items-center gap-2 mt-6 pt-6 border-t border-gray-200">
+        <div class="assessment-pad-actions flex flex-wrap items-center gap-2 mt-6 pt-6 border-t border-tone-200">
           <?php $decision_pad['actions'](); ?>
         </div>
       <?php endif; ?>
 
-      <div class="assessment-summary mt-8 pt-6 border-t border-gray-200">
+      <div class="assessment-summary mt-8 pt-6 border-t border-tone-200">
         <p class="assessment-headline text-base font-medium text-balance color-strong"><?= e($headline['title']); ?></p>
         <p class="assessment-headline-text mt-1 text-sm text-pretty color-default"><?= e($headline['text']); ?></p>
         <?php component('timeline', [

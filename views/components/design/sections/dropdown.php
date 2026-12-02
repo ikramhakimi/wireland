@@ -39,7 +39,7 @@ $design_dropdown_examples = [
 ];
 
 ?>
-<section id="design-dropdown" aria-labelledby="design-dropdown-title" class="section border-t border-gray-200">
+<section id="design-dropdown" aria-labelledby="design-dropdown-title" class="section border-t border-tone-200">
   <header class="section-header">
     <h2 id="design-dropdown-title" class="section-title text-title-md font-semibold color-strong">Dropdown</h2>
     <p class="section-description mt-3 text-sm leading-relaxed">
@@ -52,7 +52,7 @@ $design_dropdown_examples = [
     </p>
   </header>
   <div class="section-content mt-6">
-    <div class="section-demo flex flex-wrap items-center gap-4 p-5 rounded-md border border-gray-200 bg-gray-100">
+    <div class="section-demo flex flex-wrap items-center gap-4 p-5 rounded-md border border-tone-200 bg-tone-100">
       <?php foreach ($design_dropdown_examples as $dropdown_config): ?>
         <?php component('dropdown', $dropdown_config); ?>
       <?php endforeach; ?>

@@ -110,7 +110,7 @@ $hq_kit_config = [
     </header>
 
     <div class="hc-quiz-layout flex flex-col gap-4 max-w-2xl mx-auto mt-10">
-      <div class="hc-quiz-stage flex flex-col p-5 rounded-lg bg-gray-100 md:p-8">
+      <div class="hc-quiz-stage flex flex-col p-5 rounded-lg bg-tone-100 md:p-8">
         <!-- Step 1: concern -->
         <fieldset class="hc-step min-w-0 js-component-hq-step" data-step="concern">
           <legend class="hc-step-title text-title-sm font-semibold color-strong focus:outline-none" tabindex="-1">

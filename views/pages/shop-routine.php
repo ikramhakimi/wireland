@@ -125,11 +125,11 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
                 <?php foreach ($step['items'] as $item): ?>
                   <?php $has_sale = (float) ($item['base_price'] ?? 0) > (float) $item['price']; ?>
                   <label
-                    class="routine-option group relative flex items-center gap-4 p-3 rounded-lg border border-gray-200 bg-white
+                    class="routine-option group relative flex items-center gap-4 p-3 rounded-lg border border-tone-200 bg-white
                       cursor-pointer transition-colors duration-150 ease-out
-                      hover:border-gray-400
-                      has-checked:border-gray-900 has-checked:bg-gray-50
-                      has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-gray-900
+                      hover:border-tone-400
+                      has-checked:border-tone-900 has-checked:bg-tone-50
+                      has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-tone-900
                       has-disabled:cursor-not-allowed has-disabled:opacity-50"
                   >
                     <input
@@ -160,9 +160,9 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
                       </span>
                     </span>
                     <span
-                      class="routine-option-check flex-center shrink-0 size-6 ml-auto rounded-full border border-gray-300
+                      class="routine-option-check flex-center shrink-0 size-6 ml-auto rounded-full border border-tone-300
                         color-invert-strong
-                        group-has-checked:border-gray-900 group-has-checked:bg-gray-900"
+                        group-has-checked:border-tone-900 group-has-checked:bg-tone-900"
                       aria-hidden="true"
                     >
                       <?php svg('check-line', 'size-4'); ?>
@@ -173,11 +173,11 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
                 <?php if ($step['type'] === 'radio'): ?>
                   <label
                     class="routine-option routine-option-skip flex items-center gap-3 p-3 rounded-lg
-                      border border-dashed border-gray-300 text-sm color-muted cursor-pointer
+                      border border-dashed border-tone-300 text-sm color-muted cursor-pointer
                       transition-colors duration-150 ease-out
-                      hover:border-gray-400
-                      has-checked:border-gray-900 has-checked:color-strong
-                      has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-gray-900"
+                      hover:border-tone-400
+                      has-checked:border-tone-900 has-checked:color-strong
+                      has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-tone-900"
                   >
                     <input
                       class="routine-option-input sr-only js-shop-routine-input"
@@ -195,7 +195,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
         </form>
 
         <aside
-          class="routine-summary fixed inset-x-0 bottom-0 z-30 p-4 border-t border-gray-200 bg-white
+          class="routine-summary fixed inset-x-0 bottom-0 z-30 p-4 border-t border-tone-200 bg-white
             lg:sticky lg:top-24 lg:self-start lg:w-80 lg:shrink-0 lg:p-6 lg:rounded-xl lg:border"
           aria-labelledby="routine-summary-title"
         >
@@ -208,7 +208,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
           </p>
           <div
             class="routine-summary-total flex items-baseline justify-between gap-4
-              lg:mt-5 lg:pt-4 lg:border-t lg:border-gray-200"
+              lg:mt-5 lg:pt-4 lg:border-t lg:border-tone-200"
             aria-live="polite"
           >
             <span class="routine-summary-count text-sm color-muted js-shop-routine-count">Nothing picked yet</span>
@@ -228,13 +228,13 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
         </aside>
       </div>
 
-      <section class="routine-browse mt-20 pt-8 border-t border-gray-200" aria-labelledby="routine-browse-title">
+      <section class="routine-browse mt-20 pt-8 border-t border-tone-200" aria-labelledby="routine-browse-title">
         <h2 id="routine-browse-title" class="routine-browse-title font-medium color-strong text-title-sm text-balance">
           Prefer to browse? Everything by category
         </h2>
         <?php foreach (array_keys($routine_groups) as $group_index => $category): ?>
           <?php $panel_id = $routine_category_id($group_index); ?>
-          <div class="routine-category border-b border-gray-200">
+          <div class="routine-category border-b border-tone-200">
             <h3 class="routine-category-title">
               <?php component('toggle-collapse', [
                 'label'       => $category,

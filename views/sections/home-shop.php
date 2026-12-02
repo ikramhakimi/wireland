@@ -110,7 +110,7 @@ $headline        = [
         <?php foreach ($shop_category_cards as $card): ?>
           <li>
             <a href="<?= e($card['href']); ?>" class="card card-shop-category group relative block h-60
-              overflow-hidden rounded-lg bg-gray-200 hover:bg-gray-300">
+              overflow-hidden rounded-lg bg-tone-200 hover:bg-tone-300">
               <span class="card-icon absolute top-4 right-4" aria-hidden="true">
                 <?php svg('image-line', 'product-image-placeholder size-6'); ?>
               </span>
@@ -129,7 +129,7 @@ $headline        = [
 
   <?php if ($routine_sets !== []): ?>
     <div class="section-subheader container mt-15">
-      <div class="section-subheader-content items-center justify-between pb-3 border-b border-gray-200 sm:flex">
+      <div class="section-subheader-content items-center justify-between pb-3 border-b border-tone-200 sm:flex">
         <h2 class="section-subheader-title text-lg font-semibold color-strong">Routine Sets</h2>
         <div class="section-subheader-description text-sm">Pair your daily essentials and save on your routine.</div>
       </div>

@@ -29,7 +29,7 @@ $continue_button = [
   'js_hook' => 'js-quiz-next',
 ];
 ?>
-<div class="quiz flex flex-col min-h-dvh bg-gray-100 js-component-quiz" data-quiz-page="quiz"
+<div class="quiz flex flex-col min-h-dvh bg-tone-100 js-component-quiz" data-quiz-page="quiz"
   data-quiz-config="<?= e(json_encode($quiz_config)); ?>">
   <?php component('navbar-quiz', $quiz_header); ?>
 
@@ -60,18 +60,18 @@ $continue_button = [
               <?php $option_id = $question_id . '-' . $option['value']; ?>
               <label for="<?= e($option_id); ?>"
                 class="quiz-option group flex items-center justify-between gap-4 min-h-16 px-5 py-4 font-medium
-                  rounded-xl border border-gray-200 bg-white color-strong cursor-pointer transition-colors
-                  hover:border-gray-300 hover:bg-gray-50
-                  has-checked:border-gray-800 has-checked:bg-gray-50
-                  has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-gray-900">
+                  rounded-xl border border-tone-200 bg-white color-strong cursor-pointer transition-colors
+                  hover:border-tone-300 hover:bg-tone-50
+                  has-checked:border-tone-800 has-checked:bg-tone-50
+                  has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-tone-900">
                 <input id="<?= e($option_id); ?>" type="<?= $control_type; ?>" name="<?= e($question['id']); ?>"
                   value="<?= e($option['value']); ?>" class="quiz-option-control sr-only js-quiz-input"
                   <?php if (in_array($option['value'], $exclusive, true)): ?>data-exclusive="true"<?php endif; ?>>
                 <span class="quiz-option-label"><?= e($option['label']); ?></span>
                 <?php if ($is_multiple): ?>
-                  <span class="quiz-option-box shrink-0 flex-center size-6 rounded-md border border-gray-300 bg-white
+                  <span class="quiz-option-box shrink-0 flex-center size-6 rounded-md border border-tone-300 bg-white
                     text-white transition-colors
-                    group-has-checked:border-gray-800 group-has-checked:bg-gray-800" aria-hidden="true">
+                    group-has-checked:border-tone-800 group-has-checked:bg-tone-800" aria-hidden="true">
                     <?php svg('check-line', 'size-4 opacity-0 group-has-checked:opacity-100'); ?>
                   </span>
                 <?php else: ?>

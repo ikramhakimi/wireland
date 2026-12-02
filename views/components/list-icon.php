@@ -24,7 +24,7 @@ if ($items === []) {
   $class !== '' ? ' ' . e($class) : ''; ?>">
   <?php foreach ($items as $item): ?>
     <li class="list-icon-item flex items-center gap-2 text-xs">
-      <span class="list-icon-badge flex-center shrink-0 size-8 rounded-full bg-gray-100 color-muted">
+      <span class="list-icon-badge flex-center shrink-0 size-8 rounded-full bg-tone-100 color-muted">
         <?php svg($item['icon'] ?? 'check-line', 'size-5 shrink-0'); ?>
       </span>
       <span class="list-icon-text"><?= e($item['text']); ?></span>

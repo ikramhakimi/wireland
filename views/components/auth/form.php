@@ -44,7 +44,7 @@ $submit_button = [
   'element' => 'button',
   'type'    => 'submit',
   'color'   => 'secondary',
-  'class'   => 'auth-submit w-full bg-gray-800 text-white hover:bg-gray-700 active:bg-gray-900',
+  'class'   => 'auth-submit w-full bg-tone-800 text-white hover:bg-tone-700 active:bg-tone-900',
 ];
 
 ?>
@@ -69,9 +69,9 @@ $submit_button = [
     </button>
   </div>
   <div class="auth-divider flex items-center gap-3.5 my-6 text-[11px] color-muted">
-    <span class="auth-divider-line flex-1 h-px bg-gray-200" aria-hidden="true"></span>
+    <span class="auth-divider-line flex-1 h-px bg-tone-200" aria-hidden="true"></span>
     <span class="auth-divider-label">or continue with email</span>
-    <span class="auth-divider-line flex-1 h-px bg-gray-200" aria-hidden="true"></span>
+    <span class="auth-divider-line flex-1 h-px bg-tone-200" aria-hidden="true"></span>
   </div>
   <form action="<?= asset_url($form_route); ?>" method="post" class="auth-form grid gap-4.5">
     <?php component('forms/field', $email_field); ?>
@@ -84,12 +84,12 @@ $submit_button = [
         By creating an account, you agree to our
         <button type="button" data-auth-notice="privacy"
           class="auth-privacy-link font-medium color-strong underline underline-offset-2 cursor-pointer
-            focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-800">Privacy Policy</button>.
+            focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tone-800">Privacy Policy</button>.
       </p>
     <?php endif; ?>
     <?php component('button', $submit_button); ?>
     <?php if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST'): ?>
-      <p role="status" class="auth-status p-3 text-xs leading-loose rounded-lg bg-gray-100">
+      <p role="status" class="auth-status p-3 text-xs leading-loose rounded-lg bg-tone-100">
         <?= $is_register ? 'Registration' : 'Log in'; ?> is not available yet. Please try again once account access is enabled.
       </p>
     <?php endif; ?>
@@ -98,7 +98,7 @@ $submit_button = [
     <?= $is_register ? 'Already have an account?' : 'New to RR HairClinic?'; ?>
     <a href="<?= asset_url($is_register ? 'login' : 'register'); ?>"
       class="auth-switch-link inline-flex items-center min-h-11 ml-1 font-medium color-strong
-        hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-800">
+        hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tone-800">
       <?= $is_register ? 'Log In' : 'Register'; ?>
     </a>
   </p>

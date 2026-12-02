@@ -27,7 +27,7 @@
   <script src="<?= asset_url('assets/js/app.js'); ?>?v=<?= filemtime(__DIR__ . '/assets/js/app.js'); ?>" defer></script>
   <script src="<?= asset_url('assets/js/card-cycle.js'); ?>?v=<?= filemtime(__DIR__ . '/assets/js/card-cycle.js'); ?>" defer></script>
 </head>
-<body class="dashboard-body min-h-screen font-sans text-sm bg-gray-100 color-default tracking-tight">
+<body class="dashboard-body min-h-screen font-sans text-sm bg-tone-100 color-default tracking-tight">
   <a href="#dashboard-content" class="dashboard-skip sr-only
     focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:w-auto focus:h-auto focus:p-3 focus:bg-white focus:color-strong focus:not-sr-only">Skip to content</a>
   <div class="dashboard-shell min-h-screen">
@@ -40,13 +40,13 @@
     </main>
   </div>
   <dialog id="dashboard-navigation" aria-label="Design navigation"
-    class="dashboard-drawer fixed inset-y-0 left-0 w-72 max-w-[calc(100%-2rem)] h-dvh max-h-none m-0 border-0 bg-gray-100 overflow-y-auto
-      backdrop:bg-gray-800/30 js-component-dashboard-drawer">
+    class="dashboard-drawer fixed inset-y-0 left-0 w-72 max-w-[calc(100%-2rem)] h-dvh max-h-none m-0 border-0 bg-tone-100 overflow-y-auto
+      backdrop:bg-tone-800/30 js-component-dashboard-drawer">
     <div class="drawer-content flex flex-col min-h-full">
     <div class="drawer-controls flex justify-end px-3 pt-3">
       <button type="button" aria-label="Close navigation"
         class="drawer-close flex items-center justify-center size-11 rounded-lg color-strong
-          hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-blue-800 js-component-dashboard-close">
+          hover:bg-tone-100 focus-visible:outline-2 focus-visible:outline-blue-800 js-component-dashboard-close">
         <?php svg('close-line', 'drawer-icon size-5'); ?>
       </button>
     </div>

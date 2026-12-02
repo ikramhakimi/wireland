@@ -187,7 +187,7 @@ $follow_up_status = static function (array $order) use ($order_state, $follow_up
     <?php if ($product_id !== ''): ?>
       <p class="data-table-product-filter mb-3 text-sm color-muted">
         Product: <?= e($product_label); ?> ·
-        <a href="<?= e($clear_product); ?>" class="data-table-clear underline decoration-gray-300 underline-offset-4
+        <a href="<?= e($clear_product); ?>" class="data-table-clear underline decoration-tone-300 underline-offset-4
           hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-2
           focus-visible:outline-blue-800">Clear</a>
       </p>
@@ -195,7 +195,7 @@ $follow_up_status = static function (array $order) use ($order_state, $follow_up
 
     <div class="data-table-header hidden @3xl:flex">
       <div class="data-table-header-row flex items-center gap-4 w-full px-4 py-3 text-xs font-medium color-muted
-        border-b border-gray-200">
+        border-b border-tone-200">
         <?php foreach ($columns as $label => $class): ?>
           <span aria-hidden="true" class="data-table-heading <?= e($class); ?>"><?= e($label); ?></span>
         <?php endforeach; ?>
@@ -226,7 +226,7 @@ $follow_up_status = static function (array $order) use ($order_state, $follow_up
         ?>
         <li class="data-table-row">
           <details class="data-table-record group<?= $index === 0 ? '' : ' mt-3'; ?> p-4
-            rounded-lg border border-gray-200 bg-white @3xl:hidden">
+            rounded-lg border border-tone-200 bg-white @3xl:hidden">
             <summary class="data-table-summary grid gap-2 cursor-pointer list-none
               focus-visible:outline-2 focus-visible:outline-blue-800 [&::-webkit-details-marker]:hidden">
               <span class="data-table-identity flex items-start justify-between gap-3">
@@ -241,7 +241,7 @@ $follow_up_status = static function (array $order) use ($order_state, $follow_up
                 <span class="data-table-amount ml-auto font-medium tabular-nums color-strong"><?= e($total); ?></span>
               </span>
             </summary>
-            <div class="data-table-content grid gap-3 mt-3 pt-3 border-t border-gray-100">
+            <div class="data-table-content grid gap-3 mt-3 pt-3 border-t border-tone-100">
               <div class="data-table-cell data-table-cell-items">
                 <p class="data-table-label mb-3 text-xs color-muted">Items</p>
                 <?php $render_items($order['items']); ?>
@@ -261,7 +261,7 @@ $follow_up_status = static function (array $order) use ($order_state, $follow_up
           </details>
 
           <div class="data-table-columns hidden items-center gap-4 min-w-0 px-4 py-4
-            <?= $index === 0 ? '' : 'border-t border-gray-100'; ?> hover:bg-gray-50 @3xl:flex">
+            <?= $index === 0 ? '' : 'border-t border-tone-100'; ?> hover:bg-tone-50 @3xl:flex">
             <div class="data-table-cell data-table-cell-order <?= $columns['Order']; ?>">
               <p class="data-table-label sr-only">Order</p>
               <p class="data-table-reference font-medium tabular-nums color-strong"><?= e($id); ?></p>
@@ -306,7 +306,7 @@ $follow_up_status = static function (array $order) use ($order_state, $follow_up
       <?php endforeach; ?>
     </ul>
   </div>
-  <div class="data-table-footer py-6 border-t border-gray-100">
+  <div class="data-table-footer py-6 border-t border-tone-100">
     <?php component('pagination', $pagination); ?>
   </div>
 </section>

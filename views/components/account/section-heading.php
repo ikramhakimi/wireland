@@ -15,5 +15,5 @@ if ($title === '') {
 }
 ?>
 <h2 <?= $id !== '' ? 'id="' . e($id) . '"' : ''; ?>
-  class="account-section-heading block w-full px-5 leading-12 rounded-lg bg-gray-100 text-base font-semibold
+  class="account-section-heading block w-full px-5 leading-12 rounded-lg bg-tone-100 text-base font-semibold
     color-strong<?= $class !== '' ? ' ' . e($class) : ''; ?>"><?= e($title); ?></h2>

@@ -127,7 +127,7 @@ component('navbar');
         <?php component('button', array_merge($intro['action'], ['class' => 'mt-6'])); ?>
       </div>
     </div>
-    <nav class="treatments-jump flex flex-wrap items-center gap-2 pb-8 border-b border-gray-200" aria-label="Treatment types">
+    <nav class="treatments-jump flex flex-wrap items-center gap-2 pb-8 border-b border-tone-200" aria-label="Treatment types">
       <span class="jump-label mr-2 text-sm color-muted">Jump to</span>
       <?php foreach ($treatment_groups as $group): ?>
         <?php component('button', [
@@ -153,7 +153,7 @@ component('navbar');
           'alignment' => 'left',
         ]); ?>
       </div>
-      <ol class="treatments-rows divide-y divide-gray-200 border-b border-gray-200">
+      <ol class="treatments-rows divide-y divide-tone-200 border-b border-tone-200">
         <?php foreach ($group['treatments'] as $treatment): ?>
           <li class="treatment-row grid gap-6 py-8 sm:grid-cols-2 sm:items-center sm:gap-8 lg:py-12">
             <?php component('thumbnail', [
@@ -192,7 +192,7 @@ component('navbar');
 
 <section class="section treatments-cta" aria-labelledby="treatments-cta-title">
   <div class="container">
-    <div class="cta-panel flex flex-col items-center px-6 py-16 text-center rounded-xl bg-gray-100">
+    <div class="cta-panel flex flex-col items-center px-6 py-16 text-center rounded-xl bg-tone-100">
       <p class="cta-kicker text-sm color-muted"><?= e($cta['kicker']); ?></p>
       <h2 id="treatments-cta-title" class="cta-title max-w-xl mt-3 text-3xl font-semibold text-balance color-strong">
         <?= e($cta['title']); ?>

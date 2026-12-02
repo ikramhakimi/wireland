@@ -435,6 +435,7 @@ if (!function_exists('assessment_date')) {
 }
 
 require_once __DIR__ . '/dashboard-products-rules.php';
+require_once __DIR__ . '/doctors.php';
 $assessment_config = require __DIR__ . '/assessments-data.php';
 require __DIR__ . '/assessment-quiz-data.php';
 
@@ -901,7 +902,7 @@ if (!$read_only && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_P
     // Unclaimed: New, or Awaiting Patient after a release (it stays Awaiting until the patient replies).
     if ($record['doctor'] !== null || !in_array($record['status'], ['new', 'awaiting'], true)) {
       // Name the doctor who got there first and point back to Open.
-      $claimed_by = $doctors[$record['doctor'] ?? '']['name'] ?? '';
+      $claimed_by = doctor_short_name($doctors, $record['doctor'] ?? null);
       $taken_by   = $claimed_by !== ''
         ? $claimed_by . ' claimed this assessment first.'
         : 'Another doctor has already claimed this assessment.';

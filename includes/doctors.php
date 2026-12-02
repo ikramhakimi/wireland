@@ -4,8 +4,8 @@
  * Helper: Doctors
  * Purpose: Shared lookups for doctor profiles (includes/doctors-data.php) used by public sections, treatment
  *          pages and the dashboard Doctors pages.
- * Structure: doctor_profiles() for public rendering; doctor_patients() and doctor_treatments() for the
- *            dashboard profile summary.
+ * Structure: doctor_profiles() for public rendering; doctor_short_name() for tight dashboard UI;
+ *            doctor_patients() and doctor_treatments() for the dashboard profile summary.
  * Data: doctors keyed by doctor ID; patients from includes/dashboard-patients-data.php (doctor = doctor ID);
  *       treatments from includes/dashboard-treatments-data.php (page.doctors.ids).
  */
@@ -31,6 +31,17 @@ function doctor_profiles(array $doctors, ?array $ids = null): array
   }
 
   return $profiles;
+}
+
+// Screen name for tight UI (queues, tables, owner lists), falling back to the full name. Empty for unknown IDs.
+function doctor_short_name(array $doctors, ?string $doctor_id): string
+{
+  $doctor = $doctors[$doctor_id ?? ''] ?? null;
+  if ($doctor === null) {
+    return '';
+  }
+
+  return $doctor['short_name'] ?? $doctor['name'] ?? '';
 }
 
 // Patients assigned to the doctor, in directory order.

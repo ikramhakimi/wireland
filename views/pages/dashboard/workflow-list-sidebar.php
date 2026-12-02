@@ -115,7 +115,7 @@ $owner_counts = array_count_values(array_map(
 $owners = [$signed_in => 'You'];
 foreach ($assessments['doctors'] as $doctor_key => $doctor) {
   if ($doctor_key !== $signed_in && isset($owner_counts[$doctor_key])) {
-    $owners[$doctor_key] = $doctor['name'];
+    $owners[$doctor_key] = doctor_short_name($assessments['doctors'], $doctor_key);
   }
 }
 $owners['unclaimed'] = 'Unclaimed';
@@ -215,9 +215,9 @@ $render_navigation = static function (string $id_prefix) use (
   $is_search
 ): void {
   $link_class = 'workflow-sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md text-sm color-default
-    hover:bg-gray-100 hover:color-strong
+    hover:bg-tone-100 hover:color-strong
     focus-visible:outline-2 focus-visible:outline-blue-800
-    aria-[current=page]:bg-gray-100 aria-[current=page]:font-medium aria-[current=page]:color-strong';
+    aria-[current=page]:bg-tone-100 aria-[current=page]:font-medium aria-[current=page]:color-strong';
   ?>
   <nav class="workflow-sidebar-nav grid gap-6" aria-label="Review queue sections">
     <?php foreach ($nav_sections as $section_key => $section): ?>
@@ -267,17 +267,17 @@ $render_navigation = static function (string $id_prefix) use (
           <li class="workflow-sidebar-owner">
             <a href="<?= e($view_href('all', $key)); ?>"
               class="workflow-sidebar-owner-link grid gap-1.5 px-3 py-2 rounded-md text-sm color-default
-                hover:bg-gray-100 hover:color-strong
+                hover:bg-tone-100 hover:color-strong
                 focus-visible:outline-2 focus-visible:outline-blue-800
-                aria-[current=page]:bg-gray-100 aria-[current=page]:font-medium aria-[current=page]:color-strong"
+                aria-[current=page]:bg-tone-100 aria-[current=page]:font-medium aria-[current=page]:color-strong"
               <?= !$is_search && $owner_key === $key ? 'aria-current="page"' : ''; ?>>
               <span class="workflow-sidebar-owner-row flex justify-between gap-2">
                 <span class="workflow-sidebar-owner-name min-w-0 truncate"><?= e($label); ?></span>
                 <span class="workflow-sidebar-owner-count tabular-nums color-muted"><?= $count; ?></span>
               </span>
-              <span class="workflow-sidebar-owner-bar relative block h-1 rounded-full overflow-hidden bg-gray-200"
+              <span class="workflow-sidebar-owner-bar relative block h-1 rounded-full overflow-hidden bg-tone-200"
                 aria-hidden="true">
-                <span class="workflow-sidebar-owner-fill absolute inset-y-0 left-0 rounded-full bg-gray-900"
+                <span class="workflow-sidebar-owner-fill absolute inset-y-0 left-0 rounded-full bg-tone-900"
                   style="width: <?= $percent; ?>%"></span>
               </span>
             </a>
@@ -300,7 +300,7 @@ $render_rows = static function (array $group_rows, string $group_key = '') use (
   $id_scope = $view_key . ($group_key === '' ? '' : '-' . $group_key);
   ?>
   <div aria-hidden="true" class="data-table-header hidden px-4 py-3
-    text-xs font-medium color-muted border-b border-gray-200">
+    text-xs font-medium color-muted border-b border-tone-200">
     <div class="data-table-heading-group flex gap-4 min-w-0 basis-2/5 shrink-0">
       <span class="data-table-heading w-3/4 shrink-0">Patient</span>
       <span class="data-table-heading w-6 shrink-0">Updates</span>
@@ -330,7 +330,7 @@ $render_rows = static function (array $group_rows, string $group_key = '') use (
 ?>
 <section class="section section-workflow-sidebar py-0!" aria-labelledby="workflow-sidebar-title">
   <div class="workflow-sidebar lg:flex lg:gap-8 lg:min-h-dvh lg:-my-6">
-    <aside class="workflow-sidebar-sidebar hidden lg:block md:w-70 lg:w-80 lg:py-6 lg:pr-6 shrink-0 lg:border-r lg:border-gray-200"
+    <aside class="workflow-sidebar-sidebar hidden lg:block md:w-70 lg:w-80 lg:py-6 lg:pr-6 shrink-0 lg:border-r lg:border-tone-200"
       aria-label="Review queue">
       <div class="workflow-sidebar-sidebar-inner lg:sticky lg:top-6">
         <?php $render_search('workflow-sidebar-nav'); ?>
@@ -339,7 +339,7 @@ $render_rows = static function (array $group_rows, string $group_key = '') use (
       </div>
     </aside>
 
-    <details class="workflow-sidebar-disclosure group mb-6 rounded-lg border border-gray-200 bg-white lg:hidden">
+    <details class="workflow-sidebar-disclosure group mb-6 rounded-lg border border-tone-200 bg-white lg:hidden">
       <summary class="workflow-sidebar-summary flex items-center justify-between gap-2 min-h-11 px-4
         text-sm font-medium color-strong cursor-pointer list-none
         focus-visible:outline-2 focus-visible:outline-blue-800 [&::-webkit-details-marker]:hidden">

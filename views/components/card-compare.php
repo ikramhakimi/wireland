@@ -30,7 +30,7 @@ $meta_align  = $align === 'center' ? 'justify-center' : 'justify-start';
           <span class="compare-treatment"><?= e($treatment); ?></span>
         <?php endif; ?>
         <?php if ($treatment !== '' && $timeframe !== ''): ?>
-          <span class="compare-divider w-px h-4 bg-gray-200" aria-hidden="true"></span>
+          <span class="compare-divider w-px h-4 bg-tone-200" aria-hidden="true"></span>
         <?php endif; ?>
         <?php if ($timeframe !== ''): ?>
           <span class="compare-timeframe"><?= e($timeframe); ?></span>

@@ -8,12 +8,12 @@
  */
 ?>
 <div class="button-getstart fixed left-1/2 z-40 
-     bg-gray-900/20
+     bg-tone-900/20
     backdrop-blur-xs 
     ring ring-white/20
     lg:hidden
     js-component-button-getstart" aria-hidden="true" inert>
-  <a href="<?= asset_url('assessment'); ?>" class="button-getstart-link flex items-center justify-center rounded-full bg-gray-800 color-invert-strong
+  <a href="<?= asset_url('assessment'); ?>" class="button-getstart-link flex items-center justify-center rounded-full bg-tone-800 color-invert-strong
     focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-800 px-8">
     <span class="button-getstart-content inline-flex items-center gap-8 whitespace-nowrap font-medium">
       <span>Start Free Hair Assessment</span>

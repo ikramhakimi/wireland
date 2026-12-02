@@ -48,23 +48,23 @@ if ($id === '' || $groups === []) {
   ]); ?>
   <?php endif; ?>
   <div id="<?= e($id); ?>" popover="auto" role="menu" aria-label="<?= e($label); ?>"
-    class="dropdown-menu fixed inset-auto w-56 max-w-[calc(100vw-2rem)] m-0 p-1 rounded-lg border border-gray-200 bg-white color-default overflow-y-auto overscroll-contain
+    class="dropdown-menu fixed inset-auto w-56 max-w-[calc(100vw-2rem)] m-0 p-1 rounded-lg border border-tone-200 bg-white color-default overflow-y-auto overscroll-contain
       js-component-dropdown-menu">
     <?php foreach ($groups as $group_index => $group): ?>
       <div role="group" <?= !empty($group['label']) ? 'aria-label="' . e($group['label']) . '"' : ''; ?>
-        class="dropdown-group <?= $group_index > 0 ? '-mx-1 mt-1 px-1 pt-1 border-t border-gray-200' : ''; ?>">
+        class="dropdown-group <?= $group_index > 0 ? '-mx-1 mt-1 px-1 pt-1 border-t border-tone-200' : ''; ?>">
         <?php if (!empty($group['label'])): ?>
           <p aria-hidden="true" class="dropdown-heading px-3 py-2 text-xs color-muted"><?= e($group['label']); ?></p>
         <?php endif; ?>
         <?php foreach ($group['items'] as $item): ?>
           <?php $item_class = 'dropdown-item flex items-center gap-3 w-full min-h-11 px-3 py-2 text-left text-sm rounded-sm cursor-pointer '
             . (!empty($item['destructive']) ? 'color-negative ' : 'color-strong ')
-            . 'hover:bg-gray-100 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-800 '
+            . 'hover:bg-tone-100 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-800 '
             . 'disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent '
             . 'md:pointer-fine:min-h-9 md:pointer-fine:py-1.5'; ?>
           <?php if (($item['type'] ?? '') === 'checkbox'): ?>
             <div class="dropdown-option flex items-center justify-between gap-3 min-h-11 px-3 py-2 rounded-sm
-              hover:bg-gray-100 js-component-dropdown-option">
+              hover:bg-tone-100 js-component-dropdown-option">
               <?php component('forms/choice', [
                 'id' => $id . '-option-' . md5($item['value']),
                 'name' => $item['name'], 'value' => $item['value'], 'label' => $item['label'],

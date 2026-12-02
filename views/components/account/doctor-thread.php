@@ -63,7 +63,7 @@ $render_bubbles = static function (array $questions): void {
       <?php
     }
     ?>
-    <p class="account-thread-bubble mt-1 px-4 py-3 rounded-2xl rounded-tl-sm bg-gray-100 text-sm
+    <p class="account-thread-bubble mt-1 px-4 py-3 rounded-2xl rounded-tl-sm bg-tone-100 text-sm
       text-pretty whitespace-pre-line color-strong"><?= e($question['text']); ?></p>
     <?php
     if (!empty($question['photo'])) {
@@ -94,7 +94,7 @@ $render_round = static function (array $round) use ($doctor, $render_bubbles): v
           <span class="font-medium color-strong">You</span> · <?= e($round['replied_at'] ?? ''); ?>
         </p>
         <?php if (($round['reply'] ?? '') !== ''): ?>
-          <p class="account-thread-bubble mt-1 px-4 py-3 rounded-2xl rounded-tr-sm bg-gray-800 text-sm
+          <p class="account-thread-bubble mt-1 px-4 py-3 rounded-2xl rounded-tr-sm bg-tone-800 text-sm
             text-pretty whitespace-pre-line color-invert-strong"><?= e($round['reply']); ?></p>
         <?php endif; ?>
         <?php if ($photos > 0): ?>
@@ -140,7 +140,7 @@ $render_round = static function (array $round) use ($doctor, $render_bubbles): v
         </p>
         <ul class="account-thread-images flex flex-wrap justify-end gap-2 mt-1 js-account-reply-images"
           role="list" hidden></ul>
-        <p class="account-thread-bubble mt-1 px-4 py-3 rounded-2xl rounded-tr-sm bg-gray-800 text-sm
+        <p class="account-thread-bubble mt-1 px-4 py-3 rounded-2xl rounded-tr-sm bg-tone-800 text-sm
           text-pretty whitespace-pre-line color-invert-strong js-account-reply-text" hidden></p>
       </div>
     </li>

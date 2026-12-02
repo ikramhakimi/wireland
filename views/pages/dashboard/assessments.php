@@ -112,7 +112,7 @@ $owner_counts = array_count_values(array_map(
 $owners = [$signed_in => 'You'];
 foreach ($assessments['doctors'] as $doctor_key => $doctor) {
   if ($doctor_key !== $signed_in && isset($owner_counts[$doctor_key])) {
-    $owners[$doctor_key] = $doctor['name'];
+    $owners[$doctor_key] = doctor_short_name($assessments['doctors'], $doctor_key);
   }
 }
 $owners['unclaimed'] = 'Unclaimed';

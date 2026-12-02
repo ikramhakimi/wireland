@@ -49,7 +49,7 @@ $link      = 'hc-link link shrink-0 -my-3 py-3 text-sm font-medium cursor-pointe
       </div>
 
       <ul id="<?= e($list_id); ?>"
-        class="hc-strip-items flex flex-col mt-3 divide-y divide-dashed divide-gray-200
+        class="hc-strip-items flex flex-col mt-3 divide-y divide-dashed divide-tone-200
           js-component-<?= e($hook); ?>-strip-items"
         hidden>
         <?php foreach ($items as $item): ?>

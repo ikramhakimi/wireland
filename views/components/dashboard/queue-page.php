@@ -28,13 +28,13 @@ $reset_button = [
 ];
 
 $link_class = 'queue-link flex items-center gap-2 min-h-7 px-3 text-sm rounded-md color-default
-  hover:bg-gray-100 hover:color-strong
+  hover:bg-tone-100 hover:color-strong
   focus-visible:outline-2 focus-visible:outline-blue-800
-  aria-[current=page]:bg-gray-100 aria-[current=page]:font-medium aria-[current=page]:color-strong';
+  aria-[current=page]:bg-tone-100 aria-[current=page]:font-medium aria-[current=page]:color-strong';
 $owner_link_class = 'queue-owner-link grid gap-1.5 px-3 py-2 text-sm rounded-md color-default
-  hover:bg-gray-100 hover:color-strong
+  hover:bg-tone-100 hover:color-strong
   focus-visible:outline-2 focus-visible:outline-blue-800
-  aria-[current=page]:bg-gray-100 aria-[current=page]:font-medium aria-[current=page]:color-strong';
+  aria-[current=page]:bg-tone-100 aria-[current=page]:font-medium aria-[current=page]:color-strong';
 
 $render_navigation = static function (string $prefix) use (
   $search_url,
@@ -75,9 +75,9 @@ $render_navigation = static function (string $prefix) use (
                     <span class="queue-owner-name min-w-0 truncate"><?= e($link['label']); ?></span>
                     <span class="queue-count tabular-nums color-muted"><?= $link['count']; ?></span>
                   </span>
-                  <span class="queue-owner-bar relative block h-1 rounded-full overflow-hidden bg-gray-200"
+                  <span class="queue-owner-bar relative block h-1 rounded-full overflow-hidden bg-tone-200"
                     aria-hidden="true">
-                    <span class="queue-owner-fill absolute inset-y-0 left-0 rounded-full bg-gray-900"
+                    <span class="queue-owner-fill absolute inset-y-0 left-0 rounded-full bg-tone-900"
                   style="width: <?= (int) $link['progress']; ?>%"></span>
                   </span>
                 <?php else: ?>
@@ -106,14 +106,14 @@ $render_navigation = static function (string $prefix) use (
 ?>
 <section class="section section-queue py-0!" aria-labelledby="<?= e($title_id); ?>">
   <div class="queue lg:flex lg:gap-8 lg:min-h-dvh lg:-my-6">
-    <aside class="queue-sidebar hidden lg:block lg:w-80 lg:shrink-0 lg:py-6 lg:pr-6 lg:border-r lg:border-gray-200"
+    <aside class="queue-sidebar hidden lg:block lg:w-80 lg:shrink-0 lg:py-6 lg:pr-6 lg:border-r lg:border-tone-200"
       aria-label="<?= e($sidebar_label); ?>">
       <div class="queue-sidebar-inner lg:sticky lg:top-6">
         <?php $render_navigation($id . '-nav'); ?>
       </div>
     </aside>
 
-    <details class="queue-disclosure group mb-6 rounded-lg border border-gray-200 bg-white lg:hidden">
+    <details class="queue-disclosure group mb-6 rounded-lg border border-tone-200 bg-white lg:hidden">
       <summary class="queue-summary flex items-center justify-between gap-2 min-h-11 px-4
         text-sm font-medium color-strong cursor-pointer list-none
         focus-visible:outline-2 focus-visible:outline-blue-800 [&::-webkit-details-marker]:hidden">

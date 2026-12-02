@@ -161,12 +161,12 @@ if ($product !== null) {
         </div>
         <?php if ($group['title'] === 'Basic Information'): ?>
           <section id="product-included-products" hidden aria-labelledby="included-products-title"
-            class="product-combo min-w-0 -mx-5 mt-8 p-5 bg-gray-50 js-component-products-combo">
+            class="product-combo min-w-0 -mx-5 mt-8 p-5 bg-tone-50 js-component-products-combo">
             <h4 id="included-products-title" class="product-heading mb-1 text-base font-medium color-strong">Included Products</h4>
             <p id="combo-help" class="product-help mb-5 text-sm color-muted">
               Choose at least 2 different products, set quantities, then set the collection price below.
             </p>
-            <div class="product-items grid divide-y divide-dashed divide-gray-200 js-component-products-items"></div>
+            <div class="product-items grid divide-y divide-dashed divide-tone-200 js-component-products-items"></div>
             <div class="product-actions flex flex-wrap items-center gap-4 mt-6">
               <?php component('button', [
                 'label' => 'Add More Products',
@@ -196,7 +196,7 @@ if ($product !== null) {
                   ]); ?>
                 </div>
                 <div aria-hidden="true"
-                  class="product-photo flex shrink-0 items-center justify-center size-18 rounded-md bg-gray-100 color-muted">
+                  class="product-photo flex shrink-0 items-center justify-center size-18 rounded-md bg-tone-100 color-muted">
                   <?php svg('image-line', 'product-photo-icon size-6'); ?>
                 </div>
               <div class="product-fields grid flex-1 min-w-0 items-start gap-4
@@ -275,15 +275,15 @@ if ($product !== null) {
                 ]); ?>
               </div>
             </div>
-            <div class="product-pricing-summary flex flex-col gap-5 -mx-4 -mb-4 mt-5 p-4 rounded-md bg-gray-100">
-              <div hidden class="product-breakdown pb-5 border-b border-gray-300 js-component-products-price-breakdown">
+            <div class="product-pricing-summary flex flex-col gap-5 -mx-4 -mb-4 mt-5 p-4 rounded-md bg-tone-100">
+              <div hidden class="product-breakdown pb-5 border-b border-tone-300 js-component-products-price-breakdown">
                 <h4 class="product-heading mb-5 text-sm font-medium color-strong">Combined Product Prices</h4>
-                <ul class="product-price-items grid divide-y divide-dashed divide-gray-200 js-component-products-price-items"></ul>
+                <ul class="product-price-items grid divide-y divide-dashed divide-tone-200 js-component-products-price-items"></ul>
                 <p class="product-price-empty text-sm color-muted js-component-products-price-empty">
                   No products selected. Choose products above to see their prices.
                 </p>
               </div>
-              <dl aria-live="polite" class="product-price-summary grid text-sm divide-y divide-dashed divide-gray-200">
+              <dl aria-live="polite" class="product-price-summary grid text-sm divide-y divide-dashed divide-tone-200">
                 <div class="product-price-row flex flex-wrap justify-between gap-2 pb-3">
                   <dt class="product-label">Additional Discount</dt>
                   <dd class="product-value font-normal color-muted tabular-nums js-component-products-savings">Not Set</dd>

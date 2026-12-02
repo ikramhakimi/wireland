@@ -90,10 +90,10 @@ $render_link = static function (array $link) use ($page_current): void {
   ?>
   <a href="<?= e($link['href']); ?>" <?= $is_current ? 'aria-current="page"' : ''; ?>
     class="sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md color-default
-      hover:bg-gray-200 hover:color-strong
+      hover:bg-tone-200 hover:color-strong
       focus-visible:outline-2 focus-visible:outline-blue-800
       aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
-    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-gray-300"></span>
+    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
     <?= e($link['label']); ?>
   </a>
   <?php
@@ -104,7 +104,7 @@ $render_link = static function (array $link) use ($page_current): void {
   <a href="<?= asset_url('dashboard/'); ?>" aria-label="<?= e(t('dashboard.brand.home_label')); ?>"
     class="sidebar-brand inline-flex items-center self-start min-h-11 mx-3 text-lg color-strong
       focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800">
-    <span class="sidebar-brand-mark flex-center w-10 aspect-square rounded-md font-semibold bg-gray-900 text-white"><?= e(t('dashboard.brand.mark')); ?></span>
+    <span class="sidebar-brand-mark flex-center w-10 aspect-square rounded-md font-semibold bg-tone-900 text-white"><?= e(t('dashboard.brand.mark')); ?></span>
   </a>
   <nav aria-label="<?= e(t('dashboard.nav.label')); ?>" class="sidebar-navigation flex flex-col flex-1 gap-5">
     <?php $render_link($nav_overview); ?>
@@ -123,7 +123,7 @@ $render_link = static function (array $link) use ($page_current): void {
   <div class="sidebar-account pt-4">
     <details class="account-menu relative js-component-dashboard-account">
       <summary class="account-trigger flex items-center gap-3 min-h-11 p-2 rounded-lg color-strong cursor-pointer list-none
-        hover:bg-gray-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800 [&::-webkit-details-marker]:hidden">
+        hover:bg-tone-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800 [&::-webkit-details-marker]:hidden">
         <?php component('thumbnail', [
           'type'  => 'avatar',
           'size'  => '32',
@@ -136,12 +136,12 @@ $render_link = static function (array $link) use ($page_current): void {
         </span>
         <?php svg('arrow-down-s-line', 'account-indicator size-4 shrink-0 rotate-180'); ?>
       </summary>
-      <div class="account-panel absolute inset-x-0 bottom-full z-20 mb-2 p-1 rounded-lg border border-gray-200 bg-white shadow-sm">
+      <div class="account-panel absolute inset-x-0 bottom-full z-20 mb-2 p-1 rounded-lg border border-tone-200 bg-white shadow-sm">
         <a href="#" class="account-action flex items-center w-full min-h-11 px-3 text-left text-sm rounded-md color-default
-          hover:bg-gray-100 hover:color-strong focus-visible:outline-2 focus-visible:outline-blue-800"><?= e(t('dashboard.account.profile')); ?></a>
-        <div class="account-divider my-1 border-t border-gray-200"></div>
+          hover:bg-tone-100 hover:color-strong focus-visible:outline-2 focus-visible:outline-blue-800"><?= e(t('dashboard.account.profile')); ?></a>
+        <div class="account-divider my-1 border-t border-tone-200"></div>
         <a href="#" class="account-action flex items-center w-full min-h-11 px-3 text-left text-sm rounded-md color-default
-          hover:bg-gray-100 hover:color-strong focus-visible:outline-2 focus-visible:outline-blue-800"><?= e(t('dashboard.account.sign_out')); ?></a>
+          hover:bg-tone-100 hover:color-strong focus-visible:outline-2 focus-visible:outline-blue-800"><?= e(t('dashboard.account.sign_out')); ?></a>
       </div>
     </details>
   </div>

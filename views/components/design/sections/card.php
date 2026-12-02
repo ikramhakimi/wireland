@@ -157,7 +157,7 @@ $design_card_compare = [
 ];
 
 ?>
-<section id="design-cards" aria-labelledby="design-cards-title" class="section border-t border-gray-200">
+<section id="design-cards" aria-labelledby="design-cards-title" class="section border-t border-tone-200">
   <?php component('components/design/section-header', [
     'id'          => 'design-cards',
     'title'       => 'Cards',
@@ -178,11 +178,11 @@ $design_card_compare = [
     ],
   ]); ?>
   <div class="section-content grid gap-10 mt-6 text-sm leading-relaxed">
-    <div class="section-demo p-10 text-base rounded-md border border-gray-200 bg-white">
+    <div class="section-demo p-10 text-base rounded-md border border-tone-200 bg-white">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Content Card</h3>
       <?php component('card', $design_card); ?>
     </div>
-    <div class="section-demo p-10 text-base rounded-md border border-gray-200 bg-white">
+    <div class="section-demo p-10 text-base rounded-md border border-tone-200 bg-white">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Queue Card</h3>
       <p class="section-demo-note -mt-6 mb-8 text-sm leading-relaxed">
         Assessment and follow-up queues share the patient heading, status and footer layout.
@@ -195,7 +195,7 @@ $design_card_compare = [
         <?php endforeach; ?>
       </ul>
     </div>
-    <div class="section-demo p-10 text-base rounded-md border border-gray-200 bg-white">
+    <div class="section-demo p-10 text-base rounded-md border border-tone-200 bg-white">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Treatment Card</h3>
       <p class="section-demo-note -mt-6 mb-8 text-sm leading-relaxed">
         Left aligned (default) and <code>align: 'center'</code>. Hover or focus reveals the Learn more button
@@ -209,7 +209,7 @@ $design_card_compare = [
         <?php endforeach; ?>
       </ul>
     </div>
-    <div class="section-demo p-10 text-base rounded-md border border-gray-200 bg-white">
+    <div class="section-demo p-10 text-base rounded-md border border-tone-200 bg-white">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Testimonial Card</h3>
       <p class="section-demo-note -mt-6 mb-8 text-sm leading-relaxed">
         One testimonial at a time with dots, count and prev/next. <code>rating</code> is optional; the author
@@ -221,7 +221,7 @@ $design_card_compare = [
         <?php endforeach; ?>
       </div>
     </div>
-    <div class="section-demo p-10 text-base rounded-md border border-gray-200 bg-white">
+    <div class="section-demo p-10 text-base rounded-md border border-tone-200 bg-white">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Cycle Card</h3>
       <p class="section-demo-note -mt-6 mb-8 text-sm leading-relaxed">
         Before/after comparison with month pills that swap the after photo and label. Set <code>aspect</code>
@@ -231,13 +231,13 @@ $design_card_compare = [
         <?php component('card-cycle', $design_card_cycle); ?>
       </div>
     </div>
-    <div class="section-demo p-10 text-base rounded-md border border-gray-200 bg-white">
+    <div class="section-demo p-10 text-base rounded-md border border-tone-200 bg-white">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Product Card</h3>
       <div class="product-demo max-w-xs">
         <?php component('card-product', $design_card_product); ?>
       </div>
     </div>
-    <div class="section-demo p-10 text-base rounded-md border border-gray-200 bg-white">
+    <div class="section-demo p-10 text-base rounded-md border border-tone-200 bg-white">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">
         Horizontal Product Card
       </h3>
@@ -245,7 +245,7 @@ $design_card_compare = [
         <?php component('card-product-horizontal', $design_card_product_horizontal); ?>
       </div>
     </div>
-    <div class="section-demo p-10 text-base rounded-md border border-gray-200 bg-white">
+    <div class="section-demo p-10 text-base rounded-md border border-tone-200 bg-white">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Comparison Card</h3>
       <div class="compare-demo max-w-md">
         <?php component('card-compare', $design_card_compare); ?>

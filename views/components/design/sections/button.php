@@ -71,7 +71,7 @@ $button_icon_examples = [
 ];
 
 ?>
-<section id="design-buttons" aria-labelledby="design-buttons-title" class="section border-t border-gray-200">
+<section id="design-buttons" aria-labelledby="design-buttons-title" class="section border-t border-tone-200">
   <?php component('components/design/section-header', [
     'id'          => 'design-buttons',
     'title'       => 'Buttons',
@@ -81,7 +81,7 @@ $button_icon_examples = [
   ]); ?>
   <div class="section-content grid gap-10 mt-6 text-sm leading-relaxed">
     <?php foreach ($button_colors as $button_color => $button_color_label): ?>
-      <section class="section-demo p-10 text-base rounded-md border border-gray-200 bg-white">
+      <section class="section-demo p-10 text-base rounded-md border border-tone-200 bg-white">
         <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong"><?= e($button_color_label); ?></h3>
         <div class="button-sizes grid gap-10 mt-5">
           <?php foreach ($button_sizes as $button_size => $button_size_label): ?>
@@ -100,7 +100,7 @@ $button_icon_examples = [
         </div>
       </section>
     <?php endforeach; ?>
-    <section class="section-demo p-10 text-base rounded-md border border-gray-200 bg-white">
+    <section class="section-demo p-10 text-base rounded-md border border-tone-200 bg-white">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Button Icon</h3>
       <p class="section-demo-description mb-6 text-sm color-default">
         Use the icon-only variant with an icon and a descriptive label. The label stays available to

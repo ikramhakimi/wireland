@@ -49,7 +49,7 @@ $design_alert_examples = [
 ];
 
 ?>
-<section id="design-alerts" aria-labelledby="design-alerts-title" class="section border-t border-gray-200">
+<section id="design-alerts" aria-labelledby="design-alerts-title" class="section border-t border-tone-200">
   <?php component('components/design/section-header', [
     'id'          => 'design-alerts',
     'title'       => 'Alerts',
@@ -61,7 +61,7 @@ $design_alert_examples = [
   ]); ?>
   <div class="section-content grid gap-10 mt-6 text-sm leading-relaxed">
     <?php foreach ($design_alert_examples as $design_example): ?>
-      <div class="section-demo p-10 text-base rounded-md border border-gray-200 bg-white">
+      <div class="section-demo p-10 text-base rounded-md border border-tone-200 bg-white">
         <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">
           <?= e($design_example['title']); ?>
         </h3>

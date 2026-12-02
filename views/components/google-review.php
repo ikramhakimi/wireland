@@ -28,7 +28,7 @@ $classes  = 'google-review google-review-' . $variant . ($class !== '' ? ' ' . e
     <div class="google-review-stars flex mb-2 <?= $align === 'start' ? 'justify-start' : 'justify-center'; ?>"
       role="img" aria-label="<?= e($label); ?>">
       <?php for ($i = 0; $i < 5; $i++): ?>
-        <?php svg('star-s-fill', 'size-5 fill-gray-500'); ?>
+        <?php svg('star-s-fill', 'size-5 fill-tone-500'); ?>
       <?php endfor; ?>
     </div>
     <div class="google-review-count text-sm">From <?= e($count); ?> verified Google Reviews</div>
@@ -57,7 +57,7 @@ $classes  = 'google-review google-review-' . $variant . ($class !== '' ? ' ' . e
     <div class="google-review-meta">
       <div class="google-review-stars flex items-center gap-1" role="img" aria-label="<?= e($label); ?>">
         <?php for ($i = 0; $i < 5; $i++): ?>
-          <?php svg('star-s-fill', 'size-4 fill-gray-500'); ?>
+          <?php svg('star-s-fill', 'size-4 fill-tone-500'); ?>
         <?php endfor; ?>
         <span class="ml-1 text-sm font-semibold color-strong" aria-hidden="true"><?= e($rating); ?></span>
       </div>
@@ -72,7 +72,7 @@ $classes  = 'google-review google-review-' . $variant . ($class !== '' ? ' ' . e
       <?php endfor; ?>
     </span>
     <span class="google-review-meta flex items-center gap-1 text-sm">
-      <?php svg('star-s-fill', 'size-4 fill-gray-500'); ?>
+      <?php svg('star-s-fill', 'size-4 fill-tone-500'); ?>
       <span class="sr-only"><?= e($label); ?>,</span>
       <span class="font-semibold color-strong tabular-nums" aria-hidden="true"><?= e($rating); ?></span>
       <span>· <?= e($count); ?> Google reviews</span>
@@ -80,7 +80,7 @@ $classes  = 'google-review google-review-' . $variant . ($class !== '' ? ' ' . e
   <?php $seal_content = ob_get_clean(); ?>
   <?php if ($href !== ''): ?>
     <a href="<?= e($href); ?>" target="_blank" rel="noopener" class="<?= $classes; ?> inline-flex items-center gap-3
-      min-h-11 py-1.5 px-3 rounded-lg transition-colors duration-150 ease-out hover:bg-gray-100
+      min-h-11 py-1.5 px-3 rounded-lg transition-colors duration-150 ease-out hover:bg-tone-100
       focus-visible:outline-2 focus-visible:outline-offset-2">
       <?= $seal_content; ?>
       <span class="sr-only">(opens in a new tab)</span>
@@ -89,13 +89,13 @@ $classes  = 'google-review google-review-' . $variant . ($class !== '' ? ' ' . e
     <div class="<?= $classes; ?> inline-flex items-center gap-3"><?= $seal_content; ?></div>
   <?php endif; ?>
 <?php else: ?>
-  <div class="<?= $classes; ?> inline-flex items-center gap-4 px-5 py-4 rounded-lg border border-gray-200 bg-white">
+  <div class="<?= $classes; ?> inline-flex items-center gap-4 px-5 py-4 rounded-lg border border-tone-200 bg-white">
     <?php svg('google-fill', 'size-8 shrink-0 color-default'); ?>
     <div class="google-review-score text-title-md font-semibold color-strong" aria-hidden="true"><?= e($rating); ?></div>
     <div class="google-review-meta">
       <div class="google-review-stars flex" role="img" aria-label="<?= e($label); ?>">
         <?php for ($i = 0; $i < 5; $i++): ?>
-          <?php svg('star-s-fill', 'size-4 fill-gray-500'); ?>
+          <?php svg('star-s-fill', 'size-4 fill-tone-500'); ?>
         <?php endfor; ?>
       </div>
       <div class="google-review-count text-xs mt-0.5"><?= e($count); ?> verified Google Reviews</div>

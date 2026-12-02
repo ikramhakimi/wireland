@@ -68,7 +68,7 @@ if (isset($item)) {
           <?php endif; ?>
         </p>
         <?php if ($flags !== []): ?>
-          <ul class="queue-flags my-1 pl-8 leading-6 list-[square] color-muted border-l border-gray-300"
+          <ul class="queue-flags my-1 pl-8 leading-6 list-[square] color-muted border-l border-tone-300"
             role="list">
             <?php foreach ($flags as $flag): ?>
               <li><?= e($flag); ?></li>
@@ -133,12 +133,12 @@ if (isset($item)) {
       ?>
       <div class="queue-details">
         <div class="queue-product flex items-start gap-3">
-          <div class="queue-product-thumbnail size-10 bg-neutral-200 rounded-md"></div>
+          <div class="queue-product-thumbnail size-10 bg-tone-200 rounded-md"></div>
           <div class="queue-product-details">
             <p class="queue-product-name text-sm color-strong"><?= e($item['product']['name']); ?></p>
             <p class="queue-product-order mt-0.5 text-xs color-muted">
               <a href="<?= e($item['order_href']); ?>"
-                class="queue-order-link underline decoration-gray-300 underline-offset-4
+                class="queue-order-link underline decoration-tone-300 underline-offset-4
                   hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-2
                   focus-visible:outline-blue-800"><?= e($record['order_id']); ?></a> ·
               Order <?= e($record['cycle']); ?> · Delivered <?= e(follow_up_label_date($record['delivered'])); ?>
@@ -148,7 +148,7 @@ if (isset($item)) {
         <?php if ($item['source_rx'] !== null): ?>
           <p class="queue-source mt-1 text-xs color-muted">
             <a href="<?= e($item['source_rx']['href']); ?>"
-              class="queue-source-link underline decoration-gray-300 underline-offset-4
+              class="queue-source-link underline decoration-tone-300 underline-offset-4
                 hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-2
                 focus-visible:outline-blue-800">Assessment <?= e($item['source_rx']['assessment_id']); ?></a>
           </p>

@@ -129,7 +129,7 @@ if ($order !== null) {
   }
 
   $follow_ups_url = asset_url('dashboard/follow-ups/') . '?order=' . rawurlencode($order_id);
-  $link_classes   = 'underline decoration-gray-300 underline-offset-4 wrap-anywhere hover:decoration-current '
+  $link_classes   = 'underline decoration-tone-300 underline-offset-4 wrap-anywhere hover:decoration-current '
     . 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800';
 
   $summary_card = [
@@ -142,7 +142,7 @@ if ($order !== null) {
     'title'   => 'Items',
     'content' => static function () use ($items, $label_total, $link_classes): void {
       ?>
-      <ul class="order-items grid divide-y divide-gray-200" role="list">
+      <ul class="order-items grid divide-y divide-tone-200" role="list">
         <?php foreach ($items as $item): ?>
           <?php $rx = $item['prescription']; ?>
           <li class="order-item grid gap-3 py-4 first:pt-0 last:pb-0">
@@ -190,7 +190,7 @@ if ($order !== null) {
         <?php if ($delivery_form !== null): ?>
           <?php $date = $delivery_form['date']; ?>
           <form id="<?= e($delivery_form['id']); ?>" action="<?= e($delivery_form['url']); ?>" method="post" novalidate
-            class="order-update-form grid gap-4 pt-4 border-t border-gray-200">
+            class="order-update-form grid gap-4 pt-4 border-t border-tone-200">
             <input type="hidden" name="token" value="<?= e($delivery_form['token']); ?>">
             <?php if ($delivery_form['action'] === 'ship'): ?>
               <?php component('forms/field', $delivery_form['courier']); ?>
@@ -241,7 +241,7 @@ if ($order !== null) {
             <?php if ($item['history'] === []): ?>
               <p class="order-chain-empty text-sm color-muted">No follow-ups yet.</p>
             <?php else: ?>
-              <ol class="order-attempts grid divide-y divide-gray-200">
+              <ol class="order-attempts grid divide-y divide-tone-200">
                 <?php foreach ($item['history'] as $attempt): ?>
                   <?php
                   $recorded  = $attempt['outcome'] !== '';

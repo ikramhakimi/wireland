@@ -51,10 +51,10 @@ if ($id === '' || $label === '' || $text === '') {
   ]); ?>
   <?php endif; ?>
   <div id="<?= e($id); ?>" role="tooltip" popover="manual"
-    class="tooltip-content fixed inset-auto w-max max-w-[min(16rem,calc(100vw-2rem))] m-0 px-3 py-1.5 text-xs rounded-md border-0 bg-gray-800 color-invert-strong wrap-anywhere overflow-visible
+    class="tooltip-content fixed inset-auto w-max max-w-[min(16rem,calc(100vw-2rem))] m-0 px-3 py-1.5 text-xs rounded-md border-0 bg-tone-800 color-invert-strong wrap-anywhere overflow-visible
       js-component-tooltip-content">
     <span class="tooltip-text"><?= e($text); ?></span>
-    <span aria-hidden="true" class="tooltip-arrow absolute size-1.5 bg-gray-800 rotate-45 pointer-events-none
+    <span aria-hidden="true" class="tooltip-arrow absolute size-1.5 bg-tone-800 rotate-45 pointer-events-none
       js-component-tooltip-arrow"></span>
   </div>
 </div>

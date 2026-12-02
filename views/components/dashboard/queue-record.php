@@ -122,7 +122,7 @@ $summary_field = [
           No prescription on record for this product.
         </p>
       <?php else: ?>
-        <div class="queue-record-prescription-card grid gap-3 mt-3 p-3 rounded-lg bg-gray-50">
+        <div class="queue-record-prescription-card grid gap-3 mt-3 p-3 rounded-lg bg-tone-50">
           <div class="queue-record-prescription-header flex flex-wrap items-center justify-between gap-2">
             <p class="queue-record-prescription-id text-sm font-medium tabular-nums color-strong">
               <?= e($prescription['prescription']['id']); ?>
@@ -177,7 +177,7 @@ $summary_field = [
       </h3>
       <ol class="queue-record-history-list grid gap-3 mt-3" role="list">
         <?php foreach ($past as $entry): ?>
-          <li class="queue-record-history-item p-3 rounded-lg bg-gray-50">
+          <li class="queue-record-history-item p-3 rounded-lg bg-tone-50">
             <p class="queue-record-history-meta flex flex-wrap items-center gap-2 text-xs color-muted">
               <?php component('badge', $history_badge($entry)); ?>
               <span><?= e(follow_up_label_date($entry['done_on'])); ?> · <?= e($entry['done_by']); ?></span>

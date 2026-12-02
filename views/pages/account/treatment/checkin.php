@@ -83,7 +83,7 @@ $unavailable_state = [
 $questions = array_merge($checkin_questions, [$refill_question + ['type' => 'single', 'required' => true]]);
 ?>
 <?php if (!$can_start): ?>
-  <div class="quiz checkin flex flex-col min-h-dvh bg-gray-100">
+  <div class="quiz checkin flex flex-col min-h-dvh bg-tone-100">
     <?php component('navbar-quiz', array_merge($checkin_header, ['step_label' => ''])); ?>
     <div class="quiz-body flex-1 px-4 pt-6 pb-16 sm:pt-12">
       <?php component('empty-state', $unavailable_state); ?>
@@ -91,7 +91,7 @@ $questions = array_merge($checkin_questions, [$refill_question + ['type' => 'sin
   </div>
   <?php return; ?>
 <?php endif; ?>
-<div class="quiz checkin flex flex-col min-h-dvh bg-gray-100 js-component-quiz" data-quiz-page="quiz"
+<div class="quiz checkin flex flex-col min-h-dvh bg-tone-100 js-component-quiz" data-quiz-page="quiz"
   data-quiz-config="<?= e(json_encode($followup_config)); ?>">
   <?php component('navbar-quiz', $checkin_header); ?>
 
@@ -116,14 +116,14 @@ $questions = array_merge($checkin_questions, [$refill_question + ['type' => 'sin
             <?php $photo_id = 'checkin-photo-' . $photo_key; ?>
             <label for="<?= e($photo_id); ?>"
               class="checkin-photo quiz-option group flex items-center gap-4 min-h-20 p-3 pr-5 rounded-xl border
-                border-gray-200 bg-white cursor-pointer transition-colors
-                hover:border-gray-300 hover:bg-gray-50
-                has-[[data-filled]]:border-gray-800
-                has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-gray-900">
+                border-tone-200 bg-white cursor-pointer transition-colors
+                hover:border-tone-300 hover:bg-tone-50
+                has-[[data-filled]]:border-tone-800
+                has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-tone-900">
               <input id="<?= e($photo_id); ?>" type="file" accept="image/*" name="<?= e($photo_key); ?>"
                 class="checkin-photo-control sr-only js-quiz-input">
               <span class="checkin-photo-thumb relative shrink-0 flex-center size-14 rounded-lg overflow-hidden
-                bg-gray-100 color-muted" aria-hidden="true">
+                bg-tone-100 color-muted" aria-hidden="true">
                 <?php svg('image-add-line', 'size-6'); ?>
                 <img class="absolute inset-0 size-full object-cover js-quiz-photo-preview" alt="" hidden>
               </span>
@@ -131,9 +131,9 @@ $questions = array_merge($checkin_questions, [$refill_question + ['type' => 'sin
                 <span class="font-medium color-strong"><?= e($photo['label']); ?></span>
                 <span class="text-sm text-pretty color-muted"><?= e($photo['hint']); ?></span>
               </span>
-              <span class="checkin-photo-status shrink-0 flex-center size-6 ml-auto rounded-md border border-gray-300
+              <span class="checkin-photo-status shrink-0 flex-center size-6 ml-auto rounded-md border border-tone-300
                 bg-white text-white transition-colors
-                group-has-[[data-filled]]:border-gray-800 group-has-[[data-filled]]:bg-gray-800" aria-hidden="true">
+                group-has-[[data-filled]]:border-tone-800 group-has-[[data-filled]]:bg-tone-800" aria-hidden="true">
                 <?php svg('check-line', 'size-4 opacity-0 group-has-[[data-filled]]:opacity-100'); ?>
               </span>
             </label>
@@ -174,18 +174,18 @@ $questions = array_merge($checkin_questions, [$refill_question + ['type' => 'sin
               <?php $option_id = $question_id . '-' . $option['value']; ?>
               <label for="<?= e($option_id); ?>"
                 class="quiz-option group flex items-center justify-between gap-4 min-h-16 px-5 py-4 font-medium
-                  rounded-xl border border-gray-200 bg-white color-strong cursor-pointer transition-colors
-                  hover:border-gray-300 hover:bg-gray-50
-                  has-checked:border-gray-800 has-checked:bg-gray-50
-                  has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-gray-900">
+                  rounded-xl border border-tone-200 bg-white color-strong cursor-pointer transition-colors
+                  hover:border-tone-300 hover:bg-tone-50
+                  has-checked:border-tone-800 has-checked:bg-tone-50
+                  has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-tone-900">
                 <input id="<?= e($option_id); ?>" type="<?= $control_type; ?>" name="<?= e($input_name); ?>"
                   value="<?= e($option['value']); ?>" class="quiz-option-control sr-only js-quiz-input"
                   <?php if (in_array($option['value'], $exclusive, true)): ?>data-exclusive="true"<?php endif; ?>>
                 <span class="quiz-option-label"><?= e($option['label']); ?></span>
                 <?php if ($is_multiple): ?>
-                  <span class="quiz-option-box shrink-0 flex-center size-6 rounded-md border border-gray-300 bg-white
+                  <span class="quiz-option-box shrink-0 flex-center size-6 rounded-md border border-tone-300 bg-white
                     text-white transition-colors
-                    group-has-checked:border-gray-800 group-has-checked:bg-gray-800" aria-hidden="true">
+                    group-has-checked:border-tone-800 group-has-checked:bg-tone-800" aria-hidden="true">
                     <?php svg('check-line', 'size-4 opacity-0 group-has-checked:opacity-100'); ?>
                   </span>
                 <?php else: ?>

@@ -18,6 +18,22 @@
     "Courier New", monospace;
 }
 
+/* Project neutral scale. Use `tone-*`, not Tailwind's gray/zinc/slate/neutral/stone.
+ * To switch palette, replace `zinc` below and rebuild. */
+@theme {
+  --color-tone-50:  var(--color-slate-50);
+  --color-tone-100: var(--color-slate-100);
+  --color-tone-200: var(--color-slate-200);
+  --color-tone-300: var(--color-slate-300);
+  --color-tone-400: var(--color-slate-400);
+  --color-tone-500: var(--color-slate-500);
+  --color-tone-600: var(--color-slate-600);
+  --color-tone-700: var(--color-slate-700);
+  --color-tone-800: var(--color-slate-800);
+  --color-tone-900: var(--color-slate-900);
+  --color-tone-950: var(--color-slate-950);
+}
+
 /* Semantic text colors for light and dark surfaces. */
 @utility color-primary {
   color: var(--color-blue-700);
@@ -36,15 +52,15 @@
 }
 
 @utility color-strong {
-  color: var(--color-gray-800);
+  color: var(--color-tone-800);
 }
 
 @utility color-default {
-  color: var(--color-gray-600);
+  color: var(--color-tone-600);
 }
 
 @utility color-muted {
-  color: var(--color-gray-500);
+  color: var(--color-tone-500);
 }
 
 @utility color-invert-strong {
@@ -52,11 +68,11 @@
 }
 
 @utility color-invert-default {
-  color: var(--color-gray-300);
+  color: var(--color-tone-300);
 }
 
 @utility color-invert-muted {
-  color: var(--color-gray-400);
+  color: var(--color-tone-400);
 }
 
 /* Title utilities include responsive sizing; font weight stays explicit at the call site. */

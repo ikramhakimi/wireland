@@ -13,7 +13,7 @@ $js_hook  = $js_hook ?? '';
 
 ?>
 <div <?= $hidden ? 'hidden' : ''; ?> <?= $bordered ? 'role="status"' : ''; ?>
-  class="directory-empty px-5 py-10 text-center <?= $bordered ? 'rounded-lg border border-dashed border-gray-300' : ''; ?> <?= e($js_hook); ?>">
+  class="directory-empty px-5 py-10 text-center <?= $bordered ? 'rounded-lg border border-dashed border-tone-300' : ''; ?> <?= e($js_hook); ?>">
   <?php if ($icon !== ''): ?>
     <?php svg($icon, 'directory-empty-icon size-8 mx-auto mb-4 color-muted'); ?>
   <?php endif; ?>

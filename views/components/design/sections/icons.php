@@ -87,7 +87,7 @@ $design_icon_groups = [
 ];
 
 ?>
-<section id="design-icons" aria-labelledby="design-icons-title" class="section border-t border-gray-200">
+<section id="design-icons" aria-labelledby="design-icons-title" class="section border-t border-tone-200">
   <?php component('components/design/section-header', [
     'id'          => 'design-icons',
     'title'       => 'Icons',
@@ -96,7 +96,7 @@ $design_icon_groups = [
     'sources'     => ['includes/svg.php'],
   ]); ?>
   <div class="section-content grid gap-10 mt-6 text-sm leading-relaxed">
-    <div class="section-demo p-10 text-base rounded-md border border-gray-200 bg-white">
+    <div class="section-demo p-10 text-base rounded-md border border-tone-200 bg-white">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Registered Icons</h3>
       <div class="icon-groups grid gap-10">
         <?php foreach ($design_icon_groups as $design_icon_category => $design_category_icons): ?>
@@ -116,7 +116,7 @@ $design_icon_groups = [
         <?php endforeach; ?>
       </div>
     </div>
-    <div class="section-demo p-10 text-base rounded-md border border-gray-200 bg-white">
+    <div class="section-demo p-10 text-base rounded-md border border-tone-200 bg-white">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Icon Sizes</h3>
       <div class="icon-examples flex flex-wrap items-end gap-10">
         <div class="icon-example">

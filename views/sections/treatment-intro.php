@@ -7,7 +7,7 @@
 ?>
 <section class="treatment-intro">
   <div class="container">
-    <div class="border-b border-gray-200  pb-10 pt-30">
+    <div class="border-b border-tone-200  pb-10 pt-30">
       <?php component('headline', [
         'topic'         => $topic ?? '',
         'title'         => $title ?? '',

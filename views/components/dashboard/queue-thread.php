@@ -10,7 +10,7 @@ if ($question === '') {
   return;
 }
 ?>
-<div class="queue-thread-preview grid gap-1 mt-2 py-2 px-3 bg-gray-100 rounded-md">
+<div class="queue-thread-preview grid gap-1 mt-2 py-2 px-3 bg-tone-100 rounded-md">
   <p class="queue-thread-question text-xs text-pretty color-muted">
     <span class="sr-only">Question: </span><?= e($question); ?>
   </p>

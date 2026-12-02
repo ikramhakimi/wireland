@@ -19,8 +19,8 @@
  *       flags_id (optional, unique disclosure panel ID for a datatable row),
  *       updates_id (optional, unique ID prefix for the row's update tooltips),
  *       show_doctor (optional, datatable only: claiming doctor's name before the action, as in All Active),
- *       show_release (optional, datatable only: a fixed ⋯ menu slot after the action, as in Mine; the menu and its
- *       confirm modal (dashboard/assessment-release) render when item can_release).
+ *       show_release (optional, datatable only: a fixed Release (X) icon slot before the action, as in Mine; the
+ *       button and its confirm modal (dashboard/assessment-release) render when item can_release).
  */
 $item       = $item ?? [];
 $token      = $token ?? '';
@@ -31,8 +31,8 @@ $renewal    = $item['renewal'] ?? '';
 $changes    = $renewal === '' ? $item['changes'] : $renewal . ' : ' . $item['changes'];
 $context    = trim($item['context'] ?? '');
 $row_style  = ($datatable ?? false)
-  ? 'group/row bg-gray-100 hover:bg-gray-50 rounded-md my-1'
-  : 'border-t border-dashed border-gray-200 first:border-t-0 first:rounded-t-md last:rounded-b-md';
+  ? 'group/row bg-tone-100 hover:bg-tone-50 rounded-md my-1'
+  : 'border-t border-dashed border-tone-200 first:border-t-0 first:rounded-t-md last:rounded-b-md';
 // Update icons mark what changed (patient reply, pending consultation); the group heading already gives the status.
 // Replied uses the Workflow Brief sidebar icon (Patient Replies).
 $update_icons = [
@@ -152,7 +152,7 @@ $action = [
                 <span><?= e($changes); ?><?= $context !== '' ? '.' : ''; ?></span><?php if ($context !== ''): ?>
                   <span class="queue-row-context color-muted"><?= e($context); ?></span><?php endif; ?><span
                   class="queue-row-chevron-wrap inline-flex-center gap-0.5 h-5 ml-1
-                  pl-0.5 pr-1.5 align-top rounded-full hover:bg-gray-200 color-muted js-component-tooltip-anchor">
+                  pl-0.5 pr-1.5 align-top rounded-full hover:bg-tone-200 color-muted js-component-tooltip-anchor">
                   <?php svg('arrow-right-s-line', 'queue-row-chevron size-4 group-aria-[expanded=true]:rotate-90'); ?>
                   <span class="queue-row-flags-count text-xs tabular-nums">+<?= $flags_count; ?></span>
                 </span>
@@ -169,7 +169,7 @@ $action = [
         <?php endif; ?>
         <?php if ($item['flags'] !== []): ?>
           <ul <?php if ($has_flags_toggle): ?>id="<?= e($flags_id); ?>" hidden<?php endif; ?>
-            class="queue-row-flags my-1 pl-8 leading-5 list-[square] color-default border-l border-gray-300"
+            class="queue-row-flags my-1 pl-8 leading-5 list-[square] color-default border-l border-tone-300"
             role="list">
             <?php foreach ($item['flags'] as $flag): ?>
               <li><?= e($flag); ?></li>
@@ -243,28 +243,35 @@ $action = [
         </span>
       <?php endif; ?>
       <?php if ($datatable ?? false): ?>
-        <?php // Fixed slot: Claim, Review and View differ in width; keeps the age and doctor columns aligned. ?>
-        <div class="queue-row-action-slot flex justify-end w-20 shrink-0">
-          <?php component('dashboard/queue-action', $action); ?>
-        </div>
         <?php if ($shows_release): ?>
-          <div class="queue-row-menu-slot hidden justify-end w-8 shrink-0 @3xl:flex -mr-2">
+          <?php // Fixed slot before the action, so the age, Release and action columns stay aligned. ?>
+          <div class="queue-row-release-slot hidden justify-end w-8 shrink-0 @3xl:flex">
             <?php if ($item['can_release']): ?>
-              <?php component('dropdown', [
-                'id'            => $release_id . '-menu',
-                'label'         => 'More Actions',
-                'trigger'       => 'icon',
-                'trigger_color' => 'ghost',
-                'size'          => 'small',
-                'align'         => 'end',
-                'aria_label'    => 'More actions for ' . $name,
-                'groups'        => [
-                  ['items' => [['label' => 'Release', 'modal' => $release_id]]],
-                ],
+              <?php component('tooltip', [
+                'id'              => $release_id . '-tooltip',
+                'label'           => 'Release',
+                'text'            => 'Release',
+                'trigger_content' => static function () use ($release_id, $name): void {
+                  component('button', [
+                    'label'         => 'Release',
+                    'element'       => 'button',
+                    'size'          => 'small',
+                    'variant'       => 'icon-only',
+                    'icon'          => 'close-line',
+                    'color'         => 'ghost',
+                    'aria_label'    => 'Release assessment for ' . $name,
+                    'aria_controls' => $release_id,
+                    'js_hook'       => 'js-component-modal-open',
+                  ]);
+                },
               ]); ?>
             <?php endif; ?>
           </div>
         <?php endif; ?>
+        <?php // Fixed slot: Claim, Review and View differ in width; keeps the age and doctor columns aligned. ?>
+        <div class="queue-row-action-slot flex justify-end w-20 shrink-0">
+          <?php component('dashboard/queue-action', $action); ?>
+        </div>
       <?php else: ?>
         <?php component('dashboard/queue-action', $action); ?>
       <?php endif; ?>

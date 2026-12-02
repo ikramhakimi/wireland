@@ -49,12 +49,12 @@ return static function (array $record) use (
       $side_effects,
     )))
     : 'Hair ' . mb_strtolower($checkin_label('change')) . ', shedding ' . mb_strtolower($checkin_label('shedding'));
-  $doctor      = $assessments['doctors'][$record['doctor'] ?? '']['name'] ?? '';
+  $doctor      = doctor_short_name($assessments['doctors'], $record['doctor'] ?? null);
   $is_mine     = ($record['doctor'] ?? '') === $assessments['signed_in'];
   // Unclaimed: New, or Awaiting Patient after the claiming doctor released it.
   $is_open     = ($record['doctor'] ?? null) === null && in_array($record['status'], ['new', 'awaiting'], true);
-  $released_by = $assessments['doctors'][$record['released_by'] ?? '']['name'] ?? '';
-  $previous    = $assessments['doctors'][$record['previous_doctor'] ?? '']['name'] ?? '';
+  $released_by = doctor_short_name($assessments['doctors'], $record['released_by'] ?? null);
+  $previous    = doctor_short_name($assessments['doctors'], $record['previous_doctor'] ?? null);
   $waiting     = assessment_days_between($record['submitted'], $today);
   $waiting_days = $config['rules']['waiting_days'];
   // Heat level for a number of days waited, shared by submitted age and patient reply age.

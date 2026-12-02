@@ -62,7 +62,7 @@ if ($thread === []) {
               <?php endforeach; ?>
             </ul>
           <?php endif; ?>
-          <p class="assessment-thread-bubble mt-1 px-4 py-3 rounded-2xl rounded-tr-sm bg-gray-800 text-sm
+          <p class="assessment-thread-bubble mt-1 px-4 py-3 rounded-2xl rounded-tr-sm bg-tone-800 text-sm
             text-pretty whitespace-pre-line color-invert-strong"><?= e($item['text']); ?></p>
           <?php if (!empty($item['photo'])): ?>
             <p class="assessment-thread-photo flex items-center gap-1 mt-1 text-xs color-muted">
@@ -83,7 +83,7 @@ if ($thread === []) {
             <span class="font-medium color-strong"><?= e($patient_name); ?></span>
             · <?= e(assessment_label_date($entry['replied_on'])); ?>
           </p>
-          <p class="assessment-thread-bubble mt-1 px-4 py-3 rounded-2xl rounded-tl-sm bg-gray-100 text-sm
+          <p class="assessment-thread-bubble mt-1 px-4 py-3 rounded-2xl rounded-tl-sm bg-tone-100 text-sm
             text-pretty whitespace-pre-line color-strong"><?= e($entry['reply']); ?></p>
           <?php if (($entry['reply_photos'] ?? 0) > 0): ?>
             <p class="assessment-thread-photos flex items-center gap-1 mt-1 text-xs color-muted">
@@ -97,7 +97,7 @@ if ($thread === []) {
             <span class="font-medium color-strong"><?= e($patient_name); ?></span>
           </p>
           <p class="assessment-thread-pending mt-1 px-4 py-3 rounded-2xl rounded-tl-sm border border-dashed
-            border-gray-300 text-sm color-muted">No reply yet.</p>
+            border-tone-300 text-sm color-muted">No reply yet.</p>
         <?php endif; ?>
       </div>
     </li>

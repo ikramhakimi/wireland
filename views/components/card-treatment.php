@@ -29,10 +29,10 @@ $learn_button = [
 ?>
 <article class="card card-treatment group <?= $align_class; ?> relative flex flex-col flex-1 min-w-0
   has-[.card-link:focus-visible]:outline-2 has-[.card-link:focus-visible]:outline-offset-2
-  has-[.card-link:focus-visible]:outline-gray-950">
-  <div class="card-image relative flex-center aspect-square rounded-lg overflow-hidden bg-gray-200 color-muted
+  has-[.card-link:focus-visible]:outline-tone-950">
+  <div class="card-image relative flex-center aspect-square rounded-lg overflow-hidden bg-tone-200 color-muted
     transition-colors duration-200 ease-out
-    group-hover:bg-gray-300 group-active:bg-gray-300
+    group-hover:bg-tone-300 group-active:bg-tone-300
     motion-reduce:transition-none">
     <?php svg('image-line', 'card-image-placeholder size-6'); ?>
     <div class="card-action absolute inset-x-3 bottom-3 z-10 flex justify-center

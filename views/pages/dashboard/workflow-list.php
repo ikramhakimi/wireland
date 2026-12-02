@@ -3,7 +3,10 @@
 /**
  * Page: Workflow List
  * Purpose: Alternate doctor review queue for claiming and reviewing assessments.
- * Structure: Header and claim status, then Mine, Open, Reviewed and All Active tabs grouped by status.
+ * Structure: Header and claim status, then view tabs based on Assessments: Mine views (Mine, Pending Consult),
+ *            a divider, then Team views (Open, All Active, Reviewed) aligned to the end of the row.
+ *            Mine groups rows under Patient Replies, In Review and Awaiting Patient headings.
+ *            All Active and Reviewed group rows by status; All Active also lists active cases per doctor.
  * Data: includes/assessments-state.php (session demo records, claim POST handling).
  * Flow and rules: docs/flow-assessment.md.
  */
@@ -51,14 +54,56 @@ $page_header = [
     : 'Claim new patient assessments and follow up on cases in review.',
   'actions'     => [$reset_button],
 ];
-$groups = [
-  'unclaimed' => ['label' => 'Unclaimed', 'empty' => 'No new assessments to claim.'],
-  'mine'      => ['label' => 'Mine', 'empty' => 'No assessments in review. Claim one from Unclaimed.'],
-  'reviewed'  => [
+$views = [
+  'mine'     => ['label' => 'Mine', 'empty' => 'No assessments in review. Claim one from Open.'],
+  'consults' => ['label' => 'Pending Consult', 'empty' => 'No pending consultations.'],
+  'open'     => ['label' => 'Open', 'empty' => 'No assessments available to claim.'],
+  'all'      => ['label' => 'All Active', 'empty' => 'No active assessments.'],
+  'reviewed' => [
     'label' => 'Reviewed',
     'empty' => 'No assessments reviewed in the last ' . $config['rules']['reviewed_days'] . ' days.',
   ],
 ];
+$mine_groups  = [
+  'replies'  => 'Patient Replies',
+  'review'   => 'In Review',
+  'awaiting' => 'Awaiting Patient',
+];
+$status_views = ['all', 'reviewed'];
+
+// Mine group for one of the signed-in doctor's cases (Assessments' Mine views). Assessments' Patient Replies,
+// In Review and Awaiting Patient merge into the Mine tab; Pending Consult keeps its own tab.
+$mine_group = static function (array $record): string {
+  if ($record['status'] === 'awaiting') {
+    return 'awaiting';
+  }
+  if (assessment_consultation_pending($record)) {
+    return 'consults';
+  }
+
+  return $record['replied'] ? 'replies' : 'review';
+};
+
+$view_rows = array_fill_keys(array_keys($views), []);
+$view_rows['open']     = $assessments['queue']['unclaimed'];
+$view_rows['all']      = $assessments['queue']['all'];
+$view_rows['reviewed'] = $assessments['queue']['reviewed'];
+$mine_rows = array_fill_keys(array_keys($mine_groups), []);
+foreach ($assessments['queue']['mine'] as $record) {
+  $group_key = $mine_group($record);
+  if ($group_key === 'consults') {
+    $view_rows['consults'][] = $record;
+    continue;
+  }
+  $mine_rows[$group_key][] = $record;
+}
+$view_rows['mine'] = array_merge(...array_values($mine_rows));
+
+// Default tab: Mine; Open while the doctor has no cases.
+$active_view = 'mine';
+if ($assessments['queue']['mine'] === [] && $view_rows['open'] !== []) {
+  $active_view = 'open';
+}
 
 $row_item     = require __DIR__ . '/../../../includes/assessment-item.php';
 $render_group = static function (array $group_rows, string $empty, string $tab_key = '') use (
@@ -70,7 +115,7 @@ $render_group = static function (array $group_rows, string $empty, string $tab_k
     <p class="assessments-empty p-4 text-sm color-muted"><?= e($empty); ?></p>
   <?php else: ?>
     <div aria-hidden="true" class="data-table-header hidden px-4 py-3
-      text-xs font-medium color-muted border-b border-gray-200">
+      text-xs font-medium color-muted border-b border-tone-200">
       <div class="data-table-heading-group flex gap-4 min-w-0 basis-2/5 shrink-0">
         <span class="data-table-heading w-3/4 shrink-0">Patient</span>
         <span class="data-table-heading w-6 shrink-0">Updates</span>
@@ -88,6 +133,7 @@ $render_group = static function (array $group_rows, string $empty, string $tab_k
           'action_url'   => $assessments['queue_url'],
           'datatable'    => true,
           'show_doctor'  => $tab_key === 'all',
+          // Release applies to In Review and Awaiting Patient cases only, so Pending Consult skips the menu slot.
           'show_release' => $tab_key === 'mine',
           'flags_id'     => 'workflow-flags-' . $tab_key . '-' . $record['id'],
           'updates_id'   => 'workflow-updates-' . $tab_key . '-' . $record['id'],
@@ -99,13 +145,13 @@ $render_group = static function (array $group_rows, string $empty, string $tab_k
 };
 
 $queue_tabs = [
-  'id'            => 'workflow-queue',
-  'label'         => 'Assessment status',
-  // Workflow List opens on Mine while the doctor has cases, otherwise on Open to claim one.
-  'active'        => $assessments['queue']['mine'] !== [] ? 'mine' : 'unclaimed',
-  'variant'       => 'underline',
-  'count_variant' => 'plain',
-  'items'         => [],
+  'id'               => 'workflow-queue',
+  'label'            => 'Review queue views',
+  'active'           => $active_view,
+  'variant'          => 'underline',
+  'count_variant'    => 'plain',
+  'split_at_divider' => true,
+  'items'            => [],
 ];
 
 // All Active workload: active cases per doctor (You first, then most cases), then Open (unclaimed).
@@ -123,47 +169,56 @@ foreach ($workload_counts as $doctor_key => $count) {
   $workload[] = [
     'label' => $doctor_key === $assessments['signed_in']
       ? 'You'
-      : ($doctor_key === '' ? 'Open' : ($assessments['doctors'][$doctor_key]['name'] ?? $doctor_key)),
+      : ($doctor_key === '' ? 'Open' : (doctor_short_name($assessments['doctors'], $doctor_key) ?: $doctor_key)),
     'count' => $count,
   ];
 }
 
-$tab_groups = [
-  'mine'      => $groups['mine'],
-  'unclaimed' => array_replace($groups['unclaimed'], ['label' => 'Open']),
-  'reviewed'  => $groups['reviewed'],
-  'all'       => ['label' => 'All Active', 'empty' => 'No active assessments. New ones appear in Open.'],
-];
-foreach ($tab_groups as $group_key => $group) {
-  $group_rows     = $assessments['queue'][$group_key];
+foreach ($views as $view_key => $view) {
+  $group_rows     = $view_rows[$view_key];
   $rows_by_status = [];
   foreach ($group_rows as $record) {
     $rows_by_status[$record['status']][] = $record;
   }
 
-  $status_groups = array_intersect_key($config['statuses'], $rows_by_status);
-  $queue_tabs['items'][$group_key] = [
-    'label'          => $group['label'],
+  // Headed sections: Mine by Mine group, All Active and Reviewed by status. Other tabs list rows without headings.
+  $sections = [];
+  if ($view_key === 'mine') {
+    foreach ($mine_groups as $mine_key => $mine_label) {
+      $sections[$mine_label] = $mine_rows[$mine_key];
+    }
+  }
+  if (in_array($view_key, $status_views, true)) {
+    foreach (array_intersect_key($config['statuses'], $rows_by_status) as $status_key => $status) {
+      $status_label            = $view_key === 'all' && $status_key === 'reviewed' ? 'Pending Consult' : $status['label'];
+      $sections[$status_label] = $rows_by_status[$status_key];
+    }
+  }
+  $sections = array_filter($sections);
+
+  $queue_tabs['items'][$view_key] = [
+    'label'          => $view['label'],
     'count'          => count($group_rows),
-    'divider_before' => $group_key === 'unclaimed',
+    'divider_before' => $view_key === 'open',
     'content'        => static function () use (
       $render_group,
-      $rows_by_status,
-      $status_groups,
-      $group,
-      $group_key,
+      $group_rows,
+      $sections,
+      $view,
+      $view_key,
       $workload
     ): void {
-      if ($status_groups === []) {
+      // Pending Consult holds one status and Open is almost all New, so they skip the headings.
+      if ($sections === []) {
         ?>
         <div class="assessments-panel mt-2 rounded-lg bg-white">
-          <?php $render_group([], $group['empty']); ?>
+          <?php $render_group($group_rows, $view['empty'], $view_key); ?>
         </div>
         <?php
         return;
       }
       ?>
-      <?php if ($group_key === 'all'): ?>
+      <?php if ($view_key === 'all'): ?>
         <ul class="assessments-workload flex flex-wrap gap-x-4 gap-y-1 px-4 pb-2 text-sm color-muted" role="list"
           aria-label="Active assessments by doctor">
           <?php foreach ($workload as $entry): ?>
@@ -174,20 +229,18 @@ foreach ($tab_groups as $group_key => $group) {
           <?php endforeach; ?>
         </ul>
       <?php endif; ?>
-      <?php foreach ($status_groups as $status_key => $status): ?>
-        <?php $status_label = in_array($group_key, ['mine', 'all'], true) && $status_key === 'reviewed'
-          ? 'Pending Consult' : $status['label']; ?>
-        <section class="assessments-group mt-8 first:mt-0" aria-label="<?= e($status_label); ?>">
-          <h2 class="assessments-group-title flex items-baseline gap-2 pb-4 pt-3 px-4
+      <?php foreach ($sections as $section_label => $section_rows): ?>
+        <section class="assessments-group mt-8 first:mt-0" aria-label="<?= e($section_label); ?>">
+          <h2 class="assessments-group-title flex items-baseline gap-2 pb-2 pt-3
             text-base font-semibold color-strong">
-            <?= e($status_label); ?>
+            <?= e($section_label); ?>
             <span class="assessments-group-count text-sm font-normal tabular-nums color-muted">
-              <?php $group_count = count($rows_by_status[$status_key]); ?>
+              <?php $group_count = count($section_rows); ?>
               <?= $group_count; ?><span class="sr-only"><?= $group_count === 1 ? ' assessment' : ' assessments'; ?></span>
             </span>
           </h2>
           <div class="assessments-panel">
-            <?php $render_group($rows_by_status[$status_key], $group['empty'], $group_key); ?>
+            <?php $render_group($section_rows, $view['empty'], $view_key); ?>
           </div>
         </section>
       <?php endforeach; ?>

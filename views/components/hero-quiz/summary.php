@@ -12,7 +12,7 @@ $hook = $hook ?? 'hc';
 <template class="js-component-<?= e($hook); ?>-summary-item">
   <li class="hc-summary-item inline-flex items-center gap-1.5 py-0.5 pr-3 pl-1 text-sm font-medium rounded-full bg-white
     color-strong">
-    <span class="hc-summary-icon flex shrink-0 items-center justify-center size-5 rounded-full bg-gray-500
+    <span class="hc-summary-icon flex shrink-0 items-center justify-center size-5 rounded-full bg-tone-500
       color-invert-strong" aria-hidden="true">
       <?php svg('check-line', 'size-3.5'); ?>
     </span>

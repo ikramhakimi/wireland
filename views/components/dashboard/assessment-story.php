@@ -55,9 +55,9 @@ if ($questions === []) {
         $flag  = $option['flag'] !== ''
           ? ' underline decoration-wavy decoration-amber-600 decoration-1 underline-offset-[6px]' : '';
         ?><?php if ($ask_form !== ''): ?><label
-          class="assessment-story-phrase relative inline px-1 py-0.5 bg-gray-50 border-b border-dashed
-            border-gray-300 cursor-pointer transition-colors duration-150 ease-out<?= $flag; ?>
-            hover:bg-gray-100
+          class="assessment-story-phrase relative inline px-1 py-0.5 bg-tone-50 border-b border-dashed
+            border-tone-300 cursor-pointer transition-colors duration-150 ease-out<?= $flag; ?>
+            hover:bg-tone-100
             has-checked:border-solid has-checked:border-blue-600 has-checked:bg-blue-50 has-checked:text-blue-700
             has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-blue-600"
           title="<?= e($option['short'] . ': ' . $option['label']); ?>"><input

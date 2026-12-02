@@ -128,7 +128,7 @@ $render_row = static function (string $index, array $item) use ($id, $name, $ite
   <?php if ($helper !== ''): ?>
     <p id="<?= e($id); ?>-help" class="repeater-help mb-4 text-xs leading-5 color-muted"><?= e($helper); ?></p>
   <?php endif; ?>
-  <ol class="repeater-items grid divide-y divide-dashed divide-gray-200<?= $helper === '' ? ' mt-3' : ''; ?>
+  <ol class="repeater-items grid divide-y divide-dashed divide-tone-200<?= $helper === '' ? ' mt-3' : ''; ?>
     js-component-repeater-items">
     <?php foreach ($items as $item_index => $item): ?>
       <?php $render_row((string) $item_index, is_array($item) ? $item : []); ?>

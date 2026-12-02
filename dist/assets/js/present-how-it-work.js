@@ -19,10 +19,10 @@
 
     const duration = Math.max(1, Number(flow.dataset.duration) || 7000);
     const shrinkDuration = Math.max(0, Number(flow.dataset.shrinkDuration) || 0);
-    const activeBg = flow.dataset.activeBg || 'bg-gray-300';
-    const inactiveBg = flow.dataset.inactiveBg || 'bg-gray-200';
-    const activeText = flow.dataset.activeText || 'text-gray-800';
-    const inactiveText = flow.dataset.inactiveText || 'text-gray-500';
+    const activeBg = flow.dataset.activeBg || 'bg-tone-300';
+    const inactiveBg = flow.dataset.inactiveBg || 'bg-tone-200';
+    const activeText = flow.dataset.activeText || 'text-tone-800';
+    const inactiveText = flow.dataset.inactiveText || 'text-tone-500';
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let active = 0;
     let elapsed = 0;

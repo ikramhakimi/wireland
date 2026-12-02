@@ -10,7 +10,7 @@
 $card_config = [
   'title'         => $card['label'],
   'description'   => $card['description'],
-  'class'         => 'card-summary ring-1 ring-gray-200 shadow-sm shadow-gray-800/5',
+  'class'         => 'card-summary ring-1 ring-tone-200 shadow-sm shadow-tone-800/5',
   'content'       => function () use ($card): void {
     ?>
     <div class="card-metrics grid gap-8 py-1">
@@ -33,7 +33,7 @@ $card_config = [
     <?php if (!empty($card['queue_action'])): ?>
       <a href="<?= e($card['queue_action']['href'] ?? '#'); ?>"
         class="card-action flex items-center justify-between gap-3 w-full min-h-12 px-5 py-3 text-sm font-medium color-strong transition-colors duration-150
-          hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800
+          hover:bg-tone-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800
           motion-reduce:transition-none">
         <span class="card-action-label"><?= e($card['queue_action']['action']); ?></span>
         <?php svg('arrow-right-line', 'card-action-icon size-4 shrink-0'); ?>
@@ -41,7 +41,7 @@ $card_config = [
     <?php endif; ?>
     <a href="<?= e($card['href']); ?>" aria-label="<?= e($card['action'] . ': ' . $card['label']); ?>"
       class="card-action inline-flex items-center justify-between gap-3 w-full min-h-9 px-5 py-3 text-sm font-medium rounded-b-lg color-strong transition-colors duration-150
-        hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800
+        hover:bg-tone-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800
         motion-reduce:transition-none">
       <span class="card-action-label"><?= e($card['action']); ?></span>
       <?php svg('arrow-right-line', 'card-action-icon size-4 shrink-0'); ?>

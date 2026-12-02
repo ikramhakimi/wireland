@@ -40,6 +40,15 @@ $profile_card = [
         'placeholder' => 'Dr Rujhan Raqibi',
       ]); ?>
       <?php component('forms/field', [
+        'id'          => 'doctor-short-name',
+        'name'        => 'short_name',
+        'label'       => 'Short Name',
+        'value'       => $doctor['short_name'] ?? '',
+        'required'    => true,
+        'placeholder' => 'Dr Rujhan',
+        'helper'      => 'Shown in queues, tables and other tight spaces in the dashboard.',
+      ]); ?>
+      <?php component('forms/field', [
         'id'          => 'doctor-role',
         'name'        => 'role',
         'label'       => 'Role',

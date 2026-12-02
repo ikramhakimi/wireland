@@ -13,7 +13,7 @@ $follow_up_color = $patient['next_follow_up'] === null ? 'color-muted'
 
 ?>
 <li data-follow-up="<?= e($patient['follow_up_status']); ?>" data-order="<?= e($row_order); ?>"
-  class="patient-row min-w-0 mb-3 border-dashed border-gray-200
+  class="patient-row min-w-0 mb-3 border-dashed border-tone-200
     sm:mb-0 sm:py-1 sm:border-t
     js-component-patients-row">
   <div class="patient-content grid grid-cols-2 gap-4 min-w-0 p-4 rounded-lg bg-white

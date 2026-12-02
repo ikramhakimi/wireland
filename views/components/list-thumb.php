@@ -18,14 +18,14 @@ $columns = (int) ($columns ?? 1);
 $list_columns_class = $columns === 2 ? 'gap-x-5 sm:grid-cols-2' : '';
 ?>
 <div class="list-thumb">
-  <h3 class="list-thumb-title flex items-center justify-between pb-3 font-semibold border-b border-gray-300
+  <h3 class="list-thumb-title flex items-center justify-between pb-3 font-semibold border-b border-tone-300
     color-strong">
     <?= e($title); ?>
     <?php if (!empty($action['label'])): ?>
       <a href="<?= e($action['href'] ?? ''); ?>" class="list-thumb-action inline-flex items-center gap-1 text-sm
         font-normal color-muted underline-offset-4 hover:underline">
         <?= e($action['label']); ?>
-        <span class="list-thumb-action-icon flex-center size-5 rounded-md bg-gray-100" aria-hidden="true">
+        <span class="list-thumb-action-icon flex-center size-5 rounded-md bg-tone-100" aria-hidden="true">
           <?php svg('arrow-right-up-line', 'size-4 shrink-0'); ?>
         </span>
       </a>
@@ -37,7 +37,7 @@ $list_columns_class = $columns === 2 ? 'gap-x-5 sm:grid-cols-2' : '';
     <?php foreach ($items as $item): ?>
       <li>
         <a href="<?= e($item['href'] ?? ''); ?>" class="list-thumb-row group flex items-center gap-3 py-4
-          border-b border-dashed border-gray-200">
+          border-b border-dashed border-tone-200">
           <?php component('thumbnail', [
             'type'  => 'product',
             'size'  => '64',

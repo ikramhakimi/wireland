@@ -21,8 +21,8 @@ $money       = static fn (float $amount): string => 'RM ' . number_format($amoun
 ?>
 <article class="card-product product-item relative flex flex-col min-w-0 rounded-lg bg-white overflow-hidden snap-start
   has-[.product-link:focus-visible]:outline-2 has-[.product-link:focus-visible]:outline-offset-2
-  has-[.product-link:focus-visible]:outline-gray-950">
-  <div class="product-image relative shrink-0 flex-center mb-0 aspect-square rounded-lg bg-gray-300 color-muted"
+  has-[.product-link:focus-visible]:outline-tone-950">
+  <div class="product-image relative shrink-0 flex-center mb-0 aspect-square rounded-lg bg-tone-300 color-muted"
     aria-hidden="true">
     <?php if ($image !== ''): ?>
       <img src="<?= e(asset_url($image)); ?>" alt="" width="400" height="400" loading="lazy"
@@ -33,7 +33,7 @@ $money       = static fn (float $amount): string => 'RM ' . number_format($amoun
   </div>
   <div class="product-brief flex-1 flex flex-col pt-4 pl-1 pr-5">
     <?php if ($pill !== ''): ?>
-      <p class="product-pill absolute top-3 left-3 inline-flex px-2.5 py-1.5 text-xs leading-3 rounded-md bg-gray-100">
+      <p class="product-pill absolute top-3 left-3 inline-flex px-2.5 py-1.5 text-xs leading-3 rounded-md bg-tone-100">
         <?= e($pill); ?>
       </p>
     <?php endif; ?>
@@ -47,7 +47,7 @@ $money       = static fn (float $amount): string => 'RM ' . number_format($amoun
       <?php endif; ?>
       <span class="product-price-current"><?= e($money($price)); ?></span>
       <?php if ($base_price > $price): ?>
-        <span class="product-price-original line-through decoration-gray-400">
+        <span class="product-price-original line-through decoration-tone-400">
           <span class="sr-only">Regular price</span>
           <?= e($money($base_price)); ?>
         </span>

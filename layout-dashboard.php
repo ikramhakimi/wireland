@@ -81,41 +81,41 @@
   $page_width_class = empty($page_full_width) ? 'max-w-6xl' : '';
   ?>
   <div class="dashboard-shell min-h-screen">
-    <aside class="dashboard-sidebar hidden lg:fixed lg:inset-y-0 lg:left-0 lg:w-64 lg:block lg:overflow-y-auto sm:border-r border-gray-200">
+    <aside class="dashboard-sidebar hidden lg:fixed lg:inset-y-0 lg:left-0 lg:w-64 lg:block lg:overflow-y-auto sm:border-r border-tone-200">
       <?php component('components/dashboard/sidebar', ['page_current' => $page_nav_current ?? $page_current ?? '']); ?>
     </aside>
     <main id="dashboard-content" tabindex="-1" class="dashboard-main min-w-0 lg:ml-64">
-      <div class="dashboard-menu hidden px-4 py-5 md:px-8 bg-gray-900 border-b border-gray-200">
+      <div class="dashboard-menu hidden px-4 py-5 md:px-8 bg-tone-900 border-b border-tone-200">
         <div class="flex items-center justify-start gap-1 max-w-6xl mx-auto font-medium text-white px-6">
-          <div class="bg-gray-100 size-6 rounded-md mr-3"></div>
+          <div class="bg-tone-100 size-6 rounded-md mr-3"></div>
           <div class="px-3 py-2 hover:bg-white/5 rounded-md flex items-center gap-2 leading-4">
-            <span aria-hidden="true" class="icon size-4 shrink-0 rounded-sm bg-gray-600"></span>
+            <span aria-hidden="true" class="icon size-4 shrink-0 rounded-sm bg-tone-600"></span>
             <span>Overview</span>
           </div>
           <div class="px-3 py-2 hover:bg-white/5 rounded-md flex items-center gap-2 leading-4">
-            <span aria-hidden="true" class="icon size-4 shrink-0 rounded-sm bg-gray-600"></span>
+            <span aria-hidden="true" class="icon size-4 shrink-0 rounded-sm bg-tone-600"></span>
             <span>Assessment</span>
           </div>
           <div class="px-3 py-2 hover:bg-white/5 rounded-md flex items-center gap-2 leading-4">
-            <span aria-hidden="true" class="icon size-4 shrink-0 rounded-sm bg-gray-600"></span>
+            <span aria-hidden="true" class="icon size-4 shrink-0 rounded-sm bg-tone-600"></span>
             <span>Follow Ups</span>
           </div>
           <div class="px-3 py-2 hover:bg-white/5 rounded-md flex items-center gap-2 leading-4">
-            <span aria-hidden="true" class="icon size-4 shrink-0 rounded-sm bg-gray-600"></span>
+            <span aria-hidden="true" class="icon size-4 shrink-0 rounded-sm bg-tone-600"></span>
             <span>Patients</span>
           </div>
           <div class="px-3 py-2 hover:bg-white/5 rounded-md flex items-center gap-2 leading-4">
-            <span aria-hidden="true" class="icon size-4 shrink-0 rounded-sm bg-gray-600"></span>
+            <span aria-hidden="true" class="icon size-4 shrink-0 rounded-sm bg-tone-600"></span>
             <span>Orders</span>
           </div>
         </div>
       </div>
-      <div class="dashboard-menu bg-white px-4 py-4 md:px-8 border-b border-gray-200">
+      <div class="dashboard-menu bg-white px-4 py-4 md:px-8 border-b border-tone-200">
         <div class="lg:hidden">
         <?php component('components/dashboard/menu-toggle'); ?>
         </div>
         <div class="flex items-center justify-start gap-1 <?= $page_width_class; ?> mx-auto  px-6">
-          <!-- <div class="bg-gray-100 size-6 rounded-md mr-3"></div> -->
+          <!-- <div class="bg-tone-100 size-6 rounded-md mr-3"></div> -->
           <div class="font-medium color-strong">Datatable Base</div>
           <div class="flex-center"><?php svg('arrow-right-s-line', 'assessment-open-icon size-4 color-muted'); ?></div>
           <div>Use this layout for records identified by text, such as orders.</div>
@@ -127,13 +127,13 @@
     </main>
   </div>
   <dialog id="dashboard-navigation" aria-label="Dashboard navigation"
-    class="dashboard-drawer fixed inset-y-0 left-0 w-72 max-w-[calc(100%-2rem)] h-dvh max-h-none m-0 border-0 bg-gray-100 overflow-y-auto
-      backdrop:bg-gray-800/30 js-component-dashboard-drawer">
+    class="dashboard-drawer fixed inset-y-0 left-0 w-72 max-w-[calc(100%-2rem)] h-dvh max-h-none m-0 border-0 bg-tone-100 overflow-y-auto
+      backdrop:bg-tone-800/30 js-component-dashboard-drawer">
     <div class="drawer-content flex flex-col min-h-full">
     <div class="drawer-controls flex justify-end px-3 pt-3">
       <button type="button" aria-label="Close navigation"
         class="drawer-close flex items-center justify-center size-11 rounded-lg color-strong
-          hover:bg-gray-200 focus-visible:outline-2 focus-visible:outline-blue-800 js-component-dashboard-close">
+          hover:bg-tone-200 focus-visible:outline-2 focus-visible:outline-blue-800 js-component-dashboard-close">
         <?php svg('close-line', 'drawer-icon size-5'); ?>
       </button>
     </div>
