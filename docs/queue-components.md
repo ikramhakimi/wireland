@@ -1,13 +1,15 @@
 # Dashboard Queue Components
 
-All paths below are relative to `views/components/dashboard/`. Both queue pages call `queue-card` directly
-and pass their formatted `item` with a `layout` of `assessment` or `follow-up`.
+All paths below are relative to `views/components/dashboard/`. Both queue pages use `queue-page` for the
+responsive sidebar, search, navigation, heading and empty state. Each page supplies its own filters and
+result groups, and calls `queue-card` with a formatted `item` and a `layout` of `assessment` or `follow-up`.
 
-Queue-specific classes follow the template name, for example `.queue-card-patient-name`, `.queue-thread-reply`
+Queue-specific classes use the `queue-` prefix, for example `.queue-patient-name`, `.queue-thread-reply`
 and `.queue-note-text`.
 
 | Component | Direct callers | Where it renders |
 |---|---|---|
+| `queue-page.php` | [Assessments](../views/pages/dashboard/assessments.php), [Follow-ups](../views/pages/dashboard/follow-ups.php) | Dashboard queue page shell |
 | `queue-card.php` | [Assessments](../views/pages/dashboard/assessments.php), [Follow-ups](../views/pages/dashboard/follow-ups.php), [Card demo](../views/components/design/sections/card.php) | Both queue pages and `/design` |
 | `queue-thread.php` | `queue-card.php` (assessment), Card demo | Question and reply preview in the assessment queue card |
 | `queue-note.php` | `queue-card.php` (follow-up), Card demo | Handover preview in the follow-up queue card |

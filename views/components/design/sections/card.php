@@ -30,7 +30,9 @@ $design_queue_cards = [
         'replies'  => ['About two months ago.'],
       ]);
       ?>
-      <p class="queue-card-changes mt-2 text-sm leading-5 text-pretty color-strong">Increased shedding</p>
+      <div class="queue-details mt-2 min-w-0">
+        <p class="queue-changes text-sm leading-5 text-pretty color-strong">Increased shedding</p>
+      </div>
       <?php
     },
     'metadata'     => static function (): void {
@@ -39,7 +41,7 @@ $design_queue_cards = [
     'actions'      => static function (): void {
       ?>
       <a href="<?= e(asset_url('dashboard/assessments/')); ?>"
-        class="queue-card-action link text-sm font-medium">Open Assessments</a>
+        class="queue-action link text-sm font-medium">Open Assessments</a>
       <?php
     },
   ],
@@ -51,9 +53,9 @@ $design_queue_cards = [
     'record_id'    => 'FU-2031',
     'details'      => static function (): void {
       ?>
-      <div class="queue-card-details">
-        <p class="queue-card-product text-sm color-strong">Minoxidil 5% Solution</p>
-        <p class="queue-card-order mt-1 text-xs color-muted">Order 2 · Delivered 14 Nov 2026</p>
+      <div class="queue-details">
+        <p class="queue-product text-sm color-strong">Minoxidil 5% Solution</p>
+        <p class="queue-order mt-1 text-xs color-muted">Order 2 · Delivered 14 Nov 2026</p>
       </div>
       <?php
       component('dashboard/queue-note', [
@@ -67,7 +69,7 @@ $design_queue_cards = [
     'actions'      => static function (): void {
       ?>
       <a href="<?= e(asset_url('dashboard/follow-ups/')); ?>"
-        class="queue-card-action link text-sm font-medium">Open Follow-ups</a>
+        class="queue-action link text-sm font-medium">Open Follow-ups</a>
       <?php
     },
   ],
@@ -184,7 +186,8 @@ $design_card_compare = [
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Queue Card</h3>
       <p class="section-demo-note -mt-6 mb-8 text-sm leading-relaxed">
         Assessment and follow-up queues share the patient heading, status and footer layout.
-        Each queue supplies its details, metadata and actions.
+        Each queue supplies its details, metadata and actions. The queue card sets <code>content_wrap: false</code>
+        because it supplies its own body and padding.
       </p>
       <ul class="queue-cards grid gap-3" role="list">
         <?php foreach ($design_queue_cards as $design_queue_card): ?>

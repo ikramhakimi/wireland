@@ -5,8 +5,10 @@
  * Purpose: Shared card shell with callback slots; no output buffering.
  * Structure: Optional header, content, optional actions.
  * Data: title, description (requires title), header_number, header_icon (optional SVG name), content (callable), actions (callable or null),
- *       content_flush (bool, default false), actions_flush (bool, default false), actions_border (bool, default true),
+ *       content_wrap (bool, default true), content_flush (bool, default false),
+ *       actions_flush (bool, default false), actions_border (bool, default true),
  *       class (additional descriptive/utility classes).
+ *       Set content_wrap to false when the content callback supplies its own layout wrapper and padding.
  *       Omit actions or pass null when there is no action content; supplied callbacks render their own markup.
  *       Set actions_flush for a single full-width action; put its padding on the link/button.
  *       Multiple actions use the default padded wrapper with gap-2.
@@ -18,6 +20,7 @@ $header_number  = $header_number ?? '';
 $header_icon    = $header_icon ?? '';
 $content        = $content ?? null;
 $actions        = $actions ?? null;
+$content_wrap   = $content_wrap ?? true;
 $content_flush  = $content_flush ?? false;
 $actions_flush  = $actions_flush ?? false;
 $actions_border = $actions_border ?? true;
@@ -46,11 +49,15 @@ $class          = $class ?? '';
       <?php endif; ?>
     </header>
   <?php endif; ?>
-  <div class="card-content flex-1 <?= $content_flush ? '' : 'p-6'; ?>">
-    <?php if (is_callable($content)): ?>
-      <?php $content(); ?>
-    <?php endif; ?>
-  </div>
+  <?php if ($content_wrap): ?>
+    <div class="card-content flex-1 <?= $content_flush ? '' : 'p-6'; ?>">
+      <?php if (is_callable($content)): ?>
+        <?php $content(); ?>
+      <?php endif; ?>
+    </div>
+  <?php elseif (is_callable($content)): ?>
+    <?php $content(); ?>
+  <?php endif; ?>
   <?php if (is_callable($actions)): ?>
     <div class="card-actions <?= $actions_border ? 'border-t border-gray-100' : ''; ?> <?= $actions_flush ? '' : 'flex flex-wrap items-center gap-2 p-6'; ?>">
       <?php $actions(); ?>

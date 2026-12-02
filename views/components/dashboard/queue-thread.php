@@ -10,15 +10,13 @@ if ($question === '') {
   return;
 }
 ?>
-<div class="queue-thread mt-2 py-2 px-3 bg-gray-100 rounded-md">
-  <div class="queue-thread-quote grid gap-1">
-    <p class="queue-thread-question text-xs text-pretty color-muted">
-      <span class="sr-only">Question: </span><?= e($question); ?>
+<div class="queue-thread-preview grid gap-1 mt-2 py-2 px-3 bg-gray-100 rounded-md">
+  <p class="queue-thread-question text-xs text-pretty color-muted">
+    <span class="sr-only">Question: </span><?= e($question); ?>
+  </p>
+  <?php foreach ($replies as $reply): ?>
+    <p class="queue-thread-reply text-base font-medium text-pretty color-strong">
+      <span class="sr-only">Patient reply: </span><?= e($reply); ?>
     </p>
-    <?php foreach ($replies as $reply): ?>
-      <p class="queue-thread-reply text-base font-medium text-pretty color-strong">
-        <span class="sr-only">Patient reply: </span><?= e($reply); ?>
-      </p>
-    <?php endforeach; ?>
-  </div>
+  <?php endforeach; ?>
 </div>

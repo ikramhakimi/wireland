@@ -61,14 +61,14 @@ if (isset($item)) {
     $details  = static function () use ($question, $replies, $changes, $context, $flags, $decision, $decided_on): void {
       component('dashboard/queue-thread', ['question' => $question, 'replies' => $replies]);
       ?>
-      <div class="queue-card-outcome mt-2 min-w-0">
-        <p class="queue-card-changes text-sm leading-5 text-pretty color-strong">
+      <div class="queue-details mt-2 min-w-0">
+        <p class="queue-changes text-sm leading-5 text-pretty color-strong">
           <?= e($changes); ?><?php if ($context !== ''): ?>.
-            <span class="queue-card-context color-muted"><?= e($context); ?></span>
+            <span class="queue-context color-muted"><?= e($context); ?></span>
           <?php endif; ?>
         </p>
         <?php if ($flags !== []): ?>
-          <ul class="queue-card-flags my-1 pl-8 leading-6 list-[square] color-muted border-l border-gray-300"
+          <ul class="queue-flags my-1 pl-8 leading-6 list-[square] color-muted border-l border-gray-300"
             role="list">
             <?php foreach ($flags as $flag): ?>
               <li><?= e($flag); ?></li>
@@ -76,7 +76,7 @@ if (isset($item)) {
           </ul>
         <?php endif; ?>
         <?php if ($decision !== ''): ?>
-          <p class="queue-card-decision mt-4 text-sm color-muted">
+          <p class="queue-decision mt-4 text-sm color-muted">
             <span class="sr-only">Decision: </span><?= e($decision); ?><?php if ($decided_on !== ''): ?>
               · <?= e($decided_on); ?>
             <?php endif; ?>
@@ -97,7 +97,7 @@ if (isset($item)) {
         ?>
         <button type="button" aria-controls="<?= e($release_id); ?>"
           aria-label="<?= e('Release assessment for ' . $patient_name); ?>"
-          class="queue-card-release link text-sm font-medium js-component-modal-open">
+          class="queue-action-release link text-sm font-medium js-component-modal-open">
           Release
         </button>
         <?php
@@ -131,26 +131,26 @@ if (isset($item)) {
 
     $details  = static function () use ($item, $record): void {
       ?>
-      <div class="queue-card-details">
-        <p class="queue-card-product text-sm color-strong"><?= e($item['product']['name']); ?></p>
-        <p class="queue-card-order mt-1 text-xs color-muted">
+      <div class="queue-details">
+        <p class="queue-product text-sm color-strong"><?= e($item['product']['name']); ?></p>
+        <p class="queue-order mt-1 text-xs color-muted">
           <a href="<?= e($item['order_href']); ?>"
-            class="queue-card-order-link underline decoration-gray-300 underline-offset-4
+            class="queue-order-link underline decoration-gray-300 underline-offset-4
               hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-2
               focus-visible:outline-blue-800"><?= e($record['order_id']); ?></a> ·
           Order <?= e($record['cycle']); ?> · Delivered <?= e(follow_up_label_date($record['delivered'])); ?>
         </p>
         <?php if ($item['source_rx'] !== null): ?>
-          <p class="queue-card-assessment mt-1 text-xs color-muted">
+          <p class="queue-source mt-1 text-xs color-muted">
             <a href="<?= e($item['source_rx']['href']); ?>"
-              class="queue-card-assessment-link underline decoration-gray-300 underline-offset-4
+              class="queue-source-link underline decoration-gray-300 underline-offset-4
                 hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-2
                 focus-visible:outline-blue-800">Assessment <?= e($item['source_rx']['assessment_id']); ?></a>
           </p>
         <?php endif; ?>
       </div>
 
-      <div class="queue-card-badges flex flex-wrap gap-1">
+      <div class="queue-badges flex flex-wrap gap-1">
         <?php component('badge', $item['team'] + ['radius' => 'md']); ?>
         <?php if ($record['attempt'] > 1): ?>
           <?php component('badge', [
@@ -191,21 +191,21 @@ if (isset($item)) {
       if ($contact_href !== ''):
         ?>
         <a href="<?= e($contact_href); ?>" aria-label="<?= e($contact_label . ' for ' . $patient_name); ?>"
-          class="queue-card-contact link text-sm font-medium"><?= e($contact_label); ?></a>
+          class="queue-contact link text-sm font-medium"><?= e($contact_label); ?></a>
         <?php
       endif;
       component('dashboard/queue-refill-order', ['item' => $item]);
       ?>
       <button type="button" aria-controls="<?= e($item['drawer_id']); ?>" aria-label="<?= e($drawer_aria); ?>"
-        class="queue-card-drawer-open link text-sm font-medium js-component-drawer-open"><?= e($action_label); ?></button>
+        class="queue-drawer-open link text-sm font-medium js-component-drawer-open"><?= e($action_label); ?></button>
       <?php
     };
   }
 }
 
-$item_class    = $is_assessment ? 'queue-card-item min-w-0' : 'queue-card-item';
-$card_class    = $is_assessment ? 'queue-card queue-card-assessment group/row' : 'queue-card queue-card-follow-up';
-$body_class    = $is_assessment ? 'p-4' : 'grid gap-3 p-4';
+$item_class    = $is_assessment ? 'queue-entry min-w-0' : 'queue-entry';
+$card_class    = $is_assessment ? 'queue-card group/row' : 'queue-card';
+$layout_class  = $is_assessment ? 'p-4' : 'grid gap-3 p-4';
 $header_class  = $is_assessment ? 'gap-3' : 'flex-wrap gap-2';
 $name_class    = $is_assessment ? 'leading-6 truncate' : 'wrap-anywhere';
 $link_class    = $is_assessment ? 'link link-subtle group-hover/row:text-blue-700'
@@ -221,15 +221,15 @@ $after_card    = $after_card ?? null;
 
 $avatar       = patient_avatar($patient_sex ?? '', '24');
 $avatar_icon  = $avatar['icon'] ?? 'user-line';
-$avatar_class = 'queue-card-patient-icon size-4 shrink-0 ' . ($avatar['icon_class'] ?? 'color-muted');
+$avatar_class = 'queue-patient-icon size-4 shrink-0 ' . ($avatar['icon_class'] ?? 'color-muted');
 ?>
 <li class="<?= e($item_class); ?>">
   <?php component('card', [
-    'class'         => $card_class,
-    'content_flush' => true,
-    'content'       => static function () use (
+    'class'        => $card_class,
+    'content_wrap' => false,
+    'content'      => static function () use (
       $is_assessment,
-      $body_class,
+      $layout_class,
       $header_class,
       $name_class,
       $link_class,
@@ -249,24 +249,22 @@ $avatar_class = 'queue-card-patient-icon size-4 shrink-0 ' . ($avatar['icon_clas
       $actions
     ): void {
       ?>
-      <div class="queue-card-body <?= e($body_class); ?>">
-        <header class="queue-card-summary flex items-start justify-between <?= e($header_class); ?>">
-          <div class="queue-card-patient flex items-center gap-2 min-w-0">
+      <div class="queue-layout <?= e($layout_class); ?>">
+        <header class="queue-header flex items-start justify-between <?= e($header_class); ?>">
+          <div class="queue-patient flex items-center gap-2 min-w-0">
             <?php svg($avatar_icon, $avatar_class); ?>
-            <div class="queue-card-patient-info min-w-0">
-              <h3 class="queue-card-patient-name text-base font-semibold color-strong <?= e($name_class); ?>"
-                <?php if ($is_assessment): ?>title="<?= e($patient_name); ?>"<?php endif; ?>>
-                <?php if ($patient_href !== ''): ?>
-                  <a href="<?= e($patient_href); ?>"
-                    class="queue-card-patient-link <?= e($link_class); ?>"><?= e($patient_name); ?></a>
-                <?php else: ?>
-                  <?= e($patient_name); ?>
-                <?php endif; ?>
-              </h3>
-            </div>
+            <h3 class="queue-patient-name min-w-0 text-base font-semibold color-strong <?= e($name_class); ?>"
+              <?php if ($is_assessment): ?>title="<?= e($patient_name); ?>"<?php endif; ?>>
+              <?php if ($patient_href !== ''): ?>
+                <a href="<?= e($patient_href); ?>"
+                  class="queue-title-link <?= e($link_class); ?>"><?= e($patient_name); ?></a>
+              <?php else: ?>
+                <?= e($patient_name); ?>
+              <?php endif; ?>
+            </h3>
           </div>
           <?php if ($case_age !== [] || $outcome !== []): ?>
-            <div class="queue-card-status <?= e($status_class); ?>">
+            <div class="queue-status <?= e($status_class); ?>">
               <?php if ($case_age !== []): ?>
                 <?php component('dashboard/queue-age', $case_age + ['inline' => true]); ?>
               <?php else: ?>
@@ -276,14 +274,14 @@ $avatar_class = 'queue-card-patient-icon size-4 shrink-0 ' . ($avatar['icon_clas
           <?php endif; ?>
         </header>
         <?php $details(); ?>
-        <div class="queue-card-footer flex flex-wrap items-center justify-between <?= e($footer_class); ?>">
-          <p class="queue-card-patient-meta min-w-0 text-xs color-muted <?= e($meta_class); ?>">
+        <footer class="queue-footer flex flex-wrap items-center justify-between <?= e($footer_class); ?>">
+          <p class="queue-meta min-w-0 text-xs color-muted <?= e($meta_class); ?>">
             <?= e($record_id); ?><?php $metadata(); ?>
           </p>
-          <div class="queue-card-controls flex items-center gap-4 ml-auto <?= e($actions_class); ?>">
+          <div class="queue-actions flex items-center gap-4 ml-auto <?= e($actions_class); ?>">
             <?php $actions(); ?>
           </div>
-        </div>
+        </footer>
       </div>
       <?php
     },

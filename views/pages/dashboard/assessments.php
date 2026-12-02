@@ -161,135 +161,59 @@ if ($is_search) {
 }
 $row_count     = count($rows);
 
-$reset_button = [
-  'label' => 'Reset Demo',
-  'href'  => $queue_url . '?reset=1',
-  'color' => 'default',
-  'size'  => 'small',
-];
-$search_field = [
-  'variant'      => 'finder',
-  'size'         => 'small',
-  'name'         => 'q',
-  'label'        => 'Search name or ID',
-  'label_hidden' => true,
-  'placeholder'  => 'Search name or ID',
-  'value'        => $query,
-];
+$nav_groups = [];
+foreach ($nav_sections as $section_key => $section) {
+  $links = [];
+  foreach ($section['views'] as $key) {
+    $links[] = [
+      'label'   => $views[$key]['label'],
+      'icon'    => $views[$key]['icon'],
+      'href'    => $view_href($key),
+      'count'   => $view_counts[$key],
+      'current' => !$is_search && $key === $view_key && $owner_key === '',
+    ];
+  }
+  $nav_groups[$section_key] = [
+    'label' => $section['label'],
+    'links' => array_merge($links, $nav_links[$section_key] ?? []),
+  ];
+}
+$nav_groups['mine']['meta'] = count($queue['mine']) . ' assigned';
 
-// Sidebar finder: searches every listed case; view and owner come back with Clear Search.
-// Rendered in the aside and the mobile disclosure.
-$render_search = static function (string $id_prefix) use ($queue_url, $view_key, $owner_key, $search_field): void {
-  ?>
-  <form method="get" action="<?= e($queue_url); ?>" class="workflow-brief-search mb-6" role="search">
-    <input type="hidden" name="view" value="<?= e($view_key); ?>">
-    <?php if ($owner_key !== ''): ?>
-      <input type="hidden" name="owner" value="<?= e($owner_key); ?>">
-    <?php endif; ?>
-    <?php component('forms/input-group', ['id' => $id_prefix . '-search'] + $search_field); ?>
-  </form>
-  <?php
-};
-$render_reset = static function () use ($reset_button): void {
-  ?>
-  <div class="workflow-brief-reset mt-6 px-3">
-    <?php component('button', $reset_button); ?>
-  </div>
-  <?php
-};
+$owner_links = [];
+foreach ($owners as $key => $label) {
+  $count = $owner_counts[$key] ?? 0;
+  $owner_links[] = [
+    'label'    => $label,
+    'href'     => $view_href('all', $key),
+    'count'    => $count,
+    'current'  => !$is_search && $owner_key === $key,
+    'progress' => (int) round($count / max(1, $view_counts['all']) * 100),
+  ];
+}
+$nav_groups['owners'] = ['label' => 'Active by Owner', 'links' => $owner_links];
 
-$render_navigation = static function (string $id_prefix) use (
-  $nav_sections,
-  $nav_links,
-  $views,
-  $view_counts,
-  $view_key,
-  $owner_key,
-  $owners,
-  $owner_counts,
-  $view_href,
-  $queue,
-  $is_search
-): void {
-  $link_class = 'workflow-brief-link flex items-center gap-2 min-h-7 px-3 rounded-md text-sm color-default
-    hover:bg-gray-100 hover:color-strong
-    focus-visible:outline-2 focus-visible:outline-blue-800
-    aria-[current=page]:bg-gray-100 aria-[current=page]:font-medium aria-[current=page]:color-strong';
-  ?>
-  <nav class="workflow-brief-nav grid gap-6" aria-label="Review queue sections">
-    <?php foreach ($nav_sections as $section_key => $section): ?>
-      <div class="workflow-brief-group">
-        <h2 id="<?= e($id_prefix . '-' . $section_key); ?>"
-          class="workflow-brief-group-title flex justify-between gap-2 px-3 text-xs uppercase color-muted">
-          <?= e($section['label']); ?>
-          <?php if ($section_key === 'mine'): ?>
-            <span class="workflow-brief-group-meta normal-case tabular-nums"><?= count($queue['mine']); ?> assigned</span>
-          <?php endif; ?>
-        </h2>
-        <ul class="workflow-brief-items grid gap-0.5 mt-2" role="list"
-          aria-labelledby="<?= e($id_prefix . '-' . $section_key); ?>">
-          <?php foreach ($section['views'] as $key): ?>
-            <li class="workflow-brief-item">
-              <a href="<?= e($view_href($key)); ?>" class="<?= $link_class; ?>"
-                <?= !$is_search && $key === $view_key && $owner_key === '' ? 'aria-current="page"' : ''; ?>>
-                <?php svg($views[$key]['icon'], 'workflow-brief-icon opacity-50 size-4 shrink-0'); ?>
-                <span class="workflow-brief-label min-w-0 flex-1 truncate"><?= e($views[$key]['label']); ?></span>
-                <span class="workflow-brief-count tabular-nums color-muted"><?= $view_counts[$key]; ?></span>
-              </a>
-            </li>
-          <?php endforeach; ?>
-          <?php foreach ($nav_links[$section_key] ?? [] as $link): ?>
-            <li class="workflow-brief-item">
-              <a href="<?= e($link['href']); ?>" class="<?= $link_class; ?>">
-                <?php svg($link['icon'], 'workflow-brief-icon opacity-50 size-4 shrink-0'); ?>
-                <span class="workflow-brief-label min-w-0 flex-1 truncate"><?= e($link['label']); ?></span>
-                <span class="workflow-brief-count tabular-nums color-muted"><?= $link['count']; ?></span>
-              </a>
-            </li>
-          <?php endforeach; ?>
-        </ul>
-      </div>
-    <?php endforeach; ?>
+$clear_search = ['label' => 'Clear Search', 'href' => $view_href($view_key, $owner_key)];
+$meta         = $is_search && $rows !== [] ? [$clear_search] : [];
+$empty        = null;
+if ($rows === []) {
+  $empty = ['label' => $views[$view_key]['empty']];
+  if ($is_search && $pool_rows !== []) {
+    $empty = ['label' => 'No assessments match “' . $query . '”.', 'action' => $clear_search];
+  } elseif ($view_key !== 'open' && $view_counts['open'] > 0) {
+    $empty['action'] = ['label' => 'Browse Open', 'href' => $view_href('open')];
+  }
+}
 
-    <div class="workflow-brief-group">
-      <h2 id="<?= e($id_prefix . '-owners'); ?>" class="workflow-brief-group-title px-3 text-xs uppercase color-muted">
-        Active by Owner
-      </h2>
-      <ul class="workflow-brief-owners grid gap-0.5 mt-2" role="list" aria-labelledby="<?= e($id_prefix . '-owners'); ?>">
-        <?php foreach ($owners as $key => $label): ?>
-          <?php
-          $count   = $owner_counts[$key] ?? 0;
-          $percent = (int) round($count / max(1, $view_counts['all']) * 100);
-          ?>
-          <li class="workflow-brief-owner">
-            <a href="<?= e($view_href('all', $key)); ?>"
-              class="workflow-brief-owner-link grid gap-1.5 px-3 py-2 rounded-md text-sm color-default
-                hover:bg-gray-100 hover:color-strong
-                focus-visible:outline-2 focus-visible:outline-blue-800
-                aria-[current=page]:bg-gray-100 aria-[current=page]:font-medium aria-[current=page]:color-strong"
-              <?= !$is_search && $owner_key === $key ? 'aria-current="page"' : ''; ?>>
-              <span class="workflow-brief-owner-row flex justify-between gap-2">
-                <span class="workflow-brief-owner-name min-w-0 truncate"><?= e($label); ?></span>
-                <span class="workflow-brief-owner-count tabular-nums color-muted"><?= $count; ?></span>
-              </span>
-              <span class="workflow-brief-owner-bar relative block h-1 rounded-full overflow-hidden bg-gray-200"
-                aria-hidden="true">
-                <span class="workflow-brief-owner-fill absolute inset-y-0 left-0 rounded-full bg-gray-900"
-                  style="width: <?= $percent; ?>%"></span>
-              </span>
-            </a>
-          </li>
-        <?php endforeach; ?>
-      </ul>
-    </div>
-  </nav>
-  <?php
-};
+$notice = $assessments['flash'];
+if ($notice !== null && ($notice['review_href'] ?? '') !== '') {
+  $notice['action'] = ['label' => 'Review', 'href' => $notice['review_href'], 'color' => 'default', 'size' => 'small'];
+}
 
 $render_rows = static function (array $group_rows) use ($assessments, $row_item, $view_key): void {
   $is_mine = in_array($view_key, ['replies', 'review', 'waiting', 'consults'], true);
   ?>
-  <ul class="assessments-list queue-cards grid gap-3" role="list">
+  <ul class="queue-cards grid gap-3" role="list">
     <?php foreach ($group_rows as $record): ?>
       <?php component('dashboard/queue-card', [
         'layout'     => 'assessment',
@@ -303,96 +227,58 @@ $render_rows = static function (array $group_rows) use ($assessments, $row_item,
   <?php
 };
 
-?>
-<section class="section section-workflow-brief py-0!" aria-labelledby="workflow-brief-title">
-  <div class="workflow-brief lg:flex lg:gap-8 lg:min-h-dvh lg:-my-6">
-    <aside class="workflow-brief-sidebar hidden lg:block md:w-70 lg:w-80 lg:py-6 lg:pr-6 shrink-0 lg:border-r lg:border-gray-200"
-      aria-label="Review queue">
-      <div class="workflow-brief-sidebar-inner lg:sticky lg:top-6">
-        <?php $render_search('workflow-brief-nav'); ?>
-        <?php $render_navigation('workflow-brief-nav'); ?>
-        <?php $render_reset(); ?>
-      </div>
-    </aside>
-
-    <details class="workflow-brief-disclosure group mb-6 rounded-lg border border-gray-200 bg-white lg:hidden">
-      <summary class="workflow-brief-summary flex items-center justify-between gap-2 min-h-11 px-4
-        text-sm font-medium color-strong cursor-pointer list-none
-        focus-visible:outline-2 focus-visible:outline-blue-800 [&::-webkit-details-marker]:hidden">
-        Browse Queue
-        <?php svg('arrow-down-s-line', 'workflow-brief-indicator size-4 shrink-0 group-open:rotate-180'); ?>
-      </summary>
-      <div class="workflow-brief-disclosure-panel px-1 pb-4">
-        <?php $render_search('workflow-brief-menu'); ?>
-        <?php $render_navigation('workflow-brief-menu'); ?>
-        <?php $render_reset(); ?>
-      </div>
-    </details>
-
-    <div class="workflow-brief-content @container min-w-0 flex-1 lg:py-6">
-      <?php if ($assessments['flash'] !== null): ?>
-        <?php component('alert', [
-          'tone'   => $assessments['flash']['tone'],
-          'title'  => $assessments['flash']['title'],
-          'role'   => $assessments['flash']['tone'] === 'negative' ? 'alert' : 'status',
-          'action' => ($assessments['flash']['review_href'] ?? '') !== ''
-            ? ['label' => 'Review', 'href' => $assessments['flash']['review_href'], 'color' => 'default', 'size' => 'small']
-            : [],
-          'class'  => 'workflow-brief-notice mb-6',
-        ]); ?>
-      <?php endif; ?>
-      <header class="workflow-brief-content-header mb-6">
-        <div class="workflow-brief-heading min-w-0 flex items-baseline gap-4">
-          <h1 id="workflow-brief-title" class="workflow-brief-title text-2xl font-semibold color-strong">
-            <?= e($content_title); ?>
-          </h1>
-          <p class="workflow-brief-meta mt-1 text-sm color-muted">
-            <?= $row_count; ?> <?= $row_count === 1 ? 'assessment' : 'assessments'; ?>
-            <?php if ($is_search && $rows !== []): ?>
-              · <a href="<?= e($view_href($view_key, $owner_key)); ?>"
-                class="workflow-brief-clear link font-medium">Clear Search</a>
-            <?php endif; ?>
-          </p>
-        </div>
-      </header>
-
-      <?php if ($rows === []): ?>
-        <div class="workflow-brief-empty p-4 rounded-lg bg-white text-sm color-muted">
-          <?php if ($query !== '' && $pool_rows !== []): ?>
-            <p class="workflow-brief-empty-text">No assessments match “<?= e($query); ?>”.</p>
-            <a href="<?= e($view_href($view_key, $owner_key)); ?>"
-              class="workflow-brief-empty-link inline-block mt-2 font-medium color-strong underline">Clear Search</a>
-          <?php else: ?>
-            <p class="workflow-brief-empty-text"><?= e($views[$view_key]['empty']); ?></p>
-            <?php if ($view_key !== 'open' && $view_counts['open'] > 0): ?>
-              <a href="<?= e($view_href('open')); ?>"
-                class="workflow-brief-empty-link inline-block mt-2 font-medium color-strong underline">Browse Open</a>
-            <?php endif; ?>
-          <?php endif; ?>
-        </div>
-      <?php elseif (!$shows_status): ?>
-        <div class="assessments-panel"><?php $render_rows($rows); ?></div>
-      <?php else: ?>
-        <div class="assessments-groups">
-          <?php foreach ($status_groups as $status_key => $status): ?>
-            <?php
-            $is_consult   = !$is_search && $view_key === 'all' && $status_key === 'reviewed';
-            $status_label = $is_consult ? 'Pending Consult' : $status['label'];
-            $group_count  = count($rows_by_status[$status_key]);
-            ?>
-            <section class="assessments-group mt-8 first:mt-0" aria-label="<?= e($status_label); ?>">
-              <h3 class="assessments-group-title flex items-baseline gap-2 pb-4 pt-3
-                text-base font-semibold color-strong">
-                <?= e($status_label); ?>
-                <span class="assessments-group-count text-sm font-normal tabular-nums color-muted">
-                  <?= $group_count; ?><?= $group_count === 1 ? ' assessment' : ' assessments'; ?>
-                </span>
-              </h3>
-              <div class="assessments-panel"><?php $render_rows($rows_by_status[$status_key]); ?></div>
-            </section>
-          <?php endforeach; ?>
-        </div>
-      <?php endif; ?>
-    </div>
+$render_results = static function () use (
+  $rows,
+  $shows_status,
+  $render_rows,
+  $status_groups,
+  $rows_by_status,
+  $is_search,
+  $view_key
+): void {
+  if (!$shows_status) {
+    ?>
+    <div class="queue-group-content"><?php $render_rows($rows); ?></div>
+    <?php
+    return;
+  }
+  ?>
+  <div class="queue-groups">
+    <?php foreach ($status_groups as $status_key => $status): ?>
+      <?php
+      $is_consult   = !$is_search && $view_key === 'all' && $status_key === 'reviewed';
+      $status_label = $is_consult ? 'Pending Consult' : $status['label'];
+      $group_count  = count($rows_by_status[$status_key]);
+      ?>
+      <section class="queue-group mt-8 first:mt-0" aria-label="<?= e($status_label); ?>">
+        <h3 class="queue-group-title flex items-baseline gap-2 pb-4 pt-3
+          text-base font-semibold color-strong">
+          <?= e($status_label); ?>
+          <span class="queue-group-count text-sm font-normal tabular-nums color-muted">
+            <?= $group_count; ?><?= $group_count === 1 ? ' assessment' : ' assessments'; ?>
+          </span>
+        </h3>
+        <div class="queue-group-content"><?php $render_rows($rows_by_status[$status_key]); ?></div>
+      </section>
+    <?php endforeach; ?>
   </div>
-</section>
+  <?php
+};
+
+component('dashboard/queue-page', [
+  'id'                => 'workflow-brief',
+  'title'             => $content_title,
+  'count_label'       => $row_count . ($row_count === 1 ? ' assessment' : ' assessments'),
+  'sidebar_label'     => 'Review queue',
+  'nav_label'         => 'Review queue sections',
+  'nav_groups'        => $nav_groups,
+  'search_url'        => $queue_url,
+  'search_params'     => array_filter(['view' => $view_key, 'owner' => $owner_key], 'strlen'),
+  'query'             => $query,
+  'notice'            => $notice,
+  'meta'              => $meta,
+  'empty'             => $empty,
+  'render_results'    => $render_results,
+  'inline_heading'    => true,
+  'content_container' => true,
+]);

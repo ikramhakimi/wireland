@@ -97,171 +97,87 @@ if ($query !== '') {
   $empty_label = 'No follow-ups match this search.';
 }
 
-$search_field = [
-  'variant'      => 'finder',
-  'size'         => 'small',
-  'name'         => 'q',
-  'label'        => 'Search name or ID',
-  'label_hidden' => true,
-  'placeholder'  => 'Search name or ID',
-  'value'        => $query,
+$view_links = [];
+foreach ($views as $key => $view) {
+  $view_links[] = [
+    'label'   => $view['label'],
+    'icon'    => $view['icon'],
+    'href'    => $queue_href($key, $active_team, $query, $order_filter),
+    'count'   => $view_counts[$key],
+    'current' => $key === $view_key,
+  ];
+}
+$team_links = [];
+foreach ($teams as $key => $label) {
+  $team_links[] = [
+    'label'   => $label,
+    'href'    => $queue_href($view_key, $key, $query, $order_filter),
+    'current' => $key === $active_team,
+  ];
+}
+$nav_groups = [
+  'views' => ['label' => 'Queue', 'links' => $view_links],
+  'teams' => ['label' => 'Team', 'links' => $team_links],
 ];
-$reset_button = [
-  'label' => 'Reset Demo',
-  'href'  => $queue_path . '?reset=1',
-  'color' => 'default',
-  'size'  => 'small',
-];
-$link_class = 'queue-link flex items-center gap-2 min-h-7 px-3 text-sm rounded-md color-default
-  hover:bg-gray-100 hover:color-strong
-  focus-visible:outline-2 focus-visible:outline-blue-800
-  aria-[current=page]:bg-gray-100 aria-[current=page]:font-medium aria-[current=page]:color-strong';
 
-$render_navigation = static function (string $id_prefix) use (
-  $queue_path,
-  $queue_href,
-  $views,
-  $teams,
-  $view_counts,
-  $view_key,
-  $active_team,
-  $order_filter,
-  $query,
-  $search_field,
-  $reset_button,
-  $link_class
-): void {
+$meta = [];
+if ($active_team !== '') {
+  $meta[] = ['label' => $teams[$active_team]];
+}
+if ($order_filter !== '') {
+  $meta[] = ['label' => 'Showing order ' . $order_filter];
+  $meta[] = ['label' => 'Show All Follow-ups', 'href' => $queue_href($view_key, $active_team, $query)];
+}
+if ($query !== '') {
+  $meta[] = ['label' => 'Matching “' . $query . '”'];
+  $meta[] = ['label' => 'Clear Search', 'href' => $queue_href($view_key, $active_team, '', $order_filter)];
+}
+
+$render_results = static function () use ($items_by_group, $active_view, $view_key): void {
   ?>
-  <form method="get" action="<?= e($queue_path); ?>" class="queue-search mb-6" role="search">
-    <?php if ($view_key !== 'action'): ?>
-      <input type="hidden" name="view" value="<?= e($view_key); ?>">
-    <?php endif; ?>
-    <?php if ($active_team !== ''): ?>
-      <input type="hidden" name="team" value="<?= e($active_team); ?>">
-    <?php endif; ?>
-    <?php if ($order_filter !== ''): ?>
-      <input type="hidden" name="order" value="<?= e($order_filter); ?>">
-    <?php endif; ?>
-    <?php component('forms/input-group', ['id' => $id_prefix . '-search'] + $search_field); ?>
-  </form>
-  <nav class="queue-nav grid gap-6" aria-label="Follow-up queue views and teams">
-    <div class="queue-group">
-      <h2 id="<?= e($id_prefix . '-views'); ?>" class="queue-label px-3 text-xs uppercase color-muted">Queue</h2>
-      <ul class="queue-links grid gap-0.5 mt-2" role="list" aria-labelledby="<?= e($id_prefix . '-views'); ?>">
-        <?php foreach ($views as $key => $view): ?>
-          <li class="queue-item">
-            <a href="<?= e($queue_href($key, $active_team, $query, $order_filter)); ?>" class="<?= e($link_class); ?>"
-              <?= $key === $view_key ? 'aria-current="page"' : ''; ?>>
-              <?php svg($view['icon'], 'queue-icon size-4 shrink-0 opacity-50'); ?>
-              <span class="queue-name min-w-0 flex-1"><?= e($view['label']); ?></span>
-              <span class="queue-count tabular-nums color-muted"><?= $view_counts[$key]; ?></span>
-            </a>
-          </li>
-        <?php endforeach; ?>
-      </ul>
-    </div>
-    <div class="queue-group">
-      <h2 id="<?= e($id_prefix . '-teams'); ?>" class="queue-label px-3 text-xs uppercase color-muted">Team</h2>
-      <ul class="queue-links grid gap-0.5 mt-2" role="list" aria-labelledby="<?= e($id_prefix . '-teams'); ?>">
-        <?php foreach ($teams as $key => $team_label): ?>
-          <li class="queue-item">
-            <a href="<?= e($queue_href($view_key, $key, $query, $order_filter)); ?>" class="<?= e($link_class); ?>"
-              <?= $key === $active_team ? 'aria-current="page"' : ''; ?>>
-              <?= e($team_label); ?>
-            </a>
-          </li>
-        <?php endforeach; ?>
-      </ul>
-    </div>
-  </nav>
-  <div class="queue-reset mt-6 px-3">
-    <?php component('button', $reset_button); ?>
+  <div class="queue-groups grid gap-6">
+    <?php foreach ($items_by_group as $key => $items): ?>
+      <section class="queue-group" aria-label="<?= e($active_view['groups'][$key]); ?>">
+        <?php if ($view_key === 'action'): ?>
+          <h2 class="queue-group-title flex items-baseline gap-2 mb-3 text-base font-semibold color-strong">
+            <?= e($active_view['groups'][$key]); ?>
+            <span class="queue-group-count text-sm font-normal tabular-nums color-muted"><?= count($items); ?></span>
+          </h2>
+        <?php endif; ?>
+        <ul class="queue-cards grid gap-3" role="list">
+          <?php foreach ($items as $item): ?>
+            <?php component('dashboard/queue-card', [
+              'layout' => 'follow-up',
+              'item'   => $item,
+            ]); ?>
+          <?php endforeach; ?>
+        </ul>
+      </section>
+    <?php endforeach; ?>
   </div>
   <?php
 };
+
+component('dashboard/queue-page', [
+  'id'             => 'follow-ups',
+  'title'          => $active_view['label'],
+  'count_label'    => $count_label,
+  'sidebar_label'  => 'Follow-up queue',
+  'nav_label'      => 'Follow-up queue views and teams',
+  'nav_groups'     => $nav_groups,
+  'search_url'     => $queue_path,
+  'search_params'  => array_filter([
+    'view'  => $view_key === 'action' ? '' : $view_key,
+    'team'  => $active_team,
+    'order' => $order_filter,
+  ], 'strlen'),
+  'query'          => $query,
+  'notice'         => $follow_ups['flash'],
+  'meta'           => $meta,
+  'empty'          => $items_by_group === [] ? ['label' => $empty_label] : null,
+  'render_results' => $render_results,
+]);
 ?>
-<section class="section section-follow-ups py-0!" aria-labelledby="follow-ups-title">
-  <div class="follow-up-queue lg:flex lg:gap-8 lg:min-h-dvh lg:-my-6">
-    <aside class="queue-sidebar hidden lg:block lg:w-80 lg:shrink-0 lg:py-6 lg:pr-6 lg:border-r lg:border-gray-200"
-      aria-label="Follow-up queue">
-      <div class="queue-sidebar-inner lg:sticky lg:top-6">
-        <?php $render_navigation('follow-ups-nav'); ?>
-      </div>
-    </aside>
-
-    <details class="queue-disclosure group mb-6 rounded-lg border border-gray-200 bg-white lg:hidden">
-      <summary class="queue-summary flex items-center justify-between gap-2 min-h-11 px-4
-        text-sm font-medium color-strong cursor-pointer list-none
-        focus-visible:outline-2 focus-visible:outline-blue-800 [&::-webkit-details-marker]:hidden">
-        Browse Queue
-        <?php svg('arrow-down-s-line', 'queue-indicator size-4 shrink-0 group-open:rotate-180'); ?>
-      </summary>
-      <div class="queue-panel px-1 pb-4">
-        <?php $render_navigation('follow-ups-menu'); ?>
-      </div>
-    </details>
-
-    <div class="queue-content min-w-0 flex-1 lg:py-6">
-      <?php if ($follow_ups['flash'] !== null): ?>
-        <?php component('alert', [
-          'tone'   => $follow_ups['flash']['tone'],
-          'title'  => $follow_ups['flash']['title'],
-          'action' => $follow_ups['flash']['action'] ?? [],
-          'role'   => $follow_ups['flash']['tone'] === 'negative' ? 'alert' : 'status',
-          'class'  => 'queue-notice mb-6',
-        ]); ?>
-      <?php endif; ?>
-
-      <header class="queue-header mb-4">
-        <h1 id="follow-ups-title" class="queue-title text-2xl font-semibold color-strong">
-          <?= e($active_view['label']); ?>
-        </h1>
-        <p class="queue-meta mt-1 text-sm color-muted">
-          <?= e($count_label); ?>
-          <?php if ($active_team !== ''): ?> · <?= e($teams[$active_team]); ?><?php endif; ?>
-          <?php if ($order_filter !== ''): ?>
-            · Showing order <?= e($order_filter); ?>
-            · <a href="<?= e($queue_href($view_key, $active_team, $query)); ?>" class="queue-clear link font-medium">
-              Show All Follow-ups
-            </a>
-          <?php endif; ?>
-          <?php if ($query !== ''): ?>
-            · Matching “<?= e($query); ?>”
-            · <a href="<?= e($queue_href($view_key, $active_team, '', $order_filter)); ?>"
-              class="queue-clear link font-medium">
-              Clear Search
-            </a>
-          <?php endif; ?>
-        </p>
-      </header>
-
-      <?php if ($items_by_group === []): ?>
-        <p class="queue-empty p-4 text-sm rounded-lg bg-white color-muted"><?= e($empty_label); ?></p>
-      <?php else: ?>
-        <div class="queue-groups grid gap-6">
-          <?php foreach ($items_by_group as $key => $items): ?>
-            <section class="queue-group" aria-label="<?= e($active_view['groups'][$key]); ?>">
-              <?php if ($view_key === 'action'): ?>
-                <h2 class="queue-group-title flex items-baseline gap-2 mb-3 text-base font-semibold color-strong">
-                  <?= e($active_view['groups'][$key]); ?>
-                  <span class="queue-group-count text-sm font-normal tabular-nums color-muted"><?= count($items); ?></span>
-                </h2>
-              <?php endif; ?>
-              <ul class="queue-cards grid gap-3" role="list">
-                <?php foreach ($items as $item): ?>
-                  <?php component('dashboard/queue-card', [
-                    'layout' => 'follow-up',
-                    'item'   => $item,
-                  ]); ?>
-                <?php endforeach; ?>
-              </ul>
-            </section>
-          <?php endforeach; ?>
-        </div>
-      <?php endif; ?>
-    </div>
-  </div>
-</section>
 <?php foreach ($items_by_group as $items): ?>
   <?php foreach ($items as $item): ?>
     <?php component('dashboard/queue-drawer', ['item' => $item, 'follow_ups' => $follow_ups]); ?>
