@@ -21,7 +21,7 @@
      of a list (Review in a queue). Touch screens have no hover, so the link stays blue there. */
   @media (hover: hover) and (pointer: fine) {
     .link-subtle:not(:hover) {
-      color: var(--color-slate-800);
+      color: var(--color-gray-800);
     }
   }
 }

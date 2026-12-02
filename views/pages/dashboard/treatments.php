@@ -14,7 +14,7 @@ $list_card = [
       class="treatment-table min-w-0 overflow-x-auto focus-visible:outline-2 focus-visible:outline-blue-800">
       <table class="treatment-grid w-full text-left text-sm">
         <caption class="treatment-caption sr-only">Treatments with type, URL slug, status and edit actions</caption>
-        <thead class="treatment-head border-b border-slate-200">
+        <thead class="treatment-head border-b border-gray-200">
           <tr class="treatment-row">
             <th scope="col" class="treatment-heading px-3 py-3 font-medium color-strong">Treatment</th>
             <th scope="col" class="treatment-heading px-3 py-3 font-medium color-strong">Type</th>
@@ -23,7 +23,7 @@ $list_card = [
             <th scope="col" class="treatment-heading px-3 py-3 font-medium color-strong">Actions</th>
           </tr>
         </thead>
-        <tbody class="treatment-body divide-y divide-slate-100">
+        <tbody class="treatment-body divide-y divide-gray-100">
           <?php foreach ($treatments as $treatment): ?>
             <?php $is_published = $treatment['status'] === 'published'; ?>
             <tr class="treatment-row">

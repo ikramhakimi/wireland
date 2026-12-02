@@ -97,7 +97,7 @@ should be read alongside the current implementation. [Operations audit](audit-da
 
 - Queue, handlers and drawer: [page](../views/pages/dashboard/follow-ups.php),
   [state](../includes/follow-ups-state.php), [row data](../includes/follow-up-item.php),
-  [card](../views/components/dashboard/follow-up-card.php), [drawer](../views/components/dashboard/follow-up-drawer.php).
+  [queue card](../views/components/dashboard/queue-card.php), [drawer](../views/components/dashboard/queue-drawer.php).
 - Delivery and demo reset: [orders state](../includes/orders-state.php),
   [shared session](../includes/orders-follow-ups-session.php), [follow-up rules and fixtures](../includes/follow-ups-data.php).
 - Patient and clinical handoffs: [Treatment](../views/pages/account.php), [renewal](../views/pages/account/renewal.php),

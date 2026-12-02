@@ -111,7 +111,7 @@ $account_layout = [
           <?php foreach ($orders as $order): ?>
             <?php $status = $statuses[$order['status']] ?? ['label' => '', 'icon' => '']; ?>
             <li class="account-orders-item">
-              <article class="account-order rounded-xl border border-slate-200 bg-white p-5 sm:p-6"
+              <article class="account-order rounded-xl border border-gray-200 bg-white p-5 sm:p-6"
                 aria-labelledby="order-<?= e($order['id']); ?>">
                 <div class="account-order-header flex flex-wrap items-start justify-between gap-3">
                   <div class="account-order-heading">
@@ -141,7 +141,7 @@ $account_layout = [
                 <?php component('facts', [
                   'items'   => $order_facts($order),
                   'columns' => 3,
-                  'class'   => 'account-order-meta mt-6 pt-5 border-t border-slate-100',
+                  'class'   => 'account-order-meta mt-6 pt-5 border-t border-gray-100',
                 ]); ?>
 
                 <?php if ($order['buy_again'] !== '' || $order['has_prescription']): ?>

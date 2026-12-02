@@ -60,7 +60,7 @@ if ($id === '' || $label === '') {
     <?php if ($error !== ''): ?>aria-invalid="true"<?php endif; ?>
     class="input-group-outline field-control flex items-center <?= $finder ? 'gap-2' : 'gap-0.5'; ?> min-w-0 <?= e($outline_size); ?>
       focus-within:border-blue-600 focus-within:ring-2 focus-within:ring-blue-600/40
-      data-[disabled=true]:border-slate-200 data-[disabled=true]:bg-slate-100 data-[readonly=true]:bg-slate-100">
+      data-[disabled=true]:border-gray-200 data-[disabled=true]:bg-gray-100 data-[readonly=true]:bg-gray-100">
     <?php if ($finder && $button_label !== ''): ?>
       <button type="submit" aria-label="<?= e($button_label); ?>" <?= $disabled || $readonly ? 'disabled' : ''; ?>
         class="input-group-search flex shrink-0 items-center color-muted">

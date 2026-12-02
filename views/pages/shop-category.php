@@ -92,7 +92,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
 
     <?php if ($category['image'] !== ''): ?>
       <img src="<?= e($category['image']); ?>" alt="<?= e($category['image_alt']); ?>"
-        class="category-image w-full aspect-[3/1] object-cover mt-8 rounded-2xl bg-slate-100">
+        class="category-image w-full aspect-[3/1] object-cover mt-8 rounded-2xl bg-gray-100">
     <?php endif; ?>
 
     <section class="category-products mt-10 sm:mt-12" aria-labelledby="category-products-title">

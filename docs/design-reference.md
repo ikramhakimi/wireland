@@ -23,6 +23,7 @@ Section files are named after the component they document: `components/badge.php
 | Button | `views/components/design/sections/button.php` (`$button_sizes`, `$button_colors`) |
 | Dashboard Header | `views/components/design/sections/dashboard-header.php` (`component('dashboard/header', ...)`) |
 | Card | `views/components/design/sections/card.php` (`component('card', ...)`) |
+| Dashboard Queue Card | [Queue component callers](queue-components.md) and the Queue Card demo in `card.php` |
 | Form Field | `views/components/design/sections/field.php` (`component('forms/field', ...)`) |
 | Description List | `views/components/design/sections/facts.php` (`component('facts', ...)`) |
 | Headline | `views/components/headline.php` and `views/pages/shop.php` (`component('headline', ...)`) |

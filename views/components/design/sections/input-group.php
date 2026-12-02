@@ -26,7 +26,7 @@ $design_finder_sizes = [
 ];
 
 ?>
-<section id="design-input-group" aria-labelledby="design-input-group-title" class="section border-t border-slate-200">
+<section id="design-input-group" aria-labelledby="design-input-group-title" class="section border-t border-gray-200">
   <header class="section-header">
     <h2 id="design-input-group-title" class="section-title text-title-md font-semibold color-strong">Input Group</h2>
     <p class="section-description mt-3 text-sm leading-relaxed">
@@ -40,7 +40,7 @@ $design_finder_sizes = [
     </p>
   </header>
   <div class="section-content mt-6">
-    <div class="section-demo p-5 rounded-md border border-slate-200 bg-slate-100">
+    <div class="section-demo p-5 rounded-md border border-gray-200 bg-gray-100">
       <form action="<?= asset_url('design'); ?>#design-input-group" method="get" class="input-group-demo max-w-xl">
         <?php component('forms/input-group', $design_input_group); ?>
       </form>
@@ -50,7 +50,7 @@ $design_finder_sizes = [
         </p>
       <?php endif; ?>
     </div>
-    <div class="section-demo grid gap-6 mt-6 p-5 rounded-md border border-slate-200 bg-slate-100">
+    <div class="section-demo grid gap-6 mt-6 p-5 rounded-md border border-gray-200 bg-gray-100">
       <h3 class="section-demo-title text-title-sm font-semibold color-strong">Finder</h3>
       <?php foreach ($design_finder_sizes as $finder_size => $finder_label): ?>
         <form action="<?= asset_url('design'); ?>#design-input-group" method="get" class="input-group-demo max-w-xl">

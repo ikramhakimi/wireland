@@ -38,7 +38,7 @@ $treatment_copy = [
   'summary' => [
     'actions' => [
       array_merge($assessment_cta, ['class' => $assessment_cta['class'] . ' w-full']),
-      ['label' => 'See Pricing', 'href' => '#pricing', 'class' => 'w-full bg-slate-200 color-strong'],
+      ['label' => 'See Pricing', 'href' => '#pricing', 'class' => 'w-full bg-gray-200 color-strong'],
     ],
   ],
   'blocks'  => [
@@ -121,23 +121,23 @@ component('navbar');
           <?php endif; ?>
         </div>
       </div>
-      <div class="hero-patterns min-w-0 p-6 rounded-lg bg-slate-100 aspect-square">
+      <div class="hero-patterns min-w-0 p-6 rounded-lg bg-gray-100 aspect-square">
       </div>
     </div>
   </div>
 </section>
 <?php if ($body_nav !== []): ?>
-  <nav class="treatment-nav border-b border-slate-200 text-sms bg-slate-100s" aria-label="On this page">
+  <nav class="treatment-nav border-b border-gray-200 text-sms bg-gray-100s" aria-label="On this page">
     <div class="container py-5">
-      <ul class="treatment-nav-list flex flex-wrap gap-y-3 divide-x divide-slate-200 -ml-4">
+      <ul class="treatment-nav-list flex flex-wrap gap-y-3 divide-x divide-gray-200 -ml-4">
         <?php foreach ($body_nav as $key => $id): ?>
           <li class="treatment-nav-item px-4 leading-4">
             <a class="treatment-nav-link group inline-flex items-center gap-2 font-medium capitalize
               hover:color-strong hover:underline"
               href="#<?= e($id); ?>">
               <span><?= e($treatment['blocks'][$key]['title']); ?></span>
-              <span class="treatment-nav-icon flex-center size-4 rounded-sm bg-slate-200 color-muted
-                group-hover:bg-slate-500 group-hover:text-white">
+              <span class="treatment-nav-icon flex-center size-4 rounded-sm bg-gray-200 color-muted
+                group-hover:bg-gray-500 group-hover:text-white">
                 <?php svg('arrow-right-down-line', 'size-3 shrink-0'); ?>
               </span>
             </a>
@@ -148,7 +148,7 @@ component('navbar');
   </nav>
 <?php endif; ?>
 <?php if ($hero_facts !== []): ?>
-  <div class="treatment-stats border-b border-slate-200 hidden">
+  <div class="treatment-stats border-b border-gray-200 hidden">
     <div class="container py-6">
       <?php component('facts', [
         'items'      => $hero_facts,

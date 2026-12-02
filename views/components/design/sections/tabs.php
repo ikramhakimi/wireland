@@ -104,7 +104,7 @@ $design_tabs_form = [
 ];
 
 ?>
-<section id="design-tabs" aria-labelledby="design-tabs-title" class="section border-t border-slate-200">
+<section id="design-tabs" aria-labelledby="design-tabs-title" class="section border-t border-gray-200">
   <?php component('components/design/section-header', [
     'id'          => 'design-tabs',
     'title'       => 'Tabs',
@@ -129,7 +129,7 @@ $design_tabs_form = [
       ];
 
       ?>
-      <div class="section-demo p-10 text-base rounded-md border border-slate-200 bg-white js-component-design-tabs-demo">
+      <div class="section-demo p-10 text-base rounded-md border border-gray-200 bg-white js-component-design-tabs-demo">
         <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">
           <?= e($tab_example['title']); ?>
         </h3>
@@ -152,7 +152,7 @@ $design_tabs_form = [
         </div>
       </div>
     <?php endforeach; ?>
-    <div class="section-demo p-10 text-base rounded-md border border-slate-200 bg-white">
+    <div class="section-demo p-10 text-base rounded-md border border-gray-200 bg-white">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-4 text-title-sm font-semibold color-strong">Form Panels</h3>
       <p class="section-demo-description mb-6 text-sm color-muted">
         Pass content to render fields in a panel. All panels submit with one form. On submit, the panel with

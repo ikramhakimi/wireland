@@ -18,7 +18,7 @@ $list_card = [
       class="doctor-table min-w-0 overflow-x-auto focus-visible:outline-2 focus-visible:outline-blue-800">
       <table class="doctor-grid w-full text-left text-sm">
         <caption class="doctor-caption sr-only">Doctors with role, registration, patients, status and actions</caption>
-        <thead class="doctor-head border-b border-slate-200">
+        <thead class="doctor-head border-b border-gray-200">
           <tr class="doctor-row">
             <th scope="col" class="doctor-heading px-3 py-3 font-medium color-strong">Doctor</th>
             <th scope="col" class="doctor-heading px-3 py-3 font-medium color-strong">Role</th>
@@ -28,7 +28,7 @@ $list_card = [
             <th scope="col" class="doctor-heading px-3 py-3 font-medium color-strong">Actions</th>
           </tr>
         </thead>
-        <tbody class="doctor-body divide-y divide-slate-100">
+        <tbody class="doctor-body divide-y divide-gray-100">
           <?php foreach ($doctors as $doctor_id => $doctor): ?>
             <?php $is_published = ($doctor['status'] ?? 'published') === 'published'; ?>
             <tr class="doctor-row">

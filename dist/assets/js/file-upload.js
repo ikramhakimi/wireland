@@ -54,7 +54,7 @@
       dragPreview.style.transform = `translate(${event.clientX - dragOffset.x}px, ${event.clientY - dragOffset.y}px)`;
     };
     const clearDrag = () => {
-      dragOrigin?.classList.remove('opacity-80', 'border-dashed', 'bg-slate-100', '[&>*]:invisible');
+      dragOrigin?.classList.remove('opacity-80', 'border-dashed', 'bg-gray-100', '[&>*]:invisible');
       dragOrigin?.classList.add('bg-white');
       dragOrigin = null;
       dragPreview?.remove();
@@ -139,7 +139,7 @@
           });
           dragOrigin = item;
           dragOrigin.classList.remove('bg-white');
-          dragOrigin.classList.add('opacity-80', 'border-dashed', 'bg-slate-100', '[&>*]:invisible');
+          dragOrigin.classList.add('opacity-80', 'border-dashed', 'bg-gray-100', '[&>*]:invisible');
           document.body.append(dragPreview);
           positionPreview(event);
           event.dataTransfer.setDragImage(dragImage, 0, 0);

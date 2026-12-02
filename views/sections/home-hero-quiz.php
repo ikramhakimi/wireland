@@ -140,12 +140,12 @@ $hc_kit_config = [
     </header>
 
     <div class="hc-quiz-layout grid gap-4 mt-10 lg:grid-cols-5 lg:items-stretch">
-      <div class="hc-quiz-stage flex flex-col p-5 rounded-lg bg-slate-100 md:p-8 lg:col-span-3">
+      <div class="hc-quiz-stage flex flex-col p-5 rounded-lg bg-gray-100 md:p-8 lg:col-span-3">
         <div class="hc-quiz-bar flex flex-wrap items-center gap-x-4 gap-y-3">
           <button
             type="button"
             class="hc-back inline-flex items-center gap-1 min-h-11 pr-4 pl-3 text-sm font-medium
-              border border-slate-300 rounded-lg bg-white color-strong cursor-pointer
+              border border-gray-300 rounded-lg bg-white color-strong cursor-pointer
               <?= $hc_focus; ?>
               js-component-hc-back"
             hidden
@@ -158,8 +158,8 @@ $hc_kit_config = [
           >
             <span class="js-component-hc-progress">Question 1 of 3</span>
           </p>
-          <span class="hc-progress-track block w-full h-1 rounded-full bg-slate-300 overflow-hidden" aria-hidden="true">
-            <span class="hc-progress-fill block w-0 h-full bg-slate-800 js-component-hc-fill"></span>
+          <span class="hc-progress-track block w-full h-1 rounded-full bg-gray-300 overflow-hidden" aria-hidden="true">
+            <span class="hc-progress-fill block w-0 h-full bg-gray-800 js-component-hc-fill"></span>
           </span>
         </div>
 

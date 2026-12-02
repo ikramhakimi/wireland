@@ -32,7 +32,7 @@ $design_modal = [
 ];
 
 ?>
-<section id="design-modal" aria-labelledby="design-modal-title" class="section border-t border-slate-200">
+<section id="design-modal" aria-labelledby="design-modal-title" class="section border-t border-gray-200">
   <header class="section-header">
     <h2 id="design-modal-title" class="section-title text-title-md font-semibold color-strong">Modal</h2>
     <p class="section-description mt-3 text-sm leading-relaxed">
@@ -45,7 +45,7 @@ $design_modal = [
     </p>
   </header>
   <div class="section-content mt-6">
-    <div class="section-demo p-5 rounded-md border border-slate-200 bg-slate-100">
+    <div class="section-demo p-5 rounded-md border border-gray-200 bg-gray-100">
       <button type="button" aria-haspopup="dialog" aria-controls="design-review-modal"
         class="modal-trigger button button-medium button-default js-component-modal-open">
         <span class="button-label">Open Modal</span>

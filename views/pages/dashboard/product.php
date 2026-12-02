@@ -179,13 +179,13 @@ if ($product !== null) {
         return;
       }
       ?>
-      <ul class="product-orders grid divide-y divide-slate-200" role="list">
+      <ul class="product-orders grid divide-y divide-gray-200" role="list">
         <?php foreach ($recent_orders as $order): ?>
           <?php $order_url = asset_url('dashboard/order/') . '?id=' . rawurlencode($order['id']); ?>
           <li class="product-order flex flex-wrap items-start justify-between gap-2 py-4 first:pt-0 last:pb-0">
             <div class="product-order-content min-w-0">
               <a href="<?= e($order_url); ?>" class="product-order-link text-sm font-medium tabular-nums color-strong
-                underline decoration-slate-300 underline-offset-4 hover:decoration-current
+                underline decoration-gray-300 underline-offset-4 hover:decoration-current
                 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800">
                 <?= e($order['id']); ?>
               </a>
@@ -302,7 +302,7 @@ $page_header = [
                 </div>
               <?php endforeach; ?>
             </dl>
-            <div data-field="description" class="product-description mt-6 pt-6 text-sm leading-relaxed border-t border-dashed border-slate-200 wrap-anywhere
+            <div data-field="description" class="product-description mt-6 pt-6 text-sm leading-relaxed border-t border-dashed border-gray-200 wrap-anywhere
                 js-component-products-value">
               <?php $detail_value('description'); ?>
             </div>

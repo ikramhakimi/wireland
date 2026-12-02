@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Component: Assessment row
+ * Component: Queue row
  * Purpose: One assessment in the doctor review queue: who, what they reported, where it stands, next action.
  * Structure: Patient, reported changes and health flags, status with date, action.
  *            Stacks on small containers. The datatable shows patient, a fixed update icon slot with tooltips
@@ -31,8 +31,8 @@ $renewal    = $item['renewal'] ?? '';
 $changes    = $renewal === '' ? $item['changes'] : $renewal . ' : ' . $item['changes'];
 $context    = trim($item['context'] ?? '');
 $row_style  = ($datatable ?? false)
-  ? 'group/row bg-slate-100 hover:bg-slate-50 rounded-md my-1'
-  : 'border-t border-dashed border-slate-200 first:border-t-0 first:rounded-t-md last:rounded-b-md';
+  ? 'group/row bg-gray-100 hover:bg-gray-50 rounded-md my-1'
+  : 'border-t border-dashed border-gray-200 first:border-t-0 first:rounded-t-md last:rounded-b-md';
 // Update icons mark what changed (patient reply, pending consultation); the group heading already gives the status.
 // Replied uses the Workflow Brief sidebar icon (Patient Replies).
 $update_icons = [
@@ -72,26 +72,26 @@ $action = [
   'link'         => $datatable ?? false,
 ];
 ?>
-<li class="assessment-row <?= e($row_style); ?>">
-  <div class="assessment-content grid <?= ($datatable ?? false) ? 'gap-y-0.5' : 'gap-4'; ?> min-w-0 py-2 px-4
+<li class="queue-row <?= e($row_style); ?>">
+  <div class="queue-row-content grid <?= ($datatable ?? false) ? 'gap-y-0.5' : 'gap-4'; ?> min-w-0 py-2 px-4
     @3xl:flex @3xl:items-start">
     <?php if ($datatable ?? false): ?>
-      <div class="assessment-identity flex items-start gap-4 min-w-0 @3xl:basis-1/3 @3xl:shrink-0">
-        <div class="assessment-patient flex items-start gap-4 min-w-0 @3xl:flex-1">
+      <div class="queue-row-identity flex items-start gap-4 min-w-0 @3xl:basis-1/3 @3xl:shrink-0">
+        <div class="queue-row-patient flex items-start gap-4 min-w-0 @3xl:flex-1">
           <?php // Gender avatar: hidden on phones so the name gets the room. ?>
           <?php component('thumbnail', assessment_avatar($record, '32', 'hidden shrink-0 @3xl:flex')); ?>
-          <div class="assessment-details min-w-0">
-            <h3 class="assessment-name text-sm font-medium leading-5 color-strong truncate @3xl:mt-1.5"
+          <div class="queue-row-details min-w-0">
+            <h3 class="queue-row-name text-sm font-medium leading-5 color-strong truncate @3xl:mt-1.5"
               title="<?= e($name); ?>">
               <?= e($name); ?>
             </h3>
-            <div class="assessment-reference text-xs color-muted mt-2 hidden">
+            <div class="queue-row-reference text-xs color-muted mt-2 hidden">
               <span><?= e($record['id']); ?> · <?= e($record['patient_id']); ?></span>
             </div>
           </div>
         </div>
         <?php // Desktop update slot (icons with tooltips); phones show the labels in the footer instead. ?>
-        <div class="assessment-badges hidden flex-wrap items-start shrink-0 gap-1 min-w-6 mt-1 pr-4 @3xl:flex">
+        <div class="queue-row-badges hidden flex-wrap items-start shrink-0 gap-1 min-w-6 mt-1 pr-4 @3xl:flex">
           <?php foreach ($updates as $key => $badge): ?>
             <?php if (!isset($updates_id, $update_icons[$key])): ?>
               <?php component('badge', $badge); ?>
@@ -101,7 +101,7 @@ $action = [
             <?php // Replied shows the latest reply, so the doctor can choose which reply to open first. ?>
             <?php $tooltip_text = $key === 'replied' && ($item['reply_note'] ?? '') !== ''
               ? $item['reply_note'] : $badge['label']; ?>
-            <div class="assessment-update-tooltip flex">
+            <div class="queue-row-update-tooltip flex">
               <?php component('tooltip', [
                 'id'              => $updates_id . '-' . $key,
                 'label'           => $badge['label'],
@@ -109,7 +109,7 @@ $action = [
                 'trigger_content' => static function () use ($icon, $colors, $badge): void {
                   ?>
                   <span tabindex="0"
-                    class="tooltip-trigger assessment-update-icon flex-center size-6 rounded-full <?= e($colors); ?>
+                    class="tooltip-trigger queue-row-update-icon flex-center size-6 rounded-full <?= e($colors); ?>
                       focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800
                       js-component-tooltip-trigger">
                     <?php svg($icon, 'size-4'); ?>
@@ -122,19 +122,19 @@ $action = [
           <?php endforeach; ?>
         </div>
       </div>
-      <div class="assessment-review grid gap-x-4 gap-y-2 min-w-0 @3xl:flex @3xl:items-start @3xl:flex-1">
+      <div class="queue-row-review grid gap-x-4 gap-y-2 min-w-0 @3xl:flex @3xl:items-start @3xl:flex-1">
     <?php else: ?>
-      <div class="assessment-patient min-w-0 @3xl:flex-1">
-        <div class="assessment-reference text-xs color-muted">
+      <div class="queue-row-patient min-w-0 @3xl:flex-1">
+        <div class="queue-row-reference text-xs color-muted">
           <span><?= e($record['id']); ?> · <?= e($record['patient_id']); ?></span>
         </div>
-        <h3 class="assessment-name mt-1 text-sm font-medium color-strong wrap-anywhere"><?= e($name); ?></h3>
+        <h3 class="queue-row-name mt-1 text-sm font-medium color-strong wrap-anywhere"><?= e($name); ?></h3>
         <?php $photo_count = $record['photos']; ?>
         <?php $photo_label = $photo_count . ($photo_count === 1 ? ' photo' : ' photos'); ?>
-        <p class="assessment-photos mt-1 text-xs color-muted"><?= e($photo_label); ?></p>
+        <p class="queue-row-photos mt-1 text-xs color-muted"><?= e($photo_label); ?></p>
       </div>
     <?php endif; ?>
-    <div class="assessment-concern min-w-0<?= ($datatable ?? false) ? ' @3xl:mt-1.5' : ''; ?> @3xl:flex-1">
+    <div class="queue-row-concern min-w-0<?= ($datatable ?? false) ? ' @3xl:mt-1.5' : ''; ?> @3xl:flex-1">
       <?php if ($datatable ?? false): ?>
         <?php if ($has_flags_toggle): ?>
           <?php component('tooltip', [
@@ -144,32 +144,32 @@ $action = [
             'trigger_content' => static function () use ($flags_id, $changes, $context, $flags_count): void {
               ?>
               <button type="button" aria-expanded="false" aria-controls="<?= e($flags_id); ?>"
-                class="assessment-changes group inline-block
+                class="queue-row-changes group inline-block
                   text-left align-top text-sm font-normal leading-5 text-pretty color-default cursor-pointer
                   focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800
                   js-component-toggle-collapse js-component-tooltip-trigger">
                 <?php // Inline chevron and count follow the last word when the reported changes wrap. ?>
                 <span><?= e($changes); ?><?= $context !== '' ? '.' : ''; ?></span><?php if ($context !== ''): ?>
-                  <span class="assessment-context color-muted"><?= e($context); ?></span><?php endif; ?><span
-                  class="assessment-chevron-wrap inline-flex-center gap-0.5 h-5 ml-1
-                  pl-0.5 pr-1.5 align-top rounded-full hover:bg-slate-200 color-muted js-component-tooltip-anchor">
-                  <?php svg('arrow-right-s-line', 'assessment-chevron size-4 group-aria-[expanded=true]:rotate-90'); ?>
-                  <span class="assessment-flags-count text-xs tabular-nums">+<?= $flags_count; ?></span>
+                  <span class="queue-row-context color-muted"><?= e($context); ?></span><?php endif; ?><span
+                  class="queue-row-chevron-wrap inline-flex-center gap-0.5 h-5 ml-1
+                  pl-0.5 pr-1.5 align-top rounded-full hover:bg-gray-200 color-muted js-component-tooltip-anchor">
+                  <?php svg('arrow-right-s-line', 'queue-row-chevron size-4 group-aria-[expanded=true]:rotate-90'); ?>
+                  <span class="queue-row-flags-count text-xs tabular-nums">+<?= $flags_count; ?></span>
                 </span>
               </button>
               <?php
             },
           ]); ?>
         <?php else: ?>
-          <p class="assessment-changes text-sm font-normal leading-5 text-pretty color-default">
+          <p class="queue-row-changes text-sm font-normal leading-5 text-pretty color-default">
             <?= e($changes); ?><?php if ($context !== ''): ?>.
-              <span class="assessment-context color-muted"><?= e($context); ?></span>
+              <span class="queue-row-context color-muted"><?= e($context); ?></span>
             <?php endif; ?>
           </p>
         <?php endif; ?>
         <?php if ($item['flags'] !== []): ?>
           <ul <?php if ($has_flags_toggle): ?>id="<?= e($flags_id); ?>" hidden<?php endif; ?>
-            class="assessment-flags my-1 pl-8 leading-5 list-[square] color-default border-l border-slate-300"
+            class="queue-row-flags my-1 pl-8 leading-5 list-[square] color-default border-l border-gray-300"
             role="list">
             <?php foreach ($item['flags'] as $flag): ?>
               <li><?= e($flag); ?></li>
@@ -178,15 +178,15 @@ $action = [
         <?php endif; ?>
         <?php if ($shows_doctor && $item['doctor'] !== ''): ?>
           <?php // Phones: claiming doctor under the concern; desktop uses the doctor slot before the action. ?>
-          <p class="assessment-doctor-line mt-0.5 text-xs color-muted truncate @3xl:hidden">
+          <p class="queue-row-doctor-line mt-0.5 text-xs color-muted truncate @3xl:hidden">
             <span class="sr-only">Doctor: </span><?= e($item['doctor']); ?>
           </p>
         <?php endif; ?>
       <?php else: ?>
-        <p class="assessment-changes font-medium text-sm text-pretty color-strong"><?= e($item['changes']); ?></p>
-        <p class="assessment-duration mt-0.5 text-xs color-muted"><?= e($item['duration']); ?></p>
+        <p class="queue-row-changes font-medium text-sm text-pretty color-strong"><?= e($item['changes']); ?></p>
+        <p class="queue-row-duration mt-0.5 text-xs color-muted"><?= e($item['duration']); ?></p>
         <?php if ($item['flags'] !== []): ?>
-          <div class="assessment-flags flex flex-wrap gap-1 mt-2">
+          <div class="queue-row-flags flex flex-wrap gap-1 mt-2">
             <?php foreach ($item['flags'] as $flag): ?>
               <?php component('badge', ['label' => $flag, 'tone' => 'attention']); ?>
             <?php endforeach; ?>
@@ -195,8 +195,8 @@ $action = [
       <?php endif; ?>
     </div>
     <?php if (!($datatable ?? false)): ?>
-      <div class="assessment-status min-w-0 @3xl:w-36 @3xl:shrink-0">
-        <div class="assessment-badges flex flex-wrap gap-1">
+      <div class="queue-row-status min-w-0 @3xl:w-36 @3xl:shrink-0">
+        <div class="queue-row-badges flex flex-wrap gap-1">
           <?php component('badge', $item['status']); ?>
           <?php if ($record['replied']): ?>
             <?php component('badge', ['label' => 'Patient Replied', 'tone' => 'info', 'variant' => 'solid']); ?>
@@ -208,47 +208,47 @@ $action = [
             <?php component('badge', ['label' => $item['consult'], 'tone' => 'attention']); ?>
           <?php endif; ?>
         </div>
-        <p class="assessment-label mt-2 text-xs color-muted"><?= e($item['date_label']); ?></p>
-        <p class="assessment-date mt-1 text-xs font-medium tabular-nums color-strong">
+        <p class="queue-row-label mt-2 text-xs color-muted"><?= e($item['date_label']); ?></p>
+        <p class="queue-row-date mt-1 text-xs font-medium tabular-nums color-strong">
           <?= e($item['date_value']); ?>
         </p>
         <?php if ($item['date_hint'] !== ''): ?>
-          <p class="assessment-hint mt-1 text-xs color-muted"><?= e($item['date_hint']); ?></p>
+          <p class="queue-row-hint mt-1 text-xs color-muted"><?= e($item['date_hint']); ?></p>
         <?php endif; ?>
       </div>
     <?php endif; ?>
-    <div class="assessment-actions flex flex-wrap items-center gap-3 @3xl:justify-end @3xl:shrink-0
+    <div class="queue-row-actions flex flex-wrap items-center gap-3 @3xl:justify-end @3xl:shrink-0
       <?= ($datatable ?? false) ? 'justify-end @3xl:flex-nowrap' : '@3xl:w-60'; ?>">
       <?php if ($datatable ?? false): ?>
         <?php // Phones: update labels first; mr-auto keeps age and action at the end, with or without labels. ?>
-        <div class="assessment-update-labels flex flex-wrap gap-1 mr-auto @3xl:hidden">
+        <div class="queue-row-update-labels flex flex-wrap gap-1 mr-auto @3xl:hidden">
           <?php foreach ($updates as $badge): ?>
-            <span class="assessment-update-label"><?php component('badge', $badge); ?></span>
+            <span class="queue-row-update-label"><?php component('badge', $badge); ?></span>
           <?php endforeach; ?>
         </div>
       <?php endif; ?>
       <?php if ($shows_age): ?>
-        <?php component('dashboard/case-age', [
+        <?php component('dashboard/queue-age', [
           'age'        => $age_label,
           'heat_level' => $age_heat,
           'inline'     => true,
         ]); ?>
       <?php endif; ?>
       <?php if ($shows_doctor): ?>
-        <span class="assessment-doctor hidden justify-end w-28 shrink-0 text-xs color-muted @3xl:flex"
+        <span class="queue-row-doctor hidden justify-end w-28 shrink-0 text-xs color-muted @3xl:flex"
           <?php if ($item['doctor'] !== ''): ?>title="<?= e($item['doctor']); ?>"<?php endif; ?>>
           <?php if ($item['doctor'] !== ''): ?>
-            <span class="assessment-doctor-name truncate"><span class="sr-only">Doctor: </span><?= e($item['doctor']); ?></span>
+            <span class="queue-row-doctor-name truncate"><span class="sr-only">Doctor: </span><?= e($item['doctor']); ?></span>
           <?php endif; ?>
         </span>
       <?php endif; ?>
       <?php if ($datatable ?? false): ?>
         <?php // Fixed slot: Claim, Review and View differ in width; keeps the age and doctor columns aligned. ?>
-        <div class="assessment-action-slot flex justify-end w-20 shrink-0">
-          <?php component('dashboard/assessment-action', $action); ?>
+        <div class="queue-row-action-slot flex justify-end w-20 shrink-0">
+          <?php component('dashboard/queue-action', $action); ?>
         </div>
         <?php if ($shows_release): ?>
-          <div class="assessment-menu-slot hidden justify-end w-8 shrink-0 @3xl:flex -mr-2">
+          <div class="queue-row-menu-slot hidden justify-end w-8 shrink-0 @3xl:flex -mr-2">
             <?php if ($item['can_release']): ?>
               <?php component('dropdown', [
                 'id'            => $release_id . '-menu',
@@ -266,7 +266,7 @@ $action = [
           </div>
         <?php endif; ?>
       <?php else: ?>
-        <?php component('dashboard/assessment-action', $action); ?>
+        <?php component('dashboard/queue-action', $action); ?>
       <?php endif; ?>
     </div>
     <?php if ($datatable ?? false): ?>

@@ -37,7 +37,7 @@ if ($items === []) {
     <section class="assessment-answers-group" aria-labelledby="assessment-answers-<?= e($group_key); ?>">
       <h4 id="assessment-answers-<?= e($group_key); ?>" class="assessment-answers-heading text-xs font-medium
         color-muted"><?= e($group_label); ?></h4>
-      <dl class="assessment-answers-list grid mt-2 text-sm divide-y divide-dashed divide-slate-300">
+      <dl class="assessment-answers-list grid mt-2 text-sm divide-y divide-dashed divide-gray-300">
         <?php foreach ($grouped[$group_key] as $question_id => $options): ?>
           <?php $first = $options[0]; ?>
           <div class="assessment-answer grid grid-cols-4 items-start gap-4">
@@ -60,7 +60,7 @@ if ($items === []) {
               ]); ?>
             </dt>
             <dd class="assessment-answer-value col-span-3 min-w-0">
-              <ul class="assessment-answer-options grid divide-y divide-dashed divide-slate-300" role="list">
+              <ul class="assessment-answer-options grid divide-y divide-dashed divide-gray-300" role="list">
                 <?php foreach ($options as $item): ?>
                   <li class="assessment-answer-option flex items-center justify-between gap-3 min-h-12">
                     <span class="assessment-answer-text flex items-center gap-2 min-w-0 py-2 text-pretty color-strong">
@@ -98,7 +98,7 @@ if ($items === []) {
                           'trigger_content' => static function () use ($round): void {
                             ?>
                             <span tabindex="0" class="assessment-answer-asked tooltip-trigger inline-flex items-center
-                              px-2 py-0.5 font-mono text-xs rounded-md border border-slate-200 bg-slate-50 color-default
+                              px-2 py-0.5 font-mono text-xs rounded-md border border-gray-200 bg-gray-50 color-default
                               cursor-help
                               focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800
                               js-component-tooltip-trigger">Q<?= e($round); ?></span>

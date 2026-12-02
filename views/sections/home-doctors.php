@@ -31,7 +31,7 @@ $doctors      = doctor_profiles(require __DIR__ . '/../../includes/doctors-data.
     <div class="doctors-grid grid gap-3 mt-10 md:grid-cols-2">
       <?php foreach ($doctors as $doctor): ?>
         <article class="card card-doctor flex flex-col">
-          <div class="doctor-image flex-center aspect-4/3 rounded-lg bg-slate-200 relative overflow-hidden">
+          <div class="doctor-image flex-center aspect-4/3 rounded-lg bg-gray-200 relative overflow-hidden">
             <?php if ($doctor['image'] !== ''): ?>
               <img src="<?= e($doctor['image']); ?>" alt="<?= e($doctor['image_alt']); ?>" loading="lazy"
                 class="doctor-photo absolute inset-0 size-full object-cover">

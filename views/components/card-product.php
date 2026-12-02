@@ -44,10 +44,10 @@ $money       = static fn (float $amount): string => 'RM ' . number_format($amoun
 ?>
 <article class="card card-product product-item group <?= $align_class; ?> relative flex flex-col min-w-0 snap-start
   has-[.product-link:focus-visible]:outline-2 has-[.product-link:focus-visible]:outline-offset-2
-  has-[.product-link:focus-visible]:outline-slate-950">
-  <div class="product-image relative flex-center aspect-square rounded-lg overflow-hidden bg-slate-200 color-muted
+  has-[.product-link:focus-visible]:outline-gray-950">
+  <div class="product-image relative flex-center aspect-square rounded-lg overflow-hidden bg-gray-200 color-muted
     transition-colors duration-200 ease-out
-    group-hover:bg-slate-300 group-active:bg-slate-300
+    group-hover:bg-gray-300 group-active:bg-gray-300
     motion-reduce:transition-none">
     <?php if ($image !== ''): ?>
       <img src="<?= e(asset_url($image)); ?>" alt="" width="400" height="400" loading="lazy"
@@ -91,7 +91,7 @@ $money       = static fn (float $amount): string => 'RM ' . number_format($amoun
         <?= e($money($price)); ?>
       </span>
       <?php if ($on_sale): ?>
-        <span class="product-price-original color-muted text-xs line-through decoration-slate-400">
+        <span class="product-price-original color-muted text-xs line-through decoration-gray-400">
           <span class="sr-only">Regular price</span>
           <?= e($money($base_price)); ?>
         </span>

@@ -2,21 +2,21 @@
 
 // Swatch classes stay literal so Tailwind can find them.
 $design_neutral_colors = [
-  ['name' => 'White', 'class' => 'border border-slate-200 bg-white', 'code' => 'bg-white',
+  ['name' => 'White', 'class' => 'border border-gray-200 bg-white', 'code' => 'bg-white',
     'role' => 'Cards, inputs, and raised surfaces'],
-  ['name' => 'Zinc 50', 'class' => 'border border-slate-200 bg-slate-50', 'code' => 'bg-slate-50',
+  ['name' => 'Zinc 50', 'class' => 'border border-gray-200 bg-gray-50', 'code' => 'bg-gray-50',
     'role' => 'Read-only fields and upload areas'],
-  ['name' => 'Zinc 100', 'class' => 'bg-slate-100', 'code' => 'bg-slate-100', 'role' => 'Page background and hover'],
-  ['name' => 'Zinc 200', 'class' => 'bg-slate-200', 'code' => 'border-slate-200', 'role' => 'Dividers and card borders'],
-  ['name' => 'Zinc 300', 'class' => 'bg-slate-300', 'code' => 'border-slate-300', 'role' => 'Input and control borders'],
-  ['name' => 'Zinc 400', 'class' => 'bg-slate-400', 'code' => 'color-invert-muted', 'role' => 'Disabled details'],
-  ['name' => 'Zinc 500', 'class' => 'bg-slate-500', 'code' => 'color-muted', 'role' => 'Supporting text'],
-  ['name' => 'Zinc 600', 'class' => 'bg-slate-600', 'code' => 'color-default', 'role' => 'Body text'],
-  ['name' => 'Zinc 700', 'class' => 'bg-slate-700', 'code' => 'color-default', 'role' => 'Neutral badge text'],
-  ['name' => 'Zinc 800', 'class' => 'bg-slate-800', 'code' => 'color-strong', 'role' => 'Headings and dark surfaces'],
-  ['name' => 'Zinc 900', 'class' => 'bg-slate-900', 'code' => 'border-slate-900',
+  ['name' => 'Zinc 100', 'class' => 'bg-gray-100', 'code' => 'bg-gray-100', 'role' => 'Page background and hover'],
+  ['name' => 'Zinc 200', 'class' => 'bg-gray-200', 'code' => 'border-gray-200', 'role' => 'Dividers and card borders'],
+  ['name' => 'Zinc 300', 'class' => 'bg-gray-300', 'code' => 'border-gray-300', 'role' => 'Input and control borders'],
+  ['name' => 'Zinc 400', 'class' => 'bg-gray-400', 'code' => 'color-invert-muted', 'role' => 'Disabled details'],
+  ['name' => 'Zinc 500', 'class' => 'bg-gray-500', 'code' => 'color-muted', 'role' => 'Supporting text'],
+  ['name' => 'Zinc 600', 'class' => 'bg-gray-600', 'code' => 'color-default', 'role' => 'Body text'],
+  ['name' => 'Zinc 700', 'class' => 'bg-gray-700', 'code' => 'color-default', 'role' => 'Neutral badge text'],
+  ['name' => 'Zinc 800', 'class' => 'bg-gray-800', 'code' => 'color-strong', 'role' => 'Headings and dark surfaces'],
+  ['name' => 'Zinc 900', 'class' => 'bg-gray-900', 'code' => 'border-gray-900',
     'role' => 'Selected states and progress'],
-  ['name' => 'Zinc 950', 'class' => 'bg-slate-950', 'code' => 'outline-slate-950', 'role' => 'Focus rings and overlays'],
+  ['name' => 'Zinc 950', 'class' => 'bg-gray-950', 'code' => 'outline-gray-950', 'role' => 'Focus rings and overlays'],
 ];
 
 $design_action_colors = [
@@ -31,9 +31,9 @@ $design_status_tones = [
     'title'  => 'Info',
     'note'   => 'Neutral updates and guidance.',
     'colors' => [
-      ['name' => 'Blue 50', 'class' => 'border border-slate-200 bg-blue-50', 'code' => 'bg-blue-50',
+      ['name' => 'Blue 50', 'class' => 'border border-gray-200 bg-blue-50', 'code' => 'bg-blue-50',
         'role' => 'Badge and alert background'],
-      ['name' => 'Blue 100', 'class' => 'border border-slate-200 bg-blue-100', 'code' => 'border-blue-100',
+      ['name' => 'Blue 100', 'class' => 'border border-gray-200 bg-blue-100', 'code' => 'border-blue-100',
         'role' => 'Alert border'],
       ['name' => 'Blue 200', 'class' => 'bg-blue-200', 'code' => 'border-blue-200', 'role' => 'Badge border'],
       ['name' => 'Blue 600', 'class' => 'bg-blue-600', 'code' => 'text-blue-600',
@@ -46,9 +46,9 @@ $design_status_tones = [
     'title'  => 'Positive',
     'note'   => 'Success, approvals, and positive changes.',
     'colors' => [
-      ['name' => 'Emerald 50', 'class' => 'border border-slate-200 bg-emerald-50', 'code' => 'bg-emerald-50',
+      ['name' => 'Emerald 50', 'class' => 'border border-gray-200 bg-emerald-50', 'code' => 'bg-emerald-50',
         'role' => 'Badge and alert background'],
-      ['name' => 'Emerald 100', 'class' => 'border border-slate-200 bg-emerald-100', 'code' => 'border-emerald-100',
+      ['name' => 'Emerald 100', 'class' => 'border border-gray-200 bg-emerald-100', 'code' => 'border-emerald-100',
         'role' => 'Alert border'],
       ['name' => 'Emerald 200', 'class' => 'bg-emerald-200', 'code' => 'border-emerald-200',
         'role' => 'Badge border and comparison marks'],
@@ -62,9 +62,9 @@ $design_status_tones = [
     'title'  => 'Attention',
     'note'   => 'Items that need a look or an action soon.',
     'colors' => [
-      ['name' => 'Amber 50', 'class' => 'border border-slate-200 bg-amber-50', 'code' => 'bg-amber-50',
+      ['name' => 'Amber 50', 'class' => 'border border-gray-200 bg-amber-50', 'code' => 'bg-amber-50',
         'role' => 'Badge and alert background'],
-      ['name' => 'Amber 100', 'class' => 'border border-slate-200 bg-amber-100', 'code' => 'border-amber-100',
+      ['name' => 'Amber 100', 'class' => 'border border-gray-200 bg-amber-100', 'code' => 'border-amber-100',
         'role' => 'Alert border'],
       ['name' => 'Amber 200', 'class' => 'bg-amber-200', 'code' => 'border-amber-200', 'role' => 'Badge border'],
       ['name' => 'Amber 600', 'class' => 'bg-amber-600', 'code' => 'text-amber-600',
@@ -77,9 +77,9 @@ $design_status_tones = [
     'title'  => 'Negative',
     'note'   => 'Errors, rejections, and negative changes.',
     'colors' => [
-      ['name' => 'Red 50', 'class' => 'border border-slate-200 bg-red-50', 'code' => 'bg-red-50',
+      ['name' => 'Red 50', 'class' => 'border border-gray-200 bg-red-50', 'code' => 'bg-red-50',
         'role' => 'Badge and alert background'],
-      ['name' => 'Red 100', 'class' => 'border border-slate-200 bg-red-100', 'code' => 'border-red-100',
+      ['name' => 'Red 100', 'class' => 'border border-gray-200 bg-red-100', 'code' => 'border-red-100',
         'role' => 'Alert border'],
       ['name' => 'Red 200', 'class' => 'bg-red-200', 'code' => 'border-red-200',
         'role' => 'Badge border and comparison marks'],
@@ -91,7 +91,7 @@ $design_status_tones = [
 ];
 
 ?>
-<section id="design-colors" aria-labelledby="design-colors-title" class="section border-t border-slate-200">
+<section id="design-colors" aria-labelledby="design-colors-title" class="section border-t border-gray-200">
   <?php component('components/design/section-header', [
     'id'          => 'design-colors',
     'title'       => 'Colors',
@@ -100,7 +100,7 @@ $design_status_tones = [
     'sources'     => ['assets/css/foundations.css', 'views/components/badge.php', 'views/components/alert.php'],
   ]); ?>
   <div class="section-content grid gap-10 mt-6 text-sm leading-relaxed">
-    <div class="section-demo p-10 text-base rounded-md border border-slate-200 bg-white">
+    <div class="section-demo p-10 text-base rounded-md border border-gray-200 bg-white">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Neutral Palette</h3>
       <p class="foundation-description mt-2 text-sm">
         Surfaces, borders, and text. Use the code label as the Tailwind or semantic class reference.
@@ -116,7 +116,7 @@ $design_status_tones = [
         <?php endforeach; ?>
       </div>
     </div>
-    <div class="section-demo p-10 text-base rounded-md border border-slate-200 bg-white">
+    <div class="section-demo p-10 text-base rounded-md border border-gray-200 bg-white">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Action Palette</h3>
       <div class="color-swatches grid grid-cols-2 gap-3 sm:grid-cols-3">
         <?php foreach ($design_action_colors as $color) : ?>
@@ -129,7 +129,7 @@ $design_status_tones = [
         <?php endforeach; ?>
       </div>
     </div>
-    <div class="section-demo p-10 text-base rounded-md border border-slate-200 bg-white">
+    <div class="section-demo p-10 text-base rounded-md border border-gray-200 bg-white">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Status Palette</h3>
       <div class="status-tones grid gap-8">
         <?php foreach ($design_status_tones as $tone) : ?>

@@ -42,7 +42,7 @@ $design_pages = [
 ];
 
 ?>
-<section id="design-pagination" aria-labelledby="design-pagination-title" class="section border-t border-slate-200">
+<section id="design-pagination" aria-labelledby="design-pagination-title" class="section border-t border-gray-200">
   <?php component('components/design/section-header', [
     'id'          => 'design-pagination',
     'title'       => 'Pagination',
@@ -54,7 +54,7 @@ $design_pages = [
     'sources'     => ['views/components/pagination.php', 'views/components/design/sections/pagination.php'],
   ]); ?>
   <div class="section-content grid gap-10 mt-6 text-sm leading-relaxed">
-    <div class="section-demo p-10 text-base rounded-md border border-slate-200 bg-white">
+    <div class="section-demo p-10 text-base rounded-md border border-gray-200 bg-white">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Small Pagination</h3>
       <div class="pagination-example js-component-design-pagination">
         <div class="pagination-content" aria-live="polite" aria-atomic="true">
@@ -64,7 +64,7 @@ $design_pages = [
               <p class="pagination-summary mb-4 text-sm color-default">Page <?= e($page_number); ?> of 3</p>
               <ul class="pagination-items grid gap-3">
                 <?php foreach ($page_items as $page_item): ?>
-                  <li class="pagination-item p-4 text-sm rounded-md border border-slate-200 bg-white color-strong">
+                  <li class="pagination-item p-4 text-sm rounded-md border border-gray-200 bg-white color-strong">
                     <?= e($page_item); ?>
                   </li>
                 <?php endforeach; ?>
@@ -77,9 +77,9 @@ $design_pages = [
           <?php foreach ($design_pages as $page_number => $page_items): ?>
             <button type="button" data-page="<?= e($page_number); ?>" aria-label="Go to page <?= e($page_number); ?>"
               <?= $page_number === 1 ? 'aria-current="page"' : ''; ?>
-              class="pagination-button flex items-center justify-center size-8 shrink-0 text-sm font-medium rounded-md border border-slate-200 bg-white color-default cursor-pointer
-                hover:bg-slate-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800
-                aria-[current=page]:border-slate-800 aria-[current=page]:bg-slate-800 aria-[current=page]:color-invert-strong
+              class="pagination-button flex items-center justify-center size-8 shrink-0 text-sm font-medium rounded-md border border-gray-200 bg-white color-default cursor-pointer
+                hover:bg-gray-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800
+                aria-[current=page]:border-gray-800 aria-[current=page]:bg-gray-800 aria-[current=page]:color-invert-strong
                 js-component-design-pagination-page">
               <?= e($page_number); ?>
             </button>
@@ -88,11 +88,11 @@ $design_pages = [
         </nav>
       </div>
     </div>
-    <div id="design-pagination-responsive" class="section-demo p-10 text-base rounded-md border border-slate-200 bg-white">
+    <div id="design-pagination-responsive" class="section-demo p-10 text-base rounded-md border border-gray-200 bg-white">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Responsive Pagination</h3>
       <?php component('pagination', $design_pagination_responsive); ?>
     </div>
-    <div class="section-demo p-10 text-base rounded-md border border-slate-200 bg-white">
+    <div class="section-demo p-10 text-base rounded-md border border-gray-200 bg-white">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Range Note</h3>
       <?php component('pagination', $design_pagination_guide); ?>
     </div>

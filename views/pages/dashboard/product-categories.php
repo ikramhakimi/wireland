@@ -23,7 +23,7 @@ $list_card = [
         <caption class="category-caption sr-only">
           Product categories with URL slugs, product counts, search status, visibility and edit actions
         </caption>
-        <thead class="category-head border-b border-slate-200">
+        <thead class="category-head border-b border-gray-200">
           <tr class="category-row">
             <th scope="col" class="category-heading px-3 py-3 font-medium color-strong">Category</th>
             <th scope="col" class="category-heading px-3 py-3 font-medium color-strong">URL Slug</th>
@@ -33,7 +33,7 @@ $list_card = [
             <th scope="col" class="category-heading px-3 py-3 font-medium color-strong">Actions</th>
           </tr>
         </thead>
-        <tbody class="category-body divide-y divide-slate-100 js-component-categories-list">
+        <tbody class="category-body divide-y divide-gray-100 js-component-categories-list">
           <?php foreach ($product_categories as $category): ?>
             <tr class="category-row">
               <th scope="row" class="category-name px-3 py-4 font-medium color-strong"><?= e($category['name']); ?></th>

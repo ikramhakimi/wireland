@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Component: Follow-up drawer
+ * Component: Queue drawer
  * Purpose: Show history and record the outcome or refill decision for one follow-up.
  * Structure: Shared drawer with the record body, open record actions and completed refill controls.
  * Data: item (formatted follow-up), follow_ups (state with history, config, token and queue URL).
@@ -17,7 +17,7 @@ $has_refill = $item['refill_href'] !== '' || $item['refill_order']['href'] !== '
   'title'       => $item['patient']['name'],
   'description' => $record['id'] . ' · ' . $item['team']['label'] . ' follow-up',
   'content'     => static function () use ($item, $follow_ups, $config, $form_id): void {
-    component('dashboard/follow-up-record', [
+    component('dashboard/queue-record', [
       'item'    => $item,
       'history' => ($follow_ups['history'])($item['record']),
       'config'  => $config,
@@ -52,6 +52,6 @@ $has_refill = $item['refill_href'] !== '' || $item['refill_order']['href'] !== '
         'icon_position' => 'start',
       ]);
     }
-    component('dashboard/follow-up-refill-order', ['item' => $item]);
+    component('dashboard/queue-refill-order', ['item' => $item]);
   } : null),
 ]); ?>

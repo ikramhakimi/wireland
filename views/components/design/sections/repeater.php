@@ -54,7 +54,7 @@ $design_repeaters = [
 ];
 
 ?>
-<section id="design-repeater" aria-labelledby="design-repeater-title" class="section border-t border-slate-200">
+<section id="design-repeater" aria-labelledby="design-repeater-title" class="section border-t border-gray-200">
   <?php component('components/design/section-header', [
     'id'          => 'design-repeater',
     'title'       => 'Repeater',
@@ -67,7 +67,7 @@ $design_repeaters = [
   ]); ?>
   <div class="section-content grid gap-10 mt-6 text-sm leading-relaxed">
     <?php foreach ($design_repeaters as $repeater_example): ?>
-      <div class="section-demo p-10 text-base rounded-md border border-slate-200 bg-white">
+      <div class="section-demo p-10 text-base rounded-md border border-gray-200 bg-white">
         <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">
           <?= e($repeater_example['title']); ?>
         </h3>

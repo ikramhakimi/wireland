@@ -49,7 +49,7 @@ return [
   ],
   'teams'    => [
     'ops'    => ['label' => 'Operations', 'tone' => 'neutral'],
-    'doctor' => ['label' => 'Doctor', 'tone' => 'info'],
+    'doctor' => ['label' => 'Doctor', 'tone' => 'neutral'],
   ],
   'outcomes' => [
     'ok'          => ['label' => 'Going Well', 'tone' => 'positive'],

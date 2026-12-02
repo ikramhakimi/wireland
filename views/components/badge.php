@@ -24,14 +24,14 @@ $icon_only     = !empty($icon_only) && $icon !== '';
 // Solid tones use shades that keep white text at 4.5:1 or more.
 $tones         = [
   'outline' => [
-    'neutral'   => 'ring-1 ring-inset ring-slate-200 bg-slate-50 color-default',
+    'neutral'   => 'ring-1 ring-inset ring-gray-200 bg-gray-50 color-default',
     'info'      => 'ring-1 ring-inset ring-blue-200 bg-blue-50 text-blue-600',
     'attention' => 'ring-1 ring-inset ring-amber-200 bg-amber-50 text-amber-600',
     'positive'  => 'ring-1 ring-inset ring-emerald-200 bg-emerald-50 text-emerald-600',
     'negative'  => 'ring-1 ring-inset ring-red-200 bg-red-50 text-red-600',
   ],
   'solid'   => [
-    'neutral'   => 'bg-slate-600 text-white',
+    'neutral'   => 'bg-gray-600 text-white',
     'info'      => 'bg-blue-600 text-white',
     'attention' => 'bg-amber-600 text-white',
     'positive'  => 'bg-emerald-600 text-white',

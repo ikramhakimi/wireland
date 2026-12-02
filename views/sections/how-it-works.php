@@ -9,9 +9,9 @@ $headline = [
 $flow_settings = [
   'duration'        => 7000,
   'shrink_duration' => 1000,
-  'active_bg'       => 'bg-slate-300',
-  'inactive_bg'     => 'bg-slate-200',
-  'progress_bg'     => 'bg-slate-400',
+  'active_bg'       => 'bg-gray-300',
+  'inactive_bg'     => 'bg-gray-200',
+  'progress_bg'     => 'bg-gray-400',
   'active_text'     => 'color-strong',
   'inactive_text'   => 'color-muted',
 ];
@@ -57,7 +57,7 @@ $steps = [
           data-inactive-text="<?= e($flow_settings['inactive_text']); ?>"
         >
           <?php foreach ($steps as $step): ?>
-            <button type="button" class="step flex items-center justify-start gap-3 py-3 sm:py-5 border-t border-slate-200 relative w-full text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-600 js-component-home-how-it-works-step" data-step="<?= e($step['number']); ?>">
+            <button type="button" class="step flex items-center justify-start gap-3 py-3 sm:py-5 border-t border-gray-200 relative w-full text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-600 js-component-home-how-it-works-step" data-step="<?= e($step['number']); ?>">
               <span class="step-progress absolute h-px -top-px w-full origin-left <?= e($flow_settings['progress_bg']); ?> js-component-home-how-it-works-progress" style="transform: scaleX(0);" aria-hidden="true"></span>
               <span class="step-number font-display inline-flex-center size-8 sm:size-10 rounded-md <?= e($flow_settings['inactive_bg']); ?> text-lg sm:text-xl leading-12 color-default font-light transition-[background-color] duration-300 ease-out motion-reduce:transition-none js-component-home-how-it-works-number">
                 <?= e($step['number']); ?>
@@ -67,16 +67,16 @@ $steps = [
           <?php endforeach; ?>
         </div>
       </div>
-      <div class="flow-present bg-slate-200 rounded-xl relative overflow-hidden min-h-[29.25rem] sm:min-h-130 order-2 sm:order-none sm:col-start-2 sm:row-start-1 sm:row-span-2">
+      <div class="flow-present bg-gray-200 rounded-xl relative overflow-hidden min-h-[29.25rem] sm:min-h-130 order-2 sm:order-none sm:col-start-2 sm:row-start-1 sm:row-span-2">
         <div class="flow-present-canvas absolute inset-x-0 top-0 h-130 sm:h-full origin-top scale-90 sm:scale-100">
           <div class="present-1 w-full h-full absolute inset-0 js-component-home-how-it-works-present" data-step="1">
             <div class="present-1-content flex flex-col items-center justify-center w-full h-full px-5">
               <p class="present-1-question text-center text-2xl font-medium color-default js-component-home-how-it-works-question">When did you first notice<br>your symptoms?</p>
               <div class="present-1-options text-base font-medium mt-8 flex flex-col gap-3 max-w-full">
-                <div class="present-1-option block bg-slate-300 hover:bg-slate-100 text-center rounded-lg w-80 max-w-full mx-auto leading-14 data-[hovered=true]:bg-slate-100 data-[selected=true]:bg-slate-100 transition-[background-color] duration-150 ease-out motion-reduce:transition-none js-component-home-how-it-works-option">Less than a month ago</div>
-                <div class="present-1-option block bg-slate-300 hover:bg-slate-100 text-center rounded-lg w-80 max-w-full mx-auto leading-14 data-[hovered=true]:bg-slate-100 data-[selected=true]:bg-slate-100 transition-[background-color] duration-150 ease-out motion-reduce:transition-none js-component-home-how-it-works-option">1–6 months ago</div>
-                <div class="present-1-option block bg-slate-300 hover:bg-slate-100 text-center rounded-lg w-80 max-w-full mx-auto leading-14 data-[hovered=true]:bg-slate-100 data-[selected=true]:bg-slate-100 transition-[background-color] duration-150 ease-out motion-reduce:transition-none js-component-home-how-it-works-option">More than 6 months ago</div>
-                <div class="present-1-option block bg-slate-300 hover:bg-slate-100 text-center rounded-lg w-80 max-w-full mx-auto leading-14 data-[hovered=true]:bg-slate-100 data-[selected=true]:bg-slate-100 transition-[background-color] duration-150 ease-out motion-reduce:transition-none js-component-home-how-it-works-option">I’m not sure</div>
+                <div class="present-1-option block bg-gray-300 hover:bg-gray-100 text-center rounded-lg w-80 max-w-full mx-auto leading-14 data-[hovered=true]:bg-gray-100 data-[selected=true]:bg-gray-100 transition-[background-color] duration-150 ease-out motion-reduce:transition-none js-component-home-how-it-works-option">Less than a month ago</div>
+                <div class="present-1-option block bg-gray-300 hover:bg-gray-100 text-center rounded-lg w-80 max-w-full mx-auto leading-14 data-[hovered=true]:bg-gray-100 data-[selected=true]:bg-gray-100 transition-[background-color] duration-150 ease-out motion-reduce:transition-none js-component-home-how-it-works-option">1–6 months ago</div>
+                <div class="present-1-option block bg-gray-300 hover:bg-gray-100 text-center rounded-lg w-80 max-w-full mx-auto leading-14 data-[hovered=true]:bg-gray-100 data-[selected=true]:bg-gray-100 transition-[background-color] duration-150 ease-out motion-reduce:transition-none js-component-home-how-it-works-option">More than 6 months ago</div>
+                <div class="present-1-option block bg-gray-300 hover:bg-gray-100 text-center rounded-lg w-80 max-w-full mx-auto leading-14 data-[hovered=true]:bg-gray-100 data-[selected=true]:bg-gray-100 transition-[background-color] duration-150 ease-out motion-reduce:transition-none js-component-home-how-it-works-option">I’m not sure</div>
               </div>
               <div class="present-1-cursor absolute top-0 left-0 pointer-events-none opacity-0 js-component-home-how-it-works-cursor" aria-hidden="true">
                 <?php svg('cursor-fill', 'present-1-cursor-icon size-8 color-strong'); ?>
@@ -124,7 +124,7 @@ $steps = [
               </h3>
               <div class="present-3-card mt-6 w-90 max-w-full rounded-xl bg-white p-2 js-component-home-how-it-works-delivery-chunk">
                 <div class="present-3-card-spacing js-component-home-how-it-works-delivery-spacing">
-                  <div class="present-3-map relative h-52 overflow-hidden rounded-lg bg-slate-100">
+                  <div class="present-3-map relative h-52 overflow-hidden rounded-lg bg-gray-100">
                     <img src="<?= asset_url('assets/images/delivery-map.svg'); ?>" alt="Illustrated delivery map"
                       class="present-3-map-image size-full object-cover">
                     <div class="present-3-map-location absolute inset-0 flex-center" aria-hidden="true">
@@ -154,16 +154,16 @@ $steps = [
                 <h3 class="present-4-headline text-xl font-medium color-default">Chat with Dr Rujhan</h3>
               </div>
               <ol class="present-4-messages mt-6 flex w-90 max-w-full flex-col gap-3" aria-label="Doctor and patient follow-up conversation">
-                <li class="present-4-bubble present-4-bubble-doctor max-w-[85%] self-start rounded-xl bg-slate-300 px-4 py-2 sm:px-6 sm:py-4 text-sm color-strong js-component-home-how-it-works-chat-chunk">
+                <li class="present-4-bubble present-4-bubble-doctor max-w-[85%] self-start rounded-xl bg-gray-300 px-4 py-2 sm:px-6 sm:py-4 text-sm color-strong js-component-home-how-it-works-chat-chunk">
                   <span class="present-4-speaker sr-only">Dr Rujhan: </span>Hi Ikram, just checking in.
                 </li>
-                <li class="present-4-bubble present-4-bubble-doctor max-w-[85%] self-start rounded-xl bg-slate-300 px-4 py-2 sm:px-6 sm:py-4 text-sm color-strong js-component-home-how-it-works-chat-chunk">
+                <li class="present-4-bubble present-4-bubble-doctor max-w-[85%] self-start rounded-xl bg-gray-300 px-4 py-2 sm:px-6 sm:py-4 text-sm color-strong js-component-home-how-it-works-chat-chunk">
                   <span class="present-4-speaker sr-only">Dr Rujhan: </span>How’s your treatment going?
                 </li>
                 <li class="present-4-bubble present-4-bubble-patient max-w-[85%] self-end rounded-xl bg-white px-4 py-2 sm:px-6 sm:py-4 text-sm color-strong js-component-home-how-it-works-chat-chunk">
                   <span class="present-4-speaker sr-only">Patient: </span>It’s going well, thanks for checking in!
                 </li>
-                <li class="present-4-bubble present-4-bubble-doctor max-w-[85%] self-start rounded-xl bg-slate-300 px-4 py-2 sm:px-6 sm:py-4 text-sm color-strong js-component-home-how-it-works-chat-chunk">
+                <li class="present-4-bubble present-4-bubble-doctor max-w-[85%] self-start rounded-xl bg-gray-300 px-4 py-2 sm:px-6 sm:py-4 text-sm color-strong js-component-home-how-it-works-chat-chunk">
                   <span class="present-4-speaker sr-only">Dr Rujhan: </span>Any side effects or concerns?
                 </li>
                 <li class="present-4-bubble present-4-bubble-patient max-w-[85%] self-end rounded-xl bg-white px-4 py-2 sm:px-6 sm:py-4 text-sm color-strong js-component-home-how-it-works-chat-chunk">

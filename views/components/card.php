@@ -24,11 +24,11 @@ $actions_border = $actions_border ?? true;
 $class          = $class ?? '';
 
 ?>
-<article class="card <?= e($class); ?> flex flex-col min-w-0 ring-1 ring-slate-200 shadow-md--shadow-slate-800/5 rounded-lg bg-white">
+<article class="card <?= e($class); ?> flex flex-col min-w-0 ring-1 ring-gray-200 shadow-md--shadow-gray-800/5 rounded-lg bg-white">
   <?php if ($title !== ''): ?>
     <header class="card-header flex <?= ($header_number !== '' || $header_icon !== '') ? 'items-center gap-3' : 'flex-col gap-1'; ?> px-6 pt-6">
       <?php if ($header_number !== '' || $header_icon !== ''): ?>
-        <span class="<?= $header_icon !== '' ? 'card-icon' : 'card-number'; ?> flex shrink-0 items-center justify-center size-12 font-medium bg-slate-200 color-strong rounded-md">
+        <span class="<?= $header_icon !== '' ? 'card-icon' : 'card-number'; ?> flex shrink-0 items-center justify-center size-12 font-medium bg-gray-200 color-strong rounded-md">
           <?php if ($header_icon !== ''): ?>
             <?php svg($header_icon, 'card-glyph size-6 color-muted'); ?>
           <?php else: ?>
@@ -52,7 +52,7 @@ $class          = $class ?? '';
     <?php endif; ?>
   </div>
   <?php if (is_callable($actions)): ?>
-    <div class="card-actions <?= $actions_border ? 'border-t border-slate-100' : ''; ?> <?= $actions_flush ? '' : 'flex flex-wrap items-center gap-2 p-6'; ?>">
+    <div class="card-actions <?= $actions_border ? 'border-t border-gray-100' : ''; ?> <?= $actions_flush ? '' : 'flex flex-wrap items-center gap-2 p-6'; ?>">
       <?php $actions(); ?>
     </div>
   <?php endif; ?>

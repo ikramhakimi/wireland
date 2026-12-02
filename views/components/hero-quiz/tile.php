@@ -24,21 +24,21 @@ $icon      = $icon ?? '';
 <a href="<?= e($href); ?>"
   class="hc-tile flex flex-col items-start justify-between gap-3 p-3 border border-transparent rounded-lg bg-white
     color-strong
-    hover:border-slate-800 aria-[current=true]:border-slate-800
+    hover:border-gray-800 aria-[current=true]:border-gray-800
     focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700
     lg:min-h-24
     js-component-<?= e($hook); ?>-answer"
   data-name="<?= e($name); ?>" data-value="<?= e($value); ?>" data-label="<?= e($label); ?>"
   <?php if ($short !== ''): ?>data-short="<?= e($short); ?>"<?php endif; ?>
   <?php if (is_bool($hair_loss)): ?>data-hair-loss="<?= $hair_loss ? 'true' : 'false'; ?>"<?php endif; ?>>
-  <span class="hc-tile-icon flex shrink-0 items-center justify-center size-12 rounded-full bg-slate-100 lg:size-14"
+  <span class="hc-tile-icon flex shrink-0 items-center justify-center size-12 rounded-full bg-gray-100 lg:size-14"
     aria-hidden="true">
     <?php if ($image !== ''): ?>
       <img src="<?= e(asset_url($image)); ?>" alt="" width="56" height="56" class="hc-tile-image size-full">
     <?php elseif ($icon !== ''): ?>
       <?php svg($icon, 'size-6 color-default'); ?>
     <?php else: ?>
-      <span class="hc-tile-pending size-8 border border-dashed border-slate-400 rounded-full lg:size-9"
+      <span class="hc-tile-pending size-8 border border-dashed border-gray-400 rounded-full lg:size-9"
         title="Illustration to come"></span>
     <?php endif; ?>
   </span>

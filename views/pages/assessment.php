@@ -42,7 +42,7 @@ component('navbar');
 
     <ol class="assessment-steps grid grid-cols-1 gap-3 max-w-3xl mx-auto mt-10 sm:grid-cols-3">
       <?php foreach ($assessment_steps as $index => $step): ?>
-        <li class="assessment-step p-5 rounded-xl bg-slate-100">
+        <li class="assessment-step p-5 rounded-xl bg-gray-100">
           <span class="assessment-step-number text-sm font-medium color-muted">
             <span class="sr-only">Step </span><?= $index + 1; ?>
           </span>

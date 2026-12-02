@@ -36,15 +36,15 @@
 }
 
 @utility color-strong {
-  color: var(--color-slate-800);
+  color: var(--color-gray-800);
 }
 
 @utility color-default {
-  color: var(--color-slate-600);
+  color: var(--color-gray-600);
 }
 
 @utility color-muted {
-  color: var(--color-slate-500);
+  color: var(--color-gray-500);
 }
 
 @utility color-invert-strong {
@@ -52,11 +52,11 @@
 }
 
 @utility color-invert-default {
-  color: var(--color-slate-300);
+  color: var(--color-gray-300);
 }
 
 @utility color-invert-muted {
-  color: var(--color-slate-400);
+  color: var(--color-gray-400);
 }
 
 /* Title utilities include responsive sizing; font weight stays explicit at the call site. */

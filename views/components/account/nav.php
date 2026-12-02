@@ -20,7 +20,7 @@ if ($items === []) {
       <li class="account-nav-item shrink-0">
         <a href="<?= e($item['href']); ?>"
           class="account-nav-link block px-3 py-2 text-sm font-medium rounded-lg whitespace-nowrap
-            <?= $is_current ? 'bg-slate-100 color-strong' : 'color-muted hover:bg-slate-50 hover:color-strong'; ?>"
+            <?= $is_current ? 'bg-gray-100 color-strong' : 'color-muted hover:bg-gray-50 hover:color-strong'; ?>"
           <?= $is_current ? 'aria-current="page"' : ''; ?>><?= e($item['label']); ?></a>
       </li>
     <?php endforeach; ?>

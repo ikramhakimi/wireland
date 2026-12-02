@@ -109,9 +109,9 @@ $checkout_steps = [
   ['label' => 'Confirmation', 'status' => 'upcoming'],
 ];
 $step_marker_class = [
-  'done'     => 'bg-slate-900 color-invert-strong',
-  'current'  => 'border-2 border-slate-900 color-strong',
-  'upcoming' => 'border border-slate-300 color-muted',
+  'done'     => 'bg-gray-900 color-invert-strong',
+  'current'  => 'border-2 border-gray-900 color-strong',
+  'upcoming' => 'border border-gray-300 color-muted',
 ];
 $error_anchors = ['payment' => 'checkout-payment-card'];
 $back_button = [
@@ -154,7 +154,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
             <li class="checkout-step flex items-center gap-2
               sm:gap-3" <?= $step['status'] === 'current' ? 'aria-current="step"' : ''; ?>>
               <?php if ($index > 0): ?>
-                <span class="checkout-step-line h-px w-6 bg-slate-300
+                <span class="checkout-step-line h-px w-6 bg-gray-300
                   sm:w-12" aria-hidden="true"></span>
               <?php endif; ?>
               <span class="checkout-step-marker flex-center size-6 shrink-0 text-xs font-medium tabular-nums rounded-full
@@ -188,7 +188,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
             <?php foreach ($field_groups as $group => $group_label): ?>
               <fieldset class="checkout-fields grid gap-y-4 gap-x-3
                 sm:grid-cols-2">
-                <legend class="checkout-legend block w-full text-base bg-slate-100 px-5 leading-12 mb-5 rounded-lg font-medium color-strong
+                <legend class="checkout-legend block w-full text-base bg-gray-100 px-5 leading-12 mb-5 rounded-lg font-medium color-strong
                   sm:col-span-2"><?= e($group_label); ?></legend>
                 <?php if ($group === 'contact'): ?>
                   <p class="checkout-login text-sm color-muted
@@ -213,7 +213,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
               </fieldset>
             <?php endforeach; ?>
             <fieldset class="checkout-payment grid gap-4">
-              <legend class="checkout-legend block w-full text-base bg-slate-100 px-5 leading-12 mb-5 rounded-lg font-medium color-strong">Payment</legend>
+              <legend class="checkout-legend block w-full text-base bg-gray-100 px-5 leading-12 mb-5 rounded-lg font-medium color-strong">Payment</legend>
               <div class="checkout-payment-options flex flex-col items-start gap-2">
                 <?php foreach ($payment_methods as $method => $method_label): ?>
                   <?php component('forms/choice', [
@@ -242,7 +242,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
               </li>
             <?php endforeach; ?>
           </ul>
-          <dl class="checkout-delivery grid mt-6 text-sm divide-y divide-dashed divide-slate-300">
+          <dl class="checkout-delivery grid mt-6 text-sm divide-y divide-dashed divide-gray-300">
             <?php foreach ($store_delivery_facts as $fact): ?>
               <div class="checkout-delivery-row grid grid-cols-2 items-baseline gap-4 py-1.5">
                 <dt class="checkout-delivery-label color-muted"><?= e($fact['label']); ?></dt>

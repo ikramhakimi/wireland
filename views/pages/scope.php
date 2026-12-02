@@ -198,12 +198,12 @@ $scope_page_exists = static function (string $path): bool {
 <section class="pt-50">
   <div class="container">
     <div>
-      <div class="bg-slate-400 rounded-md size-20 mb-10"></div>
+      <div class="bg-gray-400 rounded-md size-20 mb-10"></div>
       <h1 class="font-display text-4xl leading-12 text-pretty color-strong" style="font-weight: 700 !important;">
         Project Scope
       </h1>
 
-      <div class="mt-6 pt-6 border-t border-slate-200">
+      <div class="mt-6 pt-6 border-t border-gray-200">
         <h2 class="text-2xl font-semibold color-strong">Scope of Work</h2>
         <?php foreach ($scope_groups as $group) : ?>
           <div class="mt-8 overflow-x-auto">
@@ -211,12 +211,12 @@ $scope_page_exists = static function (string $path): bool {
               <caption class="pb-4 text-left text-lg font-semibold color-strong">
                 <?= htmlspecialchars($group['label']); ?>
               </caption>
-              <thead class="bg-slate-100 color-strong">
+              <thead class="bg-gray-100 color-strong">
                 <tr>
-                  <th scope="col" class="w-56 border border-slate-200 px-4 py-3 font-semibold">Page</th>
-                  <th scope="col" class="border border-slate-200 px-4 py-3 font-semibold">Description</th>
-                  <th scope="col" class="w-72 border border-slate-200 px-4 py-3 font-semibold">Pages</th>
-                  <th scope="col" class="w-28 border border-slate-200 px-4 py-3 font-semibold">Status</th>
+                  <th scope="col" class="w-56 border border-gray-200 px-4 py-3 font-semibold">Page</th>
+                  <th scope="col" class="border border-gray-200 px-4 py-3 font-semibold">Description</th>
+                  <th scope="col" class="w-72 border border-gray-200 px-4 py-3 font-semibold">Pages</th>
+                  <th scope="col" class="w-28 border border-gray-200 px-4 py-3 font-semibold">Status</th>
                 </tr>
               </thead>
               <tbody>
@@ -226,13 +226,13 @@ $scope_page_exists = static function (string $path): bool {
                   $is_done     = count($built_pages) === count($row['pages']);
                   ?>
                   <tr>
-                    <th scope="row" class="border border-slate-200 px-4 py-4 align-top font-medium color-strong">
+                    <th scope="row" class="border border-gray-200 px-4 py-4 align-top font-medium color-strong">
                       <?= htmlspecialchars($row['title']); ?>
                     </th>
-                    <td class="border border-slate-200 px-4 py-4 align-top">
+                    <td class="border border-gray-200 px-4 py-4 align-top">
                       <?= htmlspecialchars($row['description']); ?>
                     </td>
-                    <td class="border border-slate-200 px-4 py-4 align-top">
+                    <td class="border border-gray-200 px-4 py-4 align-top">
                       <?php foreach ($row['pages'] as $page_path) : ?>
                         <?php $page_uri = trim($page_path, '/'); ?>
                         <?php if (in_array($page_path, $built_pages, true)) : ?>
@@ -259,7 +259,7 @@ $scope_page_exists = static function (string $path): bool {
                         <?php endforeach; ?>
                       <?php endif; ?>
                     </td>
-                    <td class="border border-slate-200 px-4 py-4 align-top">
+                    <td class="border border-gray-200 px-4 py-4 align-top">
                       <?php component('badge', [
                         'label' => $is_done ? 'Done' : 'Pending',
                         'tone'  => $is_done ? 'positive' : 'attention',

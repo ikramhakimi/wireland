@@ -14,7 +14,7 @@ $value_text = $value_text ?? '';
 $tone       = ($tone ?? 'default') === 'attention' ? 'attention' : 'default';
 $class      = $class ?? '';
 $percent    = (int) round($value / $max * 100);
-$bar_class  = $tone === 'attention' ? 'bg-amber-600' : 'bg-slate-900';
+$bar_class  = $tone === 'attention' ? 'bg-amber-600' : 'bg-gray-900';
 
 if ($label === '') {
   return;
@@ -29,7 +29,7 @@ if ($label === '') {
       </span>
     <?php endif; ?>
   </p>
-  <span class="progress-bar relative block h-1.5 mt-2 rounded-full overflow-hidden bg-slate-200" role="progressbar"
+  <span class="progress-bar relative block h-1.5 mt-2 rounded-full overflow-hidden bg-gray-200" role="progressbar"
     aria-label="<?= e($label); ?>" aria-valuemin="0" aria-valuemax="<?= $max; ?>" aria-valuenow="<?= $value; ?>"
     <?= $value_text !== '' ? 'aria-valuetext="' . e($value_text) . '"' : ''; ?>>
     <span class="progress-fill absolute inset-y-0 left-0 rounded-full <?= $bar_class; ?>"

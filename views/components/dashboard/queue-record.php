@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Component: Follow-up record
+ * Component: Queue record
  * Purpose: Drawer content for one follow-up: earlier attempts, then the form that records the outcome.
  * Structure: Facts; Prescription (prescription products: ID, status, items, orders used, valid until, link to
  *            the assessment); History list (oldest first); for an open follow-up, a POST form with outcome and
@@ -89,7 +89,7 @@ $summary_field = [
     : 'Shown in the patient’s account.',
 ];
 ?>
-<div class="follow-up-record grid gap-8">
+<div class="queue-record grid gap-8">
   <?php component('facts', [
     'layout' => 'rows',
     'items'  => [
@@ -112,26 +112,26 @@ $summary_field = [
   ]); ?>
 
   <?php if ($prescription !== null || $is_request): ?>
-    <section class="follow-up-prescription" aria-labelledby="<?= e($field_id('prescription')); ?>">
-      <h3 id="<?= e($field_id('prescription')); ?>" class="follow-up-prescription-title text-sm font-medium
+    <section class="queue-record-prescription" aria-labelledby="<?= e($field_id('prescription')); ?>">
+      <h3 id="<?= e($field_id('prescription')); ?>" class="queue-record-prescription-title text-sm font-medium
         color-strong">
         Prescription
       </h3>
       <?php if ($prescription === null): ?>
-        <p class="follow-up-prescription-empty mt-3 text-sm text-pretty color-muted">
+        <p class="queue-record-prescription-empty mt-3 text-sm text-pretty color-muted">
           No prescription on record for this product.
         </p>
       <?php else: ?>
-        <div class="follow-up-prescription-card grid gap-3 mt-3 p-3 rounded-lg bg-slate-50">
-          <div class="follow-up-prescription-header flex flex-wrap items-center justify-between gap-2">
-            <p class="follow-up-prescription-id text-sm font-medium tabular-nums color-strong">
+        <div class="queue-record-prescription-card grid gap-3 mt-3 p-3 rounded-lg bg-gray-50">
+          <div class="queue-record-prescription-header flex flex-wrap items-center justify-between gap-2">
+            <p class="queue-record-prescription-id text-sm font-medium tabular-nums color-strong">
               <?= e($prescription['prescription']['id']); ?>
             </p>
             <?php component('badge', $prescription['badge']); ?>
           </div>
-          <ul class="follow-up-prescription-items grid gap-2" role="list">
+          <ul class="queue-record-prescription-items grid gap-2" role="list">
             <?php foreach ($prescription['prescription']['items'] as $rx_item): ?>
-              <li class="follow-up-prescription-item text-sm">
+              <li class="queue-record-prescription-item text-sm">
                 <span class="font-medium color-strong">
                   <?= e($prescription['products'][$rx_item['product_id']]['name'] ?? $rx_item['product_id']); ?>
                 </span>
@@ -149,7 +149,7 @@ $summary_field = [
               ['label' => 'Valid Until', 'value' => follow_up_label_date($prescription['prescription']['valid_until'])],
             ],
           ]); ?>
-          <div class="follow-up-prescription-actions flex">
+          <div class="queue-record-prescription-actions flex">
             <?php component('button', [
               'label'      => 'View ' . $prescription['assessment_id'],
               'href'       => $prescription['href'],
@@ -164,34 +164,34 @@ $summary_field = [
         <?php component('alert', [
           'tone'  => 'attention',
           'title' => $rx_notice,
-          'class' => 'follow-up-prescription-notice mt-3',
+          'class' => 'queue-record-prescription-notice mt-3',
         ]); ?>
       <?php endif; ?>
     </section>
   <?php endif; ?>
 
   <?php if ($past !== []): ?>
-    <section class="follow-up-history" aria-labelledby="<?= e($field_id('history')); ?>">
-      <h3 id="<?= e($field_id('history')); ?>" class="follow-up-history-title text-sm font-medium color-strong">
+    <section class="queue-record-history" aria-labelledby="<?= e($field_id('history')); ?>">
+      <h3 id="<?= e($field_id('history')); ?>" class="queue-record-history-title text-sm font-medium color-strong">
         History
       </h3>
-      <ol class="follow-up-history-list grid gap-3 mt-3" role="list">
+      <ol class="queue-record-history-list grid gap-3 mt-3" role="list">
         <?php foreach ($past as $entry): ?>
-          <li class="follow-up-history-item p-3 rounded-lg bg-slate-50">
-            <p class="follow-up-history-meta flex flex-wrap items-center gap-2 text-xs color-muted">
+          <li class="queue-record-history-item p-3 rounded-lg bg-gray-50">
+            <p class="queue-record-history-meta flex flex-wrap items-center gap-2 text-xs color-muted">
               <?php component('badge', $history_badge($entry)); ?>
               <span><?= e(follow_up_label_date($entry['done_on'])); ?> · <?= e($entry['done_by']); ?></span>
             </p>
             <?php if ($entry['note'] !== ''): ?>
-              <p class="follow-up-history-note mt-2 text-sm text-pretty whitespace-pre-line color-default"><?= e($entry['note']); ?></p>
+              <p class="queue-record-history-note mt-2 text-sm text-pretty whitespace-pre-line color-default"><?= e($entry['note']); ?></p>
             <?php endif; ?>
             <?php if ($entry['summary'] !== ''): ?>
-              <p class="follow-up-history-summary mt-2 text-sm text-pretty color-default">
+              <p class="queue-record-history-summary mt-2 text-sm text-pretty color-default">
                 <span class="color-muted">For patient:</span> <?= e($entry['summary']); ?>
               </p>
             <?php endif; ?>
             <?php if ($entry['refill'] !== ''): ?>
-              <p class="follow-up-history-refill mt-2 text-xs color-muted">
+              <p class="queue-record-history-refill mt-2 text-xs color-muted">
                 Refill: <?= e($config['refills'][$entry['refill']]); ?>
               </p>
             <?php endif; ?>
@@ -202,13 +202,13 @@ $summary_field = [
   <?php endif; ?>
 
   <?php if ($is_open): ?>
-    <form id="<?= e($form_id); ?>" action="<?= e($action); ?>" method="post" class="follow-up-form grid gap-6">
+    <form id="<?= e($form_id); ?>" action="<?= e($action); ?>" method="post" class="queue-record-form grid gap-6">
       <input type="hidden" name="token" value="<?= e($token); ?>">
       <input type="hidden" name="follow_up_id" value="<?= e($record['id']); ?>">
 
-      <fieldset class="follow-up-fieldset">
+      <fieldset class="queue-record-fieldset">
         <legend class="field-label mb-2"><?= $is_request ? 'Decision' : 'Outcome'; ?></legend>
-        <div class="follow-up-choices flex flex-col items-start gap-2">
+        <div class="queue-record-choices flex flex-col items-start gap-2">
           <?php foreach ($outcome_labels as $value => $label): ?>
             <?php component('forms/choice', [
               'id'       => $field_id('outcome-' . $value),
@@ -223,9 +223,9 @@ $summary_field = [
       </fieldset>
 
       <?php if (!$is_request): ?>
-        <fieldset class="follow-up-fieldset" aria-describedby="<?= e($field_id('refill-helper')); ?>">
+        <fieldset class="queue-record-fieldset" aria-describedby="<?= e($field_id('refill-helper')); ?>">
           <legend class="field-label mb-2">Refill</legend>
-          <div class="follow-up-choices flex flex-col items-start gap-2">
+          <div class="queue-record-choices flex flex-col items-start gap-2">
             <?php foreach ($config['refills'] as $value => $label): ?>
               <?php component('forms/choice', [
                 'id'    => $field_id('refill-' . $value),
@@ -236,7 +236,7 @@ $summary_field = [
               ]); ?>
             <?php endforeach; ?>
           </div>
-          <p id="<?= e($field_id('refill-helper')); ?>" class="follow-up-helper mt-2 text-xs text-pretty color-muted">
+          <p id="<?= e($field_id('refill-helper')); ?>" class="queue-record-helper mt-2 text-xs text-pretty color-muted">
             Only for Going Well.
             <?= $item['is_prescription'] ? 'Prescription refills need a check-in and doctor approval.' : ''; ?>
           </p>

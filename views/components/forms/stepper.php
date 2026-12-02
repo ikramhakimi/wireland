@@ -29,7 +29,7 @@ $size_classes = [
 ][$size];
 $button_class = 'stepper-button flex items-center justify-center shrink-0 ' . $size_classes['button']
   . ' color-default rounded-md cursor-pointer
-  hover:bg-slate-100 hover:color-strong
+  hover:bg-gray-100 hover:color-strong
   focus-visible:outline-2 focus-visible:outline-blue-800
   disabled:color-muted disabled:bg-transparent disabled:cursor-not-allowed';
 
@@ -47,7 +47,7 @@ if ($id === '' || $label === '') {
     <?php if ($error !== ''): ?>aria-invalid="true"<?php endif; ?>
     class="stepper-outline field-control inline-flex items-center w-auto <?= $size_classes['outline']; ?> p-px
       focus-within:border-blue-600 focus-within:ring-2 focus-within:ring-blue-600/40
-      data-[disabled=true]:border-slate-200 data-[disabled=true]:bg-slate-100
+      data-[disabled=true]:border-gray-200 data-[disabled=true]:bg-gray-100
       js-component-stepper">
     <button type="button" aria-label="Decrease <?= e($label); ?>" aria-controls="<?= e($id); ?>"
       <?php if ($disabled || $value <= $min): ?>disabled<?php endif; ?>

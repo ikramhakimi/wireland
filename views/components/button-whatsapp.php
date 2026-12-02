@@ -14,11 +14,11 @@ $display_class = !empty($hide_mobile) ? 'hidden md:flex' : 'flex';
   target="_blank"
   rel="noopener noreferrer"
   class="whatsapp-button fixed bottom-6 right-5 z-40 <?= $display_class; ?> size-16 items-center justify-center rounded-full
-    bg-slate-800 bg-linear-to-br--from-slate-400--via-slate-600--to-slate-500
-    ring-1 ring-inset ring-slate-900/50
-    shadow-xl shadow-slate-900/40
+    bg-gray-800 bg-linear-to-br--from-gray-400--via-gray-600--to-gray-500
+    ring-1 ring-inset ring-gray-900/50
+    shadow-xl shadow-gray-900/40
     color-invert-strong transition-all duration-300 ease-out motion-reduce:transition-none
-    hover:bg-slate-700 focus-visible:outline-2
+    hover:bg-gray-700 focus-visible:outline-2
     focus-visible:outline-offset-2 focus-visible:outline-emerald-700 js-component-button-whatsapp"
   aria-label="Chat with RR Hair Clinic on WhatsApp (opens in a new tab)"
 >

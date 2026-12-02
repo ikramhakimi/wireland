@@ -91,7 +91,7 @@ Dr Safwan Jamael             ← All Active only, text-xs muted
 |---|---|
 | State and rules | `includes/assessments-state.php` (release, claim errors, queue `all`, `workflow-list` queue key), `includes/assessment-item.php` (`can_release`, `released`, `doctor`, `action`), `includes/workflow-assessments-demo.php` (seed AS-3131/3132 for Dr Safwan) |
 | Pages | `views/pages/dashboard/workflow-list.php` (tabs, workload line, group counts, flash Review button), `views/pages/dashboard/assessment.php` (review page: Release, released line, `?queue=workflow-list`) |
-| Row components | `views/components/dashboard/assessment-row.php`, `assessment-action.php` (`link` option), `assessment-release.php` (new modal) |
+| Row components | `views/components/dashboard/queue-row.php`, `queue-action.php` (`link` option), `assessment-release.php` (modal) |
 | Design system | `button.php` + `button.css` (`ghost`), `dropdown.php` (`trigger_color`, item `modal`), `link.css` (`link-subtle`), `tabs.css` (underline gap 12px below 640px), `tooltip.php` + `assets/js/overlays.js` (anchor), `/design` demos for Buttons, Links and Dropdown |
 | Layout and docs | `layout-dashboard.php` (`$page_nav_current`, modal.js on workflow-list), `docs/flow-assessment.md` |
 

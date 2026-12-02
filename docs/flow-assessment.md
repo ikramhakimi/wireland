@@ -140,7 +140,7 @@ Open listed AS-3001 and AS-3101 for the same patient. POST actions, the review p
 - State and handlers: [assessments state](../includes/assessments-state.php) (claim, release, decide,
   consultation outcome, stop, patient reply, renewal submit, queue groups),
   [seed and rules](../includes/assessments-data.php), [card data](../includes/assessment-item.php).
-- Components: [card](../views/components/dashboard/assessment-card.php),
+- Components: [queue card](../views/components/dashboard/queue-card.php),
   [decision pad](../views/components/dashboard/assessment-decision.php),
   [story](../views/components/dashboard/assessment-story.php),
   [thread](../views/components/dashboard/assessment-thread.php),

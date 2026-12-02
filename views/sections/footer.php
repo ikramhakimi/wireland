@@ -105,7 +105,7 @@ $show_products = $popular_products !== [];
                   <li><a href="#"><?= e(t('site.footer.clinic.faq')); ?></a></li>
                   <li><a href="#"><?= e(t('site.footer.clinic.book_consultation')); ?></a></li>
                   <li><a href="#"><?= e(t('site.footer.clinic.contact')); ?></a></li>
-                  <li class="footer-divider w-5 my-3 border-t border-slate-300"></li>
+                  <li class="footer-divider w-5 my-3 border-t border-gray-300"></li>
                   <li><a href="#"><?= e(t('site.footer.clinic.privacy_policy')); ?></a></li>
                   <li><a href="#"><?= e(t('site.footer.clinic.shipping_policy')); ?></a></li>
                   <li><a href="#"><?= e(t('site.footer.clinic.cancellation_refund')); ?></a></li>
@@ -118,7 +118,7 @@ $show_products = $popular_products !== [];
       </div>
     <?php endif; ?>
 
-    <div class="footer-bottom pt-5 text-xs border-t border-slate-100 color-muted
+    <div class="footer-bottom pt-5 text-xs border-t border-gray-100 color-muted
       md:flex md:items-center md:justify-between">
       <div class="footer-copyright"><?= e(t('site.footer.copyright', ['year' => '2026'])); ?></div>
       <div class="footer-company mt-2 md:mt-0"><?= e(t('site.brand.company')); ?></div>

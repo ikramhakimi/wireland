@@ -37,7 +37,7 @@ $styles  = [
     'value' => 'mt-1 ' . $grid_value_size . ' font-medium text-pretty color-strong',
   ],
   'rows'   => [
-    'list'  => 'grid text-sm divide-y divide-dashed divide-slate-300',
+    'list'  => 'grid text-sm divide-y divide-dashed divide-gray-300',
     'item'  => 'grid grid-cols-2 items-baseline gap-4 ' . $row_pad,
     'label' => 'color-muted',
     'value' => 'text-pretty color-strong' . $value_align,
@@ -56,7 +56,7 @@ if ($items === []) {
       <dd class="facts-value <?= $style['value']; ?>">
         <?php if (($item['href'] ?? '') !== ''): ?>
           <a href="<?= e($item['href']); ?>"
-            class="facts-link underline decoration-slate-300 underline-offset-4 wrap-anywhere hover:decoration-current
+            class="facts-link underline decoration-gray-300 underline-offset-4 wrap-anywhere hover:decoration-current
               focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800"><?= e($item['value']); ?></a>
         <?php else: ?>
           <?= e($item['value']); ?>

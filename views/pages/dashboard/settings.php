@@ -196,9 +196,9 @@ $render_navigation = static function (string $id_prefix) use ($settings_sections
         <li class="settings-nav-item">
           <a href="<?= e($settings_url . '?section=' . $key); ?>"
             class="settings-nav-link flex items-center gap-2 min-h-7 px-3 rounded-md text-sm color-default
-              hover:bg-slate-100 hover:color-strong
+              hover:bg-gray-100 hover:color-strong
               focus-visible:outline-2 focus-visible:outline-blue-800
-              aria-[current=page]:bg-slate-100 aria-[current=page]:font-medium aria-[current=page]:color-strong"
+              aria-[current=page]:bg-gray-100 aria-[current=page]:font-medium aria-[current=page]:color-strong"
             <?= $key === $section_key ? 'aria-current="page"' : ''; ?>>
             <?php svg($section['icon'], 'settings-nav-icon opacity-50 size-4 shrink-0'); ?>
             <span class="settings-nav-label min-w-0 flex-1 truncate"><?= e($section['label']); ?></span>
@@ -213,14 +213,14 @@ $render_navigation = static function (string $id_prefix) use ($settings_sections
 ?>
 <section aria-labelledby="settings-title" class="section section-settings py-0!">
   <div class="settings lg:flex lg:gap-8 lg:min-h-dvh lg:-my-6">
-    <aside class="settings-sidebar hidden lg:block lg:w-80 lg:py-6 lg:pr-6 shrink-0 lg:border-r lg:border-slate-200"
+    <aside class="settings-sidebar hidden lg:block lg:w-80 lg:py-6 lg:pr-6 shrink-0 lg:border-r lg:border-gray-200"
       aria-label="Settings sections">
       <div class="settings-sidebar-inner lg:sticky lg:top-6">
         <?php $render_navigation('settings-nav'); ?>
       </div>
     </aside>
 
-    <details class="settings-disclosure group mb-6 rounded-lg border border-slate-200 bg-white lg:hidden">
+    <details class="settings-disclosure group mb-6 rounded-lg border border-gray-200 bg-white lg:hidden">
       <summary class="settings-summary flex items-center justify-between gap-2 min-h-11 px-4
         text-sm font-medium color-strong cursor-pointer list-none
         focus-visible:outline-2 focus-visible:outline-blue-800 [&::-webkit-details-marker]:hidden">
@@ -241,7 +241,7 @@ $render_navigation = static function (string $id_prefix) use ($settings_sections
           'content_flush' => true,
           'content'       => static function () use ($team_members): void {
             ?>
-            <ul class="settings-team divide-y divide-slate-100">
+            <ul class="settings-team divide-y divide-gray-100">
               <?php foreach ($team_members as $member): ?>
                 <li class="settings-member flex flex-wrap items-center justify-between gap-3 px-5 py-4">
                   <div class="settings-member-identity min-w-0">

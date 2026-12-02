@@ -655,7 +655,7 @@ $account_layout = [
         <ul class="account-treatment-list grid gap-4 mt-8" role="list">
           <?php foreach ($cards as $card): ?>
             <li class="account-treatment-item">
-              <article class="treatment rounded-xl border border-slate-200 bg-white p-5 sm:p-6"
+              <article class="treatment rounded-xl border border-gray-200 bg-white p-5 sm:p-6"
                 aria-labelledby="<?= e($card['id']); ?>">
                 <div class="treatment-header flex flex-wrap items-start justify-between gap-3">
                   <div class="treatment-heading">
@@ -672,7 +672,7 @@ $account_layout = [
                 <p class="treatment-text mt-6 text-sm text-pretty color-default"><?= e($card['text']); ?></p>
 
                 <?php if ($card['summary'] !== ''): ?>
-                  <figure class="treatment-summary mt-4 p-4 rounded-lg bg-slate-50">
+                  <figure class="treatment-summary mt-4 p-4 rounded-lg bg-gray-50">
                     <figcaption class="treatment-summary-author text-xs color-muted">
                       From <?= e($follow_ups['doctor']); ?>
                     </figcaption>
@@ -697,11 +697,11 @@ $account_layout = [
                 <?php component('facts', [
                   'items'   => $card['facts'],
                   'columns' => 3,
-                  'class'   => 'treatment-meta mt-6 pt-5 border-t border-slate-100',
+                  'class'   => 'treatment-meta mt-6 pt-5 border-t border-gray-100',
                 ]); ?>
 
                 <?php if ($card['offer'] !== null): ?>
-                  <div class="treatment-offer-box flex flex-col gap-3 mt-6 p-4 rounded-lg bg-slate-50
+                  <div class="treatment-offer-box flex flex-col gap-3 mt-6 p-4 rounded-lg bg-gray-50
                     sm:flex-row sm:items-center sm:justify-between">
                     <p class="treatment-offer-text text-sm text-pretty color-strong"><?= e($card['offer_text']); ?></p>
                     <?php component('button', $card['offer']); ?>
@@ -753,7 +753,7 @@ $account_layout = [
           <?php component('facts', [
             'items'  => $assessment_offer['facts'],
             'layout' => 'inline',
-            'class'  => 'account-status-facts pt-4 border-t border-dashed border-slate-300',
+            'class'  => 'account-status-facts pt-4 border-t border-dashed border-gray-300',
           ]); ?>
         </section>
       <?php endif; ?>
@@ -779,7 +779,7 @@ $account_layout = [
         <ul class="treatment-past-list grid gap-4 mt-4" role="list" aria-label="Past orders">
           <?php foreach ($past_rows as $row): ?>
             <li class="treatment-past-item">
-              <article class="treatment treatment-past rounded-xl border border-slate-200 bg-slate-50 p-5 sm:p-6"
+              <article class="treatment treatment-past rounded-xl border border-gray-200 bg-gray-50 p-5 sm:p-6"
                 aria-labelledby="<?= e($row['id']); ?>">
                 <div class="treatment-header flex flex-wrap items-start justify-between gap-3">
                   <h2 id="<?= e($row['id']); ?>" class="treatment-title text-sm font-semibold color-muted">
@@ -796,7 +796,7 @@ $account_layout = [
                 <?php component('facts', [
                   'items'   => $row['facts'],
                   'layout'  => 'inline',
-                  'class'   => 'treatment-meta mt-4 pt-4 border-t border-slate-200',
+                  'class'   => 'treatment-meta mt-4 pt-4 border-t border-gray-200',
                 ]); ?>
               </article>
             </li>

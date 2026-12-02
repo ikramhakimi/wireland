@@ -42,7 +42,7 @@ $send_button = [
 ?>
 <form class="chat-composer<?= $class !== '' ? ' ' . e($class) : ''; ?> js-component-chat-composer"
   data-max-images="<?= $max_images; ?>" novalidate>
-  <div class="chat-composer-box rounded-2xl border border-slate-300 bg-white focus-within:border-slate-500">
+  <div class="chat-composer-box rounded-2xl border border-gray-300 bg-white focus-within:border-gray-500">
     <ul class="chat-composer-previews flex flex-wrap gap-2 px-3 pt-3 js-chat-composer-previews" role="list"
       aria-label="Attached photos" hidden></ul>
     <label for="<?= e($id); ?>-text" class="sr-only"><?= e($label); ?></label>

@@ -88,11 +88,11 @@ $hero_marquee = [
           ?>
           <figure class="result flex flex-col gap-3 w-64"<?= $hidden; ?>>
             <div class="result-media grid grid-cols-2 gap-1 aspect-4/3 overflow-hidden rounded-lg">
-              <div class="result-before flex items-end p-2 bg-slate-300" role="img"
+              <div class="result-before flex items-end p-2 bg-gray-300" role="img"
                 aria-label="<?= e($data['concern']); ?> before treatment">
                 <span class="result-label px-2 py-0.5 text-xs font-medium rounded-sm bg-white color-strong">Month 0</span>
               </div>
-              <div class="result-after flex items-end p-2 bg-slate-200" role="img"
+              <div class="result-after flex items-end p-2 bg-gray-200" role="img"
                 aria-label="<?= e($data['concern']); ?> at month <?= e($data['month']); ?>">
                 <span class="result-label px-2 py-0.5 text-xs font-medium rounded-sm bg-white color-strong">
                   Month <?= e($data['month']); ?>
@@ -108,7 +108,7 @@ $hero_marquee = [
           continue;
         }
         ?>
-        <figure class="review flex flex-col justify-between gap-6 w-72 p-5 rounded-lg bg-slate-100"<?= $hidden; ?>>
+        <figure class="review flex flex-col justify-between gap-6 w-72 p-5 rounded-lg bg-gray-100"<?= $hidden; ?>>
           <blockquote class="review-quote text-sm text-pretty color-strong">“<?= e($data['quote']); ?>”</blockquote>
           <figcaption class="review-author flex items-center gap-3">
             <?php component('thumbnail', ['type' => 'avatar', 'size' => '32', 'class' => 'review-image shrink-0']); ?>
@@ -140,7 +140,7 @@ $hero_marquee = [
       </header>
 
       <div class="hero-media lg:col-span-6">
-        <div class="video relative aspect-4/3 overflow-hidden rounded-xl bg-slate-200">
+        <div class="video relative aspect-4/3 overflow-hidden rounded-xl bg-gray-200">
           <div class="video-frame flex-center absolute inset-0 p-4 text-center text-xs color-muted" role="img"
             aria-label="<?= e($hero_doctor['name']); ?> introducing the online assessment">
             Doctor intro video, about 45 seconds
@@ -148,7 +148,7 @@ $hero_marquee = [
           <div class="video-footer absolute inset-x-0 bottom-0 flex items-center gap-3 p-4">
             <button type="button" aria-pressed="false" aria-label="Play intro video"
               class="video-play flex-center shrink-0 size-12 rounded-full bg-white color-strong shadow-sm
-                hover:bg-slate-100
+                hover:bg-gray-100
                 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700
                 js-component-home-hero-video-play">
               <span class="video-play-icon js-component-home-hero-video-icon-play">
@@ -162,8 +162,8 @@ $hero_marquee = [
             <div class="video-meta min-w-0 flex-1 px-3 py-2 rounded-lg bg-white">
               <p class="video-name text-sm font-medium color-strong"><?= e($hero_doctor['name']); ?></p>
               <p class="video-role text-xs color-muted"><?= e($hero_doctor_meta); ?></p>
-              <div class="video-progress mt-2 h-1 overflow-hidden rounded-full bg-slate-200" aria-hidden="true">
-                <div class="video-progress-bar h-full w-0 bg-slate-800 js-component-home-hero-video-progress"></div>
+              <div class="video-progress mt-2 h-1 overflow-hidden rounded-full bg-gray-200" aria-hidden="true">
+                <div class="video-progress-bar h-full w-0 bg-gray-800 js-component-home-hero-video-progress"></div>
               </div>
             </div>
           </div>

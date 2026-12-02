@@ -71,13 +71,13 @@
 }
 
 .carousel .carousel-control {
-  border-color: var(--carousel-control-border-color, var(--color-slate-300, #d4d4d8));
+  border-color: var(--carousel-control-border-color, var(--color-gray-300, #d4d4d8));
   background-color: var(--carousel-control-background, #fff);
-  color: var(--carousel-control-color, var(--color-slate-800, #27272a));
+  color: var(--carousel-control-color, var(--color-gray-800, #27272a));
 }
 
 @media (hover: hover) {
   .carousel .carousel-control:hover {
-    background-color: var(--carousel-control-hover-background, var(--color-slate-100, #f4f4f5));
+    background-color: var(--carousel-control-hover-background, var(--color-gray-100, #f4f4f5));
   }
 }

@@ -70,7 +70,7 @@ $render_group = static function (array $group_rows, string $empty, string $tab_k
     <p class="assessments-empty p-4 text-sm color-muted"><?= e($empty); ?></p>
   <?php else: ?>
     <div aria-hidden="true" class="data-table-header hidden px-4 py-3
-      text-xs font-medium color-muted border-b border-slate-200">
+      text-xs font-medium color-muted border-b border-gray-200">
       <div class="data-table-heading-group flex gap-4 min-w-0 basis-2/5 shrink-0">
         <span class="data-table-heading w-3/4 shrink-0">Patient</span>
         <span class="data-table-heading w-6 shrink-0">Updates</span>
@@ -82,7 +82,7 @@ $render_group = static function (array $group_rows, string $empty, string $tab_k
     </div>
     <ul class="assessments-list data-table-list" role="list">
       <?php foreach ($group_rows as $record): ?>
-        <?php component('dashboard/assessment-row', [
+        <?php component('dashboard/queue-row', [
           'item'         => $row_item($record),
           'token'        => $assessments['token'],
           'action_url'   => $assessments['queue_url'],

@@ -67,7 +67,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
 
     <?php foreach (array_keys($shop_groups) as $index => $category): ?>
       <?php $items = $shop_groups[$category]; ?>
-      <section id="<?= e($shop_group_id($index)); ?>" class="shop-group scroll-mt-24 mt-12 pt-8 border-t border-slate-200
+      <section id="<?= e($shop_group_id($index)); ?>" class="shop-group scroll-mt-24 mt-12 pt-8 border-t border-gray-200
         sm:mt-15" aria-labelledby="<?= e($shop_group_id($index)); ?>-title">
         <div class="shop-group-header flex items-baseline justify-between gap-4">
           <h2 id="<?= e($shop_group_id($index)); ?>-title" class="shop-group-title font-medium color-strong text-title-sm">

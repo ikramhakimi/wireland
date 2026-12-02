@@ -596,16 +596,16 @@ $account_layout = [
       <?php if ($cards === []): ?>
         <?php component('empty-state', $empty_state); ?>
       <?php else: ?>
-        <div class="treatments mt-8 rounded-xl border border-slate-200 bg-white">
+        <div class="treatments mt-8 rounded-xl border border-gray-200 bg-white">
           <?php foreach ($card_groups as $group): ?>
-            <section class="treatments-group border-b border-slate-100" aria-labelledby="<?= e($group['id']); ?>-title">
+            <section class="treatments-group border-b border-gray-100" aria-labelledby="<?= e($group['id']); ?>-title">
               <h2 id="<?= e($group['id']); ?>-title"
                 class="treatments-title flex items-center justify-between gap-3 px-5 pt-4 text-sm font-medium color-muted
                   sm:px-6">
                 <?= e($group['title']); ?>
                 <span class="treatments-count tabular-nums"><?= count($group['items']); ?></span>
               </h2>
-              <ul class="treatments-list divide-y divide-slate-100" role="list">
+              <ul class="treatments-list divide-y divide-gray-100" role="list">
                 <?php foreach ($group['items'] as $card): ?>
                   <li class="treatment grid gap-4 px-5 py-5
                     sm:px-6
@@ -692,7 +692,7 @@ $account_layout = [
           <?php component('facts', [
             'items'  => $assessment_offer['facts'],
             'layout' => 'inline',
-            'class'  => 'account-status-facts pt-4 border-t border-dashed border-slate-300',
+            'class'  => 'account-status-facts pt-4 border-t border-dashed border-gray-300',
           ]); ?>
         </section>
       <?php endif; ?>
@@ -718,7 +718,7 @@ $account_layout = [
         <ul class="treatment-past-list grid gap-4 mt-4" role="list" aria-label="Past orders">
           <?php foreach ($past_rows as $row): ?>
             <li class="treatment-past-item">
-              <article class="treatment treatment-past rounded-xl border border-slate-200 bg-slate-50 p-5 sm:p-6"
+              <article class="treatment treatment-past rounded-xl border border-gray-200 bg-gray-50 p-5 sm:p-6"
                 aria-labelledby="<?= e($row['id']); ?>">
                 <div class="treatment-header flex flex-wrap items-start justify-between gap-3">
                   <h2 id="<?= e($row['id']); ?>" class="treatment-title text-sm font-semibold color-muted">
@@ -735,7 +735,7 @@ $account_layout = [
                 <?php component('facts', [
                   'items'   => $row['facts'],
                   'layout'  => 'inline',
-                  'class'   => 'treatment-meta mt-4 pt-4 border-t border-slate-200',
+                  'class'   => 'treatment-meta mt-4 pt-4 border-t border-gray-200',
                 ]); ?>
               </article>
             </li>

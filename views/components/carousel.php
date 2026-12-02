@@ -24,8 +24,8 @@ $class                    = $class ?? '';
 $fade_class               = $fade_class ?? 'lg:w-16';
 $fade_color               = $fade_color ?? 'var(--color-white, #ffffff)';
 $control_background       = $control_background ?? '#fff';
-$control_color            = $control_color ?? 'var(--color-slate-800, #27272a)';
-$control_border_color     = $control_border_color ?? 'var(--color-slate-300, #d4d4d8)';
+$control_color            = $control_color ?? 'var(--color-gray-800, #27272a)';
+$control_border_color     = $control_border_color ?? 'var(--color-gray-300, #d4d4d8)';
 $control_hover_background = $control_hover_background ?? 'var(--color-white, #ffffff)';
 $render_items             = $render_items ?? null;
 $desktop_columns          = is_numeric($desktop_columns ?? null) && $desktop_columns > 0
@@ -65,18 +65,18 @@ if (!is_callable($render_items)) {
     --carousel-control-hover-background: <?= e($control_hover_background); ?>;">
   <?php if ($layout === 'simple'): ?>
     <div class="container mb-5">
-      <div class="carousel-header flex-split gap-4 bg-slate-200 px-5 py-3 rounded-lg">
+      <div class="carousel-header flex-split gap-4 bg-gray-200 px-5 py-3 rounded-lg">
         <?php if ($title !== ''): ?>
           <h2 id="<?= e($id); ?>-title" class="carousel-title text-base font-semibold color-strong"><?= e($title); ?></h2>
         <?php endif; ?>
         <div class="carousel-controls hidden items-center gap-1 ml-auto -mr-1
           md:flex
           js-component-carousel-controls" hidden>
-          <button type="button" class="carousel-prev bg-slate-300 rounded-md size-7 flex-center
+          <button type="button" class="carousel-prev bg-gray-300 rounded-md size-7 flex-center
             js-component-carousel-prev" aria-label="Previous slide" aria-controls="<?= e($track_id); ?>">
             <?php svg('arrow-left-line', 'size-5'); ?>
           </button>
-          <button type="button" class="carousel-next bg-slate-300 rounded-md size-7 flex-center
+          <button type="button" class="carousel-next bg-gray-300 rounded-md size-7 flex-center
             js-component-carousel-next" aria-label="Next slide" aria-controls="<?= e($track_id); ?>">
             <?php svg('arrow-right-line', 'size-5'); ?>
           </button>

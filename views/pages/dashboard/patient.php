@@ -196,7 +196,7 @@ $orders_card = [
     ?>
     <ol class="patient-orders grid gap-3" role="list">
       <?php foreach ($patient_orders as $item): ?>
-        <li class="patient-order flex flex-wrap items-center justify-between gap-3 p-4 rounded-lg bg-slate-50">
+        <li class="patient-order flex flex-wrap items-center justify-between gap-3 p-4 rounded-lg bg-gray-50">
           <div class="patient-order-heading min-w-0">
             <p class="patient-order-id text-sm font-medium tabular-nums color-strong"><?= e($item['id']); ?></p>
             <p class="patient-order-meta mt-1 text-xs color-muted"><?= e($item['meta']); ?></p>
@@ -231,7 +231,7 @@ $follow_ups_card = [
     ?>
     <ol class="patient-follow-ups grid gap-3" role="list">
       <?php foreach ($patient_follow_ups as $item): ?>
-        <li class="patient-follow-up flex flex-wrap items-center justify-between gap-3 p-4 rounded-lg bg-slate-50">
+        <li class="patient-follow-up flex flex-wrap items-center justify-between gap-3 p-4 rounded-lg bg-gray-50">
           <div class="patient-follow-up-heading min-w-0">
             <p class="patient-follow-up-product text-sm font-medium color-strong"><?= e($item['product']); ?></p>
             <p class="patient-follow-up-meta mt-1 text-xs color-muted"><?= e($item['meta']); ?></p>
@@ -264,7 +264,7 @@ $assessments_card    = [
     ?>
     <ol class="patient-assessments grid gap-3" role="list">
       <?php foreach ($patient_assessments as $item): ?>
-        <li class="patient-assessment flex flex-wrap items-center justify-between gap-3 p-4 rounded-lg bg-slate-50">
+        <li class="patient-assessment flex flex-wrap items-center justify-between gap-3 p-4 rounded-lg bg-gray-50">
           <div class="patient-assessment-heading min-w-0">
             <p class="patient-assessment-id text-sm font-medium tabular-nums color-strong"><?= e($item['id']); ?></p>
             <p class="patient-assessment-meta mt-1 text-xs color-muted">
@@ -301,7 +301,7 @@ $prescriptions_card = [
     ?>
     <ol class="patient-prescriptions grid gap-3" role="list">
       <?php foreach ($patient_prescriptions as $item): ?>
-        <li class="patient-prescription grid gap-3 p-4 rounded-lg bg-slate-50">
+        <li class="patient-prescription grid gap-3 p-4 rounded-lg bg-gray-50">
           <div class="patient-prescription-header flex flex-wrap items-center justify-between gap-2">
             <p class="patient-prescription-id text-sm font-medium tabular-nums color-strong"><?= e($item['id']); ?></p>
             <?php component('badge', $item['status']); ?>

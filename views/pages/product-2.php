@@ -166,7 +166,7 @@ $body_nav    = array_combine(
   array_column($body_blocks, 'id'),
   array_map(static fn (array $block): string => $block['nav'] ?? $block['title'], $body_blocks),
 );
-$block_class = 'body-block py-10 border-t border-slate-300 first:pt-0 first:border-t-0';
+$block_class = 'body-block py-10 border-t border-gray-300 first:pt-0 first:border-t-0';
 
 $share_button = [
   'label'         => 'Share',
@@ -249,9 +249,9 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
             <?php component('button', $hero_add_button); ?>
           </form>
           <?php if ($product_benefits !== []): ?>
-            <div class="product-benefits mt-8 pt-8 border-t border-slate-200">
+            <div class="product-benefits mt-8 pt-8 border-t border-gray-200">
               <h2 class="product-benefits-title text-base font-semibold color-strong">Key Benefits</h2>
-              <ul class="product-benefits-list grid mt-3 divide-y divide-dashed divide-slate-200">
+              <ul class="product-benefits-list grid mt-3 divide-y divide-dashed divide-gray-200">
                 <?php foreach ($product_benefits as $benefit): ?>
                   <li class="product-benefit flex items-center gap-4 py-3">
                     <span class="product-benefit-icon flex-center shrink-0 rounded-md" aria-hidden="true">
@@ -267,14 +267,14 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
         <div class="product-gallery min-w-0">
           <ul class="product-photos grid grid-cols-4 gap-2" aria-label="Product photos">
             <?php foreach ($product_photos as $index => $photo): ?>
-              <li class="product-photo relative flex-center aspect-square rounded-lg bg-slate-300 color-muted
+              <li class="product-photo relative flex-center aspect-square rounded-lg bg-gray-300 color-muted
                 <?= $index === 0 ? 'col-span-4' : ''; ?>">
                 <?php svg('image-line', 'product-photo-placeholder ' . ($index === 0 ? 'size-6' : 'size-4')); ?>
                 <span class="sr-only">Photo <?= $photo; ?> placeholder</span>
                 <?php if ($index === 0 && $format_pills !== []): ?>
                   <ul class="product-format absolute top-3 right-3 flex flex-wrap gap-1" aria-label="Product format">
                     <?php foreach ($format_pills as $pill): ?>
-                      <li class="badge inline-flex px-2.5 py-0.5 text-xs font-medium rounded-full border border-slate-300 bg-white color-default">
+                      <li class="badge inline-flex px-2.5 py-0.5 text-xs font-medium rounded-full border border-gray-300 bg-white color-default">
                         <?= e($pill); ?>
                       </li>
                     <?php endforeach; ?>
@@ -287,17 +287,17 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
       </div>
     </div>
   </section>
-  <nav class="product-nav border-b border-slate-200" aria-label="On this page">
+  <nav class="product-nav border-b border-gray-200" aria-label="On this page">
     <div class="container py-5">
-      <ul class="product-nav-list flex flex-wrap gap-y-3 divide-x divide-slate-200 -ml-4">
+      <ul class="product-nav-list flex flex-wrap gap-y-3 divide-x divide-gray-200 -ml-4">
         <?php foreach ($body_nav as $id => $label): ?>
           <li class="product-nav-item px-4 leading-4">
             <a class="product-nav-link group inline-flex items-center gap-2 font-medium
               hover:color-strong hover:underline"
               href="#<?= e($id); ?>">
               <span><?= e($label); ?></span>
-              <span class="product-nav-icon flex-center size-4 rounded-sm bg-slate-200 color-muted
-                group-hover:bg-slate-500 group-hover:text-white">
+              <span class="product-nav-icon flex-center size-4 rounded-sm bg-gray-200 color-muted
+                group-hover:bg-gray-500 group-hover:text-white">
                 <?php svg('arrow-right-down-line', 'size-3 shrink-0'); ?>
               </span>
             </a>
@@ -315,7 +315,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
             <?php if ($block['type'] === 'text'): ?>
               <p class="block-body mt-3 text-sm text-pretty whitespace-pre-line"><?= e($block['text']); ?></p>
             <?php elseif ($block['type'] === 'steps'): ?>
-              <ol class="steps-list grid mt-6 divide-y divide-dashed divide-slate-200">
+              <ol class="steps-list grid mt-6 divide-y divide-dashed divide-gray-200">
                 <?php foreach ($block['items'] as $index => $item): ?>
                   <li class="steps-item flex flex-col gap-1 py-4 sm:flex-row sm:gap-6">
                     <span class="steps-meta shrink-0 text-sm font-medium color-muted sm:w-36">Step <?= $index + 1; ?></span>
@@ -324,7 +324,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
                 <?php endforeach; ?>
               </ol>
             <?php else: ?>
-              <ul class="group-list grid mt-6 text-sm divide-y divide-dashed divide-slate-200">
+              <ul class="group-list grid mt-6 text-sm divide-y divide-dashed divide-gray-200">
                 <?php foreach ($block['items'] as $item): ?>
                   <li class="flex gap-2 py-3">
                     <?php if (($block['icon'] ?? '') !== ''): ?>
@@ -343,7 +343,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
       </div>
 
       <aside class="body-summary order-first lg:order-none" aria-label="Purchase">
-        <div class="summary-card p-6 rounded-xl bg-slate-100 lg:sticky lg:top-6">
+        <div class="summary-card p-6 rounded-xl bg-gray-100 lg:sticky lg:top-6">
           <?= $pricing_html; ?>
           <?php component('facts', [
             'items'       => $delivery_facts,
@@ -388,7 +388,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
     </section>
   <?php endif; ?>
   <div class="product-sticky fixed inset-x-0 bottom-0 z-30 translate-y-full pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]
-    border-t border-slate-200 bg-white transition-transform duration-300 ease-out
+    border-t border-gray-200 bg-white transition-transform duration-300 ease-out
     data-[visible]:translate-y-0 motion-reduce:transition-none
     js-component-product-sticky" aria-hidden="true" inert>
     <div class="product-sticky-content container flex items-center justify-between gap-4">

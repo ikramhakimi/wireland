@@ -113,9 +113,9 @@ $reset_button = [
   'size'  => 'small',
 ];
 $link_class = 'queue-link flex items-center gap-2 min-h-7 px-3 text-sm rounded-md color-default
-  hover:bg-slate-100 hover:color-strong
+  hover:bg-gray-100 hover:color-strong
   focus-visible:outline-2 focus-visible:outline-blue-800
-  aria-[current=page]:bg-slate-100 aria-[current=page]:font-medium aria-[current=page]:color-strong';
+  aria-[current=page]:bg-gray-100 aria-[current=page]:font-medium aria-[current=page]:color-strong';
 
 $render_navigation = static function (string $id_prefix) use (
   $queue_path,
@@ -182,14 +182,14 @@ $render_navigation = static function (string $id_prefix) use (
 ?>
 <section class="section section-follow-ups py-0!" aria-labelledby="follow-ups-title">
   <div class="follow-up-queue lg:flex lg:gap-8 lg:min-h-dvh lg:-my-6">
-    <aside class="queue-sidebar hidden lg:block lg:w-80 lg:shrink-0 lg:py-6 lg:pr-6 lg:border-r lg:border-slate-200"
+    <aside class="queue-sidebar hidden lg:block lg:w-80 lg:shrink-0 lg:py-6 lg:pr-6 lg:border-r lg:border-gray-200"
       aria-label="Follow-up queue">
       <div class="queue-sidebar-inner lg:sticky lg:top-6">
         <?php $render_navigation('follow-ups-nav'); ?>
       </div>
     </aside>
 
-    <details class="queue-disclosure group mb-6 rounded-lg border border-slate-200 bg-white lg:hidden">
+    <details class="queue-disclosure group mb-6 rounded-lg border border-gray-200 bg-white lg:hidden">
       <summary class="queue-summary flex items-center justify-between gap-2 min-h-11 px-4
         text-sm font-medium color-strong cursor-pointer list-none
         focus-visible:outline-2 focus-visible:outline-blue-800 [&::-webkit-details-marker]:hidden">
@@ -213,7 +213,7 @@ $render_navigation = static function (string $id_prefix) use (
       <?php endif; ?>
 
       <header class="queue-header mb-4">
-        <h1 id="follow-ups-title" class="queue-title text-3xl font-semibold color-strong">
+        <h1 id="follow-ups-title" class="queue-title text-2xl font-semibold color-strong">
           <?= e($active_view['label']); ?>
         </h1>
         <p class="queue-meta mt-1 text-sm color-muted">
@@ -249,7 +249,10 @@ $render_navigation = static function (string $id_prefix) use (
               <?php endif; ?>
               <ul class="queue-cards grid gap-3" role="list">
                 <?php foreach ($items as $item): ?>
-                  <?php component('dashboard/follow-up-card', ['item' => $item]); ?>
+                  <?php component('dashboard/queue-card', [
+                    'layout' => 'follow-up',
+                    'item'   => $item,
+                  ]); ?>
                 <?php endforeach; ?>
               </ul>
             </section>
@@ -261,6 +264,6 @@ $render_navigation = static function (string $id_prefix) use (
 </section>
 <?php foreach ($items_by_group as $items): ?>
   <?php foreach ($items as $item): ?>
-    <?php component('dashboard/follow-up-drawer', ['item' => $item, 'follow_ups' => $follow_ups]); ?>
+    <?php component('dashboard/queue-drawer', ['item' => $item, 'follow_ups' => $follow_ups]); ?>
   <?php endforeach; ?>
 <?php endforeach; ?>

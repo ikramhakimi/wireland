@@ -16,6 +16,63 @@ $design_card = [
   },
 ];
 
+$design_queue_cards = [
+  [
+    'layout'       => 'assessment',
+    'patient_name' => 'Aina Rahman',
+    'patient_sex'  => 'female',
+    'patient_href' => asset_url('dashboard/assessments/'),
+    'case_age'     => ['age' => '2d', 'heat_level' => 'warm'],
+    'record_id'    => 'AS-1042',
+    'details'      => static function (): void {
+      component('dashboard/queue-thread', [
+        'question' => 'When did you first notice the shedding?',
+        'replies'  => ['About two months ago.'],
+      ]);
+      ?>
+      <p class="queue-card-changes mt-2 text-sm leading-5 text-pretty color-strong">Increased shedding</p>
+      <?php
+    },
+    'metadata'     => static function (): void {
+      ?> · <span class="sr-only">Doctor: </span>Dr. Tan<?php
+    },
+    'actions'      => static function (): void {
+      ?>
+      <a href="<?= e(asset_url('dashboard/assessments/')); ?>"
+        class="queue-card-action link text-sm font-medium">Open Assessments</a>
+      <?php
+    },
+  ],
+  [
+    'layout'       => 'follow-up',
+    'patient_name' => 'Daniel Lim',
+    'patient_sex'  => 'male',
+    'case_age'     => ['age' => '3d', 'heat_level' => 'critical', 'sr_suffix' => ' overdue'],
+    'record_id'    => 'FU-2031',
+    'details'      => static function (): void {
+      ?>
+      <div class="queue-card-details">
+        <p class="queue-card-product text-sm color-strong">Minoxidil 5% Solution</p>
+        <p class="queue-card-order mt-1 text-xs color-muted">Order 2 · Delivered 14 Nov 2026</p>
+      </div>
+      <?php
+      component('dashboard/queue-note', [
+        'label' => 'Operations note',
+        'note'  => 'The patient asked about the next refill.',
+      ]);
+    },
+    'metadata'     => static function (): void {
+      ?> · PT-2031<?php
+    },
+    'actions'      => static function (): void {
+      ?>
+      <a href="<?= e(asset_url('dashboard/follow-ups/')); ?>"
+        class="queue-card-action link text-sm font-medium">Open Follow-ups</a>
+      <?php
+    },
+  ],
+];
+
 $design_testimonials = [
   [
     'quote'  => 'Clear advice, a straightforward plan, and space to ask questions.',
@@ -98,7 +155,7 @@ $design_card_compare = [
 ];
 
 ?>
-<section id="design-cards" aria-labelledby="design-cards-title" class="section border-t border-slate-200">
+<section id="design-cards" aria-labelledby="design-cards-title" class="section border-t border-gray-200">
   <?php component('components/design/section-header', [
     'id'          => 'design-cards',
     'title'       => 'Cards',
@@ -107,6 +164,9 @@ $design_card_compare = [
                    . 'optional actions.',
     'sources'     => [
       'views/components/card.php',
+      'views/components/dashboard/queue-card.php',
+      'views/components/dashboard/queue-thread.php',
+      'views/components/dashboard/queue-note.php',
       'views/components/card-treatment.php',
       'views/components/card-testimonial.php',
       'views/components/card-cycle.php',
@@ -116,11 +176,23 @@ $design_card_compare = [
     ],
   ]); ?>
   <div class="section-content grid gap-10 mt-6 text-sm leading-relaxed">
-    <div class="section-demo p-10 text-base rounded-md border border-slate-200 bg-white">
+    <div class="section-demo p-10 text-base rounded-md border border-gray-200 bg-white">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Content Card</h3>
       <?php component('card', $design_card); ?>
     </div>
-    <div class="section-demo p-10 text-base rounded-md border border-slate-200 bg-white">
+    <div class="section-demo p-10 text-base rounded-md border border-gray-200 bg-white">
+      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Queue Card</h3>
+      <p class="section-demo-note -mt-6 mb-8 text-sm leading-relaxed">
+        Assessment and follow-up queues share the patient heading, status and footer layout.
+        Each queue supplies its details, metadata and actions.
+      </p>
+      <ul class="queue-cards grid gap-3" role="list">
+        <?php foreach ($design_queue_cards as $design_queue_card): ?>
+          <?php component('dashboard/queue-card', $design_queue_card); ?>
+        <?php endforeach; ?>
+      </ul>
+    </div>
+    <div class="section-demo p-10 text-base rounded-md border border-gray-200 bg-white">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Treatment Card</h3>
       <p class="section-demo-note -mt-6 mb-8 text-sm leading-relaxed">
         Left aligned (default) and <code>align: 'center'</code>. Hover or focus reveals the Learn more button
@@ -134,7 +206,7 @@ $design_card_compare = [
         <?php endforeach; ?>
       </ul>
     </div>
-    <div class="section-demo p-10 text-base rounded-md border border-slate-200 bg-white">
+    <div class="section-demo p-10 text-base rounded-md border border-gray-200 bg-white">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Testimonial Card</h3>
       <p class="section-demo-note -mt-6 mb-8 text-sm leading-relaxed">
         One testimonial at a time with dots, count and prev/next. <code>rating</code> is optional; the author
@@ -146,7 +218,7 @@ $design_card_compare = [
         <?php endforeach; ?>
       </div>
     </div>
-    <div class="section-demo p-10 text-base rounded-md border border-slate-200 bg-white">
+    <div class="section-demo p-10 text-base rounded-md border border-gray-200 bg-white">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Cycle Card</h3>
       <p class="section-demo-note -mt-6 mb-8 text-sm leading-relaxed">
         Before/after comparison with month pills that swap the after photo and label. Set <code>aspect</code>
@@ -156,13 +228,13 @@ $design_card_compare = [
         <?php component('card-cycle', $design_card_cycle); ?>
       </div>
     </div>
-    <div class="section-demo p-10 text-base rounded-md border border-slate-200 bg-white">
+    <div class="section-demo p-10 text-base rounded-md border border-gray-200 bg-white">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Product Card</h3>
       <div class="product-demo max-w-xs">
         <?php component('card-product', $design_card_product); ?>
       </div>
     </div>
-    <div class="section-demo p-10 text-base rounded-md border border-slate-200 bg-white">
+    <div class="section-demo p-10 text-base rounded-md border border-gray-200 bg-white">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">
         Horizontal Product Card
       </h3>
@@ -170,7 +242,7 @@ $design_card_compare = [
         <?php component('card-product-horizontal', $design_card_product_horizontal); ?>
       </div>
     </div>
-    <div class="section-demo p-10 text-base rounded-md border border-slate-200 bg-white">
+    <div class="section-demo p-10 text-base rounded-md border border-gray-200 bg-white">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Comparison Card</h3>
       <div class="compare-demo max-w-md">
         <?php component('card-compare', $design_card_compare); ?>
