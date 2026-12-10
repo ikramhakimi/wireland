@@ -136,7 +136,7 @@ $render_items = static function (array $items) use ($order_state): void {
 <section class="section section-orders py-0!" aria-labelledby="orders-title">
   <?php component('dashboard/header', $page_header); ?>
 
-  <div id="orders-table" class="data-table @container text-sm">
+  <div id="orders-table" class="data-table @container text-base">
     <form method="get" aria-label="Filter orders" class="data-table-toolbar grid gap-2 mb-3
       sm:flex sm:flex-wrap sm:items-center sm:justify-between">
       <?php if ($product_id !== ''): ?>
@@ -156,7 +156,7 @@ $render_items = static function (array $items) use ($order_state): void {
     </form>
 
     <?php if ($product_id !== ''): ?>
-      <p class="data-table-product-filter mb-3 text-sm color-muted">
+      <p class="data-table-product-filter mb-3 text-base color-muted">
         Product: <?= e($product_label); ?> ·
         <a href="<?= e($clear_product); ?>" class="data-table-clear underline decoration-tone-300 underline-offset-4
           hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-2
@@ -178,7 +178,7 @@ $render_items = static function (array $items) use ($order_state): void {
       <p class="data-table-empty px-4 py-4 color-muted">No matching orders. Try a different search or filter.</p>
     <?php endif; ?>
 
-    <ul class="data-table-list" role="list">
+    <ul class="data-table-list @3xl:divide-y @3xl:divide-tone-100" role="list">
       <?php foreach ($page_rows as $index => $order): ?>
         <?php
         $id           = $order['id'];
@@ -225,8 +225,8 @@ $render_items = static function (array $items) use ($order_state): void {
             </div>
           </div>
 
-          <div class="data-table-columns hidden items-center gap-6 min-w-0 px-4 py-4
-            <?= $index === 0 ? '' : 'border-t border-tone-100'; ?> hover:bg-tone-50 @3xl:flex">
+          <div class="data-table-columns hidden items-center gap-6 min-w-0 px-4 py-2
+            hover:bg-tone-50 @3xl:flex">
             <div class="data-table-content hidden gap-6 flex-1 min-w-0 @3xl:flex @3xl:items-center">
               <div class="data-table-cell data-table-cell-order <?= $columns['Order']; ?>">
                 <p class="data-table-label sr-only">Order</p>

@@ -9,10 +9,10 @@ $list_card = [
   'title'   => 'Treatment List',
   'content' => static function () use ($treatments): void {
     ?>
-    <p class="treatment-count mb-3 text-sm color-muted"><?= count($treatments); ?> treatments</p>
+    <p class="treatment-count mb-3 text-base color-muted"><?= count($treatments); ?> treatments</p>
     <div tabindex="0" role="region" aria-label="Treatments"
       class="treatment-table min-w-0 overflow-x-auto focus-visible:outline-2 focus-visible:outline-blue-800">
-      <table class="treatment-grid w-full text-left text-sm">
+      <table class="treatment-grid w-full text-left text-base">
         <caption class="treatment-caption sr-only">Treatments with type, URL slug, status and edit actions</caption>
         <thead class="treatment-head border-b border-tone-200">
           <tr class="treatment-row">

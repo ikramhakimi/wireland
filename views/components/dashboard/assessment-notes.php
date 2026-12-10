@@ -29,7 +29,7 @@ $note_field = [
 ?>
 <div class="assessment-notes grid gap-5">
   <?php if ($notes === []): ?>
-    <p class="assessment-notes-empty text-sm color-muted">No notes yet.</p>
+    <p class="assessment-notes-empty text-base color-muted">No notes yet.</p>
   <?php else: ?>
     <ul class="assessment-notes-list grid gap-3" role="list">
       <?php foreach ($notes as $note): ?>
@@ -37,7 +37,7 @@ $note_field = [
           <p class="assessment-note-meta text-xs color-muted">
             <?= e(assessment_label_date($note['on'])); ?> · <?= e($doctors[$note['by'] ?? '']['name'] ?? 'Staff'); ?>
           </p>
-          <p class="assessment-note-text mt-1 text-sm text-pretty whitespace-pre-line color-default"><?= e($note['text']); ?></p>
+          <p class="assessment-note-text mt-1 text-base text-pretty whitespace-pre-line color-default"><?= e($note['text']); ?></p>
         </li>
       <?php endforeach; ?>
     </ul>

@@ -21,6 +21,7 @@
 
 $page_title            = t('dashboard.nav.system.workflow_list_sidebar');
 $page_current          = 'workflow-list-sidebar';
+$page_flush            = true;
 $assessment_queue_path = 'dashboard/workflow-list-sidebar/';
 
 $assessments =require __DIR__ . '/../../../includes/assessments-state.php';
@@ -214,7 +215,7 @@ $render_navigation = static function (string $id_prefix) use (
   $queue,
   $is_search
 ): void {
-  $link_class = 'workflow-sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md text-sm color-default
+  $link_class = 'workflow-sidebar-link flex items-center gap-2 min-h-7 px-3 rounded-md text-base color-default
     hover:bg-tone-100 hover:color-strong
     focus-visible:outline-2 focus-visible:outline-blue-800
     aria-[current=page]:bg-tone-100 aria-[current=page]:font-medium aria-[current=page]:color-strong';
@@ -266,7 +267,7 @@ $render_navigation = static function (string $id_prefix) use (
           ?>
           <li class="workflow-sidebar-owner">
             <a href="<?= e($view_href('all', $key)); ?>"
-              class="workflow-sidebar-owner-link grid gap-1.5 px-3 py-2 rounded-md text-sm color-default
+              class="workflow-sidebar-owner-link grid gap-1.5 px-3 py-2 rounded-md text-base color-default
                 hover:bg-tone-100 hover:color-strong
                 focus-visible:outline-2 focus-visible:outline-blue-800
                 aria-[current=page]:bg-tone-100 aria-[current=page]:font-medium aria-[current=page]:color-strong"
@@ -329,7 +330,7 @@ $render_rows = static function (array $group_rows, string $group_key = '') use (
 
 ?>
 <section class="section section-workflow-sidebar py-0!" aria-labelledby="workflow-sidebar-title">
-  <div class="workflow-sidebar lg:flex lg:gap-8 lg:min-h-dvh lg:-my-6">
+  <div class="workflow-sidebar px-4 py-6 md:p-6 lg:flex lg:gap-8 lg:min-h-dvh lg:py-0">
     <aside class="workflow-sidebar-sidebar hidden lg:block md:w-70 lg:w-80 lg:py-6 lg:pr-6 shrink-0 lg:border-r lg:border-tone-200"
       aria-label="Review queue">
       <div class="workflow-sidebar-sidebar-inner lg:sticky lg:top-6">
@@ -341,7 +342,7 @@ $render_rows = static function (array $group_rows, string $group_key = '') use (
 
     <details class="workflow-sidebar-disclosure group mb-6 rounded-lg border border-tone-200 bg-white lg:hidden">
       <summary class="workflow-sidebar-summary flex items-center justify-between gap-2 min-h-11 px-4
-        text-sm font-medium color-strong cursor-pointer list-none
+        text-base font-medium color-strong cursor-pointer list-none
         focus-visible:outline-2 focus-visible:outline-blue-800 [&::-webkit-details-marker]:hidden">
         Browse Queue
         <?php svg('arrow-down-s-line', 'workflow-sidebar-indicator size-4 shrink-0 group-open:rotate-180'); ?>
@@ -370,7 +371,7 @@ $render_rows = static function (array $group_rows, string $group_key = '') use (
           <h1 id="workflow-sidebar-title" class="workflow-sidebar-title text-3xl font-semibold color-strong">
             <?= e($content_title); ?>
           </h1>
-          <p class="workflow-sidebar-meta mt-1 text-sm color-muted">
+          <p class="workflow-sidebar-meta mt-1 text-base color-muted">
             <?= $row_count; ?> <?= $row_count === 1 ? 'assessment' : 'assessments'; ?>
             <?php if ($is_search && $rows !== []): ?>
               · <a href="<?= e($view_href($view_key, $owner_key)); ?>"
@@ -381,7 +382,7 @@ $render_rows = static function (array $group_rows, string $group_key = '') use (
       </header>
 
       <?php if ($rows === []): ?>
-        <div class="workflow-sidebar-empty p-4 rounded-lg bg-white text-sm color-muted">
+        <div class="workflow-sidebar-empty p-4 rounded-lg bg-white text-base color-muted">
           <?php if ($query !== '' && $pool_rows !== []): ?>
             <p class="workflow-sidebar-empty-text">No assessments match “<?= e($query); ?>”.</p>
             <a href="<?= e($view_href($view_key, $owner_key)); ?>"
@@ -406,9 +407,9 @@ $render_rows = static function (array $group_rows, string $group_key = '') use (
             ?>
             <section class="assessments-group mt-8 first:mt-0" aria-label="<?= e($status_label); ?>">
               <h3 class="assessments-group-title flex items-baseline gap-2 pb-4 pt-3
-                text-base font-semibold color-strong">
+                text-lg font-semibold color-strong">
                 <?= e($status_label); ?>
-                <span class="assessments-group-count text-sm font-normal tabular-nums color-muted">
+                <span class="assessments-group-count text-base font-normal tabular-nums color-muted">
                   <?= $group_count; ?><?= $group_count === 1 ? ' assessment' : ' assessments'; ?>
                 </span>
               </h3>

@@ -297,7 +297,7 @@ foreach ($workflow_sections as $workflow_section) {
         <div class="reference-records grid min-w-0 gap-6 md:hidden">
           <?php foreach ($workflow_section['rows'] as $row): ?>
             <article class="reference-record grid min-w-0 gap-3 wrap-anywhere">
-              <h4 class="reference-title text-sm font-medium color-strong">
+              <h4 class="reference-title text-base font-medium color-strong">
                 <?php if ($workflow_section['id'] === 'decisions'): ?>
                   <?php $render_reference($row[0]); ?>
                 <?php else: ?>
@@ -310,7 +310,7 @@ foreach ($workflow_sections as $workflow_section) {
                     <dt class="reference-label text-xs font-medium color-muted">
                       <?= e($workflow_section['columns'][$column_index]); ?>
                     </dt>
-                    <dd class="reference-value text-sm leading-relaxed">
+                    <dd class="reference-value text-base leading-relaxed">
                       <?php if ($workflow_section['columns'][$column_index] === 'Owner'): ?>
                         <?php $render_owner_roles($cell); ?>
                       <?php else: ?>
@@ -324,7 +324,7 @@ foreach ($workflow_sections as $workflow_section) {
           <?php endforeach; ?>
         </div>
         <div class="reference-table hidden min-w-0 md:block">
-          <table class="reference-grid w-full table-fixed text-left text-sm text-pretty wrap-anywhere">
+          <table class="reference-grid w-full table-fixed text-left text-base text-pretty wrap-anywhere">
             <caption class="reference-caption sr-only"><?= e($workflow_section['title']); ?></caption>
             <thead class="reference-head border-b border-tone-200">
               <tr class="reference-row">
@@ -377,7 +377,7 @@ foreach ($workflow_sections as $workflow_section) {
   <header class="section-header">
     <p class="section-label mb-2 text-xs font-medium color-muted">Working Draft · Version 0.1</p>
     <h1 id="workflow-title" class="section-title text-3xl font-medium color-strong">Assessment Workflow</h1>
-    <p class="section-description mt-2 text-sm leading-relaxed color-muted">
+    <p class="section-description mt-2 text-base leading-relaxed color-muted">
       Shared reference for product owners, developers and doctors. Proposed rules remain open until agreed.
     </p>
   </header>
@@ -386,7 +386,7 @@ foreach ($workflow_sections as $workflow_section) {
       <?php foreach ($workflow_sections as $workflow_section): ?>
         <li class="reference-item min-w-0">
           <a href="#<?= e($workflow_section['id']); ?>"
-            class="reference-link link inline-block text-sm wrap-anywhere"><?= e($workflow_section['title']); ?></a>
+            class="reference-link link inline-block text-base wrap-anywhere"><?= e($workflow_section['title']); ?></a>
         </li>
       <?php endforeach; ?>
     </ul>

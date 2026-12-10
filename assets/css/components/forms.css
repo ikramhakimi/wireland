@@ -13,6 +13,12 @@
     @apply w-full text-sm rounded-md border border-tone-300 bg-white color-strong;
   }
 
+  /* Dashboard labels and controls use the dashboard base size (13px). */
+  :where(.dashboard-body) .field .field-label,
+  :where(.dashboard-body) .field .field-control {
+    @apply text-base;
+  }
+
   .field .field-input {
     @apply h-10 px-4 py-0 font-normal;
   }
@@ -80,6 +86,10 @@
   /* Native controls drive checkbox, radio, and switch visual states. */
   .choice-label {
     @apply inline-flex items-center gap-3 min-h-6 text-sm font-normal color-default;
+  }
+
+  :where(.dashboard-body) .choice-label {
+    @apply text-base;
   }
 
   .choice-label .choice-wrapper {

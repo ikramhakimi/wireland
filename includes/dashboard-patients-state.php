@@ -4,7 +4,8 @@
  * State: Patients directory
  * Purpose: Directory rows for /dashboard/patients, the patient page and the Doctors pages, with filters and
  *          pagination. Demo registrations share the directory for the current browser session.
- * Data: patients (seed + registrations, merged with the live summary), rows, row_groups, filters, pagination.
+ * Data: patients (seed + registrations, merged with the live summary), rows, row_groups, filters, counts (per
+ *       filter value, keyed by filter), pagination. page_url(page, changes) takes optional query overrides.
  */
 if (session_status() === PHP_SESSION_NONE) {
   session_start();
@@ -35,30 +36,53 @@ foreach ($patients as &$patient) {
 }
 unset($patient);
 
-$matched = array_values(array_filter($patients, static function (array $patient) use (
-  $query,
-  $assessment,
-  $follow_up
-): bool {
+$matches = static function (array $patient, string $assessment, string $follow_up) use ($query): bool {
   $searchable = implode(' ', [$patient['id'], $patient['name'], $patient['email'], $patient['phone']]);
   return ($query === '' || stripos($searchable, $query) !== false)
     && ($assessment === '' || $patient['assessment'] === $assessment)
     && ($follow_up === '' || $patient['follow_up_status'] === $follow_up);
+};
+$matched = array_values(array_filter($patients, static function (array $patient) use (
+  $matches,
+  $assessment,
+  $follow_up
+): bool {
+  return $matches($patient, $assessment, $follow_up);
 }));
+
+// Filter counts: each filter counts against the search and the other filter, so a count is what its link shows.
+$assessment_counts = ['' => 0, 'Pending Review' => 0, 'Reviewed' => 0, 'Not Submitted' => 0];
+$follow_up_counts  = ['' => 0, 'Due' => 0, 'Overdue' => 0, 'Upcoming' => 0, 'Not Scheduled' => 0];
+foreach ($patients as $patient) {
+  if ($matches($patient, '', $follow_up)) {
+    $assessment_counts['']++;
+    $assessment_counts[$patient['assessment']] = ($assessment_counts[$patient['assessment']] ?? 0) + 1;
+  }
+  if ($matches($patient, $assessment, '')) {
+    $follow_up_counts['']++;
+    $follow_up_counts[$patient['follow_up_status']] = ($follow_up_counts[$patient['follow_up_status']] ?? 0) + 1;
+  }
+}
 
 $total       = count($matched);
 $page_count  = max(1, (int) ceil($total / $per_page));
 $page_number = filter_var($_GET['page'] ?? 1, FILTER_VALIDATE_INT);
 $page_number = min($page_count, max(1, $page_number ?: 1));
-$page_url    = static function (int $page) use ($query, $assessment, $follow_up, $per_page, $group_by): string {
-  return asset_url('dashboard/patients/') . '?' . http_build_query([
+$page_url    = static function (int $page, array $changes = []) use (
+  $query,
+  $assessment,
+  $follow_up,
+  $per_page,
+  $group_by
+): string {
+  return asset_url('dashboard/patients/') . '?' . http_build_query(array_merge([
     'q'          => $query,
     'assessment' => $assessment,
     'follow_up'  => $follow_up,
     'per_page'   => $per_page,
     'page'       => $page,
     'group_by'   => $group_by,
-  ]);
+  ], $changes));
 };
 
 $rows = array_slice($matched, ($page_number - 1) * $per_page, $per_page);
@@ -75,6 +99,7 @@ return [
   'query'       => $query,
   'assessment'  => $assessment,
   'follow_up'   => $follow_up,
+  'counts'      => ['assessment' => $assessment_counts, 'follow_up' => $follow_up_counts],
   'per_page'    => $per_page,
   'total'       => $total,
   'page_number' => $page_number,

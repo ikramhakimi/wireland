@@ -10,7 +10,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Stack+Sans+Text:wght@200..700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="<?= asset_url('assets/build/app.css'); ?>?v=<?= filemtime(__DIR__ . '/assets/build/app.css'); ?>">
+  <style>
+    .font-sans { font-family: 'Inter','Stack Sans Text';}
+  </style>
   <script src="<?= asset_url('assets/js/toggle-collapse.js'); ?>?v=<?= filemtime(__DIR__ . '/assets/js/toggle-collapse.js'); ?>" defer></script>
   <script src="<?= asset_url('assets/js/file-upload.js'); ?>?v=<?= filemtime(__DIR__ . '/assets/js/file-upload.js'); ?>" defer></script>
   <script src="<?= asset_url('assets/js/image-field.js'); ?>?v=<?= filemtime(__DIR__ . '/assets/js/image-field.js'); ?>" defer></script>
@@ -73,59 +77,80 @@
   <script src="<?= asset_url('assets/js/sales-chart.js'); ?>?v=<?= filemtime(__DIR__ . '/assets/js/sales-chart.js'); ?>" defer></script>
   <script src="<?= asset_url('assets/js/product-spotlight.js'); ?>?v=<?= filemtime(__DIR__ . '/assets/js/product-spotlight.js'); ?>" defer></script>
 </head>
-<body class="dashboard-body min-h-screen font-sans text-sm bg-white color-default tracking-tight">
+<body class="dashboard-body min-h-dvh font-sans text-base bg-white color-default tracking-tight lg:bg-tone-100 antialiased">
   <a href="#dashboard-content" class="dashboard-skip sr-only
     focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:w-auto focus:h-auto focus:p-3 focus:bg-white focus:color-strong focus:not-sr-only">Skip to content</a>
   <?php
   // Pages set $page_full_width = true to drop the centred content width (e.g. wide flow diagrams).
-  $page_width_class = empty($page_full_width) ? 'max-w-6xl' : '';
+  // Pages set $page_flush = true to drop the default page padding and pad their own inner elements
+  // (e.g. full-width tables, sidebar layouts that run edge to edge).
+  $page_width_class   = empty($page_full_width) ? 'max-w-8xl' : '';
+  $page_padding_class = empty($page_flush) ? 'px-4 py-6 md:p-6' : '';
   ?>
-  <div class="dashboard-shell min-h-screen">
-    <aside class="dashboard-sidebar hidden lg:fixed lg:inset-y-0 lg:left-0 lg:w-64 lg:block lg:overflow-y-auto sm:border-r border-tone-200">
+  <div class="dashboard-shell min-h-dvh">
+    <aside class="dashboard-sidebar hidden lg:border-r lg:border-tone-200 lg:fixed lg:inset-y-0 lg:left-0 lg:w-64 lg:block lg:overflow-y-auto">
       <?php component('components/dashboard/sidebar', ['page_current' => $page_nav_current ?? $page_current ?? '']); ?>
     </aside>
-    <main id="dashboard-content" tabindex="-1" class="dashboard-main min-w-0 lg:ml-64">
-      <div class="dashboard-menu hidden px-4 py-5 md:px-8 bg-tone-900 border-b border-tone-200">
-        <div class="flex items-center justify-start gap-1 max-w-6xl mx-auto font-medium text-white px-6">
-          <div class="bg-tone-100 size-6 rounded-md mr-3"></div>
-          <div class="px-3 py-2 hover:bg-white/5 rounded-md flex items-center gap-2 leading-4">
-            <span aria-hidden="true" class="icon size-4 shrink-0 rounded-sm bg-tone-600"></span>
-            <span>Overview</span>
-          </div>
-          <div class="px-3 py-2 hover:bg-white/5 rounded-md flex items-center gap-2 leading-4">
-            <span aria-hidden="true" class="icon size-4 shrink-0 rounded-sm bg-tone-600"></span>
-            <span>Assessment</span>
-          </div>
-          <div class="px-3 py-2 hover:bg-white/5 rounded-md flex items-center gap-2 leading-4">
-            <span aria-hidden="true" class="icon size-4 shrink-0 rounded-sm bg-tone-600"></span>
-            <span>Follow Ups</span>
-          </div>
-          <div class="px-3 py-2 hover:bg-white/5 rounded-md flex items-center gap-2 leading-4">
-            <span aria-hidden="true" class="icon size-4 shrink-0 rounded-sm bg-tone-600"></span>
-            <span>Patients</span>
-          </div>
-          <div class="px-3 py-2 hover:bg-white/5 rounded-md flex items-center gap-2 leading-4">
-            <span aria-hidden="true" class="icon size-4 shrink-0 rounded-sm bg-tone-600"></span>
-            <span>Orders</span>
-          </div>
-        </div>
-      </div>
-      <div class="dashboard-menu hidden! bg-white px-4 py-4 md:px-8 border-b border-tone-200">
+    <?php // Below lg the panel is full-bleed; from lg it insets as a rounded panel and the page keeps window scroll. ?>
+    <main id="dashboard-content" tabindex="-1"
+      class="dashboard-main min-w-0 lg:min-h-[calc(100dvh-1.25rem)] lg:ml-64 bg-white">
+      <div class="dashboard-menu px-4 py-2 border-b border-tone-200">
         <div class="lg:hidden">
         <?php component('components/dashboard/menu-toggle'); ?>
         </div>
-        <div class="flex items-center justify-start gap-1 <?= $page_width_class; ?> mx-auto  px-6">
-          <!-- <div class="bg-tone-100 size-6 rounded-md mr-3"></div> -->
-          <div class="font-medium color-strong">Datatable Base</div>
-          <div class="flex-center"><?php svg('arrow-right-s-line', 'assessment-open-icon size-4 color-muted'); ?></div>
-          <div>Use this layout for records identified by text, such as orders.</div>
+        <div class="grid grid-cols-3 items-center gap-1 <?= $page_width_class; ?>">
+          <div class="flex items-center justify-start gap-2">
+            <div class="size-4 bg-tone-200"></div>
+            <div class="font-semibold color-strong text-lg">Patients</div>
+          </div>
+          <form method="get" action="<?= asset_url('dashboard/patients/'); ?>" role="search"
+            class="dashboard-menu-search flex-center">
+            <div class="w-full max-w-sm">
+              <?php component('components/forms/input-group', [
+                'id'           => 'dashboard-menu-search',
+                'variant'      => 'finder',
+                'size'         => 'small',
+                'name'         => 'q',
+                'label'        => 'Search Patients',
+                'label_hidden' => true,
+                'placeholder'  => 'Search patients',
+              ]); ?>
+            </div>
+          </form>
+          <div class="dashboard-menu-actions flex items-center justify-end">
+            <?php component('components/button', [
+              'label' => 'Register Patient',
+              'href'  => asset_url('dashboard/patient-register/'),
+              'size'  => 'small',
+              'color' => 'primary',
+            ]); ?>
+          </div>
         </div>
       </div>
-      <div class="dashboard-page w-full <?= $page_width_class; ?> mx-auto px-4 py-6 md:p-6">
+      <div class="dashboard-page w-full <?= $page_width_class; ?> <?= $page_padding_class; ?>">
         <?= $content ?? ''; ?>
       </div>
     </main>
   </div>
+  <?php
+  // Fixed frame masks the panel at the viewport edges so it keeps rounded corners while the window scrolls.
+  // - Window scroll is kept on purpose (native scroll restoration and keyboard scroll); do not make the panel a scroller.
+  // - The frame sits at z-10: sticky elements inside the panel need top-2.5 or more to clear the top bar.
+  // - Frame colour lives in three places: body lg:bg-*, the two bars, and the four corner gradients.
+  ?>
+  <!-- <div class="dashboard-frame hidden pointer-events-none fixed inset-0 z-10 lg:block" aria-hidden="true">
+    <div class="dashboard-frame-bar absolute inset-x-0 top-0 h-2.5 bg-tone-100"></div>
+    <div class="dashboard-frame-bar absolute inset-x-0 bottom-0 h-2.5 bg-tone-100"></div>
+    <div class="dashboard-frame-corner absolute top-2.5 left-64 size-2
+      bg-[radial-gradient(circle_at_100%_100%,transparent_0.5rem,var(--color-tone-100)_calc(0.5rem+0.5px))]"></div>
+    <div class="dashboard-frame-corner absolute top-2.5 right-2.5 size-2
+      bg-[radial-gradient(circle_at_0_100%,transparent_0.5rem,var(--color-tone-100)_calc(0.5rem+0.5px))]"></div>
+    <div class="dashboard-frame-corner absolute bottom-2.5 left-64 size-2
+      bg-[radial-gradient(circle_at_100%_0,transparent_0.5rem,var(--color-tone-100)_calc(0.5rem+0.5px))]"></div>
+    <div class="dashboard-frame-corner absolute right-2.5 bottom-2.5 size-2
+      bg-[radial-gradient(circle_at_0_0,transparent_0.5rem,var(--color-tone-100)_calc(0.5rem+0.5px))]"></div>
+    <div class="dashboard-frame-outline absolute top-2.5 right-2.5 bottom-2.5 left-64 rounded-lg border border-tone-200 shadow-lg shadow-tone-900/5"></div>
+  </div> -->
   <dialog id="dashboard-navigation" aria-label="Dashboard navigation"
     class="dashboard-drawer fixed inset-y-0 left-0 w-72 max-w-[calc(100%-2rem)] h-dvh max-h-none m-0 border-0 bg-tone-100 overflow-y-auto
       backdrop:bg-tone-800/30 js-component-dashboard-drawer">

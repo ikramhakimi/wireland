@@ -27,11 +27,11 @@ $reset_button = [
   'size'  => 'small',
 ];
 
-$link_class = 'queue-link flex items-center gap-2 min-h-7 px-3 text-sm rounded-md color-default
+$link_class = 'queue-link flex items-center gap-2 min-h-7 px-3 text-base rounded-md color-default
   hover:bg-tone-100 hover:color-strong
   focus-visible:outline-2 focus-visible:outline-blue-800
   aria-[current=page]:bg-tone-100 aria-[current=page]:font-medium aria-[current=page]:color-strong';
-$owner_link_class = 'queue-owner-link grid gap-1.5 px-3 py-2 text-sm rounded-md color-default
+$owner_link_class = 'queue-owner-link grid gap-1.5 px-3 py-2 text-base rounded-md color-default
   hover:bg-tone-100 hover:color-strong
   focus-visible:outline-2 focus-visible:outline-blue-800
   aria-[current=page]:bg-tone-100 aria-[current=page]:font-medium aria-[current=page]:color-strong';
@@ -105,7 +105,7 @@ $render_navigation = static function (string $prefix) use (
 
 ?>
 <section class="section section-queue py-0!" aria-labelledby="<?= e($title_id); ?>">
-  <div class="queue lg:flex lg:gap-8 lg:min-h-dvh lg:-my-6">
+  <div class="queue px-4 py-6 md:p-6 lg:flex lg:gap-8 lg:min-h-dvh lg:py-0">
     <aside class="queue-sidebar hidden lg:block lg:w-80 lg:shrink-0 lg:py-6 lg:pr-6 lg:border-r lg:border-tone-200"
       aria-label="<?= e($sidebar_label); ?>">
       <div class="queue-sidebar-inner lg:sticky lg:top-6">
@@ -115,7 +115,7 @@ $render_navigation = static function (string $prefix) use (
 
     <details class="queue-disclosure group mb-6 rounded-lg border border-tone-200 bg-white lg:hidden">
       <summary class="queue-summary flex items-center justify-between gap-2 min-h-11 px-4
-        text-sm font-medium color-strong cursor-pointer list-none
+        text-base font-medium color-strong cursor-pointer list-none
         focus-visible:outline-2 focus-visible:outline-blue-800 [&::-webkit-details-marker]:hidden">
         Browse Queue
         <?php svg('arrow-down-s-line', 'queue-indicator size-4 shrink-0 group-open:rotate-180'); ?>
@@ -137,7 +137,7 @@ $render_navigation = static function (string $prefix) use (
         <h1 id="<?= e($title_id); ?>" class="queue-title text-2xl font-semibold color-strong">
           <?= e($title); ?>
         </h1>
-        <p class="queue-page-meta mt-1 text-sm color-muted">
+        <p class="queue-page-meta mt-1 text-base color-muted">
           <?= e($count_label); ?>
           <?php foreach ($meta as $entry): ?>
             ·
@@ -151,7 +151,7 @@ $render_navigation = static function (string $prefix) use (
       </header>
 
       <?php if (isset($empty)): ?>
-        <div class="queue-empty p-4 text-sm rounded-lg bg-white color-muted">
+        <div class="queue-empty p-4 text-base rounded-lg bg-white color-muted">
           <p class="queue-empty-text"><?= e($empty['label']); ?></p>
           <?php if (isset($empty['action'])): ?>
             <a href="<?= e($empty['action']['href']); ?>"

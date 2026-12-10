@@ -25,7 +25,7 @@ if ($item['action'] === 'claim'):
     <input type="hidden" name="assessment_id" value="<?= e($item['record']['id']); ?>">
     <?php if ($plain_link): ?>
       <button type="submit" aria-label="<?= e('Claim assessment for ' . $name); ?>"
-        class="queue-action-claim-link link text-sm font-medium">Claim</button>
+        class="queue-action-claim-link link text-base font-medium">Claim</button>
     <?php else: ?>
       <?php component('button', [
         'label'      => 'Claim',
@@ -49,13 +49,13 @@ if ($item['action'] === 'claim'):
     if ($plain_link):
       ?>
       <a href="<?= e($href); ?>" aria-label="<?= e($aria); ?>"
-        class="queue-action-open link text-sm font-medium"><?= e($label); ?></a>
+        class="queue-action-open link text-base font-medium"><?= e($label); ?></a>
       <?php
       return;
     endif;
     ?>
     <a href="<?= e($href); ?>" aria-label="<?= e($aria); ?>"
-      class="queue-action-open link link-subtle inline-flex items-center gap-0.5 min-h-8 -mr-1 text-sm font-medium
+      class="queue-action-open link link-subtle inline-flex items-center gap-0.5 min-h-8 -mr-1 text-base font-medium
         group-hover/row:text-blue-700">
       <?= e($label); ?>
       <?php svg('arrow-right-s-line', 'queue-action-open-icon size-4'); ?>

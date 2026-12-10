@@ -37,7 +37,7 @@ if ($items === []) {
     <section class="assessment-answers-group" aria-labelledby="assessment-answers-<?= e($group_key); ?>">
       <h4 id="assessment-answers-<?= e($group_key); ?>" class="assessment-answers-heading text-xs font-medium
         color-muted"><?= e($group_label); ?></h4>
-      <dl class="assessment-answers-list grid mt-2 text-sm divide-y divide-dashed divide-tone-300">
+      <dl class="assessment-answers-list grid mt-2 text-base divide-y divide-dashed divide-tone-300">
         <?php foreach ($grouped[$group_key] as $question_id => $options): ?>
           <?php $first = $options[0]; ?>
           <div class="assessment-answer grid grid-cols-4 items-start gap-4">
@@ -50,7 +50,7 @@ if ($items === []) {
                 // Muted like other row labels, so the answer stays the strongest text in the row.
                 'trigger_content' => static function () use ($first): void {
                   ?>
-                  <span tabindex="0" class="assessment-answer-short tooltip-trigger inline-flex items-center text-sm
+                  <span tabindex="0" class="assessment-answer-short tooltip-trigger inline-flex items-center text-base
                     color-muted cursor-help
                     hover:underline
                     focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800

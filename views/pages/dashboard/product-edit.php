@@ -86,7 +86,7 @@ if ($product !== null) {
       'content' => static function () use ($group, $product): void {
         ?>
         <?php if ($group['title'] === 'Inventory'): ?>
-          <p role="status" class="product-restock mb-6 text-sm color-muted js-component-products-restock-notice">Enter a stock quantity and restock threshold to see stock status.</p>
+          <p role="status" class="product-restock mb-6 text-base color-muted js-component-products-restock-notice">Enter a stock quantity and restock threshold to see stock status.</p>
         <?php endif; ?>
         <div class="product-fields grid min-w-0 items-start gap-x-6 gap-y-8
           md:grid-cols-2">
@@ -162,8 +162,8 @@ if ($product !== null) {
         <?php if ($group['title'] === 'Basic Information'): ?>
           <section id="product-included-products" hidden aria-labelledby="included-products-title"
             class="product-combo min-w-0 -mx-5 mt-8 p-5 bg-tone-50 js-component-products-combo">
-            <h4 id="included-products-title" class="product-heading mb-1 text-base font-medium color-strong">Included Products</h4>
-            <p id="combo-help" class="product-help mb-5 text-sm color-muted">
+            <h4 id="included-products-title" class="product-heading mb-1 text-lg font-medium color-strong">Included Products</h4>
+            <p id="combo-help" class="product-help mb-5 text-base color-muted">
               Choose at least 2 different products, set quantities, then set the collection price below.
             </p>
             <div class="product-items grid divide-y divide-dashed divide-tone-200 js-component-products-items"></div>
@@ -277,13 +277,13 @@ if ($product !== null) {
             </div>
             <div class="product-pricing-summary flex flex-col gap-5 -mx-4 -mb-4 mt-5 p-4 rounded-md bg-tone-100">
               <div hidden class="product-breakdown pb-5 border-b border-tone-300 js-component-products-price-breakdown">
-                <h4 class="product-heading mb-5 text-sm font-medium color-strong">Combined Product Prices</h4>
+                <h4 class="product-heading mb-5 text-base font-medium color-strong">Combined Product Prices</h4>
                 <ul class="product-price-items grid divide-y divide-dashed divide-tone-200 js-component-products-price-items"></ul>
-                <p class="product-price-empty text-sm color-muted js-component-products-price-empty">
+                <p class="product-price-empty text-base color-muted js-component-products-price-empty">
                   No products selected. Choose products above to see their prices.
                 </p>
               </div>
-              <dl aria-live="polite" class="product-price-summary grid text-sm divide-y divide-dashed divide-tone-200">
+              <dl aria-live="polite" class="product-price-summary grid text-base divide-y divide-dashed divide-tone-200">
                 <div class="product-price-row flex flex-wrap justify-between gap-2 pb-3">
                   <dt class="product-label">Additional Discount</dt>
                   <dd class="product-value font-normal color-muted tabular-nums js-component-products-savings">Not Set</dd>
@@ -294,7 +294,7 @@ if ($product !== null) {
                 </div>
               </dl>
               <p role="status" hidden
-                class="product-price-status flex items-start gap-2 text-sm color-muted js-component-products-price-status">
+                class="product-price-status flex items-start gap-2 text-base color-muted js-component-products-price-status">
                 <?php svg('information-line', 'product-price-icon shrink-0 size-5'); ?>
                 <span class="product-price-message min-w-0 js-component-products-price-message"></span>
               </p>
@@ -338,9 +338,9 @@ $page_header = [
       <?php foreach (array_slice($edit_cards, 1) as $edit_card): ?>
         <?php component('card', $edit_card); ?>
       <?php endforeach; ?>
-      <p role="status" class="product-feedback text-sm color-negative js-component-products-feedback"></p>
+      <p role="status" class="product-feedback text-base color-negative js-component-products-feedback"></p>
       <div class="product-completion grid gap-2" aria-labelledby="product-completion-label">
-        <div class="product-completion-header flex flex-wrap items-center justify-between gap-2 text-sm">
+        <div class="product-completion-header flex flex-wrap items-center justify-between gap-2 text-base">
           <label id="product-completion-label" for="product-completion" class="product-label font-medium color-strong">Required Information</label>
           <span class="product-completion-count tabular-nums js-component-products-completion-count">0% complete</span>
         </div>

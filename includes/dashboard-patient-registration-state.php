@@ -2,7 +2,7 @@
 
 // Demo registration only: validate contact details and retain records in the current session.
 $directory = require __DIR__ . '/dashboard-patients-state.php';
-$values    = ['name' => '', 'email' => '', 'phone' => ''];
+$values    = ['name' => '', 'sex' => '', 'email' => '', 'phone' => ''];
 $errors    = [];
 
 if (!isset($_SESSION['dashboard_patient_token'])) {
@@ -20,6 +20,9 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
   }
   if ($values['name'] === '' || strlen($values['name']) > 150) {
     $errors['name'] = 'Enter a patient name of up to 150 characters.';
+  }
+  if (!in_array($values['sex'], ['male', 'female'], true)) {
+    $errors['sex'] = 'Select the patient’s sex.';
   }
   if (strlen($values['email']) > 254 || !filter_var($values['email'], FILTER_VALIDATE_EMAIL)) {
     $errors['email'] = 'Enter a valid email address.';
@@ -40,6 +43,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     $_SESSION['dashboard_patients'][$patient_id] = [
       'id'                 => $patient_id,
       'name'               => $values['name'],
+      'sex'                => $values['sex'],
       'email'              => $values['email'],
       'phone'              => $values['phone'],
       'assessment'         => 'Not Submitted',

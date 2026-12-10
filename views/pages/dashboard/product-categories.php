@@ -14,12 +14,12 @@ $list_card = [
   'title' => 'Category List',
   'content' => static function () use ($product_categories, $category_totals, $is_search_ready): void {
     ?>
-    <p role="status" class="category-count mb-3 text-sm color-muted js-component-categories-count">
+    <p role="status" class="category-count mb-3 text-base color-muted js-component-categories-count">
       <?= count($product_categories); ?> categories
     </p>
     <div tabindex="0" role="region" aria-label="Product categories"
       class="category-table min-w-0 overflow-x-auto focus-visible:outline-2 focus-visible:outline-blue-800">
-      <table class="category-grid w-full text-left text-sm">
+      <table class="category-grid w-full text-left text-base">
         <caption class="category-caption sr-only">
           Product categories with URL slugs, product counts, search status, visibility and edit actions
         </caption>

@@ -40,7 +40,8 @@ $design_badge_examples = [
   [
     'title' => 'Sizes',
     'note'  => 'Small (text-xs) is the default for tables, lists and cards. Medium (text-sm) sits beside '
-      . 'text-sm headings, page headers and summary rows. Match the size of the text around the badge.',
+      . 'text-sm headings, page headers and summary rows. Large (text-base) is for filter rows and other '
+      . 'badges that sit in text-base content. Match the size of the text around the badge.',
     'items' => [
       ['label' => 'Approved', 'tone' => 'positive'],
       ['label' => 'Approved', 'tone' => 'positive', 'size' => 'md'],
@@ -48,6 +49,9 @@ $design_badge_examples = [
       ['label' => 'Packing', 'tone' => 'info', 'icon' => 'box-3-line', 'size' => 'md'],
       ['label' => '3 overdue', 'tone' => 'attention', 'variant' => 'solid'],
       ['label' => '3 overdue', 'tone' => 'attention', 'variant' => 'solid', 'size' => 'md'],
+      ['label' => 'Approved', 'tone' => 'positive', 'size' => 'lg'],
+      ['label' => 'Packing', 'tone' => 'info', 'icon' => 'box-3-line', 'size' => 'lg'],
+      ['label' => '3 overdue', 'tone' => 'attention', 'variant' => 'solid', 'size' => 'lg'],
     ],
   ],
   [
@@ -61,6 +65,17 @@ $design_badge_examples = [
       ['label' => 'Bestseller', 'tone' => 'attention', 'radius' => 'md', 'icon' => 'star-s-fill'],
       ['label' => 'In stock', 'tone' => 'positive', 'radius' => 'md', 'size' => 'md'],
       ['label' => 'New', 'tone' => 'info', 'variant' => 'solid', 'radius' => 'md'],
+    ],
+  ],
+  [
+    'title' => 'With Count',
+    'note'  => 'A count after the label shows how many items the label covers, such as a filter option. '
+      . 'Wrap the badge in a link or button when it filters; the badge itself stays a label.',
+    'items' => [
+      ['label' => 'All Assessments', 'count' => 24],
+      ['label' => 'Pending Review', 'count' => 6],
+      ['label' => 'Reviewed', 'count' => 15],
+      ['label' => 'Due Today', 'count' => 3, 'size' => 'md'],
     ],
   ],
   [

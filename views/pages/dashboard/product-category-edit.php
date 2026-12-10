@@ -142,12 +142,12 @@ $preview_card = [
   'content'     => static function () use ($shop_url): void {
     ?>
     <div aria-live="polite" class="category-preview grid gap-1 min-w-0 js-component-categories-preview">
-      <p class="category-preview-url text-sm color-muted wrap-anywhere">
+      <p class="category-preview-url text-base color-muted wrap-anywhere">
         <?= e($shop_url); ?><span class="js-component-categories-preview-slug"></span>/
       </p>
       <p class="category-preview-title font-medium color-strong wrap-anywhere js-component-categories-preview-title"></p>
-      <p class="category-preview-description text-sm color-muted js-component-categories-preview-description"></p>
-      <p class="category-preview-status text-sm color-muted js-component-categories-preview-status"></p>
+      <p class="category-preview-description text-base color-muted js-component-categories-preview-description"></p>
+      <p class="category-preview-status text-base color-muted js-component-categories-preview-status"></p>
     </div>
     <?php
   },
@@ -163,7 +163,7 @@ $preview_card = [
       <?php component('card', $photo_card); ?>
       <?php component('card', $seo_card); ?>
       <?php component('card', $preview_card); ?>
-      <p role="status" class="category-feedback text-sm color-negative js-component-categories-feedback"></p>
+      <p role="status" class="category-feedback text-base color-negative js-component-categories-feedback"></p>
       <footer class="category-actions flex flex-wrap items-center gap-3 py-4">
         <?php component('button', [
           'label'    => $is_new_category ? 'Create Category' : 'Save Changes',

@@ -131,16 +131,16 @@ $render_link = static function (array $link) use ($page_current): void {
           'class' => 'account-avatar shrink-0',
         ]); ?>
         <span class="account-identity flex-1 min-w-0">
-          <span class="account-name block text-sm font-medium truncate"><?= e(t('dashboard.account.name')); ?></span>
+          <span class="account-name block text-base font-medium truncate"><?= e(t('dashboard.account.name')); ?></span>
           <span class="account-role block text-xs color-muted"><?= e(t('dashboard.account.role')); ?></span>
         </span>
         <?php svg('arrow-down-s-line', 'account-indicator size-4 shrink-0 rotate-180'); ?>
       </summary>
       <div class="account-panel absolute inset-x-0 bottom-full z-20 mb-2 p-1 rounded-lg border border-tone-200 bg-white shadow-sm">
-        <a href="#" class="account-action flex items-center w-full min-h-11 px-3 text-left text-sm rounded-md color-default
+        <a href="#" class="account-action flex items-center w-full min-h-11 px-3 text-left text-base rounded-md color-default
           hover:bg-tone-100 hover:color-strong focus-visible:outline-2 focus-visible:outline-blue-800"><?= e(t('dashboard.account.profile')); ?></a>
         <div class="account-divider my-1 border-t border-tone-200"></div>
-        <a href="#" class="account-action flex items-center w-full min-h-11 px-3 text-left text-sm rounded-md color-default
+        <a href="#" class="account-action flex items-center w-full min-h-11 px-3 text-left text-base rounded-md color-default
           hover:bg-tone-100 hover:color-strong focus-visible:outline-2 focus-visible:outline-blue-800"><?= e(t('dashboard.account.sign_out')); ?></a>
       </div>
     </details>

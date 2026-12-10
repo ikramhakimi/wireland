@@ -139,7 +139,7 @@ $card_config = [
           </div>
         </div>
       <?php else: ?>
-        <p class="sales-empty py-10 text-sm text-center color-muted">No sales data for this period.</p>
+        <p class="sales-empty py-10 text-base text-center color-muted">No sales data for this period.</p>
       <?php endif; ?>
       <script type="application/json" class="sales-data js-component-sales-data"><?= json_encode($chart_days, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?></script>
       <dialog id="sales-report" aria-labelledby="sales-report-title"

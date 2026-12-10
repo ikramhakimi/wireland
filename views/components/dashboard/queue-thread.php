@@ -15,7 +15,7 @@ if ($question === '') {
     <span class="sr-only">Question: </span><?= e($question); ?>
   </p>
   <?php foreach ($replies as $reply): ?>
-    <p class="queue-thread-reply text-base font-medium text-pretty color-strong">
+    <p class="queue-thread-reply text-lg font-medium text-pretty color-strong">
       <span class="sr-only">Patient reply: </span><?= e($reply); ?>
     </p>
   <?php endforeach; ?>

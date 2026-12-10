@@ -122,7 +122,7 @@ $detail_facts = static function (array $fields) use ($product, $detail_value, $n
         <dt class="product-label text-xs color-muted"><?= e($key === 'base_price'
           && ($product['product_type'] ?? 'single') === 'combo' ? 'Combined Price' : $label); ?></dt>
         <dd data-field="<?= e($key); ?>"
-          class="product-value max-w-3/5 text-right text-sm font-medium color-strong wrap-anywhere
+          class="product-value max-w-3/5 text-right text-base font-medium color-strong wrap-anywhere
             <?= $key === 'stock_status' && $needs_restock ? 'color-negative' : ''; ?>
             js-component-products-value">
           <?php $detail_value($key); ?>
@@ -156,7 +156,7 @@ if ($product !== null) {
         ]); ?>
         <div class="product-author-info min-w-0">
           <p class="product-label text-xs color-muted">Updated By</p>
-          <p data-field="updated_by" class="product-author-name mt-1 text-sm font-medium color-strong js-component-products-value">
+          <p data-field="updated_by" class="product-author-name mt-1 text-base font-medium color-strong js-component-products-value">
             <?php $detail_value('updated_by'); ?>
           </p>
         </div>
@@ -174,7 +174,7 @@ if ($product !== null) {
     'content' => static function () use ($recent_orders, $order_state): void {
       if ($recent_orders === []) {
         ?>
-        <p class="product-orders-empty text-sm color-muted">No orders for this product yet.</p>
+        <p class="product-orders-empty text-base color-muted">No orders for this product yet.</p>
         <?php
         return;
       }
@@ -184,12 +184,12 @@ if ($product !== null) {
           <?php $order_url = asset_url('dashboard/order/') . '?id=' . rawurlencode($order['id']); ?>
           <li class="product-order flex flex-wrap items-start justify-between gap-2 py-4 first:pt-0 last:pb-0">
             <div class="product-order-content min-w-0">
-              <a href="<?= e($order_url); ?>" class="product-order-link text-sm font-medium tabular-nums color-strong
+              <a href="<?= e($order_url); ?>" class="product-order-link text-base font-medium tabular-nums color-strong
                 underline decoration-tone-300 underline-offset-4 hover:decoration-current
                 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800">
                 <?= e($order['id']); ?>
               </a>
-              <p class="product-order-patient mt-1 text-sm color-strong wrap-anywhere">
+              <p class="product-order-patient mt-1 text-base color-strong wrap-anywhere">
                 <?= e($order_state['patients'][$order['patient_id']]['name']); ?>
               </p>
               <time datetime="<?= e($order['placed']); ?>" class="product-order-date text-xs tabular-nums color-muted">
@@ -264,7 +264,7 @@ $page_header = [
         <div class="product-content min-w-0
           xl:col-span-2">
           <div class="product-record min-w-0 pb-7">
-            <dl class="product-prescription text-sm">
+            <dl class="product-prescription text-base">
               <div class="product-fact flex min-w-0 items-baseline gap-1.5">
                 <dt class="product-label shrink-0 color-muted">Prescription :</dt>
                 <dd data-field="requirement" class="product-value color-strong wrap-anywhere
@@ -273,7 +273,7 @@ $page_header = [
             </dl>
             <p data-field="short_description" class="product-introduction mt-4 text-title-sm
                 js-component-products-value"><?php $detail_value('short_description'); ?></p>
-            <dl class="product-metadata flex flex-wrap gap-x-6 gap-y-3 mt-4 text-sm">
+            <dl class="product-metadata flex flex-wrap gap-x-6 gap-y-3 mt-4 text-base">
               <div class="product-fact flex min-w-0 items-baseline gap-1.5">
                 <dt class="product-label shrink-0 color-muted">SKU :</dt>
                 <dd data-field="sku" class="product-value color-strong wrap-anywhere
@@ -297,12 +297,12 @@ $page_header = [
                 <div data-product-field="<?= e($key); ?>" <?= ($product['product_type'] ?? 'single') !== 'combo' ? 'hidden' : ''; ?>
                   class="product-fact min-w-0 mt-6">
                   <dt class="product-label text-xs color-muted"><?= e($label); ?></dt>
-                  <dd data-field="<?= e($key); ?>" class="product-value mt-1 text-sm color-strong whitespace-pre-line wrap-anywhere
+                  <dd data-field="<?= e($key); ?>" class="product-value mt-1 text-base color-strong whitespace-pre-line wrap-anywhere
                       js-component-products-value"><?php $detail_value($key); ?></dd>
                 </div>
               <?php endforeach; ?>
             </dl>
-            <div data-field="description" class="product-description mt-6 pt-6 text-sm leading-relaxed border-t border-dashed border-tone-200 wrap-anywhere
+            <div data-field="description" class="product-description mt-6 pt-6 text-base leading-relaxed border-t border-dashed border-tone-200 wrap-anywhere
                 js-component-products-value">
               <?php $detail_value('description'); ?>
             </div>
@@ -320,7 +320,7 @@ $page_header = [
                   ]); ?>
                 </div>
                 <div id="product-content-<?= e($key); ?>" class="product-disclosure-content px-4 pt-3 pb-6">
-                  <div data-field="<?= e($key); ?>" class="product-value text-sm leading-relaxed wrap-anywhere
+                  <div data-field="<?= e($key); ?>" class="product-value text-base leading-relaxed wrap-anywhere
                       js-component-products-value">
                     <?php $detail_value($key); ?>
                   </div>

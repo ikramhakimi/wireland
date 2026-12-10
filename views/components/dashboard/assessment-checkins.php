@@ -17,7 +17,7 @@
 $checkins = $checkins ?? [];
 ?>
 <?php if ($checkins === []): ?>
-  <p class="assessment-checkins-empty text-sm text-pretty color-muted">
+  <p class="assessment-checkins-empty text-base text-pretty color-muted">
     No check-ins yet. They show here after the patient checks in from their account.
   </p>
 <?php else: ?>
@@ -30,7 +30,7 @@ $checkins = $checkins ?? [];
       <li class="assessment-checkin p-4 rounded-lg bg-tone-50">
         <div class="assessment-checkin-header flex flex-wrap items-start justify-between gap-2">
           <div class="assessment-checkin-heading min-w-0">
-            <h4 class="assessment-checkin-product text-sm font-medium color-strong"><?= e($checkin['product']); ?></h4>
+            <h4 class="assessment-checkin-product text-base font-medium color-strong"><?= e($checkin['product']); ?></h4>
             <p class="assessment-checkin-meta mt-1 text-xs color-muted">
               <?= e($checkin['order']); ?> · <?= e($checkin['date']); ?>
             </p>

@@ -24,7 +24,7 @@ if ($heat === null) {
 }
 ?>
 <span class="queue-age <?= ($inline ?? false) ? 'flex flex-row-reverse items-center' : 'grid justify-items-end'; ?>
-  gap-2 shrink-0 text-sm font-semibold tabular-nums
+  gap-2 shrink-0 text-base font-semibold tabular-nums
   <?= $heat['text']; ?>">
   <span><?= e($age); ?><?php if ($sr_suffix !== ''): ?><span class="sr-only"><?= e($sr_suffix); ?></span><?php endif; ?></span>
   <?php if ($shows_heat): ?>

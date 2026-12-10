@@ -3,6 +3,7 @@
 $page_title       = 'Patients';
 $page_description = 'Patient directory and follow-up overview.';
 $page_current     = 'patients';
+$page_flush       = true;
 $directory        = require __DIR__ . '/../../../includes/dashboard-patients-state.php';
 $registered       = $_SESSION['dashboard_patient_registered'] ?? false;
 unset($_SESSION['dashboard_patient_registered']);
@@ -19,29 +20,23 @@ $page_header = [
 $search = [
   'id'           => 'patients-search',
   'variant'      => 'finder',
+  'size'         => 'small',
   'name'         => 'q',
   'label'        => 'Search Patients',
   'label_hidden' => true,
   'placeholder'  => 'Search name, ID, email or phone',
   'value'        => $directory['query'],
 ];
-$assessment_field = [
-  'id'           => 'patients-assessment',
-  'type'         => 'select',
-  'name'         => 'assessment',
-  'label'        => 'Assessment',
-  'label_hidden' => true,
-  'value'        => $directory['assessment'],
-  'options'      => [
-    ['value' => '',               'label' => 'All Assessments'],
-    ['value' => 'Pending Review', 'label' => 'Pending Review'],
-    ['value' => 'Reviewed',       'label' => 'Reviewed'],
-    ['value' => 'Not Submitted',  'label' => 'Not Submitted'],
-  ],
+$assessment_views = [
+  ['value' => '',               'label' => 'All'],
+  ['value' => 'Pending Review', 'label' => 'Pending Review'],
+  ['value' => 'Reviewed',       'label' => 'Reviewed'],
+  ['value' => 'Not Submitted',  'label' => 'Not Submitted'],
 ];
-$follow_up_field = [
+$follow_up_field  = [
   'id'           => 'patients-follow-up',
   'type'         => 'select',
+  'size'         => 'small',
   'name'         => 'follow_up',
   'label'        => 'Follow-up',
   'label_hidden' => true,
@@ -54,6 +49,12 @@ $follow_up_field = [
     ['value' => 'Not Scheduled', 'label' => 'Not Scheduled'],
   ],
 ];
+$view_class       = 'data-table-view flex items-center gap-1 min-h-8 leading-8 px-2.5 text-base whitespace-nowrap rounded-md '
+  . 'focus-visible:outline-2 focus-visible:outline-blue-800';
+$view_states      = [
+  'current' => 'bg-tone-100 color-strong ring-1 ring-inset ring-tone-300',
+  'default' => 'color-default hover:bg-tone-100 hover:color-strong',
+];
 
 $assessment_tones = [
   'Pending Review' => 'attention',
@@ -61,11 +62,11 @@ $assessment_tones = [
   'Not Submitted'  => 'neutral',
 ];
 $columns          = [
+  'ID'             => 'w-20 shrink-0',
   'Patient'        => 'flex-1 min-w-0',
-  'Next Follow-up' => 'w-32 shrink-0 text-right',
-  'Purchases'      => 'w-24 shrink-0 text-right',
-  'Assessment'     => 'w-32 shrink-0 text-right',
-  'Actions'        => 'w-32 shrink-0 text-right',
+  'Next Follow-up' => 'w-40 shrink-0 text-right',
+  'Assessment'     => 'w-40 shrink-0 text-right',
+  'Actions'        => 'w-20 shrink-0 text-right',
 ];
 $pagination       = [
   'label'        => 'Patient pagination',
@@ -78,37 +79,50 @@ $pagination       = [
 ];
 $patient_url      = asset_url('dashboard/patient/');
 ?>
-<section class="section section-patients min-w-0 py-0!" aria-labelledby="patients-title">
-  <?php component('dashboard/header', $page_header); ?>
+<section class="@container min-w-0" aria-labelledby="patients-title">
+  <?php // component('dashboard/header', $page_header); ?>
   <?php if ($registered): ?>
-    <p role="status" class="section-status mb-4 text-sm color-strong">Patient registered.</p>
+    <p role="status" class="section-status mb-4 px-4 text-base color-strong md:px-6">Patient registered.</p>
   <?php endif; ?>
 
-  <div id="patients-table" class="data-table @container text-sm js-component-ui-overview-table">
-    <form method="get" action="<?= asset_url('dashboard/patients/'); ?>" aria-label="Filter patients"
-      class="data-table-toolbar grid gap-2 mb-3 sm:flex sm:items-center sm:justify-between
-      js-component-ui-overview-filters">
-      <input type="hidden" name="per_page" value="<?= e($directory['per_page']); ?>">
-      <div class="data-table-search min-w-0 sm:flex-1 sm:max-w-lg">
-        <?php component('forms/input-group', $search); ?>
-      </div>
-      <div class="data-table-filters grid grid-cols-2 gap-2 min-w-0">
-        <?php component('forms/field', $assessment_field); ?>
-        <?php component('forms/field', $follow_up_field); ?>
-      </div>
-    </form>
+  <div id="patients-table" class="data-table @container text-base js-component-ui-overview-table">
+    <div class="data-table-toolbar flex flex-wrap items-center justify-between gap-x-4 gap-y-3 my-3 px-4">
+      <nav aria-label="Assessment views" class="data-table-views min-w-0 max-w-full overflow-x-auto">
+        <ul class="data-table-view-list flex gap-1" role="list">
+          <?php foreach ($assessment_views as $view): ?>
+            <?php
+            $is_current = $directory['assessment'] === $view['value'];
+            $view_url   = $directory['page_url'](1, ['assessment' => $view['value']]) . '#patients-table';
+            $view_count = $directory['counts']['assessment'][$view['value']] ?? 0;
+            ?>
+            <li>
+              <a href="<?= e($view_url); ?>" <?= $is_current ? 'aria-current="page"' : ''; ?>
+                class="<?= e($view_class . ' ' . $view_states[$is_current ? 'current' : 'default']); ?>">
+                <?= e($view['label']); ?>
+                <span class="data-table-view-count font-normal tabular-nums color-muted"><?= e($view_count); ?></span>
+              </a>
+            </li>
+          <?php endforeach; ?>
+        </ul>
+      </nav>
 
-    <div class="data-table-header hidden @3xl:flex bg-tone-100 rounded-md">
-      <div class="data-table-header-row flex items-center gap-6 w-full px-4 py-3 text-xs font-medium color-muted">
-        <div class="data-table-heading flex shrink-0 justify-center w-5">
-          <?php component('forms/choice', [
-            'id'           => 'patients-select-all',
-            'label'        => 'Select all patients on this page',
-            'label_hidden' => true,
-            'disabled'     => $directory['rows'] === [],
-            'js_hook'      => 'js-component-ui-overview-select-all',
-          ]); ?>
+      <form method="get" action="<?= asset_url('dashboard/patients/'); ?>" aria-label="Filter patients"
+        class="data-table-filters flex gap-2 w-full min-w-0 sm:w-auto js-component-ui-overview-filters">
+        <input type="hidden" name="per_page" value="<?= e($directory['per_page']); ?>">
+        <?php if ($directory['assessment'] !== ''): ?>
+          <input type="hidden" name="assessment" value="<?= e($directory['assessment']); ?>">
+        <?php endif; ?>
+        <div class="data-table-search flex-1 min-w-0">
+          <?php component('forms/input-group', $search); ?>
         </div>
+        <div class="data-table-filter shrink-0">
+          <?php component('forms/field', $follow_up_field); ?>
+        </div>
+      </form>
+    </div>
+
+    <div class="data-table-header hidden @3xl:flex bg-tone-50 border-b border-tone-200">
+      <div class="data-table-header-row flex items-center gap-6 w-full px-4 py-2 text-sm font-medium color-muted">
         <div aria-hidden="true" class="data-table-headings hidden gap-6 flex-1 min-w-0 @3xl:flex">
           <?php foreach ($columns as $label => $class): ?>
             <span class="data-table-heading <?= e($class); ?>"><?= e($label); ?></span>
@@ -118,10 +132,10 @@ $patient_url      = asset_url('dashboard/patient/');
     </div>
 
     <?php if ($directory['rows'] === []): ?>
-      <p class="data-table-empty px-4 py-4 color-muted">No matching patients. Try a different search or filter.</p>
+      <p class="data-table-empty px-4 py-4 color-muted md:px-6">No matching patients. Try a different search or filter.</p>
     <?php endif; ?>
 
-    <ul class="data-table-list" role="list">
+    <ul class="data-table-list px-4 @3xl:px-0 @3xl:divide-y @3xl:divide-tone-100" role="list">
       <?php foreach ($directory['rows'] as $index => $patient): ?>
         <?php
         $name            = $patient['name'];
@@ -132,11 +146,11 @@ $patient_url      = asset_url('dashboard/patient/');
           : 'Not scheduled';
         $follow_up_color = $patient['next_follow_up'] === null ? 'color-muted'
           : ($patient['follow_up_status'] === 'Overdue' ? 'color-negative' : 'color-default');
-        $purchases       = $patient['products_purchased'];
-        $thumbnail       = [
-          'type'  => 'avatar',
-          'size'  => '64',
-          'class' => 'shrink-0',
+        $thumbnail       = patient_avatar($patient['sex'] ?? '', '24', 'shrink-0');
+        $edit_item       = ['label' => 'Edit Patient', 'icon' => 'edit-line'];
+        $more_groups     = [
+          ['items' => [['label' => 'Schedule Follow-up'], ['label' => 'Archive Patient']]],
+          ['items' => [['label' => 'Delete', 'destructive' => true]]],
         ];
         $more_menu       = [
           'id'         => 'patients-actions-' . $patient['id'],
@@ -145,20 +159,14 @@ $patient_url      = asset_url('dashboard/patient/');
           'trigger'    => 'icon',
           'size'       => 'small',
           'align'      => 'end',
-          'groups'     => [
-            ['items' => [['label' => 'Schedule Follow-up'], ['label' => 'Archive Patient']]],
-            ['items' => [['label' => 'Delete', 'destructive' => true]]],
-          ],
+          'groups'     => [['items' => [$edit_item]], ...$more_groups],
         ];
-        // Mobile records have no icon buttons, so their menu also carries View and Edit.
+        // Mobile records have no icon buttons, so their menu also carries View.
         $record_menu     = array_replace($more_menu, [
           'id'     => 'patients-record-actions-' . $patient['id'],
           'groups' => [
-            ['items' => [
-              ['label' => 'View Patient', 'icon' => 'eye-line', 'href' => $view_href],
-              ['label' => 'Edit Patient', 'icon' => 'edit-line'],
-            ]],
-            ...$more_menu['groups'],
+            ['items' => [['label' => 'View Patient', 'icon' => 'eye-line', 'href' => $view_href], $edit_item]],
+            ...$more_groups,
           ],
         ]);
         ?>
@@ -170,7 +178,7 @@ $patient_url      = asset_url('dashboard/patient/');
                 <?php component('thumbnail', $thumbnail); ?>
                 <div class="data-table-identity-content min-w-0">
                   <p class="data-table-name font-medium color-strong wrap-anywhere"><?= e($name); ?></p>
-                  <p class="data-table-reference mt-0.5 text-sm color-muted wrap-anywhere"><?= e($patient['id']); ?></p>
+                  <p class="data-table-reference mt-0.5 text-base color-muted wrap-anywhere"><?= e($patient['id']); ?></p>
                 </div>
               </div>
               <?php component('dropdown', $record_menu); ?>
@@ -182,44 +190,27 @@ $patient_url      = asset_url('dashboard/patient/');
                   Follow-up <time class="font-medium tabular-nums <?= e($follow_up_color); ?>"><?= e($follow_up_date); ?></time>
                 </span>
               </p>
-              <p class="data-table-amount ml-auto font-medium tabular-nums color-strong">
-                <?= e($purchases . ($purchases === 1 ? ' purchase' : ' purchases')); ?>
-              </p>
             </div>
           </div>
 
-          <div class="data-table-columns hidden items-center gap-6 min-w-0 px-4 py-4
-            <?= $index === 0 ? '' : 'border-t border-tone-100'; ?> hover:bg-tone-50 @3xl:flex">
-            <div class="data-table-cell data-table-cell-selection hidden shrink-0 justify-center w-5 @3xl:flex">
-              <?php component('forms/choice', [
-                'id'           => 'patients-select-' . $patient['id'],
-                'label'        => 'Select patient ' . $name,
-                'type'         => 'checkbox',
-                'value'        => $patient['id'],
-                'label_hidden' => true,
-                'js_hook'      => 'js-component-ui-overview-select-row',
-              ]); ?>
-            </div>
+          <div class="data-table-columns hidden items-center gap-6 min-w-0 px-4 py-2 hover:bg-tone-50 @3xl:flex">
             <div class="data-table-content hidden gap-6 flex-1 min-w-0 @3xl:flex @3xl:items-center">
+              <div class="data-table-cell data-table-cell-id <?= $columns['ID']; ?>">
+                <p class="data-table-label sr-only">ID</p>
+                <p class="data-table-reference tabular-nums color-muted"><?= e($patient['id']); ?></p>
+              </div>
               <div class="data-table-cell data-table-cell-patient flex items-center gap-3 <?= $columns['Patient']; ?>">
                 <?php component('thumbnail', $thumbnail); ?>
-                <div class="data-table-identity min-w-0">
-                  <h4 class="data-table-name font-medium color-strong wrap-anywhere">
-                    <a href="<?= e($view_href); ?>"
-                      class="data-table-link hover:underline focus-visible:outline-2 focus-visible:outline-blue-800">
-                      <?= e($name); ?>
-                    </a>
-                  </h4>
-                  <p class="data-table-reference mt-0.5 text-sm color-muted"><?= e($patient['id']); ?></p>
-                </div>
+                <h4 class="data-table-name min-w-0 font-medium color-strong wrap-anywhere">
+                  <a href="<?= e($view_href); ?>"
+                    class="data-table-link hover:underline focus-visible:outline-2 focus-visible:outline-blue-800">
+                    <?= e($name); ?>
+                  </a>
+                </h4>
               </div>
               <div class="data-table-cell data-table-cell-follow-up <?= $columns['Next Follow-up']; ?>">
                 <p class="data-table-label sr-only">Next Follow-up</p>
                 <p class="data-table-value tabular-nums <?= e($follow_up_color); ?>"><?= e($follow_up_date); ?></p>
-              </div>
-              <div class="data-table-cell data-table-cell-purchases <?= $columns['Purchases']; ?>">
-                <p class="data-table-label sr-only">Purchases</p>
-                <p class="data-table-value font-medium tabular-nums color-strong"><?= e($purchases); ?></p>
               </div>
               <div class="data-table-cell data-table-cell-assessment <?= $columns['Assessment']; ?>">
                 <p class="data-table-label sr-only">Assessment</p>
@@ -245,22 +236,6 @@ $patient_url      = asset_url('dashboard/patient/');
                     ]);
                   },
                 ]); ?>
-                <?php component('tooltip', [
-                  'id'              => 'patients-tooltip-edit-' . $patient['id'],
-                  'label'           => 'Edit Patient',
-                  'text'            => 'Edit Patient',
-                  'trigger_content' => static function () use ($name): void {
-                    component('button', [
-                      'label'      => 'Edit Patient',
-                      'element'    => 'button',
-                      'size'       => 'small',
-                      'variant'    => 'icon-only',
-                      'icon'       => 'edit-line',
-                      'color'      => 'default',
-                      'aria_label' => 'Edit Patient: ' . $name,
-                    ]);
-                  },
-                ]); ?>
                 <?php component('dropdown', $more_menu); ?>
               </div>
             </div>
@@ -269,7 +244,7 @@ $patient_url      = asset_url('dashboard/patient/');
       <?php endforeach; ?>
     </ul>
   </div>
-  <div class="data-table-footer py-6 border-t border-tone-100">
+  <div class="data-table-footer px-4 py-6 border-t border-tone-100 md:px-6">
     <?php component('pagination', $pagination); ?>
   </div>
 </section>

@@ -82,7 +82,7 @@ $send_button    = [
   <input type="hidden" name="assessment_id" value="<?= e($record['id']); ?>">
 
   <div class="assessment-ask-header">
-    <h4 id="assessment-ask-title" class="assessment-ask-title text-sm font-medium color-strong">Ask the Patient</h4>
+    <h4 id="assessment-ask-title" class="assessment-ask-title text-base font-medium color-strong">Ask the Patient</h4>
     <p class="assessment-ask-hint mt-1 text-xs text-pretty color-muted js-assessment-ask-hint" aria-live="polite">
       <?= e($selected === [] ? $hint_general : $hint_for(count($selected))); ?>
     </p>

@@ -113,25 +113,25 @@ $summary_field = [
 
   <?php if ($prescription !== null || $is_request): ?>
     <section class="queue-record-prescription" aria-labelledby="<?= e($field_id('prescription')); ?>">
-      <h3 id="<?= e($field_id('prescription')); ?>" class="queue-record-prescription-title text-sm font-medium
+      <h3 id="<?= e($field_id('prescription')); ?>" class="queue-record-prescription-title text-base font-medium
         color-strong">
         Prescription
       </h3>
       <?php if ($prescription === null): ?>
-        <p class="queue-record-prescription-empty mt-3 text-sm text-pretty color-muted">
+        <p class="queue-record-prescription-empty mt-3 text-base text-pretty color-muted">
           No prescription on record for this product.
         </p>
       <?php else: ?>
         <div class="queue-record-prescription-card grid gap-3 mt-3 p-3 rounded-lg bg-tone-50">
           <div class="queue-record-prescription-header flex flex-wrap items-center justify-between gap-2">
-            <p class="queue-record-prescription-id text-sm font-medium tabular-nums color-strong">
+            <p class="queue-record-prescription-id text-base font-medium tabular-nums color-strong">
               <?= e($prescription['prescription']['id']); ?>
             </p>
             <?php component('badge', $prescription['badge']); ?>
           </div>
           <ul class="queue-record-prescription-items grid gap-2" role="list">
             <?php foreach ($prescription['prescription']['items'] as $rx_item): ?>
-              <li class="queue-record-prescription-item text-sm">
+              <li class="queue-record-prescription-item text-base">
                 <span class="font-medium color-strong">
                   <?= e($prescription['products'][$rx_item['product_id']]['name'] ?? $rx_item['product_id']); ?>
                 </span>
@@ -172,7 +172,7 @@ $summary_field = [
 
   <?php if ($past !== []): ?>
     <section class="queue-record-history" aria-labelledby="<?= e($field_id('history')); ?>">
-      <h3 id="<?= e($field_id('history')); ?>" class="queue-record-history-title text-sm font-medium color-strong">
+      <h3 id="<?= e($field_id('history')); ?>" class="queue-record-history-title text-base font-medium color-strong">
         History
       </h3>
       <ol class="queue-record-history-list grid gap-3 mt-3" role="list">
@@ -183,10 +183,10 @@ $summary_field = [
               <span><?= e(follow_up_label_date($entry['done_on'])); ?> · <?= e($entry['done_by']); ?></span>
             </p>
             <?php if ($entry['note'] !== ''): ?>
-              <p class="queue-record-history-note mt-2 text-sm text-pretty whitespace-pre-line color-default"><?= e($entry['note']); ?></p>
+              <p class="queue-record-history-note mt-2 text-base text-pretty whitespace-pre-line color-default"><?= e($entry['note']); ?></p>
             <?php endif; ?>
             <?php if ($entry['summary'] !== ''): ?>
-              <p class="queue-record-history-summary mt-2 text-sm text-pretty color-default">
+              <p class="queue-record-history-summary mt-2 text-base text-pretty color-default">
                 <span class="color-muted">For patient:</span> <?= e($entry['summary']); ?>
               </p>
             <?php endif; ?>

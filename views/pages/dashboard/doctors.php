@@ -117,7 +117,7 @@ $edit_url   = asset_url('dashboard/doctor-edit/');
 <section class="section section-doctors min-w-0 py-0!" aria-labelledby="doctors-title">
   <?php component('dashboard/header', $page_header); ?>
 
-  <div id="doctors-table" class="data-table @container text-sm js-component-ui-overview-table">
+  <div id="doctors-table" class="data-table @container text-base js-component-ui-overview-table">
     <form method="get" aria-label="Filter doctors" class="data-table-toolbar grid gap-2 mb-3
       sm:flex sm:items-center sm:justify-between js-component-ui-overview-filters">
       <div class="data-table-search min-w-0 sm:flex-1 sm:max-w-lg">
@@ -152,7 +152,7 @@ $edit_url   = asset_url('dashboard/doctor-edit/');
       <p class="data-table-empty px-4 py-4 color-muted">No matching doctors. Try a different search or filter.</p>
     <?php endif; ?>
 
-    <ul class="data-table-list" role="list">
+    <ul class="data-table-list @3xl:divide-y @3xl:divide-tone-100" role="list">
       <?php $index = 0; ?>
       <?php foreach ($page_rows as $doctor_id => $doctor): ?>
         <?php
@@ -190,7 +190,7 @@ $edit_url   = asset_url('dashboard/doctor-edit/');
                 <?php component('thumbnail', $thumbnail); ?>
                 <div class="data-table-identity-content min-w-0">
                   <p class="data-table-name font-medium color-strong wrap-anywhere"><?= e($name); ?></p>
-                  <p class="data-table-reference mt-0.5 text-sm color-muted wrap-anywhere"><?= e($registration); ?></p>
+                  <p class="data-table-reference mt-0.5 text-base color-muted wrap-anywhere"><?= e($registration); ?></p>
                 </div>
               </div>
               <?php component('dropdown', $actions_menu); ?>
@@ -206,8 +206,8 @@ $edit_url   = asset_url('dashboard/doctor-edit/');
             </div>
           </div>
 
-          <div class="data-table-columns hidden items-center gap-6 min-w-0 px-4 py-4
-            <?= $index === 0 ? '' : 'border-t border-tone-100'; ?> hover:bg-tone-50 @3xl:flex">
+          <div class="data-table-columns hidden items-center gap-6 min-w-0 px-4 py-2
+            hover:bg-tone-50 @3xl:flex">
             <div class="data-table-cell data-table-cell-selection hidden shrink-0 justify-center w-5 @3xl:flex">
               <?php component('forms/choice', [
                 'id'           => 'doctors-select-' . $doctor_id,
@@ -228,7 +228,7 @@ $edit_url   = asset_url('dashboard/doctor-edit/');
                       <?= e($name); ?>
                     </a>
                   </h4>
-                  <p class="data-table-reference mt-0.5 text-sm color-muted"><?= e($registration); ?></p>
+                  <p class="data-table-reference mt-0.5 text-base color-muted"><?= e($registration); ?></p>
                 </div>
               </div>
               <div class="data-table-cell data-table-cell-role <?= $columns['Role']; ?>">

@@ -15,6 +15,7 @@
 $page_title       = 'Follow-ups';
 $page_description = 'Patients to contact after delivery.';
 $page_current     = 'follow-ups';
+$page_flush       = true;
 
 $views = [
   'action'    => [
@@ -139,9 +140,9 @@ $render_results = static function () use ($items_by_group, $active_view, $view_k
     <?php foreach ($items_by_group as $key => $items): ?>
       <section class="queue-group" aria-label="<?= e($active_view['groups'][$key]); ?>">
         <?php if ($view_key === 'action'): ?>
-          <h2 class="queue-group-title flex items-baseline gap-2 mb-3 text-base font-semibold color-strong">
+          <h2 class="queue-group-title flex items-baseline gap-2 mb-3 text-lg font-semibold color-strong">
             <?= e($active_view['groups'][$key]); ?>
-            <span class="queue-group-count text-sm font-normal tabular-nums color-muted"><?= count($items); ?></span>
+            <span class="queue-group-count text-base font-normal tabular-nums color-muted"><?= count($items); ?></span>
           </h2>
         <?php endif; ?>
         <ul class="queue-cards grid gap-3" role="list">

@@ -83,7 +83,7 @@ $action = [
           <?php // Gender avatar: hidden on phones so the name gets the room. ?>
           <?php component('thumbnail', assessment_avatar($record, '32', 'hidden shrink-0 @3xl:flex')); ?>
           <div class="queue-row-details min-w-0">
-            <h3 class="queue-row-name text-sm font-medium leading-5 color-strong truncate @3xl:mt-1.5"
+            <h3 class="queue-row-name text-base font-medium leading-5 color-strong truncate @3xl:mt-1.5"
               title="<?= e($name); ?>">
               <?= e($name); ?>
             </h3>
@@ -136,7 +136,7 @@ $action = [
         <div class="queue-row-reference text-xs color-muted">
           <span><?= e($record['id']); ?> · <?= e($record['patient_id']); ?></span>
         </div>
-        <h3 class="queue-row-name mt-1 text-sm font-medium color-strong wrap-anywhere"><?= e($name); ?></h3>
+        <h3 class="queue-row-name mt-1 text-base font-medium color-strong wrap-anywhere"><?= e($name); ?></h3>
         <?php $photo_count = $record['photos']; ?>
         <?php $photo_label = $photo_count . ($photo_count === 1 ? ' photo' : ' photos'); ?>
         <p class="queue-row-photos mt-1 text-xs color-muted"><?= e($photo_label); ?></p>
@@ -153,7 +153,7 @@ $action = [
               ?>
               <button type="button" aria-expanded="false" aria-controls="<?= e($flags_id); ?>"
                 class="queue-row-changes group inline-block
-                  text-left align-top text-sm font-normal leading-5 text-pretty color-default cursor-pointer
+                  text-left align-top text-base font-normal leading-5 text-pretty color-default cursor-pointer
                   focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800
                   js-component-toggle-collapse js-component-tooltip-trigger">
                 <?php // Inline chevron and count follow the last word when the reported changes wrap. ?>
@@ -169,7 +169,7 @@ $action = [
             },
           ]); ?>
         <?php else: ?>
-          <p class="queue-row-changes text-sm font-normal leading-5 text-pretty color-default">
+          <p class="queue-row-changes text-base font-normal leading-5 text-pretty color-default">
             <?= e($changes); ?><?php if ($context !== ''): ?>.
               <span class="queue-row-context color-muted"><?= e($context); ?></span>
             <?php endif; ?>
@@ -196,7 +196,7 @@ $action = [
           </p>
         <?php endif; ?>
       <?php else: ?>
-        <p class="queue-row-changes font-medium text-sm text-pretty color-strong"><?= e($item['changes']); ?></p>
+        <p class="queue-row-changes font-medium text-base text-pretty color-strong"><?= e($item['changes']); ?></p>
         <p class="queue-row-duration mt-0.5 text-xs color-muted"><?= e($item['duration']); ?></p>
         <?php if ($item['flags'] !== []): ?>
           <div class="queue-row-flags flex flex-wrap gap-1 mt-2">
@@ -235,7 +235,7 @@ $action = [
       <?= ($datatable ?? false) ? 'mt-1.5 pt-2 border-t border-tone-200 @3xl:mt-0 @3xl:pt-0 @3xl:border-t-0' : ''; ?>">
       <?php // Phones: age or pending consultation on the left; mr-auto pushes Release and the action to the end. ?>
       <?php if ($consult_label !== ''): ?>
-        <p class="queue-row-consult mr-auto text-sm font-medium color-warning @3xl:hidden">
+        <p class="queue-row-consult mr-auto text-base font-medium color-warning @3xl:hidden">
           <?= e($consult_label); ?>
         </p>
       <?php endif; ?>
@@ -285,7 +285,7 @@ $action = [
           <?php // Phones: Release as a text link beside the action; the X slot above is desktop only. ?>
           <button type="button" aria-controls="<?= e($release_id); ?>"
             aria-label="<?= e('Release assessment for ' . $name); ?>"
-            class="queue-row-release link text-sm font-medium @3xl:hidden js-component-modal-open">
+            class="queue-row-release link text-base font-medium @3xl:hidden js-component-modal-open">
             Release
           </button>
         <?php endif; ?>

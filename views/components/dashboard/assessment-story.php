@@ -39,7 +39,7 @@ if ($questions === []) {
 }
 ?>
 <div class="assessment-story grid gap-4">
-  <p class="assessment-story-text text-base/7 text-pretty color-strong max-w-2xl">
+  <p class="assessment-story-text text-lg/7 text-pretty color-strong max-w-2xl">
     <?php if ($profile !== ''): ?>
       <span class="assessment-story-profile"><?= e($profile); ?>.</span>
     <?php endif; ?>

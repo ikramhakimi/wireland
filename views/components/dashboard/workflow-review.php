@@ -71,11 +71,11 @@ $review_toggle = [
     <?php component('toggle-collapse', $review_toggle); ?>
   </div>
   <div id="<?= e($reference); ?>-review-content" hidden class="review-content grid gap-5 pt-3 pb-5">
-    <p class="review-question text-sm leading-relaxed text-pretty"><?= e($question); ?></p>
+    <p class="review-question text-base leading-relaxed text-pretty"><?= e($question); ?></p>
     <p id="<?= e($reference); ?>-notice" class="review-notice text-xs leading-relaxed color-muted">
       Preview your response here before it reaches the patient.
     </p>
-    <noscript class="review-notice text-sm">Enable JavaScript to preview your response.</noscript>
+    <noscript class="review-notice text-base">Enable JavaScript to preview your response.</noscript>
     <form method="dialog" aria-label="Review <?= e($label); ?>" aria-describedby="<?= e($reference); ?>-notice"
       class="review-form grid gap-5 js-component-workflow-review">
       <div class="review-fields grid min-w-0 gap-5">
@@ -87,13 +87,13 @@ $review_toggle = [
         <?php component('button', $preview_button); ?>
         <?php component('button', $clear_button); ?>
       </div>
-      <p role="status" class="review-status text-sm color-muted js-component-workflow-status"></p>
+      <p role="status" class="review-status text-base color-muted js-component-workflow-status"></p>
       <section hidden aria-label="Response preview"
         class="review-preview min-w-0 js-component-workflow-preview">
-        <h4 class="review-title text-base font-medium color-strong">Response Preview</h4>
+        <h4 class="review-title text-lg font-medium color-strong">Response Preview</h4>
         <p class="review-meta mt-2 text-xs color-muted js-component-workflow-meta"></p>
-        <p class="review-response mt-3 text-sm leading-relaxed whitespace-pre-wrap wrap-anywhere js-component-workflow-response"></p>
-        <p hidden class="review-value mt-3 text-sm whitespace-pre-wrap wrap-anywhere js-component-workflow-value"></p>
+        <p class="review-response mt-3 text-base leading-relaxed whitespace-pre-wrap wrap-anywhere js-component-workflow-response"></p>
+        <p hidden class="review-value mt-3 text-base whitespace-pre-wrap wrap-anywhere js-component-workflow-value"></p>
       </section>
     </form>
   </div>

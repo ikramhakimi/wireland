@@ -91,7 +91,7 @@ $card_config = [
             </table>
           </div>
         <?php else: ?>
-          <p class="ranking-empty px-5 py-6 text-sm color-muted">No product sales for this period.</p>
+          <p class="ranking-empty px-5 py-6 text-base color-muted">No product sales for this period.</p>
         <?php endif; ?>
       </div>
       <script type="application/json" class="products-data js-component-products-data"><?= json_encode($spotlight_products, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?></script>
@@ -102,7 +102,7 @@ $card_config = [
   'actions'       => !empty($queue_action) ? function () use ($queue_action): void {
     ?>
     <a href="<?= e($queue_action['href'] ?? '#'); ?>"
-      class="card-action flex items-center justify-between gap-3 w-full min-h-12 px-5 py-3 text-sm font-medium color-strong transition-colors duration-150
+      class="card-action flex items-center justify-between gap-3 w-full min-h-12 px-5 py-3 text-base font-medium color-strong transition-colors duration-150
         hover:bg-tone-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800
         motion-reduce:transition-none">
       <span class="card-action-label"><?= e($queue_action['action']); ?></span>

@@ -1,6 +1,7 @@
 <?php
 
 $page_current = 'settings';
+$page_flush   = true;
 
 $settings_sections = [
   'store'         => ['label' => 'Store', 'icon' => 'shopping-bag-4-line'],
@@ -195,7 +196,7 @@ $render_navigation = static function (string $id_prefix) use ($settings_sections
       <?php foreach ($settings_sections as $key => $section): ?>
         <li class="settings-nav-item">
           <a href="<?= e($settings_url . '?section=' . $key); ?>"
-            class="settings-nav-link flex items-center gap-2 min-h-7 px-3 rounded-md text-sm color-default
+            class="settings-nav-link flex items-center gap-2 min-h-7 px-3 rounded-md text-base color-default
               hover:bg-tone-100 hover:color-strong
               focus-visible:outline-2 focus-visible:outline-blue-800
               aria-[current=page]:bg-tone-100 aria-[current=page]:font-medium aria-[current=page]:color-strong"
@@ -212,7 +213,7 @@ $render_navigation = static function (string $id_prefix) use ($settings_sections
 
 ?>
 <section aria-labelledby="settings-title" class="section section-settings py-0!">
-  <div class="settings lg:flex lg:gap-8 lg:min-h-dvh lg:-my-6">
+  <div class="settings px-4 py-6 md:p-6 lg:flex lg:gap-8 lg:min-h-dvh lg:py-0">
     <aside class="settings-sidebar hidden lg:block lg:w-80 lg:py-6 lg:pr-6 shrink-0 lg:border-r lg:border-tone-200"
       aria-label="Settings sections">
       <div class="settings-sidebar-inner lg:sticky lg:top-6">
@@ -222,7 +223,7 @@ $render_navigation = static function (string $id_prefix) use ($settings_sections
 
     <details class="settings-disclosure group mb-6 rounded-lg border border-tone-200 bg-white lg:hidden">
       <summary class="settings-summary flex items-center justify-between gap-2 min-h-11 px-4
-        text-sm font-medium color-strong cursor-pointer list-none
+        text-base font-medium color-strong cursor-pointer list-none
         focus-visible:outline-2 focus-visible:outline-blue-800 [&::-webkit-details-marker]:hidden">
         Browse Settings
         <?php svg('arrow-down-s-line', 'settings-indicator size-4 shrink-0 group-open:rotate-180'); ?>

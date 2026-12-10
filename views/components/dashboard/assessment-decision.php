@@ -131,7 +131,7 @@ $section_switch = static function (string $id, string $name, string $label, stri
   <div class="assessment-plan-part-head flex items-center justify-between gap-3 min-h-14 px-4 py-3">
     <label for="<?= e($id); ?>" class="assessment-plan-part-text grid flex-1 min-w-0 cursor-pointer"
       aria-hidden="true">
-      <span class="assessment-plan-part-label text-sm font-semibold color-strong"><?= e($label); ?></span>
+      <span class="assessment-plan-part-label text-base font-semibold color-strong"><?= e($label); ?></span>
       <span class="assessment-plan-part-meta text-xs color-muted"><?= e($meta); ?></span>
     </label>
     <?php component('forms/choice', [
@@ -159,9 +159,9 @@ $plan_preview = static function () use ($doctor_name): void {
     <?php if ($doctor_name !== ''): ?>
       <p class="assessment-preview-from text-xs color-muted">From <?= e($doctor_name); ?></p>
     <?php endif; ?>
-    <p class="assessment-preview-message text-sm text-pretty whitespace-pre-line color-strong
+    <p class="assessment-preview-message text-base text-pretty whitespace-pre-line color-strong
       js-assessment-preview-message" data-empty="Your message shows here."></p>
-    <ul class="assessment-preview-items grid divide-y divide-tone-200 text-sm js-assessment-preview-items"
+    <ul class="assessment-preview-items grid divide-y divide-tone-200 text-base js-assessment-preview-items"
       role="list" hidden></ul>
     <span class="assessment-preview-cta flex items-center justify-center min-h-9 rounded-lg bg-tone-900 text-xs
       font-medium color-invert-strong js-assessment-preview-cta" hidden></span>
@@ -275,7 +275,7 @@ $plan_form = static function () use ($form, $action, $hidden_fields, $plan_outco
               </li>
             <?php endforeach; ?>
           </ul>
-          <p class="assessment-plan-products-empty text-sm color-default js-assessment-product-empty" hidden>
+          <p class="assessment-plan-products-empty text-base color-default js-assessment-product-empty" hidden>
             No product matches. Try another word.
           </p>
           <p class="assessment-decision-helper text-xs text-pretty color-muted">

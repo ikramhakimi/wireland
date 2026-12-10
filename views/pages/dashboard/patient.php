@@ -210,7 +210,7 @@ $orders_card = [
   'content' => static function () use ($patient_orders): void {
     if ($patient_orders === []) {
       ?>
-      <p class="patient-orders-empty text-sm text-pretty color-muted">No orders yet.</p>
+      <p class="patient-orders-empty text-base text-pretty color-muted">No orders yet.</p>
       <?php
       return;
     }
@@ -219,7 +219,7 @@ $orders_card = [
       <?php foreach ($patient_orders as $item): ?>
         <li class="patient-order flex flex-wrap items-center justify-between gap-3 p-4 rounded-lg bg-tone-50">
           <div class="patient-order-heading min-w-0">
-            <p class="patient-order-id text-sm font-medium tabular-nums color-strong"><?= e($item['id']); ?></p>
+            <p class="patient-order-id text-base font-medium tabular-nums color-strong"><?= e($item['id']); ?></p>
             <p class="patient-order-meta mt-1 text-xs color-muted"><?= e($item['meta']); ?></p>
           </div>
           <div class="patient-order-actions flex items-center gap-2">
@@ -243,7 +243,7 @@ $follow_ups_card = [
   'content' => static function () use ($patient_follow_ups): void {
     if ($patient_follow_ups === []) {
       ?>
-      <p class="patient-follow-ups-empty text-sm text-pretty color-muted">
+      <p class="patient-follow-ups-empty text-base text-pretty color-muted">
         No follow-ups yet. They open after an order is delivered.
       </p>
       <?php
@@ -254,7 +254,7 @@ $follow_ups_card = [
       <?php foreach ($patient_follow_ups as $item): ?>
         <li class="patient-follow-up flex flex-wrap items-center justify-between gap-3 p-4 rounded-lg bg-tone-50">
           <div class="patient-follow-up-heading min-w-0">
-            <p class="patient-follow-up-product text-sm font-medium color-strong"><?= e($item['product']); ?></p>
+            <p class="patient-follow-up-product text-base font-medium color-strong"><?= e($item['product']); ?></p>
             <p class="patient-follow-up-meta mt-1 text-xs color-muted"><?= e($item['meta']); ?></p>
           </div>
           <div class="patient-follow-up-actions flex items-center gap-2">
@@ -294,7 +294,7 @@ $assessments_card    = [
   'content' => static function () use ($patient_rounds): void {
     if ($patient_rounds === []) {
       ?>
-      <p class="patient-assessments-empty text-sm text-pretty color-muted">No assessment submitted.</p>
+      <p class="patient-assessments-empty text-base text-pretty color-muted">No assessment submitted.</p>
       <?php
       return;
     }
@@ -303,7 +303,7 @@ $assessments_card    = [
       <?php foreach ($patient_rounds as $item): ?>
         <li class="patient-assessment flex flex-wrap items-center justify-between gap-3 p-4 rounded-lg bg-tone-50">
           <div class="patient-assessment-heading min-w-0">
-            <p class="patient-assessment-id text-sm font-medium color-strong"><?= e($item['title']); ?></p>
+            <p class="patient-assessment-id text-base font-medium color-strong"><?= e($item['title']); ?></p>
             <p class="patient-assessment-meta mt-1 text-xs color-muted"><?= e($item['meta']); ?></p>
           </div>
           <div class="patient-assessment-actions flex items-center gap-2">
@@ -323,7 +323,7 @@ $prescriptions_card = [
   'content' => static function () use ($patient_prescriptions): void {
     if ($patient_prescriptions === []) {
       ?>
-      <p class="patient-prescriptions-empty text-sm text-pretty color-muted">
+      <p class="patient-prescriptions-empty text-base text-pretty color-muted">
         No prescriptions. They’re issued with a Prescription care plan on an assessment.
       </p>
       <?php
@@ -334,12 +334,12 @@ $prescriptions_card = [
       <?php foreach ($patient_prescriptions as $item): ?>
         <li class="patient-prescription grid gap-3 p-4 rounded-lg bg-tone-50">
           <div class="patient-prescription-header flex flex-wrap items-center justify-between gap-2">
-            <p class="patient-prescription-id text-sm font-medium tabular-nums color-strong"><?= e($item['id']); ?></p>
+            <p class="patient-prescription-id text-base font-medium tabular-nums color-strong"><?= e($item['id']); ?></p>
             <?php component('badge', $item['status']); ?>
           </div>
           <ul class="patient-prescription-items grid gap-2" role="list">
             <?php foreach ($item['items'] as $product): ?>
-              <li class="patient-prescription-item text-sm">
+              <li class="patient-prescription-item text-base">
                 <span class="font-medium color-strong"><?= e($product['name']); ?></span>
                 <span class="block mt-0.5 text-xs text-pretty color-muted"><?= e($product['detail']); ?></span>
               </li>
@@ -371,7 +371,7 @@ $prescriptions_card = [
     <h1 id="patient-title" class="section-title text-3xl font-medium color-strong">
       <?= e($selected_patient['name'] ?? 'Patient Not Found'); ?>
     </h1>
-    <p class="section-description mt-2 text-sm color-muted">
+    <p class="section-description mt-2 text-base color-muted">
       <?= e($selected_patient !== null ? $selected_patient['id'] . ' · Patient record' : 'This patient record is unavailable.'); ?>
     </p>
   </header>

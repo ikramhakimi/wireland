@@ -560,7 +560,7 @@ $render_overview_record = static function (string $table_id, array $row, array $
           <p class="data-table-name flex-1 min-w-0 font-medium color-strong wrap-anywhere">
             <?= e($name); ?>
           </p>
-          <p class="data-table-product min-w-0 mt-0.5 <?= $is_product ? 'text-sm ' : ''; ?>color-muted wrap-anywhere">
+          <p class="data-table-product min-w-0 mt-0.5 <?= $is_product ? 'text-base ' : ''; ?>color-muted wrap-anywhere">
             <?= e($is_product ? $reference : $context); ?>
           </p>
         </div>
@@ -601,18 +601,18 @@ $render_overview_table = static function () use (
     'destructive' => $action['key'] === 'delete',
   ], $overview_order_actions);
   ?>
-  <div id="overview-single" class="data-table @container text-sm js-component-ui-overview-table">
+  <div id="overview-single" class="data-table @container text-base js-component-ui-overview-table">
     <?php $render_overview_toolbar('overview'); ?>
     <?php $render_overview_table_header($overview_table_columns, 'overview-single', $overview_single_rows !== []); ?>
     <?php if ($overview_single_rows === []): ?>
       <p class="data-table-empty px-4 py-4 color-muted">No matching rows.</p>
     <?php endif; ?>
-    <ul class="data-table-list" role="list">
+    <ul class="data-table-list @3xl:divide-y @3xl:divide-tone-100" role="list">
       <?php foreach ($overview_single_rows as $index => $row): ?>
         <li class="data-table-row">
           <?php $render_overview_record('overview-single', $row, $record_actions, $index === 0); ?>
-          <div class="data-table-columns hidden items-center gap-6 min-w-0 px-4 py-4
-            <?= $index === 0 ? '' : 'border-t border-tone-100'; ?> hover:bg-tone-50 @3xl:flex">
+          <div class="data-table-columns hidden items-center gap-6 min-w-0 px-4 py-2
+            hover:bg-tone-50 @3xl:flex">
             <?php $render_overview_selection('overview-single', $row['id'], 'Select order ' . $row['id']); ?>
             <div class="data-table-content hidden gap-6 flex-1 min-w-0 @3xl:flex @3xl:items-center">
               <div class="data-table-cell data-table-cell-order min-w-0 @3xl:w-28 @3xl:shrink-0">
@@ -688,18 +688,18 @@ $render_overview_table_icon_actions = static function () use (
     'destructive' => $action['key'] === 'delete',
   ], $overview_product_actions);
   ?>
-  <div id="overview-products" class="data-table @container text-sm js-component-ui-overview-table">
+  <div id="overview-products" class="data-table @container text-base js-component-ui-overview-table">
     <?php $render_overview_toolbar('details'); ?>
     <?php $render_overview_table_header($overview_product_columns, 'overview-products', $overview_thumbnail_rows !== []); ?>
     <?php if ($overview_thumbnail_rows === []): ?>
       <p class="data-table-empty px-4 py-4 color-muted">No matching rows.</p>
     <?php endif; ?>
-    <ul class="data-table-list" role="list">
+    <ul class="data-table-list @3xl:divide-y @3xl:divide-tone-100" role="list">
       <?php foreach ($overview_thumbnail_rows as $index => $row): ?>
         <li class="data-table-row">
           <?php $render_overview_record('overview-products', $row, $record_actions, $index === 0); ?>
-          <div class="data-table-columns hidden items-center gap-6 min-w-0 px-4 py-4
-            <?= $index === 0 ? '' : 'border-t border-tone-100'; ?> hover:bg-tone-50 @3xl:flex">
+          <div class="data-table-columns hidden items-center gap-6 min-w-0 px-4 py-2
+            hover:bg-tone-50 @3xl:flex">
             <?php $render_overview_selection('overview-products', $row['id'], 'Select product ' . $row['name']); ?>
             <div class="data-table-content hidden gap-6 flex-1 min-w-0 @3xl:flex @3xl:items-center">
               <div class="data-table-cell data-table-cell-product flex col-span-2 items-center gap-3 min-w-0 @3xl:flex-1">
@@ -710,7 +710,7 @@ $render_overview_table_icon_actions = static function () use (
                 ]); ?>
                 <div class="data-table-identity min-w-0">
                   <h4 class="data-table-name font-medium color-strong wrap-anywhere"><?= e($row['name']); ?></h4>
-                  <p class="data-table-reference mt-0.5 text-sm color-muted"><?= e($row['sku']); ?></p>
+                  <p class="data-table-reference mt-0.5 text-base color-muted"><?= e($row['sku']); ?></p>
                 </div>
               </div>
               <div class="data-table-cell data-table-cell-category min-w-0 text-right @3xl:w-32 @3xl:shrink-0">
@@ -779,18 +779,18 @@ $render_overview_table_text_actions = static function () use (
   ];
   $record_actions = array_map(static fn (string $label): array => ['label' => $label], $overview_text_actions);
   ?>
-  <div id="overview-orders" class="data-table @container text-sm js-component-ui-overview-table">
+  <div id="overview-orders" class="data-table @container text-base js-component-ui-overview-table">
     <?php $render_overview_toolbar('activity'); ?>
     <?php $render_overview_table_header($columns, 'overview-orders', $overview_paged_rows !== []); ?>
     <?php if ($overview_paged_rows === []): ?>
       <p class="data-table-empty px-4 py-4 color-muted">No matching rows.</p>
     <?php endif; ?>
-    <ul class="data-table-list" role="list">
+    <ul class="data-table-list @3xl:divide-y @3xl:divide-tone-100" role="list">
       <?php foreach ($overview_paged_rows as $index => $row): ?>
         <li class="data-table-row">
           <?php $render_overview_record('overview-orders', $row, $record_actions, $index === 0); ?>
-          <div class="data-table-columns hidden items-center gap-6 min-w-0 px-4 py-4
-            <?= $index === 0 ? '' : 'border-t border-tone-100'; ?> hover:bg-tone-50 @3xl:flex">
+          <div class="data-table-columns hidden items-center gap-6 min-w-0 px-4 py-2
+            hover:bg-tone-50 @3xl:flex">
             <?php $render_overview_selection('overview-orders', $row['id'], 'Select order ' . $row['id']); ?>
             <div class="data-table-content hidden gap-6 flex-1 min-w-0 @3xl:flex @3xl:items-center">
               <div class="data-table-cell data-table-cell-order col-span-2 min-w-0 @3xl:flex-1">

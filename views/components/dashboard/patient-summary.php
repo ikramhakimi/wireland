@@ -41,7 +41,7 @@ $summary_items = array_values(array_filter([
   <?php foreach ($summary_items as $item): ?>
     <div class="patient-detail min-w-0">
       <dt class="patient-label text-xs color-muted"><?= e($item['label']); ?></dt>
-      <dd class="patient-value mt-1 text-sm leading-relaxed color-strong wrap-anywhere">
+      <dd class="patient-value mt-1 text-base leading-relaxed color-strong wrap-anywhere">
         <?= e($item['value']); ?>
       </dd>
     </div>

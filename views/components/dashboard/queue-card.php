@@ -62,7 +62,7 @@ if (isset($item)) {
       component('dashboard/queue-thread', ['question' => $question, 'replies' => $replies]);
       ?>
       <div class="queue-details mt-2 min-w-0">
-        <p class="queue-changes text-sm leading-5 text-pretty color-strong">
+        <p class="queue-changes text-base leading-5 text-pretty color-strong">
           <?= e($changes); ?><?php if ($context !== ''): ?>.
             <span class="queue-context color-muted"><?= e($context); ?></span>
           <?php endif; ?>
@@ -76,7 +76,7 @@ if (isset($item)) {
           </ul>
         <?php endif; ?>
         <?php if ($decision !== ''): ?>
-          <p class="queue-decision mt-4 text-sm color-muted">
+          <p class="queue-decision mt-4 text-base color-muted">
             <span class="sr-only">Decision: </span><?= e($decision); ?><?php if ($decided_on !== ''): ?>
               · <?= e($decided_on); ?>
             <?php endif; ?>
@@ -97,7 +97,7 @@ if (isset($item)) {
         ?>
         <button type="button" aria-controls="<?= e($release_id); ?>"
           aria-label="<?= e('Release assessment for ' . $patient_name); ?>"
-          class="queue-action-release link text-sm font-medium js-component-modal-open">
+          class="queue-action-release link text-base font-medium js-component-modal-open">
           Release
         </button>
         <?php
@@ -135,7 +135,7 @@ if (isset($item)) {
         <div class="queue-product flex items-start gap-3">
           <div class="queue-product-thumbnail size-10 bg-tone-200 rounded-md"></div>
           <div class="queue-product-details">
-            <p class="queue-product-name text-sm color-strong"><?= e($item['product']['name']); ?></p>
+            <p class="queue-product-name text-base color-strong"><?= e($item['product']['name']); ?></p>
             <p class="queue-product-order mt-0.5 text-xs color-muted">
               <a href="<?= e($item['order_href']); ?>"
                 class="queue-order-link underline decoration-tone-300 underline-offset-4
@@ -196,13 +196,13 @@ if (isset($item)) {
       if ($contact_href !== ''):
         ?>
         <a href="<?= e($contact_href); ?>" aria-label="<?= e($contact_label . ' for ' . $patient_name); ?>"
-          class="queue-contact link text-sm font-medium"><?= e($contact_label); ?></a>
+          class="queue-contact link text-base font-medium"><?= e($contact_label); ?></a>
         <?php
       endif;
       component('dashboard/queue-refill-order', ['item' => $item]);
       ?>
       <button type="button" aria-controls="<?= e($item['drawer_id']); ?>" aria-label="<?= e($drawer_aria); ?>"
-        class="queue-drawer-open link text-sm font-medium js-component-drawer-open"><?= e($action_label); ?></button>
+        class="queue-drawer-open link text-base font-medium js-component-drawer-open"><?= e($action_label); ?></button>
       <?php
     };
   }
@@ -258,7 +258,7 @@ $avatar_class = 'queue-patient-icon size-4 shrink-0 ' . ($avatar['icon_class'] ?
         <header class="queue-header flex items-start justify-between <?= e($header_class); ?>">
           <div class="queue-patient flex items-center gap-2 min-w-0">
             <?php svg($avatar_icon, $avatar_class); ?>
-            <h3 class="queue-patient-name min-w-0 text-base font-semibold color-strong <?= e($name_class); ?>"
+            <h3 class="queue-patient-name min-w-0 text-lg font-semibold color-strong <?= e($name_class); ?>"
               <?php if ($is_assessment): ?>title="<?= e($patient_name); ?>"<?php endif; ?>>
               <?php if ($patient_href !== ''): ?>
                 <a href="<?= e($patient_href); ?>"

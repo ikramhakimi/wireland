@@ -19,6 +19,7 @@
 
 $page_title   = t('dashboard.nav.clinical.assessments');
 $page_current = 'workflow-brief';
+$page_flush   = true;
 
 $assessments = require __DIR__ . '/../../../includes/assessments-state.php';
 $row_item    = require __DIR__ . '/../../../includes/assessment-item.php';
@@ -252,9 +253,9 @@ $render_results = static function () use (
       ?>
       <section class="queue-group mt-8 first:mt-0" aria-label="<?= e($status_label); ?>">
         <h3 class="queue-group-title flex items-baseline gap-2 pb-4 pt-3
-          text-base font-semibold color-strong">
+          text-lg font-semibold color-strong">
           <?= e($status_label); ?>
-          <span class="queue-group-count text-sm font-normal tabular-nums color-muted">
+          <span class="queue-group-count text-base font-normal tabular-nums color-muted">
             <?= $group_count; ?><?= $group_count === 1 ? ' assessment' : ' assessments'; ?>
           </span>
         </h3>

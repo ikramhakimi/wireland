@@ -89,7 +89,7 @@ $content_card = [
   'description' => $is_published ? 'Pages that show this doctor.' : 'Draft profiles are hidden from these pages.',
   'content'     => static function () use ($doctor_pages): void {
     ?>
-    <ul class="doctor-content grid divide-y divide-dashed divide-tone-200 text-sm">
+    <ul class="doctor-content grid divide-y divide-dashed divide-tone-200 text-base">
       <li class="doctor-content-item flex flex-wrap items-center justify-between gap-3 py-3 first:pt-0">
         <span class="doctor-content-body min-w-0">
           <span class="doctor-content-title block font-medium color-strong">Homepage</span>
@@ -120,7 +120,7 @@ $content_card = [
       <?php endforeach; ?>
     </ul>
     <?php if ($doctor_pages === []): ?>
-      <p class="doctor-content-empty mt-3 text-sm color-muted">
+      <p class="doctor-content-empty mt-3 text-base color-muted">
         Not on any treatment page yet. Add this doctor in Treatments › Doctors.
       </p>
     <?php endif; ?>
@@ -146,7 +146,7 @@ $patients_card = [
     ?>
     <div tabindex="0" role="region" aria-label="Assigned patients"
       class="doctor-patients min-w-0 overflow-x-auto focus-visible:outline-2 focus-visible:outline-blue-800">
-      <table class="patient-grid w-full text-left text-sm">
+      <table class="patient-grid w-full text-left text-base">
         <caption class="patient-caption sr-only">Patients assigned to this doctor</caption>
         <thead class="patient-head border-b border-tone-200">
           <tr class="patient-row">

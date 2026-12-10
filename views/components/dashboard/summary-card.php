@@ -35,7 +35,7 @@ $card_config = [
         <?php foreach ($card['details'] as $detail): ?>
           <div class="card-detail min-w-0 pt-4 first:pt-0">
             <dt class="card-detail-label text-xs color-muted"><?= e($detail['label']); ?></dt>
-            <dd class="card-detail-value mt-1 text-sm font-medium tabular-nums color-strong"><?= e($detail['value']); ?></dd>
+            <dd class="card-detail-value mt-1 text-base font-medium tabular-nums color-strong"><?= e($detail['value']); ?></dd>
           </div>
         <?php endforeach; ?>
       </dl>
@@ -46,7 +46,7 @@ $card_config = [
   'actions'       => function () use ($card): void {
     ?>
     <a href="<?= e($card['href']); ?>" aria-label="<?= e($card['action'] . ': ' . $card['label']); ?>"
-      class="card-action inline-flex items-center justify-between gap-3 w-full min-h-9 px-5 py-3 text-sm font-medium rounded-b-lg color-strong transition-colors duration-150
+      class="card-action inline-flex items-center justify-between gap-3 w-full min-h-9 px-5 py-3 text-base font-medium rounded-b-lg color-strong transition-colors duration-150
         hover:bg-tone-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800
         motion-reduce:transition-none">
       <span class="card-action-label capitalize"><?= e($card['action']); ?></span>

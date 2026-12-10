@@ -199,7 +199,7 @@ $render_group = static function (array $group_rows, string $empty, string $tab_k
 ): void {
   ?>
   <?php if ($group_rows === []): ?>
-    <p class="assessments-empty p-4 text-sm color-muted"><?= e($empty); ?></p>
+    <p class="assessments-empty p-4 text-base color-muted"><?= e($empty); ?></p>
   <?php else: ?>
     <div aria-hidden="true" class="data-table-header hidden px-4 py-3
       text-xs font-medium color-muted border-b border-tone-200">
@@ -306,7 +306,7 @@ foreach ($views as $view_key => $view) {
       }
       ?>
       <?php if ($view_key === 'all'): ?>
-        <ul class="assessments-workload flex flex-wrap gap-x-4 gap-y-1 px-4 pb-2 text-sm color-muted" role="list"
+        <ul class="assessments-workload flex flex-wrap gap-x-4 gap-y-1 px-4 pb-2 text-base color-muted" role="list"
           aria-label="Active assessments by doctor">
           <?php foreach ($workload as $entry): ?>
             <li class="assessments-workload-item">
@@ -319,9 +319,9 @@ foreach ($views as $view_key => $view) {
       <?php foreach ($sections as $section_label => $section_rows): ?>
         <section class="assessments-group mt-8 first:mt-0" aria-label="<?= e($section_label); ?>">
           <h2 class="assessments-group-title flex items-baseline gap-2 pb-2 pt-3
-            text-base font-semibold color-strong">
+            text-lg font-semibold color-strong">
             <?= e($section_label); ?>
-            <span class="assessments-group-count text-sm font-normal tabular-nums color-muted">
+            <span class="assessments-group-count text-base font-normal tabular-nums color-muted">
               <?php $group_count = count($section_rows); ?>
               <?= $group_count; ?><span class="sr-only"><?= $group_count === 1 ? ' assessment' : ' assessments'; ?></span>
             </span>
@@ -342,7 +342,7 @@ $queue_tabs['items']['activity'] = [
     if ($activity_days === []) {
       ?>
       <div class="assessments-panel mt-2 rounded-lg bg-white">
-        <p class="assessments-empty p-4 text-sm color-muted"><?= e($activity_empty); ?></p>
+        <p class="assessments-empty p-4 text-base color-muted"><?= e($activity_empty); ?></p>
       </div>
       <?php
       return;
@@ -350,10 +350,10 @@ $queue_tabs['items']['activity'] = [
     ?>
     <?php foreach ($activity_days as $day_label => $day_events): ?>
       <section class="activity-day mt-8 first:mt-0" aria-label="<?= e($day_label); ?>">
-        <h2 class="activity-day-title pb-2 pt-3 text-base font-semibold color-strong"><?= e($day_label); ?></h2>
+        <h2 class="activity-day-title pb-2 pt-3 text-lg font-semibold color-strong"><?= e($day_label); ?></h2>
         <ul class="activity-list divide-y divide-tone-200 rounded-lg bg-white" role="list">
           <?php foreach ($day_events as $event): ?>
-            <li class="activity-item flex gap-4 px-4 py-3 text-sm">
+            <li class="activity-item flex gap-4 px-4 py-3 text-base">
               <?php if ($event['time'] !== ''): ?>
                 <time class="activity-time w-20 shrink-0 tabular-nums color-muted"
                   datetime="<?= e($event['date'] . 'T' . $event['time']); ?>"><?= e($event['time_label']); ?></time>

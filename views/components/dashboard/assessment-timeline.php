@@ -41,7 +41,7 @@ if ($steps === []) {
         <?php endif; ?>
         <span class="assessment-timeline-dot absolute top-0 left-0 size-3 rounded-full border-2
           <?= $is_open ? $tone['dot'] : 'border-tone-900 bg-tone-900'; ?>" aria-hidden="true"></span>
-        <span class="assessment-timeline-label block text-sm font-medium color-strong"><?= e($step['label']); ?></span>
+        <span class="assessment-timeline-label block text-base font-medium color-strong"><?= e($step['label']); ?></span>
         <span class="assessment-timeline-date block font-mono text-xs tabular-nums color-muted">
           <?= e($step['date']); ?>
         </span>

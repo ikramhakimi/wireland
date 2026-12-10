@@ -146,7 +146,7 @@ if ($order !== null) {
         <?php foreach ($items as $item): ?>
           <?php $rx = $item['prescription']; ?>
           <li class="order-item grid gap-3 py-4 first:pt-0 last:pb-0">
-            <h4 class="order-product text-sm font-medium color-strong">
+            <h4 class="order-product text-base font-medium color-strong">
               <a href="<?= e($item['href']); ?>" class="order-product-link <?= e($link_classes); ?>">
                 <?= e($item['name']); ?>
               </a>
@@ -159,7 +159,7 @@ if ($order !== null) {
               ],
             ]); ?>
             <?php if ($item['prescription_id'] !== ''): ?>
-              <div class="order-prescription flex flex-wrap items-center gap-2 text-sm">
+              <div class="order-prescription flex flex-wrap items-center gap-2 text-base">
                 <?php if ($rx !== null): ?>
                   <a href="<?= e($rx['href']); ?>" class="order-prescription-link <?= e($link_classes); ?>">
                     <?= e($item['prescription_id']); ?> · <?= e($rx['assessment_id']); ?>
@@ -210,7 +210,7 @@ if ($order !== null) {
             </div>
             <div class="order-update-actions grid gap-2">
               <?php if ($delivery_form['action'] === 'deliver'): ?>
-                <p class="order-update-note text-sm color-muted">Opens the first follow-up for each item.</p>
+                <p class="order-update-note text-base color-muted">Opens the first follow-up for each item.</p>
               <?php endif; ?>
               <?php component('button', $delivery_form['button']); ?>
             </div>
@@ -228,7 +228,7 @@ if ($order !== null) {
         <?php foreach ($items as $item): ?>
           <section class="order-chain grid gap-3">
             <div class="order-chain-header flex flex-wrap items-center justify-between gap-2">
-              <h4 class="order-chain-title text-sm font-medium color-strong"><?= e($item['name']); ?></h4>
+              <h4 class="order-chain-title text-base font-medium color-strong"><?= e($item['name']); ?></h4>
               <?php if ($item['history'] !== []): ?>
                 <?php component('button', [
                   'label' => 'Open in Follow-ups',
@@ -239,7 +239,7 @@ if ($order !== null) {
               <?php endif; ?>
             </div>
             <?php if ($item['history'] === []): ?>
-              <p class="order-chain-empty text-sm color-muted">No follow-ups yet.</p>
+              <p class="order-chain-empty text-base color-muted">No follow-ups yet.</p>
             <?php else: ?>
               <ol class="order-attempts grid divide-y divide-tone-200">
                 <?php foreach ($item['history'] as $attempt): ?>
@@ -272,8 +272,8 @@ if ($order !== null) {
                       ],
                     ]); ?>
                     <?php if ($attempt['note'] !== ''): ?>
-                      <p class="order-attempt-label mt-4 text-sm color-muted">Note</p>
-                      <p class="order-attempt-note mt-1 text-sm color-strong whitespace-pre-line wrap-anywhere">
+                      <p class="order-attempt-label mt-4 text-base color-muted">Note</p>
+                      <p class="order-attempt-note mt-1 text-base color-strong whitespace-pre-line wrap-anywhere">
                         <?= e($attempt['note']); ?>
                       </p>
                     <?php endif; ?>

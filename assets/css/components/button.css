@@ -32,6 +32,12 @@
     --button-cta-gap: 12px;
   }
 
+  /* Dashboard controls use the dashboard base size (13px); zero-specificity scope keeps overrides intact. */
+  :where(.dashboard-body) .button-small,
+  :where(.dashboard-body) .button-medium {
+    @apply text-base;
+  }
+
   .button-large {
     @apply h-12 text-base leading-6;
     --button-padding: 24px;
