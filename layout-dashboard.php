@@ -53,10 +53,7 @@
     <script src="<?= asset_url('assets/vendor/mermaid/mermaid.min.js'); ?>" defer></script>
     <script src="<?= asset_url('assets/js/flow-diagram.js'); ?>?v=<?= filemtime(__DIR__ . '/assets/js/flow-diagram.js'); ?>" defer></script>
   <?php endif; ?>
-  <?php if (($page_current ?? '') === 'clients'): ?>
-    <script src="<?= asset_url('assets/js/clients.js'); ?>?v=<?= filemtime(__DIR__ . '/assets/js/clients.js'); ?>" defer></script>
-  <?php endif; ?>
-  <?php if (!empty($refill_reviews) || in_array($page_current ?? '', ['clients', 'follow-ups'], true)): ?>
+  <?php if (!empty($refill_reviews) || ($page_current ?? '') === 'follow-ups'): ?>
     <script src="<?= asset_url('assets/js/drawer.js'); ?>?v=<?= filemtime(__DIR__ . '/assets/js/drawer.js'); ?>" defer></script>
   <?php endif; ?>
   <?php if (in_array($page_current ?? '', ['ui-overview', 'datatable-base', 'datatable-thumbnail', 'clients', 'doctors', 'orders', 'products', 'treatments'], true)): ?>

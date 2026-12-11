@@ -73,16 +73,23 @@ $assessment_tones = [
   'Reviewed'       => 'positive',
   'Not Submitted'  => 'neutral',
 ];
+// Desktop rows show the assessment as coloured text instead of a badge (Not Submitted shows a muted dash);
+// mobile records keep the badge.
+$status_colors    = [
+  'Pending Review' => 'color-warning',
+  'Reviewed'       => 'color-positive',
+];
 // Cells pad themselves instead of using a gap, so the column dividers sit centred between columns.
-// Phone and Doctor show only on wide tables (desktop); narrower tables keep the core five columns.
+// Doctor and Treatment show only on wide tables (desktop); narrower tables keep the core three columns.
+// Desktop rows drop the phone to give names room; the finder still searches it.
+// Treatment tells doctors what the client is on and ops what to refill, without opening the client page.
 $cell_class       = 'items-center px-3';
 $columns          = [
-  'Client'        => 'flex flex-1 min-w-0',
-  'Phone'          => 'hidden w-40 shrink-0 @5xl:flex',
+  'Client'         => 'flex flex-1 min-w-0',
   'Doctor'         => 'hidden w-40 shrink-0 @5xl:flex',
+  'Treatment'      => 'hidden w-40 shrink-0 @5xl:flex',
   'Next Follow-up' => 'flex w-40 shrink-0',
   'Assessment'     => 'flex w-40 shrink-0',
-  'Actions'        => 'flex w-24 shrink-0 justify-end text-right',
 ];
 $pagination       = [
   'label'        => 'Client pagination',
@@ -167,36 +174,34 @@ $doctors          = require __DIR__ . '/../../../includes/doctors-data.php';
           $name            = $client['name'];
           $view_href       = $client_url . '?id=' . rawurlencode($client['id']);
           $badge           = ['label' => $client['assessment'], 'tone' => $assessment_tones[$client['assessment']] ?? 'neutral'];
+          $status_color    = $status_colors[$client['assessment']] ?? 'color-default';
           $follow_up_date  = $client['next_follow_up'] !== null
-            ? (new DateTimeImmutable($client['next_follow_up']))->format('j M Y')
+            ? (new DateTimeImmutable($client['next_follow_up']))->format('M j')
             : 'Not scheduled';
           $follow_up_color = $client['next_follow_up'] === null ? 'color-muted'
             : ($client['follow_up_status'] === 'Overdue' ? 'color-negative' : 'color-default');
           $doctor_name     = $doctors[$client['doctor'] ?? '']['short_name'] ?? '';
+          $treatment       = $client['treatment'] === 'No treatment recorded' ? '' : $client['treatment'];
           $sex_icon        = $sex_icons[$client['sex'] ?? ''] ?? null;
-          $edit_item       = ['label' => 'Edit Client', 'icon' => 'edit-line'];
-          $more_groups     = [
-            ['items' => [['label' => 'Schedule Follow-up'], ['label' => 'Archive Client']]],
-            ['items' => [['label' => 'Delete', 'destructive' => true]]],
-          ];
-          $more_menu       = [
-            'id'            => 'clients-actions-' . $client['id'],
+          $record_menu     = [
+            'id'            => 'clients-record-actions-' . $client['id'],
             'label'         => 'More Actions',
             'aria_label'    => 'More Actions: ' . $name,
             'trigger'       => 'icon',
             'trigger_color' => 'ghost',
             'size'          => 'small',
             'align'         => 'end',
-            'groups'        => [['items' => [$edit_item]], ...$more_groups],
-          ];
-          // Mobile records have no icon buttons, so their menu also carries View.
-          $record_menu     = array_replace($more_menu, [
-            'id'     => 'clients-record-actions-' . $client['id'],
-            'groups' => [
-              ['items' => [['label' => 'View Client', 'icon' => 'eye-line', 'href' => $view_href], $edit_item]],
-              ...$more_groups,
+            'groups'        => [
+              [
+                'items' => [
+                  ['label' => 'View Client', 'icon' => 'eye-line', 'href' => $view_href],
+                  ['label' => 'Edit Client', 'icon' => 'edit-line'],
+                ],
+              ],
+              ['items' => [['label' => 'Schedule Follow-up'], ['label' => 'Archive Client']]],
+              ['items' => [['label' => 'Delete', 'destructive' => true]]],
             ],
-          ]);
+          ];
           ?>
           <li class="data-table-row">
             <div class="data-table-record<?= $index === 0 ? '' : ' mt-3'; ?> grid gap-2 p-4
@@ -237,17 +242,23 @@ $doctors          = require __DIR__ . '/../../../includes/doctors-data.php';
                     </a>
                   </h4>
                 </div>
-                <div class="data-table-cell data-table-cell-phone <?= $cell_class; ?> <?= $columns['Phone']; ?>">
-                  <p class="data-table-label sr-only">Phone</p>
-                  <p class="data-table-value tabular-nums whitespace-nowrap"><?= e($client['phone']); ?></p>
-                </div>
                 <div class="data-table-cell data-table-cell-doctor <?= $cell_class; ?> <?= $columns['Doctor']; ?>">
                   <p class="data-table-label sr-only">Doctor</p>
                   <?php if ($doctor_name !== ''): ?>
                     <p class="data-table-value truncate"><?= e($doctor_name); ?></p>
                   <?php else: ?>
-                    <p class="data-table-value color-muted">
+                    <p class="data-table-value font-light color-muted">
                       <span aria-hidden="true">&mdash;</span><span class="sr-only">Not assigned</span>
+                    </p>
+                  <?php endif; ?>
+                </div>
+                <div class="data-table-cell data-table-cell-treatment <?= $cell_class; ?> <?= $columns['Treatment']; ?>">
+                  <p class="data-table-label sr-only">Treatment</p>
+                  <?php if ($treatment !== ''): ?>
+                    <p class="data-table-value min-w-0 truncate" title="<?= e($treatment); ?>"><?= e($treatment); ?></p>
+                  <?php else: ?>
+                    <p class="data-table-value font-light color-muted">
+                      <span aria-hidden="true">&mdash;</span><span class="sr-only">No treatment recorded</span>
                     </p>
                   <?php endif; ?>
                 </div>
@@ -256,35 +267,20 @@ $doctors          = require __DIR__ . '/../../../includes/doctors-data.php';
                   <?php if ($client['next_follow_up'] !== null): ?>
                     <p class="data-table-value tabular-nums <?= e($follow_up_color); ?>"><?= e($follow_up_date); ?></p>
                   <?php else: ?>
-                    <p class="data-table-value color-muted">
+                    <p class="data-table-value font-light color-muted">
                       <span aria-hidden="true">&mdash;</span><span class="sr-only">Not scheduled</span>
                     </p>
                   <?php endif; ?>
                 </div>
                 <div class="data-table-cell data-table-cell-assessment <?= $cell_class; ?> <?= $columns['Assessment']; ?>">
                   <p class="data-table-label sr-only">Assessment</p>
-                  <?php component('badge', $badge); ?>
-                </div>
-                <div class="data-table-cell data-table-cell-actions <?= $cell_class; ?> <?= $columns['Actions']; ?>">
-                  <?php component('tooltip', [
-                    'id'              => 'clients-tooltip-view-' . $client['id'],
-                    'label'           => 'View Client',
-                    'text'            => 'View Client',
-                    'trigger_content' => static function () use ($client, $name, $view_href): void {
-                      component('button', [
-                        'label'         => 'View Client',
-                        'href'          => $view_href,
-                        'size'          => 'small',
-                        'variant'       => 'icon-only',
-                        'icon'          => 'eye-line',
-                        'color'         => 'ghost',
-                        'aria_label'    => 'View Client: ' . $name,
-                        'aria_controls' => 'preview-' . $client['id'],
-                        'js_hook'       => 'js-component-clients-preview',
-                      ]);
-                    },
-                  ]); ?>
-                  <?php component('dropdown', $more_menu); ?>
+                  <?php if ($client['assessment'] !== 'Not Submitted'): ?>
+                    <p class="data-table-value whitespace-nowrap <?= e($status_color); ?>"><?= e($client['assessment']); ?></p>
+                  <?php else: ?>
+                    <p class="data-table-value font-light color-muted">
+                      <span aria-hidden="true">&mdash;</span><span class="sr-only">Not submitted</span>
+                    </p>
+                  <?php endif; ?>
                 </div>
               </div>
             </div>
@@ -297,19 +293,3 @@ $doctors          = require __DIR__ . '/../../../includes/doctors-data.php';
     <?php component('pagination', $pagination); ?>
   </div>
 </section>
-<?php foreach ($directory['rows'] as $client): ?>
-  <?php component('drawer', [
-    'id'          => 'preview-' . $client['id'],
-    'title'       => $client['name'],
-    'description' => $client['id'],
-    'content'     => static function () use ($client): void {
-      component('dashboard/client-summary', ['client' => $client]);
-    },
-    'actions'     => static function () use ($client): void {
-      component('button', [
-        'label' => 'View Full Client Details',
-        'href'  => asset_url('dashboard/client/') . '?id=' . rawurlencode($client['id']),
-      ]);
-    },
-  ]); ?>
-<?php endforeach; ?>
