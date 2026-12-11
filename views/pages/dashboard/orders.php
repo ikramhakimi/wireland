@@ -129,15 +129,25 @@ $view_states        = [
 // Cells pad themselves instead of using a gap, so the column dividers sit centred between columns.
 $cell_class = 'items-center px-3';
 $columns    = [
-  'Order'       => 'flex w-28 shrink-0',
-  'Client'     => 'flex flex-1 min-w-0',
-  'Total Items' => 'flex w-28 shrink-0 justify-end text-right',
-  'Placed'      => 'flex w-28 shrink-0',
-  'Delivery'    => 'flex w-32 shrink-0',
-  'Total'       => 'flex w-28 shrink-0 justify-end text-right',
+  'Order'       => 'flex flex-1 min-w-0',
+  'Total Items' => 'flex w-40 shrink-0',
+  'Placed'      => 'flex w-40 shrink-0',
+  'Delivery'    => 'flex w-40 shrink-0',
+  'Total'       => 'flex w-40 shrink-0',
 ];
-$order_url  = asset_url('dashboard/order/');
-$link_class = 'data-table-link hover:underline focus-visible:outline-2 focus-visible:outline-blue-800';
+// Status square before the client name, in the badge's text shade for the same tone; the Delivery badge carries
+// the label, so the square is decorative.
+$status_squares = [
+  'neutral'   => 'bg-tone-600',
+  'info'      => 'bg-blue-600',
+  'attention' => 'bg-amber-600',
+  'positive'  => 'bg-emerald-600',
+  'negative'  => 'bg-red-600',
+];
+$order_url     = asset_url('dashboard/order/');
+$link_class    = 'data-table-link hover:underline focus-visible:outline-2 focus-visible:outline-blue-800';
+$id_link_class = 'data-table-reference shrink-0 tabular-nums color-muted hover:underline hover:color-strong '
+  . 'focus-visible:outline-2 focus-visible:outline-blue-800';
 ?>
 <section class="@container min-w-0 lg:flex lg:flex-col lg:flex-1 lg:min-h-0" aria-labelledby="orders-title">
   <div id="orders-table"
@@ -216,7 +226,8 @@ $link_class = 'data-table-link hover:underline focus-visible:outline-2 focus-vis
           $placed      = (new DateTimeImmutable($order['placed']))->format('M j');
           $total_items = array_sum(array_column($order['items'], 'qty'));
           $badge       = $order_state['delivery_badges'][$order['delivery']];
-          $total       = ($order_state['label_total'])($order_state['totals'][$id]);
+          // Same format as label_total, split so the currency can be muted.
+          $total       = number_format($order_state['totals'][$id], 2);
           ?>
           <li class="data-table-row">
             <div class="data-table-record<?= $index === 0 ? '' : ' mt-3'; ?> grid gap-2 p-4
@@ -237,21 +248,20 @@ $link_class = 'data-table-link hover:underline focus-visible:outline-2 focus-vis
                   <a href="<?= e($order_href); ?>" class="<?= $link_class; ?> tabular-nums"><?= e($id); ?></a>
                   <time datetime="<?= e($order['placed']); ?>"><?= e($placed); ?></time>
                 </p>
-                <p class="data-table-amount ml-auto font-medium tabular-nums color-strong"><?= e($total); ?></p>
+                <p class="data-table-amount ml-auto font-medium tabular-nums color-strong">
+                  <span class="data-table-currency font-normal color-muted">RM</span> <?= e($total); ?>
+                </p>
               </div>
             </div>
 
             <div class="data-table-columns hidden min-w-0 px-1 hover:bg-tone-50 @3xl:flex">
               <div class="data-table-content hidden flex-1 min-w-0 min-h-10 divide-x divide-tone-200 @3xl:flex">
-                <div class="data-table-cell data-table-cell-order <?= $cell_class; ?> <?= $columns['Order']; ?>">
-                  <p class="data-table-label sr-only">Order</p>
-                  <p class="data-table-reference tabular-nums color-strong">
-                    <a href="<?= e($order_href); ?>" class="<?= $link_class; ?>"><?= e($id); ?></a>
-                  </p>
-                </div>
-                <div class="data-table-cell data-table-cell-client <?= $cell_class; ?> <?= $columns['Client']; ?>">
-                  <p class="data-table-label sr-only">Client</p>
-                  <p class="data-table-name font-medium color-strong wrap-anywhere">
+                <?php // Order ID, status square and client name share one cell, like the Clients table. ?>
+                <div class="data-table-cell data-table-cell-order gap-2 <?= $cell_class; ?> <?= $columns['Order']; ?>">
+                  <a href="<?= e($order_href); ?>" class="<?= e($id_link_class); ?>"><?= e($id); ?></a>
+                  <span aria-hidden="true" class="data-table-status-square size-2 shrink-0 rounded-xs
+                    <?= $status_squares[$badge['tone'] ?? 'neutral'] ?? $status_squares['neutral']; ?>"></span>
+                  <p class="data-table-name min-w-0 font-medium color-strong wrap-anywhere">
                     <?php if ($client_href !== ''): ?>
                       <a href="<?= e($client_href); ?>" class="<?= $link_class; ?>"><?= e($client); ?></a>
                     <?php else: ?>
@@ -275,7 +285,9 @@ $link_class = 'data-table-link hover:underline focus-visible:outline-2 focus-vis
                 </div>
                 <div class="data-table-cell data-table-cell-amount <?= $cell_class; ?> <?= $columns['Total']; ?>">
                   <p class="data-table-label sr-only">Total</p>
-                  <p class="data-table-value font-medium tabular-nums color-strong"><?= e($total); ?></p>
+                  <p class="data-table-value font-medium tabular-nums color-strong">
+                    <span class="data-table-currency font-normal color-muted">RM</span> <?= e($total); ?>
+                  </p>
                 </div>
               </div>
             </div>

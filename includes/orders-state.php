@@ -192,7 +192,7 @@ return [
   'delivery_token'  => $delivery_token,
   'delivery_flash'  => $delivery_flash,
   'delivery_badges' => [
-    'packing'   => ['label' => 'Packing', 'tone' => 'neutral'],
+    'packing'   => ['label' => 'Packing', 'tone' => 'attention'],
     'shipped'   => ['label' => 'On the Way', 'tone' => 'info'],
     'delivered' => ['label' => 'Delivered', 'tone' => 'positive'],
   ],
