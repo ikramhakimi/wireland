@@ -444,7 +444,7 @@ $activity_cards = array_merge(
 
 ?>
 <?php // Min height: dashboard-main (100dvh - 1.25rem) minus the 49px menu, so the sidebar border reaches the bottom. ?>
-<section class="section client-page py-0! lg:flex lg:min-h-[calc(100dvh-1.25rem-3.0625rem)]"
+<section class="client-page lg:flex lg:min-h-[calc(100dvh-1.25rem-3.0625rem)]"
   aria-labelledby="client-title">
   <div class="client-sidebar min-w-0 lg:w-100 lg:shrink-0 lg:border-r lg:border-tone-200">
     <div class="client-sidebar-header px-4 py-6 md:p-6">
@@ -475,9 +475,10 @@ $activity_cards = array_merge(
             <?= e($sidebar_section['title']); ?>
           </h2>
           <?php component('facts', [
-            'layout' => 'rows',
-            'items'  => $sidebar_section['items'],
-            'class'  => 'mt-3',
+            'layout'    => 'rows',
+            'text_size' => 'inherit',
+            'items'     => $sidebar_section['items'],
+            'class'     => 'mt-3',
           ]); ?>
         </section>
       <?php endif; ?>

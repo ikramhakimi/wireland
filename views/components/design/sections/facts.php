@@ -65,6 +65,21 @@ $design_facts_examples = [
       ],
     ],
   ],
+  [
+    'title' => 'Rows (Inherit Text Size)',
+    'note'  => 'Set text_size to inherit when the list should match its parent, such as the client record sidebar. '
+             . 'Rows default to text-sm.',
+    'data'  => [
+      'layout'    => 'rows',
+      'text_size' => 'inherit',
+      'class'     => 'max-w-sm',
+      'items'     => [
+        ['label' => 'Phone', 'value' => '+60 12-345 6789', 'href' => 'tel:+60123456789'],
+        ['label' => 'Email', 'value' => 'aina.rahman@example.com', 'href' => 'mailto:aina.rahman@example.com'],
+        ['label' => 'Last visit', 'value' => '20 Nov 2026'],
+      ],
+    ],
+  ],
 ];
 
 ?>

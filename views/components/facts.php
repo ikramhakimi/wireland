@@ -10,7 +10,8 @@
  * Data: items (list of label, value, href optional: renders the value as a link, e.g. mailto:/tel:), layout ('inline' | 'grid' | 'rows'; default 'grid'),
  *       columns (2 | 3, grid only; default 2), class (extra classes). Items with an empty value are skipped.
  *       Grid only: value_size ('default' | 'large').
- *       Rows only: size ('default' | 'comfortable' | 'spacious'), value_align ('left' | 'right').
+ *       Rows only: size ('default' | 'comfortable' | 'spacious'), value_align ('left' | 'right'),
+ *       text_size ('small' | 'inherit'; default 'small': 'inherit' drops text-sm so the list follows its parent).
  */
 $items   = array_values(array_filter(
   $items ?? [],
@@ -22,6 +23,7 @@ $class   = $class ?? '';
 $row_padding = ['default' => 'py-1.5', 'comfortable' => 'py-2', 'spacious' => 'py-3'];
 $row_pad     = $row_padding[$size ?? 'default'] ?? $row_padding['default'];
 $value_align = ($value_align ?? 'left') === 'right' ? ' text-right' : '';
+$rows_text   = ($text_size ?? 'small') === 'inherit' ? '' : ' text-sm';
 $grid_value_size = ($value_size ?? 'default') === 'large' ? 'text-lg' : 'text-sm';
 $styles  = [
   'inline' => [
@@ -37,7 +39,7 @@ $styles  = [
     'value' => 'mt-1 ' . $grid_value_size . ' font-medium text-pretty color-strong',
   ],
   'rows'   => [
-    'list'  => 'grid text-sm divide-y divide-dashed divide-tone-300',
+    'list'  => 'grid' . $rows_text . ' divide-y divide-dashed divide-tone-300',
     'item'  => 'grid grid-cols-2 items-baseline gap-4 ' . $row_pad,
     'label' => 'color-muted',
     'value' => 'text-pretty color-strong' . $value_align,

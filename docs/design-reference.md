@@ -25,7 +25,7 @@ Section files are named after the component they document: `components/badge.php
 | Card | `views/components/design/sections/card.php` (`component('card', ...)`) |
 | Dashboard Queue Card | [Queue component callers](queue-components.md) and the Queue Card demo in `card.php` |
 | Form Field | `views/components/design/sections/field.php` (`component('forms/field', ...)`) |
-| Description List | `views/components/design/sections/facts.php` (`component('facts', ...)`) |
+| Description List | `views/components/design/sections/facts.php` (`component('facts', ...)`). Rows default to `text-sm`; pass `text_size => 'inherit'` to follow the parent. |
 | Headline | `views/components/headline.php` and `views/pages/shop.php` (`component('headline', ...)`) |
 | Product Card / Grid | Demo `card.php` (`component('card-product', ...)`). For the grid, see `shop-grid` in `views/pages/shop.php`. |
 
