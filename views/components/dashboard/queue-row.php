@@ -15,6 +15,7 @@
  *       duration, context (e.g. 'Onset <6m', 'Since last plan better'), flags, age, heat, asked_age, asked_heat, date_label, date_value, date_hint, action ('claim', 'review', 'view'), review_href,
  *       doctor (claiming doctor, 'You' for the signed-in doctor, '' when unclaimed),
  *       consult (badge text for a pending consultation, or ''), renewal (Renewal label, or '')),
+ *       The datatable name links to the assessment (reply_href for Review rows, else review_href).
  *       token, action_url, datatable (optional, adds an Updates badge column),
  *       flags_id (optional, unique disclosure panel ID for a datatable row),
  *       updates_id (optional, unique ID prefix for the row's update tooltips),
@@ -63,6 +64,9 @@ $shows_release    = ($datatable ?? false) && ($show_release ?? false);
 $release_id       = 'assessment-release-' . $record['id'];
 // Reviewed plan waiting for its consultation, e.g. "Video Call Pending"; phones show it in the footer.
 $consult_label    = ($datatable ?? false) ? ($item['consult'] ?? '') : '';
+// Name opens the assessment, like Review: at the latest client reply when there is one to read.
+$open_href        = $item['action'] === 'review' && ($item['reply_href'] ?? '') !== ''
+  ? $item['reply_href'] : $item['review_href'];
 $flags_count      = count($item['flags']);
 $flags_label      = $flags_count . ($flags_count === 1 ? ' health flag' : ' health flags');
 $action = [
@@ -75,17 +79,20 @@ $action = [
 ];
 ?>
 <li class="queue-row <?= e($row_style); ?>">
-  <div class="queue-row-content grid <?= ($datatable ?? false) ? 'gap-y-0.5' : 'gap-4'; ?> min-w-0 pt-4 pb-2 md:py-2 px-4
+  <div class="queue-row-content grid <?= ($datatable ?? false) ? 'gap-y-0.5' : 'gap-4'; ?> min-w-0 pt-4 pb-2 md:py-1 px-4
     @3xl:flex @3xl:items-start">
     <?php if ($datatable ?? false): ?>
       <div class="queue-row-identity flex items-start gap-4 min-w-0 @3xl:basis-1/3 @3xl:shrink-0">
-        <div class="queue-row-client flex items-start gap-4 min-w-0 flex-1">
-          <?php // Gender avatar: hidden on phones so the name gets the room. ?>
-          <?php component('thumbnail', assessment_avatar($record, '32', 'hidden shrink-0 @3xl:flex')); ?>
+        <div class="queue-row-client flex items-start gap-2 min-w-0 flex-1 @3xl:mt-2">
+          <?php // Gender icon only (no avatar box): hidden on phones so the name gets the room. ?>
+          <?php $gender = assessment_avatar($record, '32'); ?>
+          <span class="queue-row-gender hidden shrink-0 @3xl:flex" aria-hidden="true">
+            <?php svg($gender['icon'] ?? 'user-line', 'size-4 ' . ($gender['icon_class'] ?? 'color-muted')); ?>
+          </span>
           <div class="queue-row-details min-w-0">
-            <h3 class="queue-row-name text-base font-medium leading-5 color-strong truncate @3xl:mt-1.5"
+            <h3 class="queue-row-name text-base font-medium leading-4 color-strong truncate"
               title="<?= e($name); ?>">
-              <?= e($name); ?>
+              <a href="<?= e($open_href); ?>" class="queue-row-name-link link link-subtle"><?= e($name); ?></a>
             </h3>
             <div class="queue-row-reference text-xs color-muted mt-2 hidden">
               <span><?= e($record['id']); ?> · <?= e($record['client_id']); ?></span>

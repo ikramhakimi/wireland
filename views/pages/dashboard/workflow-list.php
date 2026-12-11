@@ -317,7 +317,7 @@ foreach ($views as $view_key => $view) {
         </ul>
       <?php endif; ?>
       <?php foreach ($sections as $section_label => $section_rows): ?>
-        <section class="assessments-group mt-8 first:mt-0" aria-label="<?= e($section_label); ?>">
+        <section class="assessments-group mt-8 first:mt-0 max-w-6xl mx-auto" aria-label="<?= e($section_label); ?>">
           <h2 class="assessments-group-title flex items-baseline gap-2 pb-2 pt-3
             text-lg font-semibold color-strong">
             <?= e($section_label); ?>
