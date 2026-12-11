@@ -1,11 +1,11 @@
 <?php
 
 /**
- * Helper: Live patient summary
- * Purpose: Patient values read from the stage states instead of the directory seed, so the Patients list and
- *          drawer, the patient page and the Doctors pages agree with the queues.
+ * Helper: Live client summary
+ * Purpose: Client values read from the stage states instead of the directory seed, so the Clients list and
+ *          drawer, the client page and the Doctors pages agree with the queues.
  * Structure: loads the assessments, orders and follow-ups states once (read only) and returns
- *            callable(string $patient_id): array. Require it in its own scope.
+ *            callable(string $client_id): array. Require it in its own scope.
  * Data: assessment (Pending Review | Reviewed | Not Submitted, mapping in docs/flow-assessment.md), assessment_detail
  *       (status · ID · submitted, of the current round), treatment, reviewing_doctor (claiming doctor of the current
  *       round, '' when unclaimed), next_follow_up (Y-m-d of the earliest open follow-up, or null), follow_up_status (Overdue | Due |
@@ -17,7 +17,7 @@ $live_orders      = (static fn (bool $orders_read_only): array => require __DIR_
 $live_follow_ups  = ($live_orders['follow_ups'])();
 $live_row_item    = (static fn (array $follow_ups) => require __DIR__ . '/follow-up-item.php')($live_follow_ups);
 
-return static function (string $patient_id) use (
+return static function (string $client_id) use (
   $live_assessments,
   $live_orders,
   $live_follow_ups,
@@ -38,9 +38,9 @@ return static function (string $patient_id) use (
     'not_suitable' => 'Reviewed',
   ];
 
-  // The patient's one assessment (its current round), and the treatment it gave: the newest prescription that
+  // The client's one assessment (its current round), and the treatment it gave: the newest prescription that
   // can still be ordered, else the current care plan.
-  $latest  = $live_assessments['records'][assessment_of_patient($live_assessments['records'], $patient_id)] ?? null;
+  $latest  = $live_assessments['records'][assessment_of_client($live_assessments['records'], $client_id)] ?? null;
   $current = null;
   foreach (array_reverse($latest['prescriptions'] ?? []) as $prescription) {
     if (in_array($rx_status($prescription), ['ready', 'active'], true)) {
@@ -68,7 +68,7 @@ return static function (string $patient_id) use (
   // Follow-ups: the earliest open record (always the current record of its chain) and the latest outcome.
   $records  = array_filter(
     $live_follow_ups['records'],
-    static fn (array $record): bool => $record['patient_id'] === $patient_id,
+    static fn (array $record): bool => $record['client_id'] === $client_id,
   );
   $open     = array_filter($records, static fn (array $record): bool => $record['outcome'] === '');
   $recorded = array_filter($records, static fn (array $record): bool => $record['outcome'] !== '');
@@ -80,7 +80,7 @@ return static function (string $patient_id) use (
   $last_item = $last !== null ? $live_row_item($last) : null;
 
   // Orders: the newest order.
-  $order      = array_values($live_orders['by_patient'][$patient_id] ?? [])[0] ?? null;
+  $order      = array_values($live_orders['by_client'][$client_id] ?? [])[0] ?? null;
   $item_names = static fn (array $order): string => implode(', ', array_map(
     static fn (array $item): string => $live_orders['products'][$item['product_id']]['name'] ?? $item['product_id'],
     $order['items'],

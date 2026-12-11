@@ -18,13 +18,13 @@ $design_card = [
 
 $design_queue_cards = [
   [
-    'layout'       => 'assessment',
-    'patient_name' => 'Aina Rahman',
-    'patient_sex'  => 'female',
-    'patient_href' => asset_url('dashboard/assessments/'),
-    'case_age'     => ['age' => '2d', 'heat_level' => 'warm'],
-    'record_id'    => 'AS-1042',
-    'details'      => static function (): void {
+    'layout'      => 'assessment',
+    'client_name' => 'Aina Rahman',
+    'client_sex'  => 'female',
+    'client_href' => asset_url('dashboard/assessments/'),
+    'case_age'    => ['age' => '2d', 'heat_level' => 'warm'],
+    'record_id'   => 'AS-1042',
+    'details'     => static function (): void {
       component('dashboard/queue-thread', [
         'question' => 'When did you first notice the shedding?',
         'replies'  => ['About two months ago.'],
@@ -46,12 +46,12 @@ $design_queue_cards = [
     },
   ],
   [
-    'layout'       => 'follow-up',
-    'patient_name' => 'Daniel Lim',
-    'patient_sex'  => 'male',
-    'case_age'     => ['age' => '3d', 'heat_level' => 'critical', 'sr_suffix' => ' overdue'],
-    'record_id'    => 'FU-2031',
-    'details'      => static function (): void {
+    'layout'      => 'follow-up',
+    'client_name' => 'Daniel Lim',
+    'client_sex'  => 'male',
+    'case_age'    => ['age' => '3d', 'heat_level' => 'critical', 'sr_suffix' => ' overdue'],
+    'record_id'   => 'FU-2031',
+    'details'     => static function (): void {
       ?>
       <div class="queue-details">
         <p class="queue-product text-sm color-strong">Minoxidil 5% Solution</p>
@@ -60,7 +60,7 @@ $design_queue_cards = [
       <?php
       component('dashboard/queue-note', [
         'label' => 'Operations note',
-        'note'  => 'The patient asked about the next refill.',
+        'note'  => 'The client asked about the next refill.',
       ]);
     },
     'metadata'     => static function (): void {
@@ -103,9 +103,9 @@ $design_card_testimonials = [
 ];
 
 $design_card_cycle = [
-  'id'      => 'design-card-cycle',
-  'aspect'  => '4/5',
-  'patient' => [
+  'id'     => 'design-card-cycle',
+  'aspect' => '4/5',
+  'client' => [
     'name' => 'Thinning at the Crown',
     'meta' => 'Minoxidil 5% Solution',
   ],
@@ -183,9 +183,16 @@ $design_card_compare = [
       <?php component('card', $design_card); ?>
     </div>
     <div class="section-demo p-10 text-base rounded-md border border-tone-200 bg-white">
+      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Compact Card</h3>
+      <p class="section-demo-note -mt-6 mb-8 text-sm leading-relaxed">
+        Set <code>size: 'compact'</code> for 16px padding in dense dashboard columns, such as the client record.
+      </p>
+      <?php component('card', ['size' => 'compact'] + $design_card); ?>
+    </div>
+    <div class="section-demo p-10 text-base rounded-md border border-tone-200 bg-white">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Queue Card</h3>
       <p class="section-demo-note -mt-6 mb-8 text-sm leading-relaxed">
-        Assessment and follow-up queues share the patient heading, status and footer layout.
+        Assessment and follow-up queues share the client heading, status and footer layout.
         Each queue supplies its details, metadata and actions. The queue card sets <code>content_wrap: false</code>
         because it supplies its own body and padding.
       </p>

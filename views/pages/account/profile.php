@@ -2,12 +2,12 @@
 
 /**
  * Page: Account profile
- * Purpose: Lets patients keep their details, delivery address, contact preferences and password up to date,
+ * Purpose: Lets clients keep their details, delivery address, contact preferences and password up to date,
  *          and download or delete their data (PDPA).
  * Structure: Account layout; header; two columns from xl (checkout style): forms under filled heading bars
  *            (personal details, delivery address, notifications, password), and a zinc-100 aside with an
  *            account summary, your data (download, delete with a confirmation modal) and log out.
- * Data: includes/account-data.php (patient). UI only: the forms do not save.
+ * Data: includes/account-data.php (client). UI only: the forms do not save.
  */
 
 $page_title       = 'Profile | RR HairClinic';
@@ -15,7 +15,7 @@ $page_description = 'Manage your RR HairClinic account details.';
 $page_current     = 'account-profile';
 
 $account = require __DIR__ . '/../../../includes/account-data.php';
-$patient = $account['patient'];
+$client  = $account['client'];
 
 $malaysia_states = [
   'johor'           => 'Johor',
@@ -41,7 +41,7 @@ $details_fields = [
     'id'           => 'profile-name',
     'label'        => 'Full Name',
     'name'         => 'full_name',
-    'value'        => $patient['full_name'],
+    'value'        => $client['full_name'],
     'autocomplete' => 'name',
     'required'     => true,
     'wide'         => true,
@@ -51,7 +51,7 @@ $details_fields = [
     'label'        => 'Email',
     'type'         => 'email',
     'name'         => 'email',
-    'value'        => $patient['email'],
+    'value'        => $client['email'],
     'autocomplete' => 'email',
     'required'     => true,
   ],
@@ -59,7 +59,7 @@ $details_fields = [
     'id'           => 'profile-phone',
     'label'        => 'Phone Number',
     'name'         => 'phone',
-    'value'        => $patient['phone'],
+    'value'        => $client['phone'],
     'autocomplete' => 'tel',
     'helper'       => 'We send doctor replies here on WhatsApp.',
     'required'     => true,
@@ -68,7 +68,7 @@ $details_fields = [
     'id'           => 'profile-dob',
     'label'        => 'Date of Birth',
     'name'         => 'date_of_birth',
-    'value'        => $patient['date_of_birth'],
+    'value'        => $client['date_of_birth'],
     'placeholder'  => 'DD/MM/YYYY',
     'autocomplete' => 'bday',
     'helper'       => 'Our doctor needs this to recommend safe treatment.',
@@ -80,7 +80,7 @@ $address_fields = [
     'id'           => 'profile-street',
     'label'        => 'Street Address',
     'name'         => 'street',
-    'value'        => $patient['address']['street'],
+    'value'        => $client['address']['street'],
     'autocomplete' => 'street-address',
     'required'     => true,
     'wide'         => true,
@@ -89,7 +89,7 @@ $address_fields = [
     'id'           => 'profile-city',
     'label'        => 'City',
     'name'         => 'city',
-    'value'        => $patient['address']['city'],
+    'value'        => $client['address']['city'],
     'autocomplete' => 'address-level2',
     'required'     => true,
   ],
@@ -97,7 +97,7 @@ $address_fields = [
     'id'           => 'profile-postcode',
     'label'        => 'Postcode',
     'name'         => 'postcode',
-    'value'        => $patient['address']['postcode'],
+    'value'        => $client['address']['postcode'],
     'autocomplete' => 'postal-code',
     'maxlength'    => 5,
     'required'     => true,
@@ -107,7 +107,7 @@ $address_fields = [
     'label'    => 'State',
     'type'     => 'select',
     'name'     => 'state',
-    'value'    => $patient['address']['state'],
+    'value'    => $client['address']['state'],
     'required' => true,
     'options'  => array_map(
       static fn (string $value, string $label): array => ['value' => $value, 'label' => $label],
@@ -235,10 +235,10 @@ $logout_button = [
   'class' => 'account-logout w-full',
 ];
 $aside_facts  = [
-  ['label' => 'Phone', 'value' => $patient['phone']],
+  ['label' => 'Phone', 'value' => $client['phone']],
   [
     'label' => 'Delivers to',
-    'value' => $patient['address']['city'] . ', ' . ($malaysia_states[$patient['address']['state']] ?? ''),
+    'value' => $client['address']['city'] . ', ' . ($malaysia_states[$client['address']['state']] ?? ''),
   ],
 ];
 $profile_sections = [
@@ -261,9 +261,9 @@ $profile_sections = [
 $account_layout = [
   'nav'           => $account['nav'],
   'current'       => 'profile',
-  'preview_group' => 'patient',
+  'preview_group' => 'client',
   'content'       => static function () use (
-    $patient,
+    $client,
     $aside_facts,
     $profile_sections,
     $notification_options,
@@ -323,7 +323,7 @@ $account_layout = [
                     'label'   => $option['label'],
                     'type'    => 'switch',
                     'name'    => 'notifications[' . $option['key'] . ']',
-                    'checked' => $patient['notifications'][$option['key']] ?? false,
+                    'checked' => $client['notifications'][$option['key']] ?? false,
                   ]); ?>
                   <p class="account-profile-option-text mt-1 text-sm text-pretty color-muted"><?= e($option['text']); ?></p>
                 </div>
@@ -352,9 +352,9 @@ $account_layout = [
           aria-labelledby="account-aside-title">
           <div class="account-aside-header">
             <h2 id="account-aside-title" class="account-aside-title text-base font-semibold color-strong">
-              <?= e($patient['full_name']); ?>
+              <?= e($client['full_name']); ?>
             </h2>
-            <p class="account-aside-email mt-1 text-sm color-muted wrap-anywhere"><?= e($patient['email']); ?></p>
+            <p class="account-aside-email mt-1 text-sm color-muted wrap-anywhere"><?= e($client['email']); ?></p>
           </div>
           <?php component('facts', [
             'items'  => $aside_facts,

@@ -2,7 +2,7 @@
 
 /**
  * Component: Account nav
- * Purpose: Section navigation for the patient account.
+ * Purpose: Section navigation for the client account.
  * Structure: Horizontal scrolling tabs on mobile; vertical list from lg.
  * Data: items (key, label, href), current (key of the active item).
  */

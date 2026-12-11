@@ -2,7 +2,7 @@
 
 /**
  * Component: Queue refill order
- * Purpose: Simulate patient checkout or open the order already placed for the chain. An approved prescription
+ * Purpose: Simulate client checkout or open the order already placed for the chain. An approved prescription
  *          refill that can no longer be placed (stopped or expired) shows why instead.
  * Data: item from follow-up-item.php, including the action URL and token for queue forms, and label when blocked.
  */

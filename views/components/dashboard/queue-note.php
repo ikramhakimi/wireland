@@ -2,7 +2,7 @@
 
 /**
  * Component: Queue note
- * Purpose: Preview an Operations note or patient check-in in a follow-up queue card.
+ * Purpose: Preview an Operations note or client check-in in a follow-up queue card.
  * Structure: Handover label and a two-line excerpt.
  * Data: label and note (strings).
  */

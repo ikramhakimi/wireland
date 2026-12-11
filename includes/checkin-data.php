@@ -2,7 +2,7 @@
 
 /**
  * Data: Treatment check-in (prototype)
- * Purpose: Photo angles and follow-up questions for the patient's check-in at /account/checkin (full version,
+ * Purpose: Photo angles and follow-up questions for the client's check-in at /account/checkin (full version,
  *          returns to /account/full) and the follow-up check-in at /account/treatment/checkin.
  * Structure: photos (slot key => label, hint), photo minimum, questions (same shape as the assessment quiz:
  *            id, type single/multiple, title, helper, required, options, optional exclusive values), routes.
@@ -84,7 +84,7 @@ $checkin_total  = count($checkin_questions) + 1;
 $checkin_routes = [
   'account'  => asset_url('account/full'),
   'complete' => asset_url('account/full') . '?state=checkin_review',
-  'exit'     => asset_url('account/full') . preview_query('patient'),
+  'exit'     => asset_url('account/full') . preview_query('client'),
 ];
 $checkin_config = [
   'storageKey' => $checkin_storage_key,

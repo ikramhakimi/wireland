@@ -5,7 +5,7 @@
  * Purpose: Drawer content for one follow-up: earlier attempts, then the form that records the outcome.
  * Structure: Facts; Prescription (prescription products: ID, status, items, orders used, valid until, link to
  *            the assessment); History list (oldest first); for an open follow-up, a POST form with outcome and
- *            refill radios, doctor-only next review and patient summary, and an internal note. A prescription
+ *            refill radios, doctor-only next review and client summary, and an internal note. A prescription
  *            refill request (item is_request) offers Approve Refill or Review Again instead, with no refill radios;
  *            Approve Refill is disabled when the prescription is missing, used up, expired or stopped. The submit
  *            button sits in the drawer footer and joins the form by its id.
@@ -49,10 +49,10 @@ $history_badge  = static fn (array $entry): array => ($entry['request'] ?? '') =
     'tone'  => $config['outcomes'][$entry['outcome']]['tone'],
   ];
 $rx_notice      = !$is_request || $can_approve ? '' : ($prescription === null
-  ? 'No prescription covers this product. Review again, or ask the patient to submit an assessment.'
+  ? 'No prescription covers this product. Review again, or ask the client to submit an assessment.'
   : 'Prescription ' . $prescription['prescription']['id']
     . ($prescription['status'] === 'stopped' ? ' was stopped' : ' has no orders left or has expired')
-    . '. The patient needs a renewal before another refill. Choose Needs Renewal to close this request.');
+    . '. The client needs a renewal before another refill. Choose Needs Renewal to close this request.');
 $review_field  = [
   'id'      => $field_id('review'),
   'name'    => 'review_days',
@@ -80,20 +80,20 @@ $note_field    = [
 $summary_field = [
   'id'        => $field_id('summary'),
   'name'      => 'summary',
-  'label'     => 'Summary for Patient',
+  'label'     => 'Summary for Client',
   'type'      => 'textarea',
   'rows'      => 3,
   'maxlength' => 500,
   'helper'    => $is_request
-    ? 'Shown in the patient’s account. For Needs Renewal, leave empty to use the standard renewal note.'
-    : 'Shown in the patient’s account.',
+    ? 'Shown in the client’s account. For Needs Renewal, leave empty to use the standard renewal note.'
+    : 'Shown in the client’s account.',
 ];
 ?>
 <div class="queue-record grid gap-8">
   <?php component('facts', [
     'layout' => 'rows',
     'items'  => [
-      ['label' => 'Patient', 'value' => $record['patient_id'], 'href' => $item['patient_href']],
+      ['label' => 'Client', 'value' => $record['client_id'], 'href' => $item['client_href']],
       ['label' => 'Product', 'value' => $item['product']['name']],
       [
         'label' => 'Order',
@@ -107,7 +107,7 @@ $summary_field = [
       ],
       ['label' => 'Delivered', 'value' => follow_up_label_date($record['delivered'])],
       ['label' => 'On Treatment Since', 'value' => follow_up_label_date($record['journey_start'])],
-      ['label' => 'Phone', 'value' => $item['patient']['phone']],
+      ['label' => 'Phone', 'value' => $item['client']['phone']],
     ],
   ]); ?>
 
@@ -187,7 +187,7 @@ $summary_field = [
             <?php endif; ?>
             <?php if ($entry['summary'] !== ''): ?>
               <p class="queue-record-history-summary mt-2 text-base text-pretty color-default">
-                <span class="color-muted">For patient:</span> <?= e($entry['summary']); ?>
+                <span class="color-muted">For client:</span> <?= e($entry['summary']); ?>
               </p>
             <?php endif; ?>
             <?php if ($entry['refill'] !== ''): ?>

@@ -11,7 +11,7 @@
  *       subtle (optional, default true; false with link renders Claim, Review and View as plain blue text links,
  *       with no chevron and no button).
  */
-$name         = $item['patient']['name'];
+$name         = $item['client']['name'];
 $action_color = $action_color ?? 'primary';
 $link         = $link ?? false;
 $subtle       = $subtle ?? true;
@@ -43,7 +43,7 @@ if ($item['action'] === 'claim'):
   $aria      = ($is_review ? 'Review assessment for ' : 'View assessment for ') . $name;
 
   if ($link):
-    // Review opens at the latest patient reply when there is one to read.
+    // Review opens at the latest client reply when there is one to read.
     $href = $is_review && ($item['reply_href'] ?? '') !== '' ? $item['reply_href'] : $item['review_href'];
 
     if ($plain_link):

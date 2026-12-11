@@ -129,7 +129,7 @@ Start only after D5 is confirmed.
 
 #### T7. Staff can open the demo patient (F7)
 
-- Add PT-2001 to `includes/dashboard-patients-data.php` with the account's name and phone (D5).
+- Add PT-2001 to `includes/dashboard-clients-data.php` with the account's name and phone (D5).
 - `/account/prescriptions` reads PT-2001's prescriptions from the assessments session (the same lookup the
   dashboard uses), keeping the account sample only for fields the session doesn't have.
 - **Done when**:

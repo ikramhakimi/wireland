@@ -1,7 +1,7 @@
 <?php
 $headline_center_no_button = [
   'topic'      => 'Testimonial',
-  'title'      => 'What our patients say about their care',
+  'title'      => 'What our clients say about their care',
   'subtitle'   => 'Real experiences from people who started treatment with us.',
   'alignment'  => 'center',
 ];

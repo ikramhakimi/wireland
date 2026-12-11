@@ -4,86 +4,15 @@
  * Component: Dashboard sidebar
  * Purpose: Shared shell navigation; links without a route use "#" until their pages exist.
  * Structure: Brand, Overview link, navigation groups, Settings link and a bottom account menu.
- * Data: page_current (matched against each link's current list to set aria-current).
+ * Data: page_current (matched against each link's current list to set aria-current);
+ *       links come from includes/dashboard-nav.php; optional link icon (System and Flows links render label only).
  */
 $page_current = $page_current ?? 'dashboard';
 
-$nav_overview = ['label' => t('dashboard.nav.overview'), 'href' => asset_url('dashboard/'), 'current' => ['dashboard']];
-$nav_groups   = [
-  [
-    'title' => t('dashboard.nav.clinical.title'),
-    'links' => [
-      [
-        'label'   => t('dashboard.nav.clinical.assessments'),
-        'href'    => asset_url('dashboard/assessments/'),
-        'current' => ['assessments', 'workflow-brief'],
-      ],
-      ['label' => t('dashboard.nav.clinical.patients'), 'href' => asset_url('dashboard/patients/'), 'current' => ['patients']],
-      ['label' => t('dashboard.nav.clinical.follow_ups'), 'href' => asset_url('dashboard/follow-ups/'), 'current' => ['follow-ups']],
-      ['label' => t('dashboard.nav.clinical.doctors'), 'href' => asset_url('dashboard/doctors/'), 'current' => ['doctors']],
-    ],
-  ],
-  [
-    'title' => t('dashboard.nav.commerce.title'),
-    'links' => [
-      ['label' => t('dashboard.nav.commerce.orders'), 'href' => asset_url('dashboard/orders/'), 'current' => ['orders']],
-      ['label' => t('dashboard.nav.commerce.products'), 'href' => asset_url('dashboard/products/'), 'current' => ['products']],
-      ['label' => t('dashboard.nav.commerce.treatments'), 'href' => asset_url('dashboard/treatments/'), 'current' => ['treatments']],
-    ],
-  ],
-  [
-    'title' => t('dashboard.nav.system.title'),
-    'links' => [
-      ['label' => t('dashboard.nav.system.ui_overview'), 'href' => asset_url('dashboard/ui-overview/'), 'current' => ['ui-overview']],
-      [
-        'label'   => t('dashboard.nav.system.datatable_base'),
-        'href'    => asset_url('dashboard/datatable-base/'),
-        'current' => ['datatable-base'],
-      ],
-      [
-        'label'   => t('dashboard.nav.system.datatable_thumbnail'),
-        'href'    => asset_url('dashboard/datatable-thumbnail/'),
-        'current' => ['datatable-thumbnail'],
-      ],
-      [
-        'label'   => t('dashboard.nav.system.workflow_list'),
-        'href'    => asset_url('dashboard/workflow-list/'),
-        'current' => ['workflow-list'],
-      ],
-      [
-        'label'   => t('dashboard.nav.system.workflow_list_sidebar'),
-        'href'    => asset_url('dashboard/workflow-list-sidebar/'),
-        'current' => ['workflow-list-sidebar'],
-      ],
-    ],
-  ],
-  [
-    'title' => t('dashboard.nav.flows.title'),
-    'links' => [
-      [
-        'label'   => t('dashboard.nav.flows.assessment'),
-        'href'    => asset_url('dashboard/flow-assessment/'),
-        'current' => ['flow-assessment'],
-      ],
-      [
-        'label'   => t('dashboard.nav.flows.operations'),
-        'href'    => asset_url('dashboard/flow-dashboard-operations/'),
-        'current' => ['flow-dashboard-operations'],
-      ],
-      [
-        'label'   => t('dashboard.nav.flows.follow_ups'),
-        'href'    => asset_url('dashboard/flow-follow-ups/'),
-        'current' => ['flow-follow-ups'],
-      ],
-      [
-        'label'   => t('dashboard.nav.flows.patient_journey'),
-        'href'    => asset_url('dashboard/flow-patient-journey/'),
-        'current' => ['flow-patient-journey'],
-      ],
-    ],
-  ],
-];
-$nav_settings = ['label' => t('dashboard.nav.settings'), 'href' => asset_url('dashboard/settings/'), 'current' => ['settings']];
+$dashboard_nav = require __DIR__ . '/../../../includes/dashboard-nav.php';
+$nav_overview  = $dashboard_nav['overview'];
+$nav_groups    = $dashboard_nav['groups'];
+$nav_settings  = $dashboard_nav['settings'];
 
 $render_link = static function (array $link) use ($page_current): void {
   $is_current = in_array($page_current, $link['current'], true);
@@ -93,7 +22,9 @@ $render_link = static function (array $link) use ($page_current): void {
       hover:bg-tone-200 hover:color-strong
       focus-visible:outline-2 focus-visible:outline-blue-800
       aria-[current=page]:bg-white aria-[current=page]:font-medium aria-[current=page]:color-strong">
-    <span aria-hidden="true" class="sidebar-icon size-4 shrink-0 rounded-sm bg-tone-300"></span>
+    <?php if (!empty($link['icon'])): ?>
+      <?php svg($link['icon'], 'sidebar-icon opacity-50 size-4 shrink-0'); ?>
+    <?php endif; ?>
     <?= e($link['label']); ?>
   </a>
   <?php

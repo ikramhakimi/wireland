@@ -2,9 +2,9 @@
 
 require_once __DIR__ . '/../../../includes/flow-docs.php';
 
-$page_title       = 'Patient Journey Flow';
-$page_description = 'Diagrams from the patient journey docs. Select a blue step to open its screen.';
-$page_current     = 'flow-patient-journey';
+$page_title       = 'Client Journey Flow';
+$page_description = 'Diagrams from the client journey docs. Select a blue step to open its screen.';
+$page_current     = 'flow-client-journey';
 $page_full_width  = true;
 
 $page_header = [
@@ -16,8 +16,8 @@ $page_header = [
 // Each doc with its diagram node id => demo screen. Nodes missing from a diagram are skipped.
 $flow_docs = [
   [
-    'file'        => 'patient-journey-simple.md',
-    'description' => 'Simple journey on /account, from docs/patient-journey-simple.md.',
+    'file'        => 'client-journey-simple.md',
+    'description' => 'Simple journey on /account, from docs/client-journey-simple.md.',
     'links'       => [
       'purchase'         => 'account/?state=packed',
       'delivered'        => 'account/?state=upcoming',
@@ -29,8 +29,8 @@ $flow_docs = [
     ],
   ],
   [
-    'file'        => 'patient-journey.md',
-    'description' => 'Full journey on /account/full, from docs/patient-journey.md. Dotted steps are not built.',
+    'file'        => 'client-journey.md',
+    'description' => 'Full journey on /account/full, from docs/client-journey.md. Dotted steps are not built.',
     'links'       => [
       'new'            => 'account/full/?state=new',
       'pending'        => 'account/full/?state=pending',

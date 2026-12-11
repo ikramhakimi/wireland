@@ -3,19 +3,19 @@
 /**
  * Data: Follow-ups (demo)
  * Purpose: Rules, labels and fictional seed records for product follow-ups after delivery.
- * Structure: rules (timing and retries), teams, outcomes, refill choices, review choices, patients, records.
+ * Structure: rules (timing and retries), teams, outcomes, refill choices, review choices, clients, records.
  *            Seed dates are day offsets from today, so the queue always has overdue, due and upcoming work.
  *            One record is one contact attempt. A retry or a handover to the doctor is a new record that
  *            points at the one before it with parent_id. Records with the same order_id + product_id are one
  *            follow-up chain; journey_start is the first delivery of that product, cycle the order number.
  *            The first record of a chain has no 'due': it is delivered + the product's follow-up interval.
  *            request 'refill': a doctor record opened by a prescription check-in that asked for a refill; the
- *            doctor approves it against the patient's prescription (includes/assessments-state.php), or closes
+ *            doctor approves it against the client's prescription (includes/assessments-state.php), or closes
  *            it as Needs Renewal when the prescription can't cover another order.
  * Used by: includes/follow-ups-state.php.
  */
 
-$follow_up_patient_sex = [
+$follow_up_client_sex = [
   'PT-1006' => 'male',
   'PT-1007' => 'male',
   'PT-1008' => 'female',
@@ -27,15 +27,15 @@ $follow_up_patient_sex = [
   'PT-1014' => 'female',
   'PT-1015' => 'female',
 ];
-$follow_up_patients = array_map(
-  static fn (array $patient): array => [
-    'name'  => $patient['name'],
-    'phone' => $patient['phone'],
-    'sex'   => $follow_up_patient_sex[$patient['id']],
+$follow_up_clients = array_map(
+  static fn (array $client): array => [
+    'name'  => $client['name'],
+    'phone' => $client['phone'],
+    'sex'   => $follow_up_client_sex[$client['id']],
   ],
   array_intersect_key(
-    array_column(require __DIR__ . '/dashboard-patients-data.php', null, 'id'),
-    $follow_up_patient_sex,
+    array_column(require __DIR__ . '/dashboard-clients-data.php', null, 'id'),
+    $follow_up_client_sex,
   ),
 );
 
@@ -56,8 +56,8 @@ return [
     'issue'       => ['label' => 'Needs Doctor', 'doctor_label' => 'Review Again', 'tone' => 'attention'],
     'no_response' => ['label' => 'No Reply', 'tone' => 'neutral'],
     // Refill requests only: the prescription is stopped, expired or used up, so the request closes and the
-    // patient renews. Also set when a doctor stops the prescription while a request is open. summary: Summary for
-    // Patient when the doctor leaves it empty.
+    // client renews. Also set when a doctor stops the prescription while a request is open. summary: Summary for
+    // Client when the doctor leaves it empty.
     'renewal'     => [
       'label'        => 'Needs Renewal',
       'tone'         => 'attention',
@@ -79,18 +79,18 @@ return [
     'approved' => ['label' => 'Refill Approved', 'tone' => 'positive'],
     'approve'  => 'Approve Refill',
   ],
-  'patients' => [
+  'clients' => [
     'PT-2001' => ['name' => 'Aisyah Rahman', 'phone' => '012-345 6789', 'sex' => 'female'],
     'PT-1003' => ['name' => 'Daniel Tan Jun Wei', 'phone' => '012-8800-0102', 'sex' => 'male'],
     'PT-1004' => ['name' => 'Siti Farah binti Mohd Azman', 'phone' => '019-6630-0245', 'sex' => 'female'],
     'PT-1005' => ['name' => 'Arjun Kumar Rajendran', 'phone' => '017-2210-0311', 'sex' => 'male'],
-  ] + $follow_up_patients,
+  ] + $follow_up_clients,
   'records'  => [
     // Aisyah: first two orders of her prescription solution, archived on /account by the newer order.
     [
       'id'            => 'FU-2801',
       'parent_id'     => '',
-      'patient_id'    => 'PT-2001',
+      'client_id'     => 'PT-2001',
       'order_id'      => 'RR-09980',
       'product_id'    => 'PRD-006',
       'journey_start' => -83,
@@ -107,7 +107,7 @@ return [
     [
       'id'            => 'FU-2902',
       'parent_id'     => '',
-      'patient_id'    => 'PT-2001',
+      'client_id'     => 'PT-2001',
       'order_id'      => 'RR-10240',
       'product_id'    => 'PRD-006',
       'journey_start' => -83,
@@ -126,7 +126,7 @@ return [
     [
       'id'            => 'FU-3001',
       'parent_id'     => '',
-      'patient_id'    => 'PT-2001',
+      'client_id'     => 'PT-2001',
       'order_id'      => 'RR-10531',
       'product_id'    => 'PRD-006',
       'journey_start' => -83,
@@ -139,7 +139,7 @@ return [
     [
       'id'            => 'FU-2990',
       'parent_id'     => '',
-      'patient_id'    => 'PT-2001',
+      'client_id'     => 'PT-2001',
       'order_id'      => 'RR-10531',
       'product_id'    => 'PRD-002',
       'journey_start' => -25,
@@ -157,7 +157,7 @@ return [
     [
       'id'            => 'FU-2971',
       'parent_id'     => '',
-      'patient_id'    => 'PT-1003',
+      'client_id'     => 'PT-1003',
       'order_id'      => 'RR-10477',
       'product_id'    => 'PRD-007',
       'journey_start' => -32,
@@ -172,7 +172,7 @@ return [
     [
       'id'            => 'FU-2984',
       'parent_id'     => 'FU-2971',
-      'patient_id'    => 'PT-1003',
+      'client_id'     => 'PT-1003',
       'order_id'      => 'RR-10477',
       'product_id'    => 'PRD-007',
       'journey_start' => -32,
@@ -188,7 +188,7 @@ return [
     [
       'id'            => 'FU-2995',
       'parent_id'     => 'FU-2984',
-      'patient_id'    => 'PT-1003',
+      'client_id'     => 'PT-1003',
       'order_id'      => 'RR-10477',
       'product_id'    => 'PRD-007',
       'journey_start' => -32,
@@ -202,7 +202,7 @@ return [
     [
       'id'            => 'FU-2992',
       'parent_id'     => '',
-      'patient_id'    => 'PT-1004',
+      'client_id'     => 'PT-1004',
       'order_id'      => 'RR-10490',
       'product_id'    => 'PRD-008',
       'journey_start' => -54,
@@ -218,7 +218,7 @@ return [
     [
       'id'            => 'FU-3002',
       'parent_id'     => 'FU-2992',
-      'patient_id'    => 'PT-1004',
+      'client_id'     => 'PT-1004',
       'order_id'      => 'RR-10490',
       'product_id'    => 'PRD-008',
       'journey_start' => -54,
@@ -233,7 +233,7 @@ return [
     [
       'id'            => 'FU-2960',
       'parent_id'     => '',
-      'patient_id'    => 'PT-1005',
+      'client_id'     => 'PT-1005',
       'order_id'      => 'RR-10388',
       'product_id'    => 'PRD-006',
       'journey_start' => -28,
@@ -253,14 +253,14 @@ return [
         'side_effects' => ['none'],
       ],
       'photos'        => 3,
-      'done_by'       => 'Patient (self check-in)',
+      'done_by'       => 'Client (self check-in)',
       'done_on'       => -1,
       'source'        => 'self',
     ],
     [
       'id'            => 'FU-3011',
       'parent_id'     => 'FU-2960',
-      'patient_id'    => 'PT-1005',
+      'client_id'     => 'PT-1005',
       'order_id'      => 'RR-10388',
       'product_id'    => 'PRD-006',
       'journey_start' => -28,
@@ -275,7 +275,7 @@ return [
     [
       'id'            => 'FU-3010',
       'parent_id'     => '',
-      'patient_id'    => 'PT-1005',
+      'client_id'     => 'PT-1005',
       'order_id'      => 'RR-10512',
       'product_id'    => 'PRD-004',
       'journey_start' => -19,
@@ -288,7 +288,7 @@ return [
     [
       'id'            => 'FU-3012',
       'parent_id'     => '',
-      'patient_id'    => 'PT-1006',
+      'client_id'     => 'PT-1006',
       'order_id'      => 'RR-10601',
       'product_id'    => 'PRD-001',
       'journey_start' => -35,
@@ -300,7 +300,7 @@ return [
     [
       'id'            => 'FU-3013',
       'parent_id'     => '',
-      'patient_id'    => 'PT-1007',
+      'client_id'     => 'PT-1007',
       'order_id'      => 'RR-10602',
       'product_id'    => 'PRD-003',
       'journey_start' => -27,
@@ -312,7 +312,7 @@ return [
     [
       'id'            => 'FU-3014',
       'parent_id'     => '',
-      'patient_id'    => 'PT-1008',
+      'client_id'     => 'PT-1008',
       'order_id'      => 'RR-10603',
       'product_id'    => 'PRD-004',
       'journey_start' => -26,
@@ -324,7 +324,7 @@ return [
     [
       'id'            => 'FU-3015',
       'parent_id'     => '',
-      'patient_id'    => 'PT-1009',
+      'client_id'     => 'PT-1009',
       'order_id'      => 'RR-10604',
       'product_id'    => 'PRD-005',
       'journey_start' => -24,
@@ -336,7 +336,7 @@ return [
     [
       'id'            => 'FU-3016',
       'parent_id'     => 'FU-3030',
-      'patient_id'    => 'PT-1010',
+      'client_id'     => 'PT-1010',
       'order_id'      => 'RR-10605',
       'product_id'    => 'PRD-002',
       'journey_start' => -25,
@@ -350,7 +350,7 @@ return [
     [
       'id'            => 'FU-3017',
       'parent_id'     => '',
-      'patient_id'    => 'PT-1011',
+      'client_id'     => 'PT-1011',
       'order_id'      => 'RR-10606',
       'product_id'    => 'PRD-009',
       'journey_start' => -23,
@@ -362,7 +362,7 @@ return [
     [
       'id'            => 'FU-3018',
       'parent_id'     => '',
-      'patient_id'    => 'PT-1012',
+      'client_id'     => 'PT-1012',
       'order_id'      => 'RR-10607',
       'product_id'    => 'PRD-010',
       'journey_start' => -23,
@@ -374,7 +374,7 @@ return [
     [
       'id'            => 'FU-3019',
       'parent_id'     => '',
-      'patient_id'    => 'PT-1013',
+      'client_id'     => 'PT-1013',
       'order_id'      => 'RR-10608',
       'product_id'    => 'PRD-011',
       'journey_start' => -23,
@@ -386,7 +386,7 @@ return [
     [
       'id'            => 'FU-3020',
       'parent_id'     => 'FU-3031',
-      'patient_id'    => 'PT-1014',
+      'client_id'     => 'PT-1014',
       'order_id'      => 'RR-10609',
       'product_id'    => 'PRD-004',
       'journey_start' => -23,
@@ -400,7 +400,7 @@ return [
     [
       'id'            => 'FU-3021',
       'parent_id'     => '',
-      'patient_id'    => 'PT-1015',
+      'client_id'     => 'PT-1015',
       'order_id'      => 'RR-10610',
       'product_id'    => 'PRD-002',
       'journey_start' => -22,
@@ -412,7 +412,7 @@ return [
     [
       'id'            => 'FU-3022',
       'parent_id'     => '',
-      'patient_id'    => 'PT-1006',
+      'client_id'     => 'PT-1006',
       'order_id'      => 'RR-10611',
       'product_id'    => 'PRD-003',
       'journey_start' => -21,
@@ -424,7 +424,7 @@ return [
     [
       'id'            => 'FU-3023',
       'parent_id'     => '',
-      'patient_id'    => 'PT-1007',
+      'client_id'     => 'PT-1007',
       'order_id'      => 'RR-10612',
       'product_id'    => 'PRD-001',
       'journey_start' => -27,
@@ -436,7 +436,7 @@ return [
     [
       'id'            => 'FU-3024',
       'parent_id'     => '',
-      'patient_id'    => 'PT-1008',
+      'client_id'     => 'PT-1008',
       'order_id'      => 'RR-10613',
       'product_id'    => 'PRD-005',
       'journey_start' => -18,
@@ -448,7 +448,7 @@ return [
     [
       'id'            => 'FU-3025',
       'parent_id'     => 'FU-3029',
-      'patient_id'    => 'PT-1009',
+      'client_id'     => 'PT-1009',
       'order_id'      => 'RR-10614',
       'product_id'    => 'PRD-009',
       'journey_start' => -24,
@@ -462,7 +462,7 @@ return [
     [
       'id'            => 'FU-3026',
       'parent_id'     => '',
-      'patient_id'    => 'PT-1011',
+      'client_id'     => 'PT-1011',
       'order_id'      => 'RR-10615',
       'product_id'    => 'PRD-012',
       'journey_start' => -36,
@@ -479,7 +479,7 @@ return [
     [
       'id'            => 'FU-3027',
       'parent_id'     => '',
-      'patient_id'    => 'PT-1012',
+      'client_id'     => 'PT-1012',
       'order_id'      => 'RR-10616',
       'product_id'    => 'PRD-001',
       'journey_start' => -38,
@@ -496,7 +496,7 @@ return [
     [
       'id'            => 'FU-3028',
       'parent_id'     => '',
-      'patient_id'    => 'PT-1013',
+      'client_id'     => 'PT-1013',
       'order_id'      => 'RR-10617',
       'product_id'    => 'PRD-003',
       'journey_start' => -27,
@@ -513,7 +513,7 @@ return [
     [
       'id'            => 'FU-3029',
       'parent_id'     => '',
-      'patient_id'    => 'PT-1009',
+      'client_id'     => 'PT-1009',
       'order_id'      => 'RR-10614',
       'product_id'    => 'PRD-009',
       'journey_start' => -24,
@@ -528,7 +528,7 @@ return [
     [
       'id'            => 'FU-3030',
       'parent_id'     => '',
-      'patient_id'    => 'PT-1010',
+      'client_id'     => 'PT-1010',
       'order_id'      => 'RR-10605',
       'product_id'    => 'PRD-002',
       'journey_start' => -25,
@@ -544,7 +544,7 @@ return [
     [
       'id'            => 'FU-3031',
       'parent_id'     => '',
-      'patient_id'    => 'PT-1014',
+      'client_id'     => 'PT-1014',
       'order_id'      => 'RR-10609',
       'product_id'    => 'PRD-004',
       'journey_start' => -23,

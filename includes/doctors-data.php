@@ -3,7 +3,7 @@
 /**
  * Data: Doctors (prototype)
  * Purpose: Single source for clinic doctors: dashboard Doctors pages, public doctor sections, treatment pages,
- *          account reviews and follow-ups. Keys are doctor IDs used by treatments (page.doctors.ids) and patients.
+ *          account reviews and follow-ups. Keys are doctor IDs used by treatments (page.doctors.ids) and clients.
  * Data: name (full name for profiles and records), short_name (screen name for tight UI: queues, tables, chips),
  *       role, registration (MMC number), qualifications (ordered list), status ('published' shows the
  *       doctor on the website; 'draft' hides them), image (URL or empty), image_alt.

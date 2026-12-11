@@ -3,9 +3,9 @@
 /**
  * Component: Assessment decision
  * Purpose: The claiming doctor's final decision on an assessment in review, or the consultation outcome after a
- *          plan with a clinic visit or video call. Asking the patient is not a decision; pass ask to offer it
+ *          plan with a clinic visit or video call. Asking the client is not a decision; pass ask to offer it
  *          beside the decisions (dashboard/assessment-ask), or render it with the questions.
- * Structure: form 'decide': tabs (Care Plan, Ask Patient when ask is set, Not Suitable), one POST form per tab
+ * Structure: form 'decide': tabs (Care Plan, Ask Client when ask is set, Not Suitable), one POST form per tab
  *            with only its own fields and submit button. form 'outcome': the Care Plan form without Consultation
  *            (action consult_outcome).
  *            Care Plan: one bordered group of switched parts, each a row with its title, a short meta line and
@@ -14,16 +14,16 @@
  *            product's rx_dosage and rx_supply_days; then Orders Allowed and Valid For (select);
  *            left out of the outcome form when the plan already has a prescription), Recommended Products
  *            (Find a Product filter over a scrolling list of basic products with prices), Consultation
- *            (Consultation Type select: Clinic Visit or Video Call; decide only); then the message for the patient.
- *            Footer: live summary of the plan parts, Preview (modal with Patient Sees: the message, items and
+ *            (Consultation Type select: Clinic Visit or Video Call; decide only); then the message for the client.
+ *            Footer: live summary of the plan parts, Preview (modal with Client Sees: the message, items and
  *            booking button) and Save; assets/js/assessment-preview.js fills the summary and the preview and
  *            filters the products.
  *            The plan type is derived from the parts.
- *            Not Suitable: message for the patient. Without ask, each decide submit points to Questions.
+ *            Not Suitable: message for the client. Without ask, each decide submit points to Questions.
  *            After a rejected submit, the form (and tab) that was sent opens with its input. Load assets/js/tabs.js.
  * Data: record, config (includes/assessments-data.php), products (catalog by ID), old (last rejected input),
  *       token, action (form URL), form ('decide' | 'outcome'; default 'decide'),
- *       ask (callable rendering the ask form, decide only; optional), doctor_name (Patient Sees sender; optional).
+ *       ask (callable rendering the ask form, decide only; optional), doctor_name (Client Sees sender; optional).
  */
 $record   = $record ?? [];
 $config   = $config ?? [];
@@ -92,25 +92,25 @@ $product_filter_field = [
 $plan_message_field       = [
   'id'        => 'assessment-plan-message',
   'name'      => 'message',
-  'label'     => 'Message for Patient',
+  'label'     => 'Message for Client',
   'type'      => 'textarea',
   'rows'      => 3,
   'maxlength' => $text_max,
   'value'     => $old_for($plan_outcome, 'message'),
   'helper'    => $form === 'outcome'
-    ? 'Shown in the patient’s account.'
-    : 'Shown in the patient’s account.',
+    ? 'Shown in the client’s account.'
+    : 'Shown in the client’s account.',
 ];
 $unsuitable_message_field = [
   'id'        => 'assessment-unsuitable-message',
   'name'      => 'message',
-  'label'     => 'Message for Patient',
+  'label'     => 'Message for Client',
   'type'      => 'textarea',
   'rows'      => 4,
   'maxlength' => $text_max,
   'value'     => $old_for('not_suitable', 'message'),
   'helper'    => 'Why online care doesn’t suit them and the next step, such as a clinic visit. Shown in the '
-    . 'patient’s account.',
+    . 'client’s account.',
 ];
 
 // Hidden fields shared by the forms.
@@ -147,10 +147,10 @@ $section_switch = static function (string $id, string $name, string $label, stri
   <?php
 };
 
-// Note under each decide submit when there is no Ask Patient tab.
-$close_helper = $ask === null ? 'To ask the patient something first, use Questions.' : '';
+// Note under each decide submit when there is no Ask Client tab.
+$close_helper = $ask === null ? 'To ask the client something first, use Questions.' : '';
 
-// Patient Sees: what the patient's account shows once the plan is saved, opened from Preview in the footer.
+// Client Sees: what the client's account shows once the plan is saved, opened from Preview in the footer.
 // assessment-preview.js fills it from the form and unhides it.
 $plan_preview = static function () use ($doctor_name): void {
   ?>
@@ -279,7 +279,7 @@ $plan_form = static function () use ($form, $action, $hidden_fields, $plan_outco
             No product matches. Try another word.
           </p>
           <p class="assessment-decision-helper text-xs text-pretty color-muted">
-            The patient can buy these any time. No dosage or refills.
+            The client can buy these any time. No dosage or refills.
           </p>
         </div>
       </div>
@@ -325,8 +325,8 @@ $plan_form = static function () use ($form, $action, $hidden_fields, $plan_outco
     </div>
     <?php component('modal', [
       'id'          => $preview_modal_id,
-      'title'       => 'Patient Sees',
-      'description' => 'What the patient’s account shows once you save.',
+      'title'       => 'Client Sees',
+      'description' => 'What the client’s account shows once you save.',
       'content'     => $plan_preview,
     ]); ?>
   </form>
@@ -339,7 +339,7 @@ $tab_items = [
     'content' => $plan_form,
   ],
   'ask'          => [
-    'label'   => 'Ask Patient',
+    'label'   => 'Ask Client',
     'content' => $ask,
   ],
   'not_suitable' => [

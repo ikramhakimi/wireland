@@ -17,7 +17,7 @@ $design_surfaces = [
 $design_layering = [
   [
     'title'  => 'Consumer Pages',
-    'note'   => 'Website and patient-facing pages. The page is white; cards and sections step down to zinc 100.',
+    'note'   => 'Website and client-facing pages. The page is white; cards and sections step down to zinc 100.',
     'layers' => [
       ['label' => 'Page', 'class' => 'border border-tone-200 bg-white', 'code' => 'bg-white'],
       ['label' => 'Card or section', 'class' => 'bg-tone-100', 'code' => 'bg-tone-100'],
@@ -25,7 +25,7 @@ $design_layering = [
   ],
   [
     'title'  => 'Dashboard Pages',
-    'note'   => 'Patient, Doctor, and Admin dashboards. The page is zinc 100; panels sit on top in white.',
+    'note'   => 'Client, Doctor, and Admin dashboards. The page is zinc 100; panels sit on top in white.',
     'layers' => [
       ['label' => 'Page', 'class' => 'border border-tone-200 bg-tone-100', 'code' => 'bg-tone-100'],
       ['label' => 'Panel', 'class' => 'border border-tone-200 bg-white', 'code' => 'bg-white'],

@@ -2,9 +2,9 @@
 
 /**
  * Component: Account assessment status
- * Purpose: The status section of the account overview: where the patient is, what happens next and the main
+ * Purpose: The status section of the account overview: where the client is, what happens next and the main
  *          action. Moved unchanged from views/pages/account/full.php so the simplified overview (/account) can
- *          show it above the patient's orders.
+ *          show it above the client's orders.
  * Structure: <section>: account/status-tracker; body (header with optional badge, title, text, author; the
  *            mode's content: steps, doctor thread, supply, check-ins, delivery, start form or plan; actions);
  *            inline facts.

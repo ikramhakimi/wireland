@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Site (public / patient-facing) copy — English.
+ * Site (public / client-facing) copy — English.
  * Tone: docs/copywriting.md.
  * Keys: grouped by surface → section → role. `menu` holds shared names (categories, treatments, pages)
  *       used by both navbar and footer; UI copy that depends on placement lives under its own surface.

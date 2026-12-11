@@ -14,8 +14,8 @@ Simplified BEM-inspired, short local names. No strict BEM (`__`, `--`).
   Avoid `summary-content`, `summary-card-content`, `card-summary-content`.
 
 ### Entities and Collections
-- Entity components use entity names: `patient`, `patient-name`, `order-status`.
-- Entity-specific card: `card card-patient`. `card-*` for structure, `patient-*` for entity details.
+- Entity components use entity names: `patient`, `client-name`, `order-status`.
+- Entity-specific card: `card card-client`. `card-*` for structure, `client-*` for entity details.
 - Collections by local role/contents: `patients`, `flow-presents`.
 
 ### Sections and Nested Components

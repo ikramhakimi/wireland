@@ -5,8 +5,8 @@
  * Purpose: Shared lookups for doctor profiles (includes/doctors-data.php) used by public sections, treatment
  *          pages and the dashboard Doctors pages.
  * Structure: doctor_profiles() for public rendering; doctor_short_name() for tight dashboard UI;
- *            doctor_patients() and doctor_treatments() for the dashboard profile summary.
- * Data: doctors keyed by doctor ID; patients from includes/dashboard-patients-data.php (doctor = doctor ID);
+ *            doctor_clients() and doctor_treatments() for the dashboard profile summary.
+ * Data: doctors keyed by doctor ID; clients from includes/dashboard-clients-data.php (doctor = doctor ID);
  *       treatments from includes/dashboard-treatments-data.php (page.doctors.ids).
  */
 
@@ -44,12 +44,12 @@ function doctor_short_name(array $doctors, ?string $doctor_id): string
   return $doctor['short_name'] ?? $doctor['name'] ?? '';
 }
 
-// Patients assigned to the doctor, in directory order.
-function doctor_patients(array $patients, string $doctor_id): array
+// Clients assigned to the doctor, in directory order.
+function doctor_clients(array $clients, string $doctor_id): array
 {
   return array_values(array_filter(
-    $patients,
-    static fn (array $patient): bool => ($patient['doctor'] ?? '') === $doctor_id,
+    $clients,
+    static fn (array $client): bool => ($client['doctor'] ?? '') === $doctor_id,
   ));
 }
 

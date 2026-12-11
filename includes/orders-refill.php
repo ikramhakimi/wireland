@@ -15,9 +15,9 @@ if (!function_exists('order_build_refill')) {
     }
 
     return [
-      'id'         => sprintf('RR-%05d', $highest + 1),
-      'patient_id' => $record['patient_id'],
-      'items'      => [[
+      'id'        => sprintf('RR-%05d', $highest + 1),
+      'client_id' => $record['client_id'],
+      'items'     => [[
         'product_id'      => $record['product_id'],
         'qty'             => 1,
         'price'           => $product['price'],

@@ -9,7 +9,7 @@ $design_alert_examples = [
       ['tone' => 'info', 'title' => 'Results update every 5 minutes.'],
       ['tone' => 'attention', 'title' => '3 orders are waiting for dispatch.'],
       ['tone' => 'positive', 'title' => 'Changes saved.'],
-      ['tone' => 'negative', 'title' => 'Payment failed. Ask the patient to try another card.'],
+      ['tone' => 'negative', 'title' => 'Payment failed. Ask the client to try another card.'],
     ],
   ],
   [

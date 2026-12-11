@@ -2,7 +2,7 @@
 
 /**
  * Component: Account assessment answers
- * Purpose: Collapsible list of a patient's assessment answers.
+ * Purpose: Collapsible list of a client's assessment answers.
  * Structure: <details> with heading summary, answers <dl>, optional restart link.
  * Data: questions (quiz questions), answers (optional; question id => values, rendered as labels),
  *       live (bool, default true: assets/js/assessment-quiz.js replaces answers with the quiz's saved ones

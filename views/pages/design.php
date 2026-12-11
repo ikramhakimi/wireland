@@ -16,7 +16,7 @@ $design_sections = require __DIR__ . '/../../includes/design-sections.php';
         One visual language.<br>Every experience.
       </h1>
       <p class="design-description mt-5 text-base leading-7 text-pretty">
-        Shared foundations and component examples for the website, Patient, Doctor, and Admin dashboards.
+        Shared foundations and component examples for the website, Client, Doctor, and Admin dashboards.
         This is the starting reference; additional variants and interactions will be documented as they are defined.
       </p>
     </header>

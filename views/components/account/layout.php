@@ -2,7 +2,7 @@
 
 /**
  * Component: Account layout
- * Purpose: Shared shell for patient account pages, built on the public site's navbar and footer.
+ * Purpose: Shared shell for client account pages, built on the public site's navbar and footer.
  * Structure: Site navbar, account nav (tabs on mobile, sidebar from lg), page content, site footer.
  * Data: nav (items for account/nav), current (active nav key), content (callable that renders the page body),
  *       preview_group (optional; group in includes/preview-states.php, shows the prototype state switcher).

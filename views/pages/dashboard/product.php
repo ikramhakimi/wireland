@@ -189,8 +189,8 @@ if ($product !== null) {
                 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800">
                 <?= e($order['id']); ?>
               </a>
-              <p class="product-order-patient mt-1 text-base color-strong wrap-anywhere">
-                <?= e($order_state['patients'][$order['patient_id']]['name']); ?>
+              <p class="product-order-client mt-1 text-base color-strong wrap-anywhere">
+                <?= e($order_state['clients'][$order['client_id']]['name']); ?>
               </p>
               <time datetime="<?= e($order['placed']); ?>" class="product-order-date text-xs tabular-nums color-muted">
                 <?= e(($order_state['label_date'])($order['placed'])); ?>

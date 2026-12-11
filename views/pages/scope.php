@@ -35,7 +35,7 @@ $scope_groups = [
       ],
       [
         'title'       => 'Case Studies & Testimonials',
-        'description' => 'Listing of patient experiences and before-and-after results in a consistent layout.',
+        'description' => 'Listing of client experiences and before-and-after results in a consistent layout.',
         'pages'       => ['/case-studies', '/testimonials'],
       ],
       [
@@ -52,7 +52,7 @@ $scope_groups = [
     ],
   ],
   [
-    'label' => 'B. Patient',
+    'label' => 'B. Client',
     'rows'  => [
       [
         'title'       => 'Assessment',
@@ -72,7 +72,7 @@ $scope_groups = [
         'pages'       => ['/register', '/login', '/forgot-password', '/reset-password'],
       ],
       [
-        'title'       => 'Patient Account',
+        'title'       => 'Client Account',
         'description' => 'Profile, delivery address, order history, assessment status with additional information '
           . 'requests, and prescription records.',
         'pages'       => [
@@ -88,7 +88,7 @@ $scope_groups = [
       ],
       [
         'title'       => 'Treatment & Check-ins',
-        'description' => 'Active treatment progress, patient check-ins for doctor follow-up and basic clinic visit '
+        'description' => 'Active treatment progress, client check-ins for doctor follow-up and basic clinic visit '
           . 'logs.',
         'pages'       => [
           '/account/treatment',
@@ -110,24 +110,24 @@ $scope_groups = [
       ],
       [
         'title'       => 'Assessment Review',
-        'description' => 'Review patient responses and photos, enter notes, request information and update review '
+        'description' => 'Review client responses and photos, enter notes, request information and update review '
           . 'status: pending, more information required, approved or declined.',
         'pages'       => ['/dashboard/assessment-workflow'],
       ],
       [
-        'title'       => 'Patients & Follow-ups',
-        'description' => 'Manage patient records, register patients in clinic and track treatment follow-ups and '
+        'title'       => 'Clients & Follow-ups',
+        'description' => 'Manage client records, register clients in clinic and track treatment follow-ups and '
           . 'visit logs.',
         'pages'       => [
-          '/dashboard/patients',
-          '/dashboard/patient',
-          '/dashboard/patient-register',
+          '/dashboard/clients',
+          '/dashboard/client',
+          '/dashboard/client-register',
           '/dashboard/follow-ups',
         ],
       ],
       [
         'title'       => 'Prescription Management',
-        'description' => 'Create/view patient-linked prescriptions with products, instructions, doctor identity and '
+        'description' => 'Create/view client-linked prescriptions with products, instructions, doctor identity and '
           . 'validity; apply agreed quantity and repeat-purchase rules.',
         'pages'       => [
           '/dashboard/prescriptions',

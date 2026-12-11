@@ -2,7 +2,7 @@
 
 /**
  * Page: Account assessments
- * Purpose: Lists the patient's hair assessments with their doctor review status.
+ * Purpose: Lists the client's hair assessments with their doctor review status.
  * Structure: Account layout; header with new-assessment action; assessment cards (newest first) or an empty
  *            state. Every card shows its answers (sample data; the current one uses the quiz's saved answers
  *            when present) and any doctor question (replies are made on the overview); reviewed ones link
@@ -47,18 +47,18 @@ $empty_state = [
 ];
 $plan_button = [
   'label' => 'View Plan',
-  'href'  => asset_url('account/prescriptions') . preview_query('patient'),
+  'href'  => asset_url('account/prescriptions') . preview_query('client'),
   'color' => 'default',
   'icon'  => 'arrow-right-line',
 ];
 
-$reply_href = static fn (string $assessment_id): string => asset_url('account') . preview_query('patient')
+$reply_href = static fn (string $assessment_id): string => asset_url('account') . preview_query('client')
   . '#reply-' . strtolower($assessment_id) . '-text';
 
 $account_layout = [
   'nav'           => $account['nav'],
   'current'       => 'assessments',
-  'preview_group' => 'patient',
+  'preview_group' => 'client',
   'content'       => static function () use (
     $assessments,
     $statuses,

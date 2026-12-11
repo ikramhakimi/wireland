@@ -73,7 +73,7 @@ $review_toggle = [
   <div id="<?= e($reference); ?>-review-content" hidden class="review-content grid gap-5 pt-3 pb-5">
     <p class="review-question text-base leading-relaxed text-pretty"><?= e($question); ?></p>
     <p id="<?= e($reference); ?>-notice" class="review-notice text-xs leading-relaxed color-muted">
-      Preview your response here before it reaches the patient.
+      Preview your response here before it reaches the client.
     </p>
     <noscript class="review-notice text-base">Enable JavaScript to preview your response.</noscript>
     <form method="dialog" aria-label="Review <?= e($label); ?>" aria-describedby="<?= e($reference); ?>-notice"

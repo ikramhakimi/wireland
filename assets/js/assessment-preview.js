@@ -1,6 +1,6 @@
 /**
- * Assessment preview (Patient Sees)
- * Purpose: On the dashboard review page, shows under the Care Plan or Consultation Outcome form what the patient's
+ * Assessment preview (Client Sees)
+ * Purpose: On the dashboard review page, shows under the Care Plan or Consultation Outcome form what the client's
  *   account will show once it is saved: the message, the prescription items (days per order), the recommended
  *   products and, with a consultation, its booking button. Updates on every input; hidden without JS.
  * Required DOM hooks: .js-assessment-preview inside the plan <form> (hidden), with .js-assessment-preview-message

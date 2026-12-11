@@ -10,9 +10,9 @@ $workflow_sections = [
     'title'       => '01 · Purpose and Scope',
     'description' => 'Agreed requirements from the product brief.',
     'notes'       => [
-      'Patients submit a frontpage quiz about their condition. Doctors review the assessment and decide on an appropriate care plan.',
-      'A care plan may include prescribed products or basic products only, depending on the doctor’s review. A prescription does not require the patient to buy the prescribed items.',
-      'Follow-up must support patients who buy prescribed products and patients who buy basic products without a prescription.',
+      'Clients submit a frontpage quiz about their condition. Doctors review the assessment and decide on an appropriate care plan.',
+      'A care plan may include prescribed products or basic products only, depending on the doctor’s review. A prescription does not require the client to buy the prescribed items.',
+      'Follow-up must support clients who buy prescribed products and clients who buy basic products without a prescription.',
       'This page documents the intended workflow. It does not submit assessments, issue prescriptions, track orders or schedule reminders.',
     ],
   ],
@@ -22,13 +22,13 @@ $workflow_sections = [
     'description' => 'Proposed sequence for discussion with doctors and developers.',
     'columns'     => ['Step', 'Owner and Action', 'Outcome / Next Step'],
     'rows'        => [
-      ['1. Submit quiz', 'Patient submits their answers about their condition.', 'Create an assessment linked to the patient; add Review Assessment to the doctor queue.'],
+      ['1. Submit quiz', 'Client submits their answers about their condition.', 'Create an assessment linked to the client; add Review Assessment to the doctor queue.'],
       ['2. Review assessment', 'Assigned doctor reviews answers and any available supporting information.', 'Request missing information, or continue to a care plan.'],
-      ['3. Request information', 'Doctor records what is needed; patient provides a response.', 'Keep the case awaiting information until a response is available for review.'],
+      ['3. Request information', 'Doctor records what is needed; client provides a response.', 'Keep the case awaiting information until a response is available for review.'],
       ['4. Record care plan', 'Doctor records their review and chooses prescription, basic products only, or consultation / no product.', 'Save the decision and next action. Only the doctor decides whether a prescription is appropriate.'],
-      ['5. Track purchase', 'Link the patient’s qualifying order to the care plan where applicable.', 'Record prescribed products purchased or basic products purchased. An unpurchased prescription remains separate.'],
-      ['6. Set follow-up', 'Apply the configured timing rule; allow the doctor to set a patient-specific date.', 'Assign a follow-up owner, due date and reminder date.'],
-      ['7. Review progress', 'Doctor records the patient response, progress and any concerns.', 'Continue or adjust the care plan, arrange another follow-up, or close the case with a reason.'],
+      ['5. Track purchase', 'Link the client’s qualifying order to the care plan where applicable.', 'Record prescribed products purchased or basic products purchased. An unpurchased prescription remains separate.'],
+      ['6. Set follow-up', 'Apply the configured timing rule; allow the doctor to set a client-specific date.', 'Assign a follow-up owner, due date and reminder date.'],
+      ['7. Review progress', 'Doctor records the client response, progress and any concerns.', 'Continue or adjust the care plan, arrange another follow-up, or close the case with a reason.'],
     ],
   ],
   [
@@ -47,12 +47,12 @@ $workflow_sections = [
   [
     'id'          => 'tasks',
     'title'       => '04 · Doctor Tasklist',
-    'description' => 'Each task needs a patient, case link, owner, next action and due date where applicable.',
+    'description' => 'Each task needs a client, case link, owner, next action and due date where applicable.',
     'columns'     => ['Trigger', 'Next Action', 'Completion Rule'],
     'rows'        => [
       ['New assessment', 'Review Assessment', 'Doctor starts reviewing the case.'],
-      ['Missing information', 'Request Information', 'Record the request; show Awaiting Patient Response rather than a completed review.'],
-      ['Patient responds', 'Review Patient Response', 'Doctor reviews the new information and records the next decision.'],
+      ['Missing information', 'Request Information', 'Record the request; show Awaiting Client Response rather than a completed review.'],
+      ['Client responds', 'Review Client Response', 'Doctor reviews the new information and records the next decision.'],
       ['Review ready', 'Complete Care Plan', 'Save the doctor’s decision and any required prescription.'],
       ['Qualifying purchase', 'Set Follow-up', 'Save an assigned follow-up with a due date, or confirm the automatically proposed schedule.'],
       ['Reminder date reached', 'Prepare Follow-up', 'Make the upcoming follow-up visible to its assigned doctor. Preparing does not complete it.'],
@@ -70,8 +70,8 @@ $workflow_sections = [
     'description' => 'Both purchase paths can lead to follow-up without making a prescription mandatory.',
     'columns'     => ['Path', 'Linking Rule', 'Follow-up Action'],
     'rows'        => [
-      ['Prescribed products purchased', 'Link patient, assessment, care plan, prescription and matching order items.', 'Use the prescribed-product timing rule.'],
-      ['Basic products purchased without prescription', 'Link patient and order; link an assessment and care plan when available.', 'Use the basic-product timing rule. An assessment must not be invented to fill a missing link.'],
+      ['Prescribed products purchased', 'Link client, assessment, care plan, prescription and matching order items.', 'Use the prescribed-product timing rule.'],
+      ['Basic products purchased without prescription', 'Link client and order; link an assessment and care plan when available.', 'Use the basic-product timing rule. An assessment must not be invented to fill a missing link.'],
       ['Basic products purchased after a prescription was issued', 'Keep the prescription record separate; classify the purchased items as basic products.', 'Use the agreed basic-product rule; show the doctor what was actually purchased.'],
       ['No purchase', 'Keep the assessment and care plan available.', 'Do not start a purchase-triggered schedule. Manual follow-up and no-purchase outreach need an agreed policy.'],
       ['Repeat, mixed or partial purchase', 'Match items and retain links to previous follow-ups.', 'Check for an existing open follow-up before creating another; the grouping policy is pending.'],
@@ -89,21 +89,21 @@ $workflow_sections = [
       ['Start event', 'Choose purchase, delivery or confirmed start of use.', 'Select an event that the system can reliably capture; do not substitute a missing event silently.'],
       ['Reminder lead time', 'Number of days before the due date that a doctor preparation task appears.', 'Use a non-negative whole number that does not place the reminder before the start event.'],
       ['Assigned doctor', 'Owns the follow-up and its tasks.', 'Agree a fallback queue when no doctor is assigned or the owner is unavailable.'],
-      ['Patient-specific date', 'Allows the doctor to change the schedule for an individual case.', 'Record who changed it, when and why; recalculate the reminder date.'],
+      ['Client-specific date', 'Allows the doctor to change the schedule for an individual case.', 'Record who changed it, when and why; recalculate the reminder date.'],
       ['Changes to defaults', 'Controls whether new settings affect existing schedules.', 'Proposed: apply to new follow-ups only; explicitly review changes to existing dates.'],
     ],
     'notes'       => [
       'Due date = agreed start date + follow-up interval.',
       'Reminder date = due date − reminder lead time.',
-      'These reminders are internal doctor tasks. Patient email, SMS or WhatsApp reminders are not defined in this workflow.',
+      'These reminders are internal doctor tasks. Client email, SMS or WhatsApp reminders are not defined in this workflow.',
       'Agree the clinic timezone and date boundaries before implementing due and overdue calculations.',
     ],
   ],
   [
-    'id'          => 'patient-cycle',
-    'title'       => '07 · Patient Follow-up Cycle',
-    'description' => 'Proposed patient-facing states after the first care plan. Treatment repeats as a check-in cycle.',
-    'columns'     => ['Patient State', 'Patient Sees and Does', 'Doctor Side'],
+    'id'          => 'client-cycle',
+    'title'       => '07 · Client Follow-up Cycle',
+    'description' => 'Proposed client-facing states after the first care plan. Treatment repeats as a check-in cycle.',
+    'columns'     => ['Client State', 'Client Sees and Does', 'Doctor Side'],
     'rows'        => [
       ['Ordered', 'Order status and delivery date. Action: track order.', 'No task. The order links to the care plan (section 05).'],
       ['On treatment', 'Day of supply (for example Day 18 of 30) and the next check-in date. No action needed.', 'No task until the reminder date (section 06).'],
@@ -114,10 +114,10 @@ $workflow_sections = [
     ],
     'notes'       => [
       'Hair treatment usually takes 3 to 6 months to show results, so follow-up repeats: check-in → review → continue or adjust → next check-in.',
-      'Each check-in reuses the first review pattern (review, question, decision), so patients and doctors see familiar steps.',
-      'After the first plan, the patient tracker changes from first-plan steps to a treatment timeline of check-in points.',
+      'Each check-in reuses the first review pattern (review, question, decision), so clients and doctors see familiar steps.',
+      'After the first plan, the client tracker changes from first-plan steps to a treatment timeline of check-in points.',
       'Proposed doctor tools: a check-in queue sorted by flags (side effects, no change), side-by-side photo comparison and alerts for missed check-ins or refills.',
-      'Patient view: /account with the On treatment and Check-in due preview states. Check-in timing still follows D03.',
+      'Client view: /account with the On treatment and Check-in due preview states. Check-in timing still follows D03.',
     ],
   ],
   [
@@ -126,17 +126,17 @@ $workflow_sections = [
     'description' => 'Proposed record boundaries and implementation requirements.',
     'columns'     => ['Record', 'Minimum Information'],
     'rows'        => [
-      ['Assessment', 'Patient reference, quiz version, submitted answers, submission date, status, assigned doctor and review history.'],
+      ['Assessment', 'Client reference, quiz version, submitted answers, submission date, status, assigned doctor and review history.'],
       ['Care plan and prescription', 'Assessment reference, doctor decision, notes, author and timestamps; prescribed items and issue status where applicable.'],
-      ['Purchase link', 'Patient, order and item references; qualifying event timestamp; optional assessment, care plan and prescription references.'],
-      ['Follow-up', 'Patient, purchase source, optional assessment / prescription, owner, timing rule snapshot, start date, due date, reminder date, status and outcome.'],
+      ['Purchase link', 'Client, order and item references; qualifying event timestamp; optional assessment, care plan and prescription references.'],
+      ['Follow-up', 'Client, purchase source, optional assessment / prescription, owner, timing rule snapshot, start date, due date, reminder date, status and outcome.'],
       ['Task and activity history', 'Case reference, action, owner, due date, completion event and dated actor history.'],
     ],
     'notes'       => [
       'Process repeated order events safely: the same qualifying event must not create duplicate tasks or follow-ups.',
       'Keep the doctor’s decision separate from order events. Restrict prescribing and clinical review actions to authorised clinical users.',
       'Preserve previous care plans and follow-up outcomes when a plan changes. Record contact attempts without marking the review completed.',
-      'Current dashboard patient records are demos. Production quiz, prescribing, order events, access controls and reminder scheduling still need integration.',
+      'Current dashboard client records are demos. Production quiz, prescribing, order events, access controls and reminder scheduling still need integration.',
     ],
   ],
   [
@@ -153,7 +153,7 @@ $workflow_sections = [
       ['D06', 'Should repeat, mixed and partial orders create separate follow-ups or update an existing schedule?', 'Product + Doctors'],
       ['D07', 'What happens after no purchase, an unanswered follow-up, cancellation or refund?', 'Product + Doctors + Operations'],
       ['D08', 'Who can issue prescriptions, change dates, reassign tasks and close cases? Which clinic timezone applies?', 'Product + Doctors + Developer'],
-      ['D09', 'What does a patient check-in contain, and is a check-in required before a refill?', 'Doctors + Product'],
+      ['D09', 'What does a client check-in contain, and is a check-in required before a refill?', 'Doctors + Product'],
     ],
   ],
 ];
@@ -167,7 +167,7 @@ $decision_targets = [
   'D06' => 'purchase-paths',
   'D07' => 'purchase-paths',
   'D08' => 'records',
-  'D09' => 'patient-cycle',
+  'D09' => 'client-cycle',
 ];
 
 $owner_roles = [
@@ -200,7 +200,7 @@ $render_owner_roles = static function (string $owners) use ($owner_roles): void 
 // Editorial emphasis is limited to selected phrases; all text remains escaped when rendered.
 $important_phrases = [
   'Doctors review the assessment',
-  'does not require the patient to buy the prescribed items',
+  'does not require the client to buy the prescribed items',
   'basic products without a prescription',
   'does not submit assessments, issue prescriptions, track orders or schedule reminders',
   'Review Assessment',
@@ -214,8 +214,8 @@ $important_phrases = [
   'must never mark a prescription as purchased or fulfilled',
   'item-level matching',
   'follow-up is still open',
-  'Awaiting Patient Response',
-  'Review Patient Response',
+  'Awaiting Client Response',
+  'Review Client Response',
   'Complete Care Plan',
   'Set Follow-up',
   'Prepare Follow-up',
@@ -260,7 +260,7 @@ $important_phrases = [
   'issue prescriptions, change dates, reassign tasks and close cases',
   'follow-up repeats',
   'treatment timeline',
-  'What does a patient check-in contain',
+  'What does a client check-in contain',
 ];
 $emphasis_pattern = '/(' . implode('|', array_map(static function (string $phrase): string {
   return preg_quote($phrase, '/');
@@ -376,7 +376,7 @@ foreach ($workflow_sections as $workflow_section) {
 <section class="section min-w-0 py-0!" aria-labelledby="workflow-title">
   <header class="section-header">
     <p class="section-label mb-2 text-xs font-medium color-muted">Working Draft · Version 0.1</p>
-    <h1 id="workflow-title" class="section-title text-3xl font-medium color-strong">Assessment Workflow</h1>
+    <h1 id="workflow-title" class="section-title text-xl font-medium color-strong">Assessment Workflow</h1>
     <p class="section-description mt-2 text-base leading-relaxed color-muted">
       Shared reference for product owners, developers and doctors. Proposed rules remain open until agreed.
     </p>

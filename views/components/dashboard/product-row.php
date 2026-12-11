@@ -2,145 +2,158 @@
 
 /**
  * Component: Product directory row
- * Purpose: Product identity, pricing, inventory and existing actions.
- * Structure: Mobile card and desktop row with catalogue hooks.
- * Data: item (product record), group_id (restock, active or inactive).
+ * Purpose: One product in the Products data table: identity, SKU, category, price, stock, status and actions.
+ * Structure: <li> with a mobile record card and a desktop row whose cells follow the page's column classes.
+ *            Status and Rx badges are all rendered and toggled with hidden, so assets/js/products.js can
+ *            redraw a row from browser-saved catalogue changes and clone it for browser-created products.
+ * Data: item (product record), columns (column label => width classes), cell_class (shared cell classes),
+ *       hidden (bool; true when the first render filters the row out).
  */
+$columns     = $columns ?? [];
+$cell_class  = $cell_class ?? '';
+$hidden      = !empty($hidden);
+$stock       = $item['stock'] ?? null;
+$threshold   = $item['restock_threshold'] ?? null;
+$restock     = $item['status'] !== 'Archived' && is_int($stock) && is_int($threshold) && $stock <= $threshold;
+$is_rx       = $item['requirement'] === 'Prescription Required';
+$view_href   = asset_url('dashboard/product/') . '?id=' . rawurlencode($item['id']);
+$edit_href   = asset_url('dashboard/product-edit/') . '?id=' . rawurlencode($item['id']);
+$stock_label = is_int($stock) ? $stock . ' units' : 'Not Set';
+$price       = 'RM ' . number_format((float) $item['price'], 2);
+$thumbnail   = ['size' => '24', 'src' => $item['image'] ?? '', 'class' => 'shrink-0'];
+$statuses    = [
+  'Active'   => 'positive',
+  'Draft'    => 'attention',
+  'Archived' => 'neutral',
+];
+$edit_item   = ['label' => 'Edit Product', 'icon' => 'edit-line', 'href' => $edit_href];
+$stock_item  = ['label' => 'Update Stock', 'href' => $edit_href . '#product-stock'];
+$more_menu   = [
+  'id'            => 'products-actions-' . $item['id'],
+  'label'         => 'More Actions',
+  'aria_label'    => 'More Actions: ' . $item['name'],
+  'trigger'       => 'icon',
+  'trigger_color' => 'ghost',
+  'size'          => 'small',
+  'align'         => 'end',
+  'groups'        => [['items' => [$edit_item, $stock_item]]],
+];
+// Mobile records have no icon buttons, so their menu also carries View.
+$record_menu = array_replace($more_menu, [
+  'id'     => 'products-record-actions-' . $item['id'],
+  'groups' => [
+    ['items' => [['label' => 'View Product', 'icon' => 'eye-line', 'href' => $view_href], $edit_item, $stock_item]],
+  ],
+]);
+
+$render_status = static function () use ($statuses, $item): void {
+  foreach ($statuses as $status => $tone) {
+    ?>
+    <span <?= $item['status'] === $status ? '' : 'hidden'; ?>
+      class="product-status js-component-products-status-<?= e(strtolower($status)); ?>">
+      <?php component('badge', ['label' => $status, 'tone' => $tone]); ?>
+    </span>
+    <?php
+  }
+};
+$render_rx = static function () use ($is_rx): void {
+  ?>
+  <span <?= $is_rx ? '' : 'hidden'; ?> class="product-rx shrink-0 js-component-products-rx">
+    <?php component('badge', ['label' => 'Rx', 'tone' => 'info']); ?>
+  </span>
+  <?php
+};
+$render_stock = static function () use ($stock_label, $restock, $stock): void {
+  ?>
+  <span class="product-stock tabular-nums js-component-products-stock"><?= e($stock_label); ?></span>
+  <span <?= $restock ? '' : 'hidden'; ?> class="product-restock text-xs color-negative js-component-products-restock">
+    <?= $stock === 0 ? 'Out of Stock' : 'Restock Needed'; ?>
+  </span>
+  <?php
+};
 
 ?>
-<li data-product-id="<?= e($item['id']); ?>"
-  class="product-row min-w-0 mb-3 border-dashed border-tone-200
-    sm:mb-0 sm:py-1 sm:border-t
-    js-component-products-row">
-  <div class="product-content grid grid-cols-2 min-w-0 gap-4 p-4 rounded-lg bg-white
-    hover:bg-white focus-within:bg-white
-    sm:grid-cols-1 sm:gap-0 sm:p-0 sm:bg-transparent sm:hover:bg-white sm:focus-within:bg-white
-    @3xl:grid-cols-5">
-    <div class="product-identity flex col-span-2 items-start gap-3 min-w-0 font-normal
-      sm:block sm:col-span-1 sm:p-4
-      @3xl:col-span-2">
-      <a href="<?= asset_url('dashboard/product/'); ?>?id=<?= e($item['id']); ?>"
-        class="product-link flex flex-1 items-start gap-4 min-w-0 focus-visible:outline-2 focus-visible:outline-blue-800">
-        <img src="<?= asset_url($item['image']); ?>" alt="" width="64" height="64" loading="lazy"
-          class="product-image size-16 shrink-0 rounded-lg bg-tone-100 object-cover js-component-products-image">
-        <span class="product-heading min-w-0">
-          <span class="product-sku block mb-1 text-xs color-muted js-component-products-sku"><?= e($item['sku']); ?></span>
-          <span class="product-name block text-base font-medium color-strong wrap-anywhere js-component-products-name"><?= e($item['name']); ?></span>
-          <span class="product-meta flex flex-wrap items-center gap-2 mt-2 text-xs color-muted">
-            <span <?= $item['status'] === 'Active' ? 'hidden' : ''; ?>
-              class="product-status font-medium js-component-products-status"><?= e($item['status']); ?></span>
-            <span class="product-category js-component-products-category"><?= e($item['category']); ?></span>
-          </span>
-        </span>
-      </a>
-      <div class="product-edit shrink-0 sm:hidden">
-        <?php component('button', [
-          'label'      => 'Edit Product',
-          'variant'    => 'icon-only',
-          'icon'       => 'edit-line',
-          'size'       => 'small',
-          'color'      => 'default',
-          'href'       => asset_url('dashboard/product-edit/') . '?id=' . $item['id'],
-          'aria_label' => 'Edit Product: ' . $item['name'],
-          'js_hook'    => 'js-component-products-edit',
-        ]); ?>
+<li <?= $hidden ? 'hidden' : ''; ?> data-product-id="<?= e($item['id']); ?>"
+  class="data-table-row js-component-products-row">
+  <div class="data-table-record grid gap-2 p-4 rounded-lg border border-tone-200 bg-white @3xl:hidden">
+    <div class="data-table-heading flex items-start justify-between gap-3">
+      <div class="data-table-identity flex items-center gap-3 min-w-0">
+        <?php component('thumbnail', ['size' => '40'] + $thumbnail); ?>
+        <div class="data-table-identity-content min-w-0">
+          <p class="data-table-name flex flex-wrap items-center gap-2 font-medium color-strong wrap-anywhere">
+            <span class="js-component-products-name"><?= e($item['name']); ?></span>
+            <?php $render_rx(); ?>
+          </p>
+          <p class="data-table-reference mt-0.5 text-base color-muted wrap-anywhere">
+            <span class="js-component-products-sku"><?= e($item['sku']); ?></span> ·
+            <span class="js-component-products-category"><?= e($item['category']); ?></span>
+          </p>
+        </div>
       </div>
+      <?php component('dropdown', $record_menu); ?>
     </div>
-    <div class="product-pricing min-w-0 sm:p-4">
-      <p class="product-price text-base leading-tight tabular-nums
-        sm:leading-normal
-        js-component-products-price">RM <?= number_format($item['price'], 2); ?></p>
-      <p <?= $item['requirement'] !== 'Prescription Required' ? 'hidden' : ''; ?>
-        class="product-requirement mt-1 text-xs color-muted js-component-products-requirement"><?= e($item['requirement']); ?></p>
+    <div class="data-table-meta flex flex-wrap items-end gap-2 pt-2">
+      <p class="data-table-reference flex flex-wrap items-center gap-3 min-w-0 text-xs color-muted">
+        <?php $render_status(); ?>
+        <?php $render_stock(); ?>
+      </p>
+      <p class="data-table-amount ml-auto font-medium tabular-nums color-strong js-component-products-price">
+        <?= e($price); ?>
+      </p>
     </div>
-    <div class="product-inventory min-w-0 text-right leading-tight sm:p-4 sm:text-left sm:leading-normal">
-      <p class="product-stock text-base leading-tight tabular-nums
-        sm:leading-normal
-        js-component-products-stock"><?= e($item['stock'] ?? 'Not Set'); ?> units</p>
-      <p <?= !isset($item['stock'], $item['restock_threshold']) || $item['stock'] > $item['restock_threshold'] || $item['status'] === 'Archived' ? 'hidden' : ''; ?>
-        class="product-restock mt-1 text-xs leading-tight color-negative
-          sm:leading-normal
-          js-component-products-restock"><?= ($item['stock'] ?? null) === 0 ? 'Out of Stock' : 'Restock Needed'; ?></p>
-    </div>
-    <div <?= $group_id !== 'restock' ? 'hidden' : ''; ?>
-      class="product-stock-action col-span-2 min-w-0 sm:hidden js-component-products-mobile-stock">
-      <?php component('button', [
-        'label'      => 'Update Stock',
-        'size'       => 'small',
-        'color'      => 'secondary',
-        'class'      => 'w-full',
-        'href'       => asset_url('dashboard/product-edit/') . '?id=' . $item['id'] . '#product-stock',
-        'aria_label' => 'Update Stock: ' . $item['name'],
-        'js_hook'    => 'js-component-products-mobile-update-stock',
-      ]); ?>
-    </div>
-    <div class="product-controls hidden col-span-2 min-w-0 pt-3 border-t border-tone-200
-      sm:block sm:col-span-1 sm:p-4 sm:border-0">
-      <div class="product-actions flex items-center gap-2 @3xl:justify-end">
-        <?php component('button', [
-          'label' => 'Update Stock', 'size' => 'small', 'color' => 'secondary',
-          'class' => 'shrink-0 whitespace-nowrap',
-          'href' => asset_url('dashboard/product-edit/') . '?id=' . $item['id'] . '#product-stock',
-          'js_hook' => 'js-component-products-update-stock',
+  </div>
+
+  <div class="data-table-columns hidden min-w-0 px-1 hover:bg-tone-50 @3xl:flex">
+    <div class="data-table-content hidden flex-1 min-w-0 min-h-10 divide-x divide-tone-200 @3xl:flex">
+      <div class="data-table-cell data-table-cell-product gap-3 <?= $cell_class; ?> <?= $columns['Product']; ?>">
+        <?php component('thumbnail', $thumbnail); ?>
+        <h4 class="data-table-name min-w-0 font-medium color-strong wrap-anywhere">
+          <a href="<?= e($view_href); ?>"
+            class="data-table-link hover:underline focus-visible:outline-2 focus-visible:outline-blue-800
+              js-component-products-name"><?= e($item['name']); ?></a>
+        </h4>
+        <?php $render_rx(); ?>
+      </div>
+      <div class="data-table-cell data-table-cell-sku <?= $cell_class; ?> <?= $columns['SKU']; ?>">
+        <p class="data-table-label sr-only">SKU</p>
+        <p class="data-table-reference tabular-nums color-muted truncate js-component-products-sku">
+          <?= e($item['sku']); ?>
+        </p>
+      </div>
+      <div class="data-table-cell data-table-cell-category <?= $cell_class; ?> <?= $columns['Category']; ?>">
+        <p class="data-table-label sr-only">Category</p>
+        <p class="data-table-value truncate js-component-products-category"><?= e($item['category']); ?></p>
+      </div>
+      <div class="data-table-cell data-table-cell-amount <?= $cell_class; ?> <?= $columns['Price']; ?>">
+        <p class="data-table-label sr-only">Price</p>
+        <p class="data-table-value tabular-nums color-strong js-component-products-price"><?= e($price); ?></p>
+      </div>
+      <div class="data-table-cell data-table-cell-stock gap-2 <?= $cell_class; ?> <?= $columns['Stock']; ?>">
+        <p class="data-table-label sr-only">Stock</p>
+        <?php $render_stock(); ?>
+      </div>
+      <div class="data-table-cell data-table-cell-status <?= $cell_class; ?> <?= $columns['Status']; ?>">
+        <p class="data-table-label sr-only">Status</p>
+        <?php $render_status(); ?>
+      </div>
+      <div class="data-table-cell data-table-cell-actions <?= $cell_class; ?> <?= $columns['Actions']; ?>">
+        <?php component('tooltip', [
+          'id'              => 'products-tooltip-view-' . $item['id'],
+          'label'           => 'View Product',
+          'text'            => 'View Product',
+          'trigger_content' => static function () use ($item, $view_href): void {
+            component('button', [
+              'label'      => 'View Product',
+              'href'       => $view_href,
+              'size'       => 'small',
+              'variant'    => 'icon-only',
+              'icon'       => 'eye-line',
+              'color'      => 'ghost',
+              'aria_label' => 'View Product: ' . $item['name'],
+            ]);
+          },
         ]); ?>
-        <div <?= $group_id !== 'restock' ? 'hidden' : ''; ?> class="product-more js-component-products-more">
-          <?php component('tooltip', [
-            'id'              => 'product-more-tooltip-' . $item['id'],
-            'label'           => 'More Actions',
-            'text'            => 'More Actions',
-            'trigger_content' => static function () use ($item): void {
-              ?>
-                <?php component('dropdown', [
-                  'id' => 'product-actions-' . $item['id'], 'label' => 'More Actions', 'trigger' => 'icon',
-                  'size' => 'small', 'align' => 'end',
-                  'aria_label' => 'More Actions: ' . $item['name'],
-                  'groups' => [
-                    ['items' => [
-                      ['label' => 'View Product', 'icon' => 'eye-line', 'href' => asset_url('dashboard/product/') . '?id=' . $item['id']],
-                      ['label' => 'Edit Product', 'icon' => 'edit-line', 'href' => asset_url('dashboard/product-edit/') . '?id=' . $item['id']],
-                    ]],
-                  ],
-                ]); ?>
-              <?php
-            },
-          ]); ?>
-        </div>
-        <div <?= $group_id === 'restock' ? 'hidden' : ''; ?> class="product-links js-component-products-links">
-          <div class="product-link-actions flex items-center gap-2">
-            <?php component('tooltip', [
-              'id'              => 'product-view-tooltip-' . $item['id'],
-              'label'           => 'View Product',
-              'text'            => 'View Product',
-              'trigger_content' => static function () use ($item): void {
-                component('button', [
-                  'label'      => 'View Product',
-                  'variant'    => 'icon-only',
-                  'icon'       => 'eye-line',
-                  'size'       => 'small',
-                  'color'      => 'default',
-                  'href'       => asset_url('dashboard/product/') . '?id=' . $item['id'],
-                  'aria_label' => 'View Product: ' . $item['name'],
-                ]);
-              },
-            ]); ?>
-            <?php component('tooltip', [
-              'id'              => 'product-edit-tooltip-' . $item['id'],
-              'label'           => 'Edit Product',
-              'text'            => 'Edit Product',
-              'trigger_content' => static function () use ($item): void {
-                component('button', [
-                  'label'      => 'Edit Product',
-                  'variant'    => 'icon-only',
-                  'icon'       => 'edit-line',
-                  'size'       => 'small',
-                  'color'      => 'default',
-                  'href'       => asset_url('dashboard/product-edit/') . '?id=' . $item['id'],
-                  'aria_label' => 'Edit Product: ' . $item['name'],
-                ]);
-              },
-            ]); ?>
-          </div>
-        </div>
+        <?php component('dropdown', $more_menu); ?>
       </div>
     </div>
   </div>

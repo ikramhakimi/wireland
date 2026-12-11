@@ -1,7 +1,7 @@
-# Patient Journey (Simple)
+# Client Journey (Simple)
 
 The client-facing journey. `/account` (Overview) shows it. The detailed version stays as an internal reference
-at `/account/full` (`docs/patient-journey.md`). Doctor review before the first order: `docs/flow-assessment.md`.
+at `/account/full` (`docs/client-journey.md`). Doctor review before the first order: `docs/flow-assessment.md`.
 
 - Overview: `/account` (`views/pages/account.php`). Assessment states render `views/pages/account/full.php`
   unchanged; from the first order on, the page shows the product cards.
@@ -35,17 +35,17 @@ Preview (`overview` group in `includes/preview-states.php`): `live` (default, se
 `done`, `done_care`, `closed`, `renewal`, `stopped`. Assessment states set `$account_preview_state` and
 `$overview_preview_group` before including the full page. Product states map the account data to `on_treatment`.
 
-## Patient without an assessment
+## Client without an assessment
 
 Buying any product needs an account, so every buyer lands on `/account`. A care-product buyer gets the same loop
 (Order → Delivery → Follow-up → Refill, self check-in included); refills need no doctor approval.
 
-Assessment offers (only while the patient has no assessment):
+Assessment offers (only while the client has no assessment):
 
 | Where | When | Copy / action |
 |---|---|---|
 | Box below the active cards | Always; not dismissible | Section heading "Doctor-reviewed treatment", then the `new` state's How it works steps, Start Your Assessment and inline facts (no tracker) |
-| Popular everyday care, below the box | Always with the box | Quiz default products minus what the patient bought |
+| Popular everyday care, below the box | Always with the box | Quiz default products minus what the client bought |
 | On the product card | Self check-in on a care product said About the same / Worse, or More shedding (`suggest`) | "Care products may not be enough on their own…" + Start Assessment |
 | On the product card | Care product follow-up is with the doctor | Same as above |
 
@@ -56,14 +56,14 @@ Preview: `care_shipped`, `care_upcoming`, `care_contacting`, `care_doctor`, `car
 
 The assessment status (component `account/assessment-status`, the same section as the full version) sits on top,
 with the page title from the assessment stage. A "Your orders" heading and the product cards follow. The
-assessment offer and Popular everyday care no longer show, because the patient has an assessment.
+assessment offer and Popular everyday care no longer show, because the client has an assessment.
 
 `views/pages/account/full.php` builds the status data (`$status_view`). With `$account_embed` set it returns after
 building the data, so `/account` can render the section without the full page.
 
 Preview: `care_shipped_pending`, `care_shipped_needs_info`, `care_done_plan_ready`.
 
-Live (default): the same layout shows the patient’s assessment from the dashboard session, including
+Live (default): the same layout shows the client’s assessment from the dashboard session, including
 `not_suitable` (doctor’s advice + WhatsApp). Replies post to the dashboard. See `docs/flow-assessment.md`.
 
 ## Cards: one per product order
@@ -130,7 +130,7 @@ Refill choices for `ok`: `yes` (Wants Refill), `later` (Not Yet), `stop` (Stoppi
 | Contact channel | WhatsApp prefilled text only (`wa.me`). The system cannot tell if a message was sent, so staff record by hand | `follow_up_whatsapp()` |
 
 Validation (server-side, `includes/follow-ups-state.php`): an outcome is required. A refill choice is required for
-`ok`. A note is required for `issue`. The doctor's `issue` needs a review interval. Patient summary is only kept
+`ok`. A note is required for `issue`. The doctor's `issue` needs a review interval. Client summary is only kept
 for doctor records and is dropped for `no_response`.
 
 ---
@@ -140,16 +140,16 @@ for doctor records and is dropped for `no_response`.
 | Field | Meaning |
 |---|---|
 | `id`, `parent_id` | `FU-####`; previous record in the chain (`''` for the first) |
-| `patient_id`, `order_id`, `product_id` | Who and what |
+| `client_id`, `order_id`, `product_id` | Who and what |
 | `journey_start` | First delivery of this product (for "Month N of your treatment") |
 | `delivered`, `cycle` | This order's delivery date; order number for this product (1, 2, 3…) |
 | `attempt`, `team` | Attempt number for this team; `ops` or `doctor` |
 | `due` | Date to contact |
 | `outcome`, `refill` | `''` while open |
 | `note` | Internal, staff only |
-| `summary` | Doctor's summary, shown to the patient |
+| `summary` | Doctor's summary, shown to the client |
 | `done_by`, `done_on` | Who recorded it and when |
-| `source` | `''` staff, `self` patient check-in |
+| `source` | `''` staff, `self` client check-in |
 | `suggest` | Self check-in on a care product showed little progress (assessment offer) |
 
 Seed dates in `follow-ups-data.php` are day offsets from today, so the demo always has overdue, due and upcoming
@@ -157,7 +157,7 @@ work. The first record of a chain has no `due`: it comes from the interval rule.
 
 ---
 
-## Patient self check-in (`/account/treatment/checkin?id=<latest record id>`)
+## Client self check-in (`/account/treatment/checkin?id=<latest record id>`)
 
 Separate page from `/account/checkin` (full version); both share the questions in `includes/checkin-data.php`.
 Page: `views/pages/account/treatment/checkin.php`. POST handled in `includes/follow-ups-state.php`.
@@ -171,8 +171,8 @@ Page: `views/pages/account/treatment/checkin.php`. POST handled in `includes/fol
 | Outcome | Stopped, worse, or any side effect → Needs Doctor (doctor record due today). Otherwise Going Well |
 | Prescription + wants refill | Doctor record due today with `request: 'refill'` (Needs Approval). After Approve Refill → Order Refill. See Refill approval below |
 | Care product | Going Well closes the chain → Order Refill |
-| Record | Closes the open record (or adds one after Going Well); `done_by` "Patient (self check-in)"; answers become the note |
-| Dashboard | Self Check-in badge; doctor rows show "Patient check-in:" with the answers |
+| Record | Closes the open record (or adds one after Going Well); `done_by` "Client (self check-in)"; answers become the note |
+| Dashboard | Self Check-in badge; doctor rows show "Client check-in:" with the answers |
 | Preview | `?id=FU-PREVIEW` (from the `/account` preview) saves nothing and lands on `/account?state=doctor` |
 
 Going wrong does not issue a new prescription automatically: the doctor reviews and records Review Again or
@@ -188,17 +188,17 @@ separate claim step: the decision is one short form.
 |---|---|
 | Row | Needs Approval badge; Refill Approved once approved |
 | Drawer | Prescription (ID, status, items with dosage, orders used, valid until, link to the assessment), the check-in in History, then **Approve Refill**, **Review Again** (next review in 7, 14 or 30 days, still a refill request) or **Needs Renewal** (only when Approve is disabled; closes the request, note required). No refill radios |
-| Prescription | The patient’s latest prescription covering the product (`assessment_prescription_for()`, assessments session) |
+| Prescription | The client’s latest prescription covering the product (`assessment_prescription_for()`, assessments session) |
 | Approve Refill | Allowed only with a prescription that has orders left, is in date and isn’t stopped; otherwise disabled with the reason. Saves Going Well + Wants Refill and adds one to the prescription’s `used` |
 | After approval | `/account` card shows Order Refill; Send Refill Link sends “your doctor approved your next …” with the product link |
 | No prescription | e.g. Aisyah (PT-2001): her prescription lives in sample data only, so Approve is disabled until she has one from an assessment |
-| Stopped | Stopped on the review page (Stop Prescription, with a reason). Approve Refill is disabled with “was stopped”; open refill requests close as Needs Renewal; the patient renews from `/account` |
+| Stopped | Stopped on the review page (Stop Prescription, with a reason). Approve Refill is disabled with “was stopped”; open refill requests close as Needs Renewal; the client renews from `/account` |
 | Needs Renewal | Closed request: Send Refill Link becomes **Send Renewal Link** (WhatsApp with `/account/renewal`) |
 
 ## Staff view (`/dashboard/follow-ups`)
 
 - Groups: Overdue, Due Today, Upcoming, Completed (last 14 days). Filter by team.
-- Row: patient, product, order number, delivery date, team, attempt, prescription badge, Needs Approval
+- Row: client, product, order number, delivery date, team, attempt, prescription badge, Needs Approval
   (refill request), due date.
   Doctor rows show the operations note.
 - Actions: WhatsApp (prefilled), Record (drawer with history and form). Completed rows with Wants Refill or
@@ -213,7 +213,7 @@ separate claim step: the decision is one short form.
 
 Status from the latest record of each chain:
 
-| Status | When | Patient sees |
+| Status | When | Client sees |
 |---|---|---|
 | Follow-up soon | Open, ops, attempt 1, due later | Date we'll message |
 | Follow-up today | Open, ops, attempt 1, due today or earlier | We'll message today |
@@ -224,7 +224,7 @@ Status from the latest record of each chain:
 | Stopped | `ok` + `stop` | Message us to start again |
 | Renew your prescription | `renewal` (refill request closed as Needs Renewal) | Renew Prescription while a renewal can be sent; then the doctor is reviewing it |
 
-- Never shown to the patient: internal notes, "No Reply", attempt counts.
+- Never shown to the client: internal notes, "No Reply", attempt counts.
 - Refill action: prescription → Start Check-in (`/account/checkin`), the doctor approves the refill after review.
   Other products → Order Refill (product page).
 - Each card has the Overview's 4-stage tracker (`account/status-tracker`): Ordered → Delivery → Follow-up →
@@ -238,7 +238,7 @@ Status from the latest record of each chain:
 | Item | Status | Notes |
 |---|---|---|
 | Follow-up queue, record form, rules | ✅ | Session demo, no database |
-| Simplified Overview with active and past cards | ✅ | Sample patient `PT-2001` |
+| Simplified Overview with active and past cards | ✅ | Sample client `PT-2001` |
 | Prescription refill approval after check-in | ✅ | Needs Approval record in the chain; Approve Refill uses one order of the prescription |
 | Refill order opens the next chain | ✅ | Place Refill Order (Demo) creates the order. Delivery opens the next chain. Real checkout does not write orders |
 | Category default intervals | ❌ | Uses `default_interval` until categories have rules |
@@ -253,7 +253,7 @@ Status from the latest record of each chain:
 - 2026-11-25: Prescription refill approval: Needs Approval rows, prescription in the drawer, Approve Refill uses
   one order of the prescription.
 - 2026-11-19: Combined states (care order + assessment); status section moved to `account/assessment-status`.
-- 2026-11-19: Patient without an assessment: care states and assessment offers.
+- 2026-11-19: Client without an assessment: care states and assessment offers.
 - 2026-11-19: Overview at `/account` is now this journey; full version moved to `/account/full`; Treatment tab
   merged into the Overview; past orders archived.
 - 2026-11-19: First version.

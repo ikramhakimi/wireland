@@ -3,7 +3,7 @@
 /**
  * Data: Assessments (demo)
  * Purpose: Statuses, care plan decisions, rules and fictional seed assessments for the doctor review queue.
- * Structure: signed_in (demo doctor ID for Mine), account_patient, patients (extra patient records), rules,
+ * Structure: signed_in (demo doctor ID for Mine), account_client, clients (extra client records), rules,
  *            prescription (Care Plan form limits and prescription statuses),
  *            statuses, decisions, plan_parts, renewal (photo angles), consultation (modes and WhatsApp text),
  *            outcomes (review form
@@ -14,13 +14,13 @@
  *            Seed dates are day offsets from today, so the queue always shows recent work.
  *            answers use option values from includes/assessment-quiz-data.php (string or list of values).
  *            thread: doctor questions in order; about lists the quiz question IDs asked about ([] if general);
- *            reply '' means the patient has not answered yet.
- *            replied: the patient answered the last question; the case is back In Review.
- *            message: shown to the patient with the decision. notes: internal, staff only.
+ *            reply '' means the client has not answered yet.
+ *            replied: the client answered the last question; the case is back In Review.
+ *            message: shown to the client with the decision. notes: internal, staff only.
  *            prescription (decision prescription): items (product_id, dosage, supply_days), refills, valid_months,
  *            used (orders placed; default 0); issued on decided_on. products: recommended product IDs (any plan).
  *            consultation: mode (clinic | video), status (pending | done), done_on offset, message (outcome).
- *            One record per patient (docs/flow-assessment.md, Target model). The top level is the current round;
+ *            One record per client (docs/flow-assessment.md, Target model). The top level is the current round;
  *            rounds lists earlier rounds (same round fields, plus the answers they were decided on), oldest first.
  *            round_reason: new (default), concern, renewal or returning. A Reviewed round becomes the next plan
  *            version, and its prescription is RX-<number> for Plan v1, RX-<number>-<version> after.
@@ -31,11 +31,11 @@
 return [
   // Demo identity until staff sign-in exists. Mine lists cases claimed by this doctor.
   'signed_in'       => 'rujhan',
-  // The signed-in patient on /account (live). Their latest assessment shows above their orders there, and
+  // The signed-in client on /account (live). Their latest assessment shows above their orders there, and
   // their replies post back to this session.
-  'account_patient' => 'PT-2001',
-  // Patients missing from includes/dashboard-patients-data.php (same fields).
-  'patients'        => [
+  'account_client' => 'PT-2001',
+  // Clients missing from includes/dashboard-clients-data.php (same fields).
+  'clients'        => [
     'PT-2001' => [
       'id'                 => 'PT-2001',
       'name'               => 'Aisyah Rahman',
@@ -75,7 +75,7 @@ return [
   'statuses'        => [
     'new'          => ['label' => 'New', 'tone' => 'info'],
     'in_review'    => ['label' => 'In Review', 'tone' => 'info'],
-    'awaiting'     => ['label' => 'Awaiting Patient', 'tone' => 'attention'],
+    'awaiting'     => ['label' => 'Awaiting Client', 'tone' => 'attention'],
     'reviewed'     => ['label' => 'Reviewed', 'tone' => 'positive'],
     'not_suitable' => ['label' => 'Not Suitable', 'tone' => 'neutral'],
   ],
@@ -104,7 +104,7 @@ return [
   ],
   // Why a round opened, shown as a badge on queue cards and on the review page. new has no badge.
   'round_reasons'   => [
-    'new'       => 'New Patient',
+    'new'       => 'New Client',
     'concern'   => 'Concern',
     'renewal'   => 'Renewal',
     'returning' => 'Returning',
@@ -117,7 +117,7 @@ return [
     ],
   ],
   'outcomes'        => [
-    'ask'          => 'Ask Patient',
+    'ask'          => 'Ask Client',
     'plan'         => 'Record Care Plan',
     'not_suitable' => 'Not Suitable',
   ],
@@ -148,14 +148,14 @@ return [
     'health'   => ['short' => 'Health', 'group' => 'health'],
     'goal'     => ['short' => 'Goal', 'group' => 'health'],
   ],
-  // Demo only: stands in for the patient's answer until /account replies reach the dashboard.
+  // Demo only: stands in for the client's answer until /account replies reach the dashboard.
   'demo_reply'      => 'Thanks, doctor. Here is the extra information you asked for.',
   'records'         => [
-    // The /account patient: one assessment, two rounds. Round 1's prescription has expired (matches the expired
+    // The /account client: one assessment, two rounds. Round 1's prescription has expired (matches the expired
     // sample in includes/account-data.php); round 2 is her new quiz. Claim it, ask a question, reply from /account.
     [
       'id'           => 'AS-2950',
-      'patient_id'   => 'PT-2001',
+      'client_id'   => 'PT-2001',
       'rounds'       => [
         [
           'submitted'    => -268,
@@ -206,11 +206,11 @@ return [
       'photos'       => 2,
     ],
     [
-      'id'         => 'AS-3001',
-      'patient_id' => 'PT-1001',
-      'submitted'  => 0,
-      'status'     => 'new',
-      'answers'    => [
+      'id'        => 'AS-3001',
+      'client_id' => 'PT-1001',
+      'submitted' => 0,
+      'status'    => 'new',
+      'answers'   => [
         'sex'      => 'male',
         'age'      => '25-34',
         'changes'  => ['crown', 'shedding'],
@@ -225,11 +225,11 @@ return [
       'photos'     => 3,
     ],
     [
-      'id'         => 'AS-3002',
-      'patient_id' => 'PT-1004',
-      'submitted'  => -1,
-      'status'     => 'new',
-      'answers'    => [
+      'id'        => 'AS-3002',
+      'client_id' => 'PT-1004',
+      'submitted' => -1,
+      'status'    => 'new',
+      'answers'   => [
         'sex'      => 'female',
         'age'      => '35-44',
         'changes'  => ['overall', 'part'],
@@ -244,11 +244,11 @@ return [
       'photos'     => 3,
     ],
     [
-      'id'         => 'AS-3003',
-      'patient_id' => 'PT-1010',
-      'submitted'  => -2,
-      'status'     => 'new',
-      'answers'    => [
+      'id'        => 'AS-3003',
+      'client_id' => 'PT-1010',
+      'submitted' => -2,
+      'status'    => 'new',
+      'answers'   => [
         'sex'      => 'male',
         'age'      => '45-54',
         'changes'  => ['hairline'],
@@ -264,7 +264,7 @@ return [
     ],
     [
       'id'         => 'AS-2998',
-      'patient_id' => 'PT-1007',
+      'client_id'  => 'PT-1007',
       'submitted'  => -3,
       'status'     => 'in_review',
       'doctor'     => 'rujhan',
@@ -300,7 +300,7 @@ return [
     ],
     [
       'id'         => 'AS-2999',
-      'patient_id' => 'PT-1013',
+      'client_id'  => 'PT-1013',
       'submitted'  => -2,
       'status'     => 'in_review',
       'doctor'     => 'rujhan',
@@ -321,7 +321,7 @@ return [
     ],
     [
       'id'         => 'AS-2995',
-      'patient_id' => 'PT-1014',
+      'client_id'  => 'PT-1014',
       'submitted'  => -4,
       'status'     => 'awaiting',
       'doctor'     => 'rujhan',
@@ -361,7 +361,7 @@ return [
     // before deciding on a new prescription.
     [
       'id'           => 'AS-2992',
-      'patient_id'   => 'PT-1006',
+      'client_id'   => 'PT-1006',
       'rounds'       => [
         [
           'submitted'    => -214,
@@ -415,7 +415,7 @@ return [
     ],
     [
       'id'           => 'AS-2990',
-      'patient_id'   => 'PT-1005',
+      'client_id'    => 'PT-1005',
       'submitted'    => -32,
       'status'       => 'reviewed',
       'doctor'       => 'rujhan',
@@ -448,7 +448,7 @@ return [
     ],
     [
       'id'         => 'AS-2987',
-      'patient_id' => 'PT-1002',
+      'client_id'  => 'PT-1002',
       'submitted'  => -3,
       'status'     => 'not_suitable',
       'doctor'     => 'safwan',
@@ -474,7 +474,7 @@ return [
     // in Open as a Concern.
     [
       'id'           => 'AS-2984',
-      'patient_id'   => 'PT-1011',
+      'client_id'   => 'PT-1011',
       'rounds'       => [
         [
           'submitted'  => -42,
@@ -497,7 +497,7 @@ return [
         'shedding'     => 'more',
         'side_effects' => ['itch', 'redness'],
       ],
-      'patient_note' => 'My scalp has been itchy and red for about a week. It started after I began using the mask '
+      'client_note' => 'My scalp has been itchy and red for about a week. It started after I began using the mask '
         . 'every day instead of 3 times a week.',
       'answers'      => [
         'sex'      => 'female',

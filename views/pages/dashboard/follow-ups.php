@@ -2,18 +2,18 @@
 
 /**
  * Page: Dashboard follow-ups
- * Purpose: Queue of patients to contact after delivery, for operations and doctors, browsed by timing and team.
+ * Purpose: Queue of clients to contact after delivery, for operations and doctors, browsed by timing and team.
  * Structure: Sidebar (from lg) or Browse Queue disclosure: search, views (Action Needed, Upcoming, Completed), team
  *            links, Reset Demo. Content: view title, count and active filters, follow-up cards grouped by timing,
  *            then one drawer per listed follow-up with its history and the record form.
  * Data: includes/follow-ups-state.php (session demo records, rules, POST handling), includes/follow-up-item.php.
- *       ?view=<action|upcoming|completed>, ?team=<ops|doctor>, ?q=<name, follow-up, patient or order ID>,
- *       ?order=<RR-#####> (from Orders, the patient record and assessments; completed history is not limited to
+ *       ?view=<action|upcoming|completed>, ?team=<ops|doctor>, ?q=<name, follow-up, client or order ID>,
+ *       ?order=<RR-#####> (from Orders, the client record and assessments; completed history is not limited to
  *       14 days, and the first view with follow-ups opens when no view is given).
  */
 
 $page_title       = 'Follow-ups';
-$page_description = 'Patients to contact after delivery.';
+$page_description = 'Clients to contact after delivery.';
 $page_current     = 'follow-ups';
 $page_flush       = true;
 
@@ -79,8 +79,8 @@ $queue_href = static function (string $view, string $team, string $search, strin
 $items_by_group = [];
 foreach ($active_view['groups'] as $key => $label) {
   foreach ($queue[$key] as $record) {
-    $patient     = $follow_ups['config']['patients'][$record['patient_id']];
-    $search_text = implode(' ', [$patient['name'], $record['id'], $record['patient_id'], $record['order_id']]);
+    $client      = $follow_ups['config']['clients'][$record['client_id']];
+    $search_text = implode(' ', [$client['name'], $record['id'], $record['client_id'], $record['order_id']]);
     if ($query === '' || stripos($search_text, $query) !== false) {
       $items_by_group[$key][] = $row_item($record);
     }

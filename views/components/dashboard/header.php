@@ -6,7 +6,7 @@
  * Structure: Optional avatar beside title and description, optional button actions.
  *            Breadcrumbs render in the dashboard topbar.
  * Data: title (required), title_id, title_hook, description, actions (button configs),
- *       avatar (thumbnail config, optional; e.g. a patient's gender avatar).
+ *       avatar (thumbnail config, optional; e.g. a client's gender avatar).
  *       title_hook preserves page-specific JS bindings.
  */
 $title        = $title ?? '';
@@ -18,7 +18,7 @@ $avatar       = $avatar ?? [];
 $avatar_class = trim('dashboard-header-avatar shrink-0 ' . ($avatar['class'] ?? ''));
 
 ?>
-<header class="dashboard-header min-w-0 p-4">
+<header class="dashboard-header min-w-0 m-4">
   <div class="dashboard-header-content flex flex-col items-start gap-4
     md:flex-row md:justify-between">
     <div class="dashboard-header-heading flex items-center gap-4 min-w-0">
@@ -35,7 +35,7 @@ $avatar_class = trim('dashboard-header-avatar shrink-0 ' . ($avatar['class'] ?? 
       </div>
     </div>
     <?php if ($actions !== []): ?>
-      <div class="dashboard-header-actions flex shrink-0 flex-wrap items-center gap-3">
+      <div class="dashboard-header-actions flex shrink-0 flex-wrap items-center">
         <?php foreach ($actions as $action): ?>
           <?php component('button', $action); ?>
         <?php endforeach; ?>

@@ -55,7 +55,7 @@ return [
     ],
   ],
   [
-    'label' => 'Patient account',
+    'label' => 'Client account',
     'pages' => [
       ['path' => 'account',                   'label' => 'Account'],
       ['path' => 'account-2',                 'label' => 'Account 2'],
@@ -74,9 +74,9 @@ return [
     'label' => 'Operations',
     'pages' => [
       ['path' => 'dashboard',                       'label' => 'Overview'],
-      ['path' => 'dashboard/patients',              'label' => 'Patients'],
-      ['path' => 'dashboard/patient',               'label' => 'Patient', 'query' => 'id=PT-1001'],
-      ['path' => 'dashboard/patient-register',      'label' => 'Register patient'],
+      ['path' => 'dashboard/clients',               'label' => 'Clients'],
+      ['path' => 'dashboard/client',                'label' => 'Client', 'query' => 'id=PT-1001'],
+      ['path' => 'dashboard/client-register',       'label' => 'Register client'],
       ['path' => 'dashboard/assessment-workflow',   'label' => 'Assessment workflow'],
       ['path' => 'dashboard/follow-ups',            'label' => 'Follow-ups'],
       ['path' => 'dashboard/orders',               'label' => 'Orders'],
@@ -101,7 +101,7 @@ return [
       ['path' => 'dashboard/flow-assessment',       'label' => 'Flow: Assessment'],
       ['path' => 'dashboard/flow-dashboard-operations', 'label' => 'Flow: Operations'],
       ['path' => 'dashboard/flow-follow-ups',       'label' => 'Flow: Follow-ups'],
-      ['path' => 'dashboard/flow-patient-journey',  'label' => 'Flow: Patient Journey'],
+      ['path' => 'dashboard/flow-client-journey',  'label' => 'Flow: Client Journey'],
     ],
   ],
 ];

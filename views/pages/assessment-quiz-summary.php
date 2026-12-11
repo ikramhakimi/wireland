@@ -2,7 +2,7 @@
 
 /**
  * Page: Assessment quiz — summary (retired)
- * Purpose: Old results page. Patients now land on /account after sign-up, so this route only redirects there.
+ * Purpose: Old results page. Clients now land on /account after sign-up, so this route only redirects there.
  * Structure: Server redirect; meta refresh and a plain link as fallbacks for the static export.
  */
 

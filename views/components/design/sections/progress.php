@@ -18,8 +18,8 @@ $design_progress_examples = [
     ],
   ],
   [
-    'title' => 'Patient Treatment',
-    'note'  => 'Example: days into a treatment supply on the patient account.',
+    'title' => 'Client Treatment',
+    'note'  => 'Example: days into a treatment supply on the client account.',
     'data'  => ['label' => 'Day 18 of 30', 'value' => 18, 'max' => 30, 'value_text' => '12 days of supply left'],
   ],
 ];

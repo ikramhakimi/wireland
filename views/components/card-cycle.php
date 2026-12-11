@@ -3,19 +3,19 @@
 /**
  * Component: Card cycle
  * Purpose: Progress card: before/after comparison where month pills swap the "after" photo and label.
- * Structure: Media comparison, overlay footer with patient (avatar, name, meta) and month tabs (controls mode).
+ * Structure: Media comparison, overlay footer with client (avatar, name, meta) and month tabs (controls mode).
  * Data: id (unique per instance), months (keyed label/src/alt arrays; empty src keeps the placeholder),
- *       before (src, alt, label; label defaults to 'Month 0'), patient (name, meta), active (month key,
+ *       before (src, alt, label; label defaults to 'Month 0'), client (name, meta), active (month key,
  *       defaults to the first), aspect (media-comparison aspect; omit to fill the parent height), class.
  *       Load assets/js/card-cycle.js for month switching.
  */
-$id      = $id ?? '';
-$months  = $months ?? [];
-$before  = array_merge(['label' => 'Month 0'], $before ?? []);
-$patient = array_merge(['name' => '', 'meta' => ''], $patient ?? []);
-$active  = array_key_exists($active ?? '', $months) ? $active : array_key_first($months);
-$aspect  = $aspect ?? '';
-$class   = $class ?? '';
+$id     = $id ?? '';
+$months = $months ?? [];
+$before = array_merge(['label' => 'Month 0'], $before ?? []);
+$client = array_merge(['name' => '', 'meta' => ''], $client ?? []);
+$active = array_key_exists($active ?? '', $months) ? $active : array_key_first($months);
+$aspect = $aspect ?? '';
+$class  = $class ?? '';
 
 if ($id === '' || $months === []) {
   return;
@@ -50,13 +50,13 @@ $cycle_months = [
     class="cycle-footer absolute inset-x-0 bottom-0 z-10 flex flex-wrap items-end justify-between gap-4 p-5
       pointer-events-none"
   >
-    <?php if ($patient['name'] !== ''): ?>
-      <div class="patient flex items-center gap-3">
-        <?php component('thumbnail', ['type' => 'avatar', 'size' => '48', 'class' => 'patient-avatar shrink-0']); ?>
-        <div class="patient-content">
-          <p class="patient-name text-sm font-medium color-strong"><?= e($patient['name']); ?></p>
-          <?php if ($patient['meta'] !== ''): ?>
-            <p class="patient-meta text-xs color-muted"><?= e($patient['meta']); ?></p>
+    <?php if ($client['name'] !== ''): ?>
+      <div class="client flex items-center gap-3">
+        <?php component('thumbnail', ['type' => 'avatar', 'size' => '48', 'class' => 'client-avatar shrink-0']); ?>
+        <div class="client-content">
+          <p class="client-name text-sm font-medium color-strong"><?= e($client['name']); ?></p>
+          <?php if ($client['meta'] !== ''): ?>
+            <p class="client-meta text-xs color-muted"><?= e($client['meta']); ?></p>
           <?php endif; ?>
         </div>
       </div>

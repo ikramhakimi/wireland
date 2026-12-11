@@ -2,7 +2,7 @@
 
 // First-pass mock data for the business-owner overview. Replace with reporting data at integration.
 // All period metrics cover the same seven-day window.
-// Product sales total RM 12,480 across 60 units. The 42 purchases represent 42 unique eligible patients.
+// Product sales total RM 12,480 across 60 units. The 42 purchases represent 42 unique eligible clients.
 return [
   'period' => ['start' => '2026-11-04', 'end' => '2026-11-10'],
   'daily_sales' => [

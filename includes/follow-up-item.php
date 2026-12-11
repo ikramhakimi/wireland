@@ -7,9 +7,9 @@
 $config   = $follow_ups['config'];
 $products = $follow_ups['products'];
 $today    = $follow_ups['today'];
-// Patients with a dashboard patient page (the demo /account patient is not in the directory).
+// Clients with a dashboard client page (the demo /account client is not in the directory).
 $directory_ids = array_column(
-  array_merge(array_values($_SESSION['dashboard_patients'] ?? []), require __DIR__ . '/dashboard-patients-data.php'),
+  array_merge(array_values($_SESSION['dashboard_clients'] ?? []), require __DIR__ . '/dashboard-clients-data.php'),
   'id',
 );
 
@@ -17,9 +17,9 @@ $directory_ids = array_column(
 return static function (array $record) use ($follow_ups, $config, $products, $today, $directory_ids): array {
   static $order_state = null;
 
-  $patient    = $config['patients'][$record['patient_id']];
+  $client    = $config['clients'][$record['client_id']];
   $product    = $products[$record['product_id']];
-  $first_name = explode(' ', $patient['name'])[0];
+  $first_name = explode(' ', $client['name'])[0];
   $days_late  = follow_up_days_between($record['due'], $today);
   $parent     = $follow_ups['records'][$record['parent_id']] ?? null;
   $outcome    = $config['outcomes'][$record['outcome']] ?? [];
@@ -40,18 +40,18 @@ return static function (array $record) use ($follow_ups, $config, $products, $to
     $order_state  ??= (static fn (bool $orders_read_only): array => require __DIR__ . '/orders-state.php')(true);
     $order_items   = $order_state['orders'][$record['order_id']]['items'] ?? [];
     $rx_id         = array_column($order_items, 'prescription_id', 'product_id')[$record['product_id']] ?? '';
-    $prescription = ($follow_ups['prescription_of'])($record['patient_id'], $record['product_id']);
+    $prescription = ($follow_ups['prescription_of'])($record['client_id'], $record['product_id']);
     if ($rx_id !== '') {
       $source_rx = ($prescription['prescription']['id'] ?? '') === $rx_id ? $prescription
-        : ($follow_ups['prescription_of'])($record['patient_id'], $record['product_id'], $rx_id);
+        : ($follow_ups['prescription_of'])($record['client_id'], $record['product_id'], $rx_id);
     }
   }
 
   return [
     'record'          => $record,
-    'patient'         => $patient,
-    'patient_href'    => in_array($record['patient_id'], $directory_ids, true)
-      ? patient_url($record['patient_id']) : '',
+    'client'         => $client,
+    'client_href'    => in_array($record['client_id'], $directory_ids, true)
+      ? client_url($record['client_id']) : '',
     'product'         => $product,
     'order_href'      => asset_url('dashboard/order/') . '?id=' . rawurlencode($record['order_id']),
     'is_prescription' => $is_rx,
@@ -78,17 +78,17 @@ return static function (array $record) use ($follow_ups, $config, $products, $to
     'due_heat'        => $days_late > 0 ? 'critical' : ($days_late === 0 ? 'warm' : 'calm'),
     'handover_note'   => $record['team'] === 'doctor' && $parent !== null && $parent['team'] === 'ops'
       ? $parent['note'] : '',
-    'handover_label'  => ($parent['source'] ?? '') === 'self' ? 'Patient check-in:' : 'Operations note:',
+    'handover_label'  => ($parent['source'] ?? '') === 'self' ? 'Client check-in:' : 'Operations note:',
     'is_self'         => ($record['source'] ?? '') === 'self',
     'whatsapp_href'   => follow_up_whatsapp(
-      $patient['phone'],
+      $client['phone'],
       follow_up_message($record, $first_name, $product['name'], $follow_ups['doctor']),
     ),
     'refill_order'    => $refill_order,
     'refill_href'     => $refill_order['eligible']
-      ? follow_up_whatsapp($patient['phone'], follow_up_refill_message($first_name, $product, $approved)) : '',
+      ? follow_up_whatsapp($client['phone'], follow_up_refill_message($first_name, $product, $approved)) : '',
     'renewal_href'    => $record['outcome'] === 'renewal'
-      ? follow_up_whatsapp($patient['phone'], follow_up_renewal_message($first_name, $product, $record['id'])) : '',
+      ? follow_up_whatsapp($client['phone'], follow_up_renewal_message($first_name, $product, $record['id'])) : '',
     'drawer_id'       => 'follow-up-' . $record['id'],
   ];
 };

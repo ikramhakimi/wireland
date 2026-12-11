@@ -3,11 +3,11 @@
 $design_facts_examples = [
   [
     'title' => 'Inline',
-    'note'  => 'Compact row under a heading or status block, such as a patient summary in the review queue.',
+    'note'  => 'Compact row under a heading or status block, such as a client summary in the review queue.',
     'data'  => [
       'layout' => 'inline',
       'items'  => [
-        ['label' => 'Patient ID', 'value' => 'P-20431'],
+        ['label' => 'Client ID', 'value' => 'P-20431'],
         ['label' => 'Age', 'value' => '32'],
         ['label' => 'Last review', 'value' => '20 Nov 2026'],
       ],
@@ -15,7 +15,7 @@ $design_facts_examples = [
   ],
   [
     'title' => 'Grid (Contact Links)',
-    'note'  => 'Pass href to make a value a link, such as mailto: and tel: on a patient record.',
+    'note'  => 'Pass href to make a value a link, such as mailto: and tel: on a client record.',
     'data'  => [
       'layout' => 'grid',
       'items'  => [

@@ -126,7 +126,7 @@ $settings_groups = [
       ],
     ],
     [
-      'title'  => 'Patient Emails',
+      'title'  => 'Client Emails',
       'fields' => [
         ['name' => 'notify_order_confirmed', 'label' => 'Order Confirmation', 'type' => 'switch', 'checked' => true],
         ['name' => 'notify_dispatched', 'label' => 'Order Dispatched', 'type' => 'switch', 'checked' => true],

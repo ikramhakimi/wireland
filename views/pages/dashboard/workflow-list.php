@@ -5,7 +5,7 @@
  * Purpose: Alternate doctor review queue for claiming and reviewing assessments.
  * Structure: Header and claim status, then view tabs based on Assessments: Mine views (Mine, Pending Consult),
  *            a divider, then Team views (Open, All Active, Reviewed) aligned to the end of the row.
- *            Mine groups rows under Patient Replies, In Review and Awaiting Patient headings.
+ *            Mine groups rows under Client Replies, In Review and Awaiting Client headings.
  *            All Active and Reviewed group rows by status; All Active also lists active cases per doctor.
  *            Activity (last tab) lists team events from the last reviewed_days days, grouped by day.
  * Data: includes/assessments-state.php (session demo records, claim POST handling).
@@ -19,7 +19,7 @@ $assessment_queue_path = 'dashboard/workflow-list/';
 $assessments = require __DIR__ . '/../../../includes/assessments-state.php';
 $config      = $assessments['config'];
 
-// Workflow List headline: patient replies to the doctor, then Open and its oldest New case. Falls back to the
+// Workflow List headline: client replies to the doctor, then Open and its oldest New case. Falls back to the
 // page description when neither applies.
 $queue_summary = [];
 $summary_replies = count(array_filter(
@@ -33,7 +33,7 @@ $summary_waits   = array_map(
 );
 
 if ($summary_replies > 0) {
-  $queue_summary[] = $summary_replies . ($summary_replies === 1 ? ' patient replied' : ' patients replied');
+  $queue_summary[] = $summary_replies . ($summary_replies === 1 ? ' client replied' : ' clients replied');
 }
 if ($summary_open > 0) {
   $oldest_wait     = $summary_waits === [] ? null : max($summary_waits);
@@ -52,7 +52,7 @@ $page_header = [
   'title_id'    => 'assessments-title',
   'description' => $queue_summary !== []
     ? implode(' · ', $queue_summary) . '.'
-    : 'Claim new patient assessments and follow up on cases in review.',
+    : 'Claim new client assessments and follow up on cases in review.',
   'actions'     => [$reset_button],
 ];
 $views = [
@@ -66,14 +66,14 @@ $views = [
   ],
 ];
 $mine_groups  = [
-  'replies'  => 'Patient Replies',
+  'replies'  => 'Client Replies',
   'review'   => 'In Review',
-  'awaiting' => 'Awaiting Patient',
+  'awaiting' => 'Awaiting Client',
 ];
 $status_views = ['all', 'reviewed'];
 
-// Mine group for one of the signed-in doctor's cases (Assessments' Mine views). Assessments' Patient Replies,
-// In Review and Awaiting Patient merge into the Mine tab; Pending Consult keeps its own tab.
+// Mine group for one of the signed-in doctor's cases (Assessments' Mine views). Assessments' Client Replies,
+// In Review and Awaiting Client merge into the Mine tab; Pending Consult keeps its own tab.
 $mine_group = static function (array $record): string {
   if ($record['status'] === 'awaiting') {
     return 'awaiting';
@@ -100,7 +100,7 @@ foreach ($assessments['queue']['mine'] as $record) {
 }
 $view_rows['mine'] = array_merge(...array_values($mine_rows));
 
-// Activity: team events (submitted, claimed, released, patient replied, decided) from the last reviewed_days days,
+// Activity: team events (submitted, claimed, released, client replied, decided) from the last reviewed_days days,
 // newest first, grouped by day, each with its time of day. Built from each round's dates and times, not an event
 // log: events at the same minute follow the case order (decided, replied, released, claimed, submitted), and a case
 // released and claimed again shows only its latest claim.
@@ -121,12 +121,12 @@ $submitted_verbs = [
 ];
 $activity = [];
 foreach ($assessments['records'] as $record) {
-  $patient = [
-    'name' => $assessments['patients'][$record['patient_id']]['name'] ?? $record['patient_id'],
+  $client = [
+    'name' => $assessments['clients'][$record['client_id']]['name'] ?? $record['client_id'],
     'href' => ($assessments['review_url'])($record['id']),
   ];
 
-  // Each event: date, time ('H:i' or ''), rank (order at the same time), text before and after the patient's name.
+  // Each event: date, time ('H:i' or ''), rank (order at the same time), text before and after the client's name.
   foreach (array_merge($record['rounds'], [$record]) as $round) {
     $doctor = $round['doctor'] ?? null;
     $times  = $round['times'] ?? [];
@@ -163,12 +163,12 @@ foreach ($assessments['records'] as $record) {
         continue;
       }
       $activity[] = [
-        'date'    => $date,
-        'time'    => $time,
-        'rank'    => $rank,
-        'before'  => $before,
-        'after'   => $after,
-        'patient' => $patient,
+        'date'   => $date,
+        'time'   => $time,
+        'rank'   => $rank,
+        'before' => $before,
+        'after'  => $after,
+        'client' => $client,
       ];
     }
   }
@@ -204,7 +204,7 @@ $render_group = static function (array $group_rows, string $empty, string $tab_k
     <div aria-hidden="true" class="data-table-header hidden px-4 py-3
       text-xs font-medium color-muted border-b border-tone-200">
       <div class="data-table-heading-group flex gap-4 min-w-0 basis-2/5 shrink-0">
-        <span class="data-table-heading w-3/4 shrink-0">Patient</span>
+        <span class="data-table-heading w-3/4 shrink-0">Client</span>
         <span class="data-table-heading w-6 shrink-0">Updates</span>
       </div>
       <div class="data-table-heading-group flex flex-1 gap-4 min-w-0">
@@ -220,7 +220,7 @@ $render_group = static function (array $group_rows, string $empty, string $tab_k
           'action_url'   => $assessments['queue_url'],
           'datatable'    => true,
           'show_doctor'  => $tab_key === 'all',
-          // Release applies to In Review and Awaiting Patient cases only, so Pending Consult skips the menu slot.
+          // Release applies to In Review and Awaiting Client cases only, so Pending Consult skips the menu slot.
           'show_release' => $tab_key === 'mine',
           'flags_id'     => 'workflow-flags-' . $tab_key . '-' . $record['id'],
           'updates_id'   => 'workflow-updates-' . $tab_key . '-' . $record['id'],
@@ -361,8 +361,8 @@ $queue_tabs['items']['activity'] = [
                 <span class="activity-time w-20 shrink-0 color-muted" aria-hidden="true">–</span>
               <?php endif; ?>
               <p class="activity-text min-w-0 flex-1 color-default">
-                <?= e($event['before']); ?><a class="activity-patient link link-subtle font-medium"
-                  href="<?= e($event['patient']['href']); ?>"><?= e($event['patient']['name']); ?></a><?= e($event['after']); ?>
+                <?= e($event['before']); ?><a class="activity-client link link-subtle font-medium"
+                  href="<?= e($event['client']['href']); ?>"><?= e($event['client']['name']); ?></a><?= e($event['after']); ?>
               </p>
             </li>
           <?php endforeach; ?>

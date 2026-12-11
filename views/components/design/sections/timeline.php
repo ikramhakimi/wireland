@@ -73,14 +73,14 @@ $design_timeline_examples = [
       'size'  => 'compact',
       'items' => [
         ['title' => 'Read the answers', 'text' => 'Check history, photos and flagged answers.'],
-        ['title' => 'Write the plan', 'text' => 'Add products, dosage and notes for the patient.'],
-        ['title' => 'Send to patient', 'text' => 'The patient gets it by WhatsApp and email.'],
+        ['title' => 'Write the plan', 'text' => 'Add products, dosage and notes for the client.'],
+        ['title' => 'Send to client', 'text' => 'The client gets it by WhatsApp and email.'],
       ],
     ],
   ],
   [
     'title' => 'Compact With Done Steps',
-    'note'  => 'Example: a patient’s check-in schedule.',
+    'note'  => 'Example: a client’s check-in schedule.',
     'data'  => [
       'size'  => 'compact',
       'label' => 'Check-in',

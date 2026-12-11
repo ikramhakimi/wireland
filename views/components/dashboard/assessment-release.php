@@ -21,12 +21,12 @@ if ($id === '' || $item === [] || empty($item['can_release'])) {
 $record      = $item['record'];
 $is_awaiting = $record['status'] === 'awaiting';
 $outcome     = $is_awaiting
-  ? 'It goes back to Open, still waiting for the patient’s reply. The doctor who claims it gets the reply.'
+  ? 'It goes back to Open, still waiting for the client’s reply. The doctor who claims it gets the reply.'
   : 'It goes back to Open as New, for any doctor to claim.';
 
 component('modal', [
   'id'      => $id,
-  'title'   => 'Release the assessment for ' . $item['patient']['name'] . '?',
+  'title'   => 'Release the assessment for ' . $item['client']['name'] . '?',
   'content' => static function () use ($outcome): void {
     ?>
     <p class="assessment-release-text text-pretty color-default">

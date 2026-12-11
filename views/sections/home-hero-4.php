@@ -37,9 +37,9 @@ $hero_facts = [
 
 // Add src per month when photos are ready; empty src keeps the placeholder layer.
 $hero_cycle = [
-  'id'      => 'home-hero-cycle',
-  'class'   => 'flex-1',
-  'patient' => [
+  'id'     => 'home-hero-cycle',
+  'class'  => 'flex-1',
+  'client' => [
     'name' => 'Raul Gonzalez',
     'meta' => 'Age 45 · Hair thinning',
   ],
@@ -52,7 +52,7 @@ $hero_cycle = [
 
 $hero_marquee = [
   'id'              => 'home-hero-marquee',
-  'label'           => 'Why patients choose us',
+  'label'           => 'Why clients choose us',
   'class'           => 'mt-10 sm:mt-15',
   'gap'             => 10,
   'controls'        => false,

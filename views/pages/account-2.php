@@ -2,8 +2,8 @@
 
 /**
  * Page: Account overview, Triage (variation of views/pages/account.php)
- * Purpose: Where patients land. Same data and states as /account; the active products show as one triage panel
- *          instead of one card each, so the patient sees what needs them first.
+ * Purpose: Where clients land. Same data and states as /account; the active products show as one triage panel
+ *          instead of one card each, so the client sees what needs them first.
  * Structure: Assessment states (new, pending, needs_info, plan_ready) render the full version's page
  *            (views/pages/account/full.php) unchanged. From the first order on: account layout; greeting; flash;
  *            triage panel ("Needs you": follow-up today, awaiting reply, or refill step with 7 days or less left,
@@ -11,9 +11,9 @@
  *            action, the doctor's note and assessment offer inline; one "Message Us" in the footer); past orders
  *            (older orders and stopped products) as muted cards below, always shown.
  * Data: includes/follow-ups-state.php (session demo follow-ups shared with /dashboard/follow-ups),
- *       includes/account-data.php (patient, nav; mapped to its on_treatment data). Sample patient PT-2001.
+ *       includes/account-data.php (client, nav; mapped to its on_treatment data). Sample client PT-2001.
  * Preview: the 'overview' group in includes/preview-states.php. 'live' (default) reads the session; the
- *          other follow-up states show a fixed sample with two archived past orders. care_* states show a patient
+ *          other follow-up states show a fixed sample with two archived past orders. care_* states show a client
  *          without an assessment: care product cards, the assessment offer on top, and on the card after a
  *          check-in with little progress or a doctor handover.
  * Combined: care_shipped_pending, care_shipped_needs_info, care_done_plan_ready show the assessment status
@@ -53,20 +53,20 @@ if (isset($combined_states[$preview])) {
   unset($account_embed);
 }
 
-// Care-product states: a patient who bought care products without an assessment (account data maps to 'new').
+// Care-product states: a client who bought care products without an assessment (account data maps to 'new').
 $is_care_preview = strpos($preview, 'care_') === 0;
 $account_preview_state ??= $is_care_preview ? 'new' : 'on_treatment';
 require __DIR__ . '/../../includes/assessment-quiz-data.php';
 $account    = require __DIR__ . '/../../includes/account-data.php';
 $follow_ups = require __DIR__ . '/../../includes/follow-ups-state.php';
-$patient_id = 'PT-2001';
+$client_id  = 'PT-2001';
 $today      = $follow_ups['today'];
 $rules      = $follow_ups['config']['rules'];
 
 // Preview states: one fixed sample product per state; 'live' reads the session chains.
 $sample      = static fn (array $changes): array => array_merge([
   'id'            => 'FU-PREVIEW',
-  'patient_id'    => $patient_id,
+  'client_id'     => $client_id,
   'order_id'      => 'RR-10531',
   'product_id'    => 'PRD-006',
   'journey_start' => follow_up_date($today, -83),
@@ -164,9 +164,9 @@ $samples      += [
 ];
 $chains = isset($samples[$preview])
   ? array_merge($samples[$preview], $preview === 'done_care' || $is_care_preview ? [] : $past_samples)
-  : ($follow_ups['chains'][$patient_id] ?? []);
+  : ($follow_ups['chains'][$client_id] ?? []);
 
-// Assessment offer: always shown below the cards while the patient has no assessment (not dismissible).
+// Assessment offer: always shown below the cards while the client has no assessment (not dismissible).
 // Same parts as the full version's 'new' state under a section heading: How it works steps, start button,
 // inline facts.
 $has_assessment   = $account['assessments'] !== [];
@@ -192,7 +192,7 @@ $assessment_offer = $has_assessment ? [] : [
 ];
 
 // Popular everyday care under the offer (same section as the full version's 'new' state), server-rendered from
-// the quiz defaults and leaving out products the patient already has.
+// the quiz defaults and leaving out products the client already has.
 $bought_ids    = array_column($chains, 'product_id');
 $popular_cards = $has_assessment ? [] : array_values(array_map(
   static fn (array $item): array => [
@@ -256,7 +256,7 @@ $statuses        = [
   'renewal'     => ['label' => 'Renew your prescription', 'icon' => 'loop-right-line', 'tone' => 'attention'],
 ];
 
-// Patient-facing status of a product, from the latest record of its follow-up chain.
+// Client-facing status of a product, from the latest record of its follow-up chain.
 $status_key = static function (array $record) use ($today, $rules): string {
   if (($record['delivery'] ?? null) !== null) {
     return $record['delivery']['status'];
@@ -452,7 +452,7 @@ $cards = array_map(static function (array $record) use (
   ];
 }, $active);
 
-// Triage rows: each card lands in "Needs you" (the patient has something to do now) or "On track", with one
+// Triage rows: each card lands in "Needs you" (the client has something to do now) or "On track", with one
 // action. Needs you: follow-up today, a reply we're waiting for, or a refill step with 7 days or less left.
 $cards = array_map(static function (array $card) use ($clinic_whatsapp): array {
   $status    = $card['status_key'];
@@ -568,7 +568,7 @@ $account_layout = [
           <?php if ($mode_title !== ''): ?>
             <?= e($mode_title); ?>
           <?php else: ?>
-            Hi <?= e($account['patient']['first_name']); ?>, here’s how your treatment is going
+            Hi <?= e($account['client']['first_name']); ?>, here’s how your treatment is going
           <?php endif; ?>
         </h1>
         <p class="account-description mt-2 max-w-lg text-sm text-pretty color-muted">

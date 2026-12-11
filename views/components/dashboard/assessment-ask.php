@@ -2,7 +2,7 @@
 
 /**
  * Component: Assessment ask form
- * Purpose: The claiming doctor asks the patient one question, optionally about several answers. Part of the
+ * Purpose: The claiming doctor asks the client one question, optionally about several answers. Part of the
  *          conversation, not a final decision: the case waits for the reply, then comes back to In Review.
  * Structure: POST form below the question thread: heading and hint, chips for the answers ticked in Answers
  *            (each with a hidden about[] input), question field, Request Photo, Send Question, and a chip
@@ -48,13 +48,13 @@ $render_chip = static function (string $about, string $label): void {
 $question_field = [
   'id'          => 'assessment-ask-question',
   'name'        => 'question',
-  'label'       => 'Question for Patient',
+  'label'       => 'Question for Client',
   'type'        => 'textarea',
   'rows'        => 3,
   'maxlength'   => $text_max,
   'placeholder' => 'Type a question',
   'value'       => $is_old ? ($old['question'] ?? '') : '',
-  'helper'      => 'Shown in the patient’s account. The assessment waits for their reply.',
+  'helper'      => 'Shown in the client’s account. The assessment waits for their reply.',
 ];
 $photo_choice   = [
   'id'      => 'assessment-ask-photo',
@@ -82,7 +82,7 @@ $send_button    = [
   <input type="hidden" name="assessment_id" value="<?= e($record['id']); ?>">
 
   <div class="assessment-ask-header">
-    <h4 id="assessment-ask-title" class="assessment-ask-title text-base font-medium color-strong">Ask the Patient</h4>
+    <h4 id="assessment-ask-title" class="assessment-ask-title text-base font-medium color-strong">Ask the Client</h4>
     <p class="assessment-ask-hint mt-1 text-xs text-pretty color-muted js-assessment-ask-hint" aria-live="polite">
       <?= e($selected === [] ? $hint_general : $hint_for(count($selected))); ?>
     </p>

@@ -2,10 +2,10 @@
 
 /**
  * Page: Account orders
- * Purpose: Lets patients check where their orders are and buy care products again.
+ * Purpose: Lets clients check where their orders are and buy care products again.
  * Structure: Account layout; header; order cards (newest first) with status, items, total, delivery and
  *            tracking, and a buy-again action; or an empty state.
- * Data: includes/account-data.php (orders, order_statuses; follows the 'patient' preview state),
+ * Data: includes/account-data.php (orders, order_statuses; follows the 'client' preview state),
  *       includes/dashboard-products-data.php (item names, prices, categories).
  */
 
@@ -86,7 +86,7 @@ $order_facts = static fn (array $order): array => [
 $account_layout = [
   'nav'           => $account['nav'],
   'current'       => 'orders',
-  'preview_group' => 'patient',
+  'preview_group' => 'client',
   'content'       => static function () use (
     $orders,
     $statuses,

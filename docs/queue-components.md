@@ -4,7 +4,7 @@ All paths below are relative to `views/components/dashboard/`. Both queue pages 
 responsive sidebar, search, navigation, heading and empty state. Each page supplies its own filters and
 result groups, and calls `queue-card` with a formatted `item` and a `layout` of `assessment` or `follow-up`.
 
-Queue-specific classes use the `queue-` prefix, for example `.queue-patient-name`, `.queue-thread-reply`
+Queue-specific classes use the `queue-` prefix, for example `.queue-client-name`, `.queue-thread-reply`
 and `.queue-note-text`.
 
 | Component | Direct callers | Where it renders |

@@ -1,5 +1,5 @@
 // Catalogue UI state is scoped to this browser tab. PHP supplies initial records and page shells.
-// Hooks: .js-component-products-{row,filters,count,range,empty,detail,value,gallery,editor,upload,feedback,preview}.
+// Hooks: .js-component-products-{list,row,filters,filter-view,empty,pagination,detail,value,gallery,editor,upload,feedback,preview}.
 // Only a seed product's operational rules (requirement, status, follow-up timing) are posted to the PHP session
 // (config.rules_url); other catalogue and image data stay in the tab. Image files are previewed after type and size
 // validation.
@@ -198,113 +198,141 @@
   const restockLabel = (product) => stockNumber(product.stock) === null || stockNumber(product.restock_threshold) === null
     ? 'Not Set' : product.status === 'Archived' ? 'Archived' : needsRestock(product)
       ? (Number(product.stock) === 0 ? 'Out of Stock' : 'Restock Needed') : 'In Stock';
+  // Catalogue list: filters live in the URL (q, view, category, prescription, page). PHP applies them to the seed
+  // catalogue on first render; this re-applies them over browser-saved changes and browser-created products, then
+  // redraws view counts and pagination with the rendered markup.
+  // Hooks: .js-component-products-{filters,list,row,filter-view,filter-view-count,empty,pagination} and the row field hooks
+  // {name,sku,category,price,stock,restock,rx,status-active,status-draft,status-archived}.
   const filters = document.querySelector('.js-component-products-filters');
   if (filters) {
-    const body = document.querySelector('.js-component-products-list');
+    const body = filters.querySelector('.js-component-products-list');
     const template = body.querySelector('.js-component-products-row');
-    catalogue.forEach((product) => {
-      let row = [...body.querySelectorAll('.js-component-products-row')].find((item) => item.dataset.productId === product.id);
-      if (!row) {
-        row = template.cloneNode(true);
-        row.dataset.productId = product.id;
-        body.append(row);
-      }
-      const group = product.status !== 'Active' ? 'inactive' : needsRestock(product) ? 'restock' : 'active';
-      body.querySelector(`[data-group="${group}"] .js-component-products-group-list`).append(row);
-      ['name', 'sku', 'category', 'requirement', 'status'].forEach((name) => {
-        field(row, name).textContent = product[name];
+    const pageSize = 20;
+    const params = new URLSearchParams(window.location.search);
+    const query = (params.get('q') || '').trim();
+    const views = ['', 'restock', 'active', 'inactive'];
+    const view = views.includes(params.get('view')) ? params.get('view') : '';
+    const category = params.get('category')
+      ? categoryForProduct({ category: params.get('category') })?.name || params.get('category') : '';
+    const prescription = params.get('prescription') === '1' ? '1' : '';
+    const pageUrl = (page) => {
+      const values = new URLSearchParams();
+      Object.entries({ q: query, view, category, prescription, page }).forEach(([key, value]) => {
+        if (value !== '') values.set(key, value);
       });
-      field(row, 'status').hidden = product.status === 'Active';
-      field(row, 'requirement').hidden = product.requirement !== 'Prescription Required';
-      field(row, 'stock').textContent = stockNumber(product.stock) === null ? 'Not Set' : `${product.stock} units`;
-      field(row, 'restock').textContent = restockLabel(product);
-      field(row, 'restock').hidden = !needsRestock(product);
-      field(row, 'price').textContent = money(product.price);
-      const image = field(row, 'image');
+      return `?${values}#products-table`;
+    };
+    const viewFor = (product) => product.status !== 'Active' ? 'inactive' : needsRestock(product) ? 'restock' : 'active';
+    const categorySelect = filters.querySelector('select[name="category"]');
+    if (categorySelect) categorySelect.value = category;
+
+    // Clones carry the template product's ID in ids and ARIA references; swap it for the new product's.
+    const retarget = (row, fromId, toId) => {
+      row.dataset.productId = toId;
+      row.querySelectorAll('*').forEach((element) => [...element.attributes].forEach((attribute) => {
+        if (attribute.name !== 'href' && attribute.value.includes(fromId)) {
+          attribute.value = attribute.value.split(fromId).join(toId);
+        }
+      }));
+    };
+    const drawRow = (row, product) => {
+      const all = (name) => row.querySelectorAll(`.js-component-products-${name}`);
+      const status = String(product.status || '').toLowerCase();
       const imageUrl = product.images?.[0] || product.image;
-      image.hidden = !imageUrl;
-      if (imageUrl) image.src = imageUrl;
-      else image.removeAttribute('src');
       const detailUrl = `${config.detail_url}?id=${encodeURIComponent(product.id)}`;
       const editUrl = `${config.edit_url}?id=${encodeURIComponent(product.id)}`;
-      row.querySelector('.product-link').href = detailUrl;
-      const editAction = field(row, 'edit');
-      editAction.href = editUrl;
-      editAction.setAttribute('aria-label', `Edit Product: ${product.name}`);
-      const stockAction = field(row, 'update-stock');
-      stockAction.href = `${editUrl}#product-stock`;
-      stockAction.hidden = !needsRestock(product) || product.status !== 'Active';
-      stockAction.setAttribute('aria-label', `Update Stock: ${product.name}`);
-      const restock = group === 'restock';
-      field(row, 'mobile-stock').hidden = !restock;
-      const mobileStockAction = field(row, 'mobile-update-stock');
-      mobileStockAction.href = `${editUrl}#product-stock`;
-      mobileStockAction.setAttribute('aria-label', `Update Stock: ${product.name}`);
-      field(row, 'more').hidden = !restock;
-      field(row, 'links').hidden = restock;
-      [field(row, 'more'), field(row, 'links')].forEach((root) => {
-        const actions = root.querySelectorAll('a');
-        actions[0].href = detailUrl;
-        actions[1].href = editUrl;
-        actions[0].setAttribute('aria-label', `View Product: ${product.name}`);
-        actions[1].setAttribute('aria-label', `Edit Product: ${product.name}`);
+      ['name', 'sku', 'category'].forEach((name) => all(name).forEach((element) => {
+        element.textContent = product[name];
+      }));
+      all('price').forEach((element) => { element.textContent = money(product.price); });
+      all('stock').forEach((element) => {
+        element.textContent = stockNumber(product.stock) === null ? 'Not Set' : `${product.stock} units`;
       });
-      const trigger = field(row, 'more').querySelector('.js-component-dropdown-trigger');
-      const menu = field(row, 'more').querySelector('.js-component-dropdown-menu');
-      menu.id = `product-actions-${product.id}`;
-      trigger.setAttribute('aria-controls', menu.id);
-      trigger.setAttribute('aria-label', `More Actions: ${product.name}`);
-    });
-    const categoryFilter = document.querySelector('.js-component-products-category-filter');
-    const categoryTemplate = categoryFilter.querySelector('.dropdown-option').cloneNode(true);
-    const categoryOptions = categoryFilter.querySelector('.dropdown-group');
-    categoryOptions.replaceChildren();
-    categories.forEach((category) => {
-      const option = categoryTemplate.cloneNode(true);
-      const input = option.querySelector('input');
-      input.id = `products-category-${category.id}`;
-      input.value = category.name;
-      option.querySelector('label').htmlFor = input.id;
-      option.querySelector('.choice-text').textContent = category.name;
-      option.querySelector('.dropdown-count').textContent = [...catalogue.values()]
-        .filter((product) => product.category_id === category.id).length;
-      categoryOptions.append(option);
-    });
-    const prescriptionOnly = document.querySelector('.js-component-products-prescription-only');
-    const filterRows = () => {
-      const values = new FormData(filters);
-      const query = values.get('query').trim().toLowerCase();
-      const statuses = values.getAll('statuses[]');
-      const selectedCategories = values.getAll('categories[]');
-      categoryFilter.querySelector('.button-label').textContent = selectedCategories.length
-        ? selectedCategories.slice(0, 3).join(', ') + (selectedCategories.length > 3 ? ` +${selectedCategories.length - 3}` : '')
-        : 'All Categories';
-      let visible = 0;
-      body.querySelectorAll('.js-component-products-row').forEach((row) => {
-        const product = catalogue.get(row.dataset.productId);
-        const matches = (!prescriptionOnly.checked || product.requirement === 'Prescription Required') && `${product.name} ${product.sku}`.toLowerCase().includes(query) &&
-          (!selectedCategories.length || selectedCategories.includes(product.category)) &&
-          (!statuses.length || statuses.includes(product.status));
-        row.hidden = !matches;
-        if (matches) visible += 1;
+      all('restock').forEach((element) => {
+        element.textContent = restockLabel(product);
+        element.hidden = !needsRestock(product);
       });
-      body.querySelectorAll('.js-component-products-group').forEach((group) => {
-        const count = [...group.querySelectorAll('.js-component-products-row')].filter((row) => !row.hidden).length;
-        group.hidden = count === 0;
-        if (query && count > 0) {
-          group.querySelector('.js-component-products-group-toggle').setAttribute('aria-expanded', 'true');
-          group.querySelector('.js-component-products-group-list').hidden = false;
-        }
-        group.querySelector('.js-component-products-group-count').textContent = `${count} ${count === 1 ? 'product' : 'products'}`;
+      all('rx').forEach((element) => { element.hidden = product.requirement !== 'Prescription Required'; });
+      ['active', 'draft', 'archived'].forEach((name) => all(`status-${name}`).forEach((element) => {
+        element.hidden = status !== name;
+      }));
+      if (imageUrl) row.querySelectorAll('.thumbnail-image').forEach((image) => { image.src = imageUrl; });
+      row.querySelectorAll('a[href]').forEach((link) => {
+        const url = new URL(link.href, window.location.href);
+        if (url.pathname.endsWith('/product-edit/')) link.href = `${editUrl}${url.hash}`;
+        else if (url.pathname.endsWith('/product/')) link.href = detailUrl;
       });
-      document.querySelector('.js-component-products-empty').hidden = visible > 0;
+      row.querySelectorAll('[aria-label*=": "]').forEach((element) => {
+        element.setAttribute('aria-label', `${element.getAttribute('aria-label').split(': ')[0]}: ${product.name}`);
+      });
     };
-    prescriptionOnly.addEventListener('change', filterRows);
-    filters.addEventListener('submit', (event) => { event.preventDefault(); filterRows(); });
-    filters.addEventListener('input', filterRows);
-    filters.addEventListener('change', filterRows);
-    filters.addEventListener('reset', () => setTimeout(filterRows, 0));
-    filterRows();
+
+    const rows = new Map();
+    catalogue.forEach((product) => {
+      let row = body.querySelector(`.js-component-products-row[data-product-id="${CSS.escape(product.id)}"]`);
+      if (!row) {
+        row = template.cloneNode(true);
+        retarget(row, template.dataset.productId, product.id);
+      }
+      body.append(row);
+      drawRow(row, product);
+      rows.set(product.id, row);
+    });
+
+    // View counts follow the search, category and prescription filters, like the first render.
+    const matched = [...catalogue.values()].filter((product) =>
+      `${product.name} ${product.sku}`.toLowerCase().includes(query.toLowerCase()) &&
+      (!category || product.category === category) &&
+      (!prescription || product.requirement === 'Prescription Required'));
+    const counts = { '': matched.length };
+    matched.forEach((product) => { counts[viewFor(product)] = (counts[viewFor(product)] || 0) + 1; });
+    filters.querySelectorAll('.js-component-products-filter-view').forEach((link) => {
+      link.querySelector('.js-component-products-filter-view-count').textContent = counts[link.dataset.view] || 0;
+    });
+
+    const listed = matched.filter((product) => !view || viewFor(product) === view);
+    const totalPages = Math.ceil(listed.length / pageSize);
+    const page = Math.max(1, Math.min(Number.parseInt(params.get('page'), 10) || 1, totalPages));
+    const start = (page - 1) * pageSize;
+    const shown = new Set(listed.slice(start, start + pageSize).map((product) => product.id));
+    rows.forEach((row, id) => { row.hidden = !shown.has(id); });
+    filters.querySelector('.js-component-products-empty').hidden = listed.length > 0;
+
+    // Pagination: reuse the component's rendered links; PHP renders none when the seed fits one page.
+    const pager = document.querySelector('.js-component-products-pagination');
+    const guide = pager?.querySelector('.pagination-guide');
+    if (guide) guide.textContent = listed.length ? `Showing ${start + 1}-${start + shown.size} of ${listed.length}` : '';
+    const nav = pager?.querySelector('nav');
+    if (nav) {
+      nav.hidden = totalPages < 2;
+      const numbers = [...nav.querySelectorAll('.pagination-button')];
+      while (totalPages >= 2 && numbers.length < totalPages) {
+        const number = numbers.at(-1).cloneNode(true);
+        numbers.at(-1).after(number);
+        numbers.push(number);
+      }
+      numbers.splice(Math.max(totalPages, 1)).forEach((number) => number.remove());
+      numbers.forEach((link, index) => {
+        link.href = pageUrl(index + 1);
+        link.textContent = index + 1;
+        link.setAttribute('aria-label', `Go to page ${index + 1}`);
+        link.toggleAttribute('aria-current', index + 1 === page);
+        if (index + 1 === page) link.setAttribute('aria-current', 'page');
+      });
+      const position = nav.querySelector('.pagination-position');
+      position.replaceChildren(position.querySelector('.sr-only'), `${page} / ${totalPages}`);
+      // Prev and Next are links, or disabled buttons at either end.
+      const edge = (element, href) => {
+        const next = document.createElement(href ? 'a' : 'button');
+        next.className = element.className.replace(/\s*button-disabled/, '') + (href ? '' : ' button-disabled');
+        next.innerHTML = element.innerHTML;
+        if (href) next.href = href;
+        else Object.assign(next, { type: 'button', disabled: true });
+        element.replaceWith(next);
+      };
+      edge(nav.firstElementChild, page > 1 ? pageUrl(page - 1) : '');
+      edge(nav.lastElementChild, page < totalPages ? pageUrl(page + 1) : '');
+    }
   }
 
   const detail = document.querySelector('.js-component-products-detail');
@@ -493,7 +521,7 @@
       if (control) control.value = key === 'benefits' && Array.isArray(value) ? value.join('\n') : value;
     });
   }
-  // Inventory hooks show the current restock decision without changing patient follow-up timing.
+  // Inventory hooks show the current restock decision without changing client follow-up timing.
   const syncInventory = () => {
     const stock = editor.elements.namedItem('stock').value;
     const threshold = editor.elements.namedItem('restock_threshold').value;

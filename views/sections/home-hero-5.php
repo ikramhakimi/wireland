@@ -2,10 +2,10 @@
 
 /**
  * Section: Home hero 5 (doctor video + results and reviews)
- * Purpose: Lead with the doctor who reviews the assessment, then show results and patient reviews in one strip.
+ * Purpose: Lead with the doctor who reviews the assessment, then show results and client reviews in one strip.
  * Structure: Headline, eyebrow and actions left; doctor intro video right; marquee alternating before/after
  *            cards and review cards; results disclaimer.
- * Data: static below. [Confirm] doctor video, results (patient consent), review quotes and reply time.
+ * Data: static below. [Confirm] doctor video, results (client consent), review quotes and reply time.
  *       JS: inline script below (Play/Pause; progress bar until a video file exists), marquee.js.
  */
 $hero_doctors = require __DIR__ . '/../../includes/doctors-data.php';
@@ -73,7 +73,7 @@ foreach ($hero_results as $index => $result) {
 
 $hero_marquee = [
   'id'            => 'home-hero-5-marquee',
-  'label'         => 'Patient results and reviews',
+  'label'         => 'Client results and reviews',
   'class'         => 'mt-10 sm:mt-15',
   'gap'           => 3,
   'controls'      => false,
@@ -173,7 +173,7 @@ $hero_marquee = [
   </div>
   <?php component('marquee', $hero_marquee); ?>
   <p class="hero-disclaimer container mt-4 text-xs color-muted">
-    Individual results vary. Photos shared with patient consent.
+    Individual results vary. Photos shared with client consent.
   </p>
 </section>
 <script>

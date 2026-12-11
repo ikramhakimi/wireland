@@ -11,7 +11,7 @@ patient can appear finished on their record and pending on a doctor's list.
 
 Reviewed Products, Orders, Patients, Follow-ups, Assessments and Doctors, including the patient-facing entry
 and exit points that staff depend on. The baseline was the [operations flow](flow-dashboard-operations.md),
-[assessment flow](flow-assessment.md) and [patient journey](patient-journey-simple.md).
+[assessment flow](flow-assessment.md) and [patient journey](client-journey-simple.md).
 The findings below use seed IDs so another reviewer can repeat the journeys in a fresh session.
 Generated IDs and dates depend on the session.
 
@@ -86,7 +86,7 @@ reasoning setting**. Tickets that introduce real identity, storage or payments n
   showing the longitudinal patient doctor or the current case owner? If both matter, label each relationship
   explicitly. Keep the shared doctor follow-up queue and the assessment self-claim rules distinct.
 - **Owner / dependency.** Patients + Doctors + Assessments. Depends on finding 3 for follow-up dates and the
-  roster decision for ownership. Codex Astra, high. Evidence in `includes/dashboard-patients-state.php:8`,
+  roster decision for ownership. Codex Astra, high. Evidence in `includes/dashboard-clients-state.php:8`,
   `views/pages/dashboard/doctor.php:7`, `includes/doctors.php:36` and `docs/flow-assessment.md:96`.
 
 ### 5. P1 · Carry the originating refill into a renewal
@@ -124,7 +124,7 @@ reasoning setting**. Tickets that introduce real identity, storage or payments n
 
 - **Reproduce.** Issue RX-3133 on the renewal. The assessment review shows the issued ID. In the same session
   the dedicated account Prescriptions list omits it. That page reads account sample data. PT-2001 also lives
-  outside the staff Patients directory, leaving staff without the usual patient-detail link for the account
+  outside the staff Patients directory, leaving staff without the usual client-detail link for the account
   used to exercise the live renewal.
 - [ ] Resolve the same patient and prescription records on both sides. Accept when the patient can open the
   new prescription and see its status after a stop, and staff can open the corresponding patient from the

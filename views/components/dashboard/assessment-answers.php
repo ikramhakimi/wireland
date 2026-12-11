@@ -2,7 +2,7 @@
 
 /**
  * Component: Assessment answers
- * Purpose: The patient's quiz answers on the review page, scannable at a glance; the doctor ticks the answers a
+ * Purpose: The client's quiz answers on the review page, scannable at a glance; the doctor ticks the answers a
  *          question is about.
  * Structure: One section per group (Profile, Hair, Health and Goal): heading, then a description list with one
  *            row per quiz question: short label (the full quiz question in a tooltip, also its accessible
@@ -10,7 +10,7 @@
  *            Each option shows a flag icon (before the text) and Q<n> markers for the questions asked about it,
  *            both with tooltips, and, with ask_form set, a large checkbox
  *            (form = ask_form, value = option ID, not submitted) that assets/js/assessment-ask.js turns into a
- *            chip in the Ask the Patient form. Load assets/js/overlays.js for the tooltips.
+ *            chip in the Ask the Client form. Load assets/js/overlays.js for the tooltips.
  * Data: groups (key => heading), items (one per chosen option: id ("<question ID>:<option value>"), group, short,
  *       label (full question), value (the option), flag (tooltip text; '' when not flagged), asked (question numbers about it),
  *       selected (bool)), ask_form (form ID; '' hides the checkboxes).

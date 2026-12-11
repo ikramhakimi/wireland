@@ -2,7 +2,7 @@
 
 /**
  * Page: Concern check-in
- * Purpose: The patient tells their doctor about a new worry (side effects, worse shedding, no progress) at any
+ * Purpose: The client tells their doctor about a new worry (side effects, worse shedding, no progress) at any
  *          time after their assessment has a decision. It reopens their assessment as a Concern round in the
  *          doctor's Open queue, or joins the round already open.
  * Structure: Quiz focus header; photo step (at least 2); check-in question steps (includes/checkin-data.php); the
@@ -10,7 +10,7 @@
  *            config.submit), photos included. Unavailable state before the first decision, or while a Concern is
  *            already with the doctor.
  * Data: includes/assessments-state.php (concern: can_start, is_open, error; handles the concern_submit POST),
- *       the live /account patient only. Flow: docs/flow-assessment.md → Target model.
+ *       the live /account client only. Flow: docs/flow-assessment.md → Target model.
  */
 
 $page_title       = 'Tell Your Doctor | RR HairClinic';
@@ -49,8 +49,8 @@ $continue_button = [
   'js_hook' => 'js-quiz-next',
 ];
 $note_field = [
-  'id'        => 'concern-patient-note',
-  'name'      => 'patient_note',
+  'id'        => 'concern-client-note',
+  'name'      => 'client_note',
   'label'     => 'Anything else your doctor should know? (optional)',
   'type'      => 'textarea',
   'rows'      => 4,

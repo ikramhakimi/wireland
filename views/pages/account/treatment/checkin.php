@@ -2,7 +2,7 @@
 
 /**
  * Page: Follow-up check-in
- * Purpose: The patient's own follow-up for one product: progress photos, the check-in questions, then whether
+ * Purpose: The client's own follow-up for one product: progress photos, the check-in questions, then whether
  *          they want their next supply. Separate from /account/checkin, which belongs to the Overview flow.
  * Structure: Quiz focus header; photo step; question steps (same as includes/checkin-data.php); refill step.
  *            The last answer posts the form (assets/js/assessment-quiz.js with config.submit), photos included.

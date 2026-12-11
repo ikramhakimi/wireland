@@ -3,15 +3,15 @@
 /**
  * Component: Queue row
  * Purpose: One assessment in the doctor review queue: who, what they reported, where it stands, next action.
- * Structure: Patient, reported changes and health flags, status with date, action.
- *            Stacks on small containers. The datatable shows patient, a fixed update icon slot with tooltips
+ * Structure: Client, reported changes and health flags, status with date, action.
+ *            Stacks on small containers. The datatable shows client, a fixed update icon slot with tooltips
  *            (Replied, pending consultation only) at the end of the identity column, reported changes with renewal
  *            details, short context (muted onset or renewal change) and health flags, then action in a fixed-width slot. Reported changes start at 40% of the desktop row.
- *            Phones: patient, concern and claiming doctor (All Active) 2px apart; the footer starts with the update
+ *            Phones: client, concern and claiming doctor (All Active) 2px apart; the footer starts with the update
  *            labels and ends with age and action.
  *            Text aligns with the avatar and action button on its first line.
  *            Unclaimed rows post a self-claim form.
- * Data: item (row view data from views/pages/dashboard/workflow-list.php: record, patient, status, changes,
+ * Data: item (row view data from views/pages/dashboard/workflow-list.php: record, client, status, changes,
  *       duration, context (e.g. 'Onset <6m', 'Since last plan better'), flags, age, heat, asked_age, asked_heat, date_label, date_value, date_hint, action ('claim', 'review', 'view'), review_href,
  *       doctor (claiming doctor, 'You' for the signed-in doctor, '' when unclaimed),
  *       consult (badge text for a pending consultation, or ''), renewal (Renewal label, or '')),
@@ -26,15 +26,15 @@ $item       = $item ?? [];
 $token      = $token ?? '';
 $action_url = $action_url ?? '';
 $record     = $item['record'];
-$name       = $item['patient']['name'];
+$name       = $item['client']['name'];
 $renewal    = $item['renewal'] ?? '';
 $changes    = $renewal === '' ? $item['changes'] : $renewal . ' : ' . $item['changes'];
 $context    = trim($item['context'] ?? '');
 $row_style  = ($datatable ?? false)
   ? 'group/row bg-tone-100 hover:bg-tone-50 rounded-md my-1'
   : 'border-t border-dashed border-tone-200 first:border-t-0 first:rounded-t-md last:rounded-b-md';
-// Update icons mark what changed (patient reply, pending consultation); the group heading already gives the status.
-// Replied uses the Workflow Brief sidebar icon (Patient Replies).
+// Update icons mark what changed (client reply, pending consultation); the group heading already gives the status.
+// Replied uses the Workflow Brief sidebar icon (Client Replies).
 $update_icons = [
   'replied' => ['chat-history-line', 'text-blue-600 bg-blue-50'],
   'clinic'  => ['map-pin-2-line', 'color-warning bg-amber-100'],
@@ -51,7 +51,7 @@ if ($datatable ?? false) {
   }
 }
 
-// Waiting age: since submission for open cases, since the doctor's question for cases awaiting the patient.
+// Waiting age: since submission for open cases, since the doctor's question for cases awaiting the client.
 $is_awaiting      = $record['status'] === 'awaiting';
 $age_label        = $is_awaiting ? ($item['asked_age'] ?? '') : $item['age'];
 $age_heat         = $is_awaiting ? ($item['asked_heat'] ?? '') : $item['heat'];
@@ -79,7 +79,7 @@ $action = [
     @3xl:flex @3xl:items-start">
     <?php if ($datatable ?? false): ?>
       <div class="queue-row-identity flex items-start gap-4 min-w-0 @3xl:basis-1/3 @3xl:shrink-0">
-        <div class="queue-row-patient flex items-start gap-4 min-w-0 flex-1">
+        <div class="queue-row-client flex items-start gap-4 min-w-0 flex-1">
           <?php // Gender avatar: hidden on phones so the name gets the room. ?>
           <?php component('thumbnail', assessment_avatar($record, '32', 'hidden shrink-0 @3xl:flex')); ?>
           <div class="queue-row-details min-w-0">
@@ -88,7 +88,7 @@ $action = [
               <?= e($name); ?>
             </h3>
             <div class="queue-row-reference text-xs color-muted mt-2 hidden">
-              <span><?= e($record['id']); ?> · <?= e($record['patient_id']); ?></span>
+              <span><?= e($record['id']); ?> · <?= e($record['client_id']); ?></span>
             </div>
           </div>
           <?php if (isset($updates['replied'])): ?>
@@ -132,9 +132,9 @@ $action = [
       </div>
       <div class="queue-row-review grid gap-x-4 gap-y-2 min-w-0 @3xl:flex @3xl:items-start @3xl:flex-1">
     <?php else: ?>
-      <div class="queue-row-patient min-w-0 @3xl:flex-1">
+      <div class="queue-row-client min-w-0 @3xl:flex-1">
         <div class="queue-row-reference text-xs color-muted">
-          <span><?= e($record['id']); ?> · <?= e($record['patient_id']); ?></span>
+          <span><?= e($record['id']); ?> · <?= e($record['client_id']); ?></span>
         </div>
         <h3 class="queue-row-name mt-1 text-base font-medium color-strong wrap-anywhere"><?= e($name); ?></h3>
         <?php $photo_count = $record['photos']; ?>
@@ -212,7 +212,7 @@ $action = [
         <div class="queue-row-badges flex flex-wrap gap-1">
           <?php component('badge', $item['status']); ?>
           <?php if ($record['replied']): ?>
-            <?php component('badge', ['label' => 'Patient Replied', 'tone' => 'info', 'variant' => 'solid']); ?>
+            <?php component('badge', ['label' => 'Client Replied', 'tone' => 'info', 'variant' => 'solid']); ?>
           <?php endif; ?>
           <?php if ($renewal !== ''): ?>
             <?php component('badge', ['label' => $renewal, 'tone' => 'info']); ?>

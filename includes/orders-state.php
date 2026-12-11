@@ -3,7 +3,7 @@
 /**
  * State: Orders (demo)
  * Purpose: Session orders, Operations delivery updates and live follow-up lookups.
- * Data: orders indexed by ID, by_patient and by_product indexes (newest first), totals in RM,
+ * Data: orders indexed by ID, by_client and by_product indexes (newest first), totals in RM,
  *       a lazy follow-up session reader and delivery form state for the order detail.
  *       Only the detail page passes $orders_detail_id. Read-only callers never handle delivery POSTs.
  */
@@ -138,11 +138,11 @@ if (empty($orders_read_only) && isset($_SESSION['orders'][$detail_id])) {
 $orders = $_SESSION['orders'];
 uasort($orders, static fn (array $a, array $b): int => [$b['placed'], $b['id']] <=> [$a['placed'], $a['id']]);
 
-$by_patient = [];
+$by_client  = [];
 $by_product = [];
 $totals     = [];
 foreach ($orders as $id => $order) {
-  $by_patient[$order['patient_id']][$id] = $order;
+  $by_client[$order['client_id']][$id] = $order;
   $totals[$id] = 0;
 
   foreach ($order['items'] as $item) {
@@ -152,13 +152,13 @@ foreach ($orders as $id => $order) {
 }
 
 $directory = array_column(
-  array_merge(array_values($_SESSION['dashboard_patients'] ?? []), require __DIR__ . '/dashboard-patients-data.php'),
+  array_merge(array_values($_SESSION['dashboard_clients'] ?? []), require __DIR__ . '/dashboard-clients-data.php'),
   null,
   'id',
 );
 $chain = static function (array $order, string $product_id) use ($follow_ups): array {
   $state = $follow_ups();
-  foreach ($state['chains'][$order['patient_id']] ?? [] as $record) {
+  foreach ($state['chains'][$order['client_id']] ?? [] as $record) {
     if ($record['order_id'] !== $order['id'] || $record['product_id'] !== $product_id) {
       continue;
     }
@@ -181,10 +181,10 @@ $chain = static function (array $order, string $product_id) use ($follow_ups): a
 
 return [
   'orders'          => $orders,
-  'by_patient'      => $by_patient,
+  'by_client'       => $by_client,
   'by_product'      => $by_product,
   'totals'          => $totals,
-  'patients'        => $directory + $follow_up_config['patients'],
+  'clients'         => $directory + $follow_up_config['clients'],
   'directory'       => $directory,
   'products'        => dashboard_products_live(),
   'today'           => $today,

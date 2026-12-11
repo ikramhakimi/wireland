@@ -1,7 +1,7 @@
 <?php
 
 // Badge, Description List, Timeline, Alert, Progress and Empty State demos. Examples mix contexts (website,
-// patient, doctor, operations, admin) because these components are shared across all of them.
+// client, doctor, operations, admin) because these components are shared across all of them.
 $design_badge_examples = [
   [
     'title' => 'Outline Tones',
@@ -28,7 +28,7 @@ $design_badge_examples = [
   ],
   [
     'title' => 'Status With Icon',
-    'note'  => 'The same tone means the same thing on every screen: review queue, dispatch, stock and patient account.',
+    'note'  => 'The same tone means the same thing on every screen: review queue, dispatch, stock and client account.',
     'items' => [
       ['label' => 'Awaiting review', 'tone' => 'neutral', 'icon' => 'time-line'],
       ['label' => 'Packing', 'tone' => 'info', 'icon' => 'box-3-line'],

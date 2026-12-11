@@ -3,7 +3,7 @@
 /**
  * Dashboard (staff-facing) copy — English.
  * Tone: docs/copywriting-dashboard.md.
- * Keys: grouped by surface → section → role. Add page copy under its page key (e.g. 'patients', 'products').
+ * Keys: grouped by surface → section → role. Add page copy under its page key (e.g. 'clients', 'products').
  */
 
 return [
@@ -18,7 +18,7 @@ return [
     'clinical'   => [
       'title'                 => 'Clinical',
       'assessments' => 'Assessments',
-      'patients'    => 'Patients',
+      'clients'     => 'Clients',
       'follow_ups'  => 'Follow-ups',
       'doctors'     => 'Doctors',
     ],
@@ -41,7 +41,7 @@ return [
       'assessment'      => 'Assessment Flow',
       'operations'      => 'Operations Flow',
       'follow_ups'      => 'Follow-ups Flow',
-      'patient_journey' => 'Patient Journey Flow',
+      'client_journey'  => 'Client Journey Flow',
     ],
     'settings'   => 'Settings',
   ],

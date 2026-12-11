@@ -6,7 +6,7 @@ $design_empty_states = [
     'note'  => 'Dashboard lists and searches. Say what is missing and how to widen the search.',
     'data'  => [
       'id'      => 'design-empty-results-title',
-      'title'   => 'No patients found',
+      'title'   => 'No clients found',
       'text'    => 'Try another name, ID or phone number.',
       'icon'    => 'search-line',
       'actions' => [
@@ -26,7 +26,7 @@ $design_empty_states = [
   ],
   [
     'title' => 'First Use With Two Actions',
-    'note'  => 'Patient account. Offer two actions only when there are two real paths.',
+    'note'  => 'Client account. Offer two actions only when there are two real paths.',
     'data'  => [
       'id'      => 'design-empty-orders-title',
       'title'   => 'No orders yet',

@@ -2,19 +2,19 @@
 
 /**
  * Component: Assessment thread
- * Purpose: The doctor's questions on one assessment and the patient's replies, oldest first, as a chat.
+ * Purpose: The doctor's questions on one assessment and the client's replies, oldest first, as a chat.
  * Structure: Ordered list of messages. Each round is the doctor's message on the right (dark bubbles, one per
- *            question, the answers it is about as badges above), then the patient's reply on the left (light
+ *            question, the answers it is about as badges above), then the client's reply on the left (light
  *            bubble with avatar) or a dashed "No reply yet" bubble. Mirrors account/doctor-thread from the
  *            doctor's side.
  * Data: thread (list of question, items (about, text, photo), about (question IDs), asked_on, reply, reply_photos,
- *       replied_on), doctor_name, patient_name (default 'Patient'),
+ *       replied_on), doctor_name, client_name (default 'Client'),
  *       answers (question ID => short, value; the answers a question is about show as badges),
  *       reply_anchor (optional id for the latest reply, the target of a "Read reply" link).
  */
 $thread       = $thread ?? [];
 $doctor_name  = $doctor_name ?? '';
-$patient_name = ($patient_name ?? '') !== '' ? $patient_name : 'Patient';
+$client_name  = ($client_name ?? '') !== '' ? $client_name : 'Client';
 $answers      = $answers ?? [];
 $reply_anchor = $reply_anchor ?? '';
 
@@ -73,14 +73,14 @@ if ($thread === []) {
         <?php endforeach; ?>
       </div>
     </li>
-    <?php // The anchor sits on the reply, so "Read reply" lands on the patient's words. ?>
+    <?php // The anchor sits on the reply, so "Read reply" lands on the client's words. ?>
     <li<?= $reply_anchor !== '' && $index === $latest_reply ? ' id="' . e($reply_anchor) . '"' : ''; ?>
-      class="assessment-thread-message assessment-thread-message-patient scroll-mt-6 flex gap-3">
+      class="assessment-thread-message assessment-thread-message-client scroll-mt-6 flex gap-3">
       <?php component('thumbnail', ['type' => 'avatar', 'size' => '32', 'class' => 'assessment-thread-avatar shrink-0']); ?>
       <div class="assessment-thread-content flex flex-col items-start min-w-0 max-w-lg">
         <?php if ($entry['reply'] !== ''): ?>
           <p class="assessment-thread-meta text-xs color-muted">
-            <span class="font-medium color-strong"><?= e($patient_name); ?></span>
+            <span class="font-medium color-strong"><?= e($client_name); ?></span>
             · <?= e(assessment_label_date($entry['replied_on'])); ?>
           </p>
           <p class="assessment-thread-bubble mt-1 px-4 py-3 rounded-2xl rounded-tl-sm bg-tone-100 text-base
@@ -94,7 +94,7 @@ if ($thread === []) {
           <?php endif; ?>
         <?php else: ?>
           <p class="assessment-thread-meta text-xs color-muted">
-            <span class="font-medium color-strong"><?= e($patient_name); ?></span>
+            <span class="font-medium color-strong"><?= e($client_name); ?></span>
           </p>
           <p class="assessment-thread-pending mt-1 px-4 py-3 rounded-2xl rounded-tl-sm border border-dashed
             border-tone-300 text-base color-muted">No reply yet.</p>

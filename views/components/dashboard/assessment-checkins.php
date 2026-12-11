@@ -2,7 +2,7 @@
 
 /**
  * Component: Assessment check-ins
- * Purpose: The patient's self check-ins (from /account/treatment/checkin), so staff can see how earlier
+ * Purpose: The client's self check-ins (from /account/treatment/checkin), so staff can see how earlier
  *          treatment went and what the doctor decided about it.
  * Structure: List, newest first: product, order and date, outcome and refill badges, then the answers
  *            (facts rows: question and answer, like the renewal check-in) and the photo placeholders under a
@@ -12,13 +12,13 @@
  * Data: checkins (list of product, order, date, outcome (badge config), refill, answers (label, value), photos (angle labels),
  *       and optional decision (badge, text) and action (button config)).
  *       Built by follow_up_checkins() in includes/follow-ups-state.php; used on the assessment review (which adds
- *       action) and the patient record (views/pages/dashboard/patient.php, read only).
+ *       action) and the client record (views/pages/dashboard/client.php, read only).
  */
 $checkins = $checkins ?? [];
 ?>
 <?php if ($checkins === []): ?>
   <p class="assessment-checkins-empty text-base text-pretty color-muted">
-    No check-ins yet. They show here after the patient checks in from their account.
+    No check-ins yet. They show here after the client checks in from their account.
   </p>
 <?php else: ?>
   <ol class="assessment-checkins grid gap-4" role="list">

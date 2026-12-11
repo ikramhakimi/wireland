@@ -3,8 +3,8 @@
 /**
  * Page: Dashboard assessments
  * Purpose: Default doctor review queue. Doctors find work by what it is waiting on, then claim or review it.
- * Structure: Claim status; sidebar | content. Sidebar (from lg): Mine views (Patient Replies, In Review,
- *            Awaiting Patient, Pending Consult, then a Follow-ups link to the doctor's follow-up queue), Team views (Open, All Active, Reviewed) and Active by Owner
+ * Structure: Claim status; sidebar | content. Sidebar (from lg): Mine views (Client Replies, In Review,
+ *            Awaiting Client, Pending Consult, then a Follow-ups link to the doctor's follow-up queue), Team views (Open, All Active, Reviewed) and Active by Owner
  *            (filters All Active). Below lg the sidebar collapses into a Browse Queue disclosure above the content.
  *            Sidebar and disclosure start with the finder and end with Reset Demo.
  *            Content: view title (page h1), count, then dashboard/queue-card cards
@@ -33,12 +33,12 @@ $query       = trim((string) filter_input(INPUT_GET, 'q'));
 $case_id     = (string) filter_input(INPUT_GET, 'case');
 
 $views = [
-  'replies'  => ['label' => 'Patient Replies', 'icon' => 'chat-history-line', 'empty' => 'No patient replies to review.'],
+  'replies'  => ['label' => 'Client Replies', 'icon' => 'chat-history-line', 'empty' => 'No client replies to review.'],
   'review'   => ['label' => 'In Review', 'icon' => 'file-copy-line', 'empty' => 'No assessments in review.'],
   'waiting'  => [
-    'label' => 'Awaiting Patient',
+    'label' => 'Awaiting Client',
     'icon'  => 'time-line',
-    'empty' => 'No assessments awaiting a patient reply.',
+    'empty' => 'No assessments awaiting a client reply.',
   ],
   'consults' => ['label' => 'Pending Consult', 'icon' => 'calendar-line', 'empty' => 'No pending consultations.'],
   'open'     => ['label' => 'Open', 'icon' => 'stack-line', 'empty' => 'No assessments available to claim.'],
@@ -93,7 +93,7 @@ foreach ($queue['mine'] as $record) {
 }
 $view_counts = array_map('count', $view_rows);
 
-// Default view: patient replies, then In Review; Open while the doctor has no cases. A claim opens its case's view.
+// Default view: client replies, then In Review; Open while the doctor has no cases. A claim opens its case's view.
 if (!isset($views[$view_key])) {
   $view_key = $view_counts['replies'] > 0 ? 'replies' : 'review';
   if ($queue['mine'] === [] && $view_counts['open'] > 0) {
@@ -143,9 +143,9 @@ $rows      = array_values(array_filter($pool_rows, static function (array $recor
   if (!$is_search) {
     return $owner_key === '' || ($record['doctor'] ?? 'unclaimed') === $owner_key;
   }
-  $name = $assessments['patients'][$record['patient_id']]['name'] ?? '';
+  $name = $assessments['clients'][$record['client_id']]['name'] ?? '';
 
-  return stripos(implode(' ', [$name, $record['id'], $record['patient_id']]), $query) !== false;
+  return stripos(implode(' ', [$name, $record['id'], $record['client_id']]), $query) !== false;
 }));
 
 $rows_by_status = [];

@@ -119,7 +119,7 @@ Other modified files in `git status` predate this work. Leave them alone.
 
 1. **Test patient reply on a released Awaiting case.** It should become New in Open. This is the only untested
    path in the claim/release flow; if it breaks, a case can disappear from every tab. The path runs via
-   `/account` (`patient_reply` action). The user said "nanti dulu", so ask first.
+   `/account` (`client_reply` action). The user said "nanti dulu", so ask first.
 2. **Stale list.** A list left open shows cases another doctor already claimed; Claim then fails gracefully.
    Idea: a small "Updated 2 min ago · Refresh" line. The user hasn't decided whether 2–5 doctors need it.
 3. **Review page (`/dashboard/assessment/?id=…&queue=workflow-list`)** has had no full desktop/mobile UI review

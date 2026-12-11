@@ -1,6 +1,6 @@
 <?php
 // Section: How hair grows
-// Purpose: Explains the three-phase hair cycle, then shows patient results, so visitors understand why any
+// Purpose: Explains the three-phase hair cycle, then shows client results, so visitors understand why any
 //          routine takes months to show.
 // Data: $hair_cycle_headline, $hair_cycle_phases (title, text, icon), $hair_cycle_months (shared month photos),
 //       $hair_cycle_results (card-cycle config), $hair_cycle_button.
@@ -13,7 +13,7 @@ $hair_cycle_headline = [
   'topic'     => 'How hair grows',
   'title'     => 'In cycles. That’s why it takes months.',
   'subtitle'  => 'Every hair on your head is somewhere in this loop. It’s why results take a few months to show. '
-    . 'Here’s what that looks like for real patients.',
+    . 'Here’s what that looks like for real clients.',
   'alignment' => $alignment,
 ];
 $hair_cycle_phases = [
@@ -49,46 +49,46 @@ $hair_cycle_months = [
 ];
 $hair_cycle_results = [
   [
-    'id'      => 'hair-cycle-crown',
-    'aspect'  => 'portrait-landscape',
-    'months'  => $hair_cycle_months,
-    'patient' => [
+    'id'     => 'hair-cycle-crown',
+    'aspect' => 'portrait-landscape',
+    'months' => $hair_cycle_months,
+    'client' => [
       'name' => 'Thinning at the Crown',
       'meta' => 'Minoxidil 5% Solution',
     ],
   ],
   [
-    'id'      => 'hair-cycle-hairline',
-    'aspect'  => 'portrait-landscape',
-    'months'  => $hair_cycle_months,
-    'patient' => [
+    'id'     => 'hair-cycle-hairline',
+    'aspect' => 'portrait-landscape',
+    'months' => $hair_cycle_months,
+    'client' => [
       'name' => 'Receding Hairline',
       'meta' => 'Finasteride 1 mg + Minoxidil 5%',
     ],
   ],
   [
-    'id'      => 'hair-cycle-overall',
-    'aspect'  => 'portrait-landscape',
-    'months'  => $hair_cycle_months,
-    'patient' => [
+    'id'     => 'hair-cycle-overall',
+    'aspect' => 'portrait-landscape',
+    'months' => $hair_cycle_months,
+    'client' => [
       'name' => 'Overall Thinning',
       'meta' => 'PRP Hair Treatment',
     ],
   ],
   [
-    'id'      => 'hair-cycle-temples',
-    'aspect'  => 'portrait-landscape',
-    'months'  => $hair_cycle_months,
-    'patient' => [
+    'id'     => 'hair-cycle-temples',
+    'aspect' => 'portrait-landscape',
+    'months' => $hair_cycle_months,
+    'client' => [
       'name' => 'Thinning at the Temples',
       'meta' => 'Minoxidil 5% Foam',
     ],
   ],
   [
-    'id'      => 'hair-cycle-parting',
-    'aspect'  => 'portrait-landscape',
-    'months'  => $hair_cycle_months,
-    'patient' => [
+    'id'     => 'hair-cycle-parting',
+    'aspect' => 'portrait-landscape',
+    'months' => $hair_cycle_months,
+    'client' => [
       'name' => 'Widening Parting',
       'meta' => 'Minoxidil 2% Solution',
     ],
@@ -97,7 +97,7 @@ $hair_cycle_results = [
 // Each card spans 2 of 3 columns (1.5 per view) from md; mobile keeps native scrolling. Gap matches gap-3.
 $hair_cycle_carousel = [
   'id'              => 'hair-cycle-results',
-  'label'           => 'Patient results',
+  'label'           => 'Client results',
   'class'           => 'mt-6',
   'tablet_columns'  => 1.5,
   'desktop_columns' => 1.5,
@@ -131,7 +131,7 @@ $hair_cycle_carousel = [
       <span class="size-8 flex-center bg-tone-100 rounded-full color-muted">
         <?php svg('information-line', 'size-5 shrink-0'); ?>
       </span>
-      <span>Real patients. Results vary from person to person.</span>
+      <span>Real clients. Results vary from person to person.</span>
     </p>
   </div>
 </section>

@@ -32,7 +32,7 @@ return static function (array $record) use (
     '1-3y'     => '1–3y',
     'over-3y'  => '3y+',
   ];
-  // Round reason. A Renewal or Concern round reports the patient's check-in answers instead of the quiz.
+  // Round reason. A Renewal or Concern round reports the client's check-in answers instead of the quiz.
   $reason        = $record['round_reason'];
   $is_renewal    = $reason === 'renewal';
   $is_checkin    = in_array($reason, ['renewal', 'concern'], true);
@@ -51,13 +51,13 @@ return static function (array $record) use (
     : 'Hair ' . mb_strtolower($checkin_label('change')) . ', shedding ' . mb_strtolower($checkin_label('shedding'));
   $doctor      = doctor_short_name($assessments['doctors'], $record['doctor'] ?? null);
   $is_mine     = ($record['doctor'] ?? '') === $assessments['signed_in'];
-  // Unclaimed: New, or Awaiting Patient after the claiming doctor released it.
+  // Unclaimed: New, or Awaiting Client after the claiming doctor released it.
   $is_open     = ($record['doctor'] ?? null) === null && in_array($record['status'], ['new', 'awaiting'], true);
   $released_by = doctor_short_name($assessments['doctors'], $record['released_by'] ?? null);
   $previous    = doctor_short_name($assessments['doctors'], $record['previous_doctor'] ?? null);
   $waiting     = assessment_days_between($record['submitted'], $today);
   $waiting_days = $config['rules']['waiting_days'];
-  // Heat level for a number of days waited, shared by submitted age and patient reply age.
+  // Heat level for a number of days waited, shared by submitted age and client reply age.
   $heat_of = static function (int $days) use ($waiting_days): string {
     if ($days >= $waiting_days['critical']) {
       return 'critical';
@@ -69,11 +69,11 @@ return static function (array $record) use (
     return $days >= $waiting_days['warm'] ? 'warm' : 'calm';
   };
   $heat = $heat_of($waiting);
-  // Days since the doctor's question, for cases awaiting the patient.
+  // Days since the doctor's question, for cases awaiting the client.
   $asked = $record['status'] === 'awaiting' && !empty($record['asked_on'])
     ? assessment_days_between($record['asked_on'], $today)
     : null;
-  // Latest patient reply while the case shows Replied, for the row tooltip and the link to it.
+  // Latest client reply while the case shows Replied, for the row tooltip and the link to it.
   $replies      = array_values(array_filter(
     $record['thread'],
     static fn (array $entry): bool => ($entry['reply'] ?? '') !== '',
@@ -106,7 +106,7 @@ return static function (array $record) use (
 
   return [
     'record'      => $record,
-    'patient'     => $assessments['patients'][$record['patient_id']] ?? ['name' => $record['patient_id']],
+    'client'     => $assessments['clients'][$record['client_id']] ?? ['name' => $record['client_id']],
     'status'      => $status,
     'changes'     => $is_renewal
       ? 'Renewing ' . ($record['renewal_of'] !== '' ? $record['renewal_of']
@@ -129,7 +129,7 @@ return static function (array $record) use (
     'flags'       => array_values($flags),
     'age'         => $waiting <= 0 ? 'Today' : $waiting . 'd',
     'heat'        => $heat,
-    // Age and heat since the doctor asked the patient, or '' when not awaiting a reply.
+    // Age and heat since the doctor asked the client, or '' when not awaiting a reply.
     'asked_age'   => $asked === null ? '' : ($asked <= 0 ? 'Today' : $asked . 'd'),
     'asked_heat'  => $asked === null ? '' : $heat_of($asked),
     'date_label'  => $date_label,

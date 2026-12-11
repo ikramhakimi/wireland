@@ -1,12 +1,12 @@
 <?php
 
 // Demo registration only: validate contact details and retain records in the current session.
-$directory = require __DIR__ . '/dashboard-patients-state.php';
+$directory = require __DIR__ . '/dashboard-clients-state.php';
 $values    = ['name' => '', 'sex' => '', 'email' => '', 'phone' => ''];
 $errors    = [];
 
-if (!isset($_SESSION['dashboard_patient_token'])) {
-  $_SESSION['dashboard_patient_token'] = bin2hex(random_bytes(32));
+if (!isset($_SESSION['dashboard_client_token'])) {
+  $_SESSION['dashboard_client_token'] = bin2hex(random_bytes(32));
 }
 
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
@@ -15,14 +15,14 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
   }
 
   $token = is_string($_POST['token'] ?? null) ? $_POST['token'] : '';
-  if (!hash_equals($_SESSION['dashboard_patient_token'], $token)) {
+  if (!hash_equals($_SESSION['dashboard_client_token'], $token)) {
     $errors['form'] = 'This form has expired. Reload the page and try again.';
   }
   if ($values['name'] === '' || strlen($values['name']) > 150) {
-    $errors['name'] = 'Enter a patient name of up to 150 characters.';
+    $errors['name'] = 'Enter a client name of up to 150 characters.';
   }
   if (!in_array($values['sex'], ['male', 'female'], true)) {
-    $errors['sex'] = 'Select the patient’s sex.';
+    $errors['sex'] = 'Select the client’s sex.';
   }
   if (strlen($values['email']) > 254 || !filter_var($values['email'], FILTER_VALIDATE_EMAIL)) {
     $errors['email'] = 'Enter a valid email address.';
@@ -31,17 +31,17 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     || strlen(preg_replace('/\D/', '', $values['phone'])) < 7) {
     $errors['phone'] = 'Enter a valid phone number, including the area or country code.';
   }
-  foreach ($directory['patients'] as $patient) {
-    if (strcasecmp($patient['email'], $values['email']) === 0) {
-      $errors['email'] = 'This email is already registered. Find the patient in Patients.';
+  foreach ($directory['clients'] as $client) {
+    if (strcasecmp($client['email'], $values['email']) === 0) {
+      $errors['email'] = 'This email is already registered. Find the client in Clients.';
       break;
     }
   }
 
   if ($errors === []) {
-    $patient_id = 'PT-' . strtoupper(bin2hex(random_bytes(4)));
-    $_SESSION['dashboard_patients'][$patient_id] = [
-      'id'                 => $patient_id,
+    $client_id = 'PT-' . strtoupper(bin2hex(random_bytes(4)));
+    $_SESSION['dashboard_clients'][$client_id] = [
+      'id'                 => $client_id,
       'name'               => $values['name'],
       'sex'                => $values['sex'],
       'email'              => $values['email'],
@@ -59,8 +59,8 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
       'products_purchased' => 0,
       'clinic_note'        => 'No clinic visit recorded.',
     ];
-    $_SESSION['dashboard_patient_registered'] = true;
-    header('Location: ' . asset_url('dashboard/patients/'), true, 303);
+    $_SESSION['dashboard_client_registered'] = true;
+    header('Location: ' . asset_url('dashboard/clients/'), true, 303);
     exit;
   }
 }
@@ -68,5 +68,5 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
 return [
   'values' => $values,
   'errors' => $errors,
-  'token'  => $_SESSION['dashboard_patient_token'],
+  'token'  => $_SESSION['dashboard_client_token'],
 ];

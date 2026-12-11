@@ -2,16 +2,16 @@
 
 /**
  * Page: Account overview (simplified)
- * Purpose: Where patients land. Assessment first, then one card per product order: delivery, the WhatsApp
+ * Purpose: Where clients land. Assessment first, then one card per product order: delivery, the WhatsApp
  *          follow-up, a once-only self check-in, the doctor's summary and the next refill.
  * Structure: Assessment states (new, pending, needs_info, plan_ready) render the full version's page
  *            (views/pages/account/full.php) unchanged. From the first order on: account layout; greeting; flash;
  *            active cards (latest order per product: 4-stage tracker, status, delivery timeline or supply,
  *            doctor summary, facts, actions); past orders (older orders and stopped products) as muted cards below, always shown.
  * Data: includes/follow-ups-state.php (session demo follow-ups shared with /dashboard/follow-ups),
- *       includes/account-data.php (patient, nav; mapped to its on_treatment data). Sample patient PT-2001.
+ *       includes/account-data.php (client, nav; mapped to its on_treatment data). Sample client PT-2001.
  * Preview: the 'overview' group in includes/preview-states.php. 'live' (default) reads the session; the
- *          other follow-up states show a fixed sample with two archived past orders. care_* states show a patient
+ *          other follow-up states show a fixed sample with two archived past orders. care_* states show a client
  *          without an assessment: care product cards, the assessment offer on top, and on the card after a
  *          check-in with little progress or a doctor handover.
  * Combined: care_shipped_pending, care_shipped_needs_info, care_done_plan_ready show the assessment status
@@ -42,7 +42,7 @@ $combined_states = [
 $status_view = null;
 $mode_title  = '';
 
-// Live: the patient's latest assessment from the dashboard session shows above their orders, in the same
+// Live: the client's latest assessment from the dashboard session shows above their orders, in the same
 // combined layout. Read in its own scope so the state file's variables stay out of this page.
 if ($preview === 'live') {
   $account_live_assessment = (static function (): ?array {
@@ -50,7 +50,7 @@ if ($preview === 'live') {
     $config      = $assessments['config'];
     $own         = array_filter(
       $assessments['records'],
-      static fn (array $record): bool => $record['patient_id'] === $config['account_patient'],
+      static fn (array $record): bool => $record['client_id'] === $config['account_client'],
     );
 
     if ($own === []) {
@@ -64,7 +64,7 @@ if ($preview === 'live') {
     );
     $record   = $own[0];
     $question = end($record['thread']) ?: [];
-    // The patient's own answer a doctor question is about (ticked in the dashboard); '' if general.
+    // The client's own answer a doctor question is about (ticked in the dashboard); '' if general.
     // "<question ID>:<option>" is one chosen option; a plain question ID is the whole answer.
     $answer_of = static function (string $about) use ($assessments, $record): string {
       [$question_id, $option] = array_pad(explode(':', $about, 2), 2, null);
@@ -77,7 +77,7 @@ if ($preview === 'live') {
       return implode(', ', assessment_answer_labels($question, $option ?? ($record['answers'][$question_id] ?? [])));
     };
     // Questions in one round, one bubble each. Rounds saved before items existed have one question;
-    // about: the patient's answers the question refers to (one ID or a list).
+    // about: the client's answers the question refers to (one ID or a list).
     $items_of  = static fn (array $round): array => array_map(static fn (array $item): array => [
       'about' => array_values(array_filter(array_map($answer_of, (array) ($item['about'] ?? [])))),
       'text'  => $item['text'],
@@ -98,7 +98,7 @@ if ($preview === 'live') {
       $record['products'],
     )));
     $products = $saved !== [] || $stopped ? [$record['decision'] => $saved] + $samples : $samples;
-    // A consultation the patient still has to book (Clinic Visit or Video Call); its outcome replaces the note.
+    // A consultation the client still has to book (Clinic Visit or Video Call); its outcome replaces the note.
     $consult  = $record['consultation'] ?? null;
     $is_done  = ($consult['status'] ?? '') === 'done';
 
@@ -135,7 +135,7 @@ if ($preview === 'live') {
       'answers'        => array_map(static fn ($answer): array => (array) $answer, $record['answers']),
       'flags'          => [],
       'follow_ups'     => [],
-      // Answered rounds, oldest first. The open question (Awaiting Patient) is 'message' instead.
+      // Answered rounds, oldest first. The open question (Awaiting Client) is 'message' instead.
       'thread_history' => array_values(array_map(static fn (array $round): array => [
         'question'   => $round['question'],
         'items'      => $items_of($round),
@@ -168,20 +168,20 @@ if (isset($combined_states[$preview])) {
   unset($account_embed);
 }
 
-// Care-product states: a patient who bought care products without an assessment (account data maps to 'new').
+// Care-product states: a client who bought care products without an assessment (account data maps to 'new').
 $is_care_preview = strpos($preview, 'care_') === 0;
 $account_preview_state ??= $is_care_preview ? 'new' : 'on_treatment';
 require __DIR__ . '/../../includes/assessment-quiz-data.php';
 $account    = require __DIR__ . '/../../includes/account-data.php';
 $follow_ups = require __DIR__ . '/../../includes/follow-ups-state.php';
-$patient_id = 'PT-2001';
+$client_id  = 'PT-2001';
 $today      = $follow_ups['today'];
 $rules      = $follow_ups['config']['rules'];
 
 // Preview states: one fixed sample product per state; 'live' reads the session chains.
 $sample      = static fn (array $changes): array => array_merge([
   'id'            => 'FU-PREVIEW',
-  'patient_id'    => $patient_id,
+  'client_id'     => $client_id,
   'order_id'      => 'RR-10531',
   'product_id'    => 'PRD-006',
   'journey_start' => follow_up_date($today, -83),
@@ -279,9 +279,9 @@ $samples      += [
 ];
 $chains = isset($samples[$preview])
   ? array_merge($samples[$preview], $preview === 'done_care' || $is_care_preview ? [] : $past_samples)
-  : ($follow_ups['chains'][$patient_id] ?? []);
+  : ($follow_ups['chains'][$client_id] ?? []);
 
-// Assessment offer: always shown below the cards while the patient has no assessment (not dismissible).
+// Assessment offer: always shown below the cards while the client has no assessment (not dismissible).
 // Same parts as the full version's 'new' state under a section heading: How it works steps, start button,
 // inline facts.
 $has_assessment   = $account['assessments'] !== [];
@@ -307,7 +307,7 @@ $assessment_offer = $has_assessment ? [] : [
 ];
 
 // Popular everyday care under the offer (same section as the full version's 'new' state), server-rendered from
-// the quiz defaults and leaving out products the patient already has.
+// the quiz defaults and leaving out products the client already has.
 $bought_ids    = array_column($chains, 'product_id');
 $popular_cards = $has_assessment ? [] : array_values(array_map(
   static fn (array $item): array => [
@@ -350,7 +350,7 @@ $renewal_of    = static function (array $record) use ($renewal_state): array {
     ? ['can_start' => true, 'is_open' => false, 'url' => asset_url('account/renewal')]
     : ($renewal_state['renewal_for'])($record['id']);
 };
-// Concern check-in (live only, the session patient): Tell Your Doctor once their assessment has a decision, or a
+// Concern check-in (live only, the session client): Tell Your Doctor once their assessment has a decision, or a
 // note while a Concern is with the doctor. [] hides the callout.
 $concern       = $preview === 'live' && $renewal_state !== null ? $renewal_state['concern'] : null;
 $concern_entry = $concern === null || (!$concern['can_start'] && !$concern['is_open']) ? [] : [
@@ -385,7 +385,7 @@ $statuses        = [
   'renewal'     => ['label' => 'Renew your prescription', 'icon' => 'loop-right-line', 'tone' => 'attention'],
 ];
 
-// Patient-facing status of a product, from the latest record of its follow-up chain.
+// Client-facing status of a product, from the latest record of its follow-up chain.
 $status_key = static function (array $record) use ($today, $rules): string {
   if (($record['delivery'] ?? null) !== null) {
     return $record['delivery']['status'];
@@ -639,7 +639,7 @@ $account_layout = [
           <?php if ($mode_title !== ''): ?>
             <?= e($mode_title); ?>
           <?php else: ?>
-            Hi <?= e($account['patient']['first_name']); ?>, here’s how your treatment is going
+            Hi <?= e($account['client']['first_name']); ?>, here’s how your treatment is going
           <?php endif; ?>
         </h1>
         <p class="account-description mt-2 max-w-lg text-sm text-pretty color-muted">

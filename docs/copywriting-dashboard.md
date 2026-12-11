@@ -3,7 +3,7 @@
 ## Scope and Audience
 
 Use this guide for dashboard copy intended for doctors, operations staff and administrators.
-Use `docs/copywriting.md` for the public website and patient-facing content.
+Use `docs/copywriting.md` for the public website and client-facing content.
 For dashboard wording, this guide takes priority where the two guides differ.
 Apply changes only within the requested scope.
 

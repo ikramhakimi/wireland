@@ -12,7 +12,7 @@ $page_current     = 'home';
 // Home 5 headline copy: one line per section; only the hair cycle keeps a (shortened) subtitle.
 $how_it_works_copy = ['subtitle' => ''];
 $hair_cycle_copy  = [
-  'subtitle' => 'Here’s what a few cycles look like for real patients.',
+  'subtitle' => 'Here’s what a few cycles look like for real clients.',
 ];
 $treatments_copy   = [
   'title'    => 'Treatments your doctor may suggest after your assessment.',

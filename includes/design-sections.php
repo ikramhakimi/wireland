@@ -54,6 +54,7 @@ return [
     ['label' => 'Header', 'target' => null, 'file' => null],
     ['label' => 'Tabs', 'target' => 'design-tabs', 'file' => 'tabs'],
     ['label' => 'Dashboard Header', 'target' => 'design-dashboard-header', 'file' => 'dashboard-header'],
+    ['label' => 'Dashboard Topbar', 'target' => 'design-dashboard-topbar', 'file' => 'dashboard-topbar'],
     ['label' => 'Breadcrumbs', 'target' => 'design-breadcrumbs', 'file' => 'breadcrumbs'],
     ['label' => 'Pagination', 'target' => 'design-pagination', 'file' => 'pagination'],
   ],

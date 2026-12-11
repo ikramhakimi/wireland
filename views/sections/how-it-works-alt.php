@@ -250,7 +250,7 @@ $treatment_items = [
                       Hi! How’s your treatment routine going?
                     </li>
                     <li class="chat-message max-w-[90%] self-end px-3 py-2 rounded-lg bg-blue-50 color-strong">
-                      <span class="chat-speaker sr-only">Patient: </span>
+                      <span class="chat-speaker sr-only">Client: </span>
                       Going well. I’ve been keeping to my plan.
                     </li>
                     <li class="chat-message max-w-[90%] self-start px-3 py-2 rounded-lg bg-tone-100 color-default">

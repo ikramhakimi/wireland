@@ -2,7 +2,7 @@
 
 /**
  * Component: Queue thread
- * Purpose: Preview the first question and patient replies in an assessment queue card.
+ * Purpose: Preview the first question and client replies in an assessment queue card.
  * Structure: Question and replies in one panel with screen-reader labels.
  * Data: question (string), replies (list of strings).
  */
@@ -16,7 +16,7 @@ if ($question === '') {
   </p>
   <?php foreach ($replies as $reply): ?>
     <p class="queue-thread-reply text-lg font-medium text-pretty color-strong">
-      <span class="sr-only">Patient reply: </span><?= e($reply); ?>
+      <span class="sr-only">Client reply: </span><?= e($reply); ?>
     </p>
   <?php endforeach; ?>
 </div>

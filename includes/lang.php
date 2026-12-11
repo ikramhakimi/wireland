@@ -4,7 +4,7 @@
  * Language strings
  * Purpose: Look up UI copy from lang/<locale>/<file>.php with a dot key.
  * Structure: The first key segment is the file (site, dashboard); the rest walk the nested array.
- * Data: t('site.navbar.log_in'), or t('dashboard.patients.count', ['count' => 3]) for ":count" placeholders.
+ * Data: t('site.navbar.log_in'), or t('dashboard.clients.count', ['count' => 3]) for ":count" placeholders.
  *       Returns the raw string; escape on output with e(). Missing keys return the key so gaps show in the browser.
  */
 

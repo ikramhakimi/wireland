@@ -168,7 +168,7 @@ $detail_items = array_values(array_filter([
 // Left column, above Product Details. [confirm] Quote needs the doctor's sign-off.
 $note_doctor  = doctor_profiles(require __DIR__ . '/../../includes/doctors-data.php', ['rujhan'])[0] ?? null;
 $doctor_note  = 'If your scalp has no particular concerns, you do not need anything stronger than a gentle daily '
-  . 'cleanser. This is the one we suggest to patients between clinic visits.';
+  . 'cleanser. This is the one we suggest to clients between clinic visits.';
 
 // WhatsApp help below the cart form.
 $whatsapp_href = 'https://wa.me/601116741858?text='

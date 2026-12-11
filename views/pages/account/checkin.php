@@ -2,7 +2,7 @@
 
 /**
  * Page: Treatment check-in
- * Purpose: The patient's follow-up check-in for their doctor: progress photos, then 4 short questions.
+ * Purpose: The client's follow-up check-in for their doctor: progress photos, then 4 short questions.
  *          Same distraction-free flow as the assessment quiz; finishing returns to /account (check-in review).
  * Structure: Quiz focus header; photo step (3 angles, at least 2 photos; previews only, nothing uploads);
  *            question steps (single choice advances; multiple choice uses Continue).

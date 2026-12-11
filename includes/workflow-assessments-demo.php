@@ -2,10 +2,10 @@
 
 /**
  * Additional demo assessments for the workflow queue, including two active cases claimed by another doctor.
- * Dates are relative to the seed date. One assessment per patient: each case has its own demo patient (PT-1101
- * onwards, fictional, not in the Patients directory). AS-3100 has two rounds: an expired prescription, then a
+ * Dates are relative to the seed date. One assessment per client: each case has its own demo client (PT-1101
+ * onwards, fictional, not in the Clients directory). AS-3100 has two rounds: an expired prescription, then a
  * renewal waiting in Open.
- * Returns patients (by ID, same fields as includes/assessments-data.php patients) and records.
+ * Returns clients (by ID, same fields as includes/assessments-data.php clients) and records.
  */
 
 $claimed = ['doctor' => 'rujhan', 'claimed_on' => -4];
@@ -56,7 +56,7 @@ $answer_sets = [
   ['changes' => ['crown'], 'duration' => '1-3y', 'health' => ['none']],
   ['changes' => ['patches'], 'duration' => '6-12m', 'health' => ['thyroid']],
 ];
-// Demo patients in case order: name and sex (the sex answer follows the patient, so the card avatar matches).
+// Demo clients in case order: name and sex (the sex answer follows the client, so the card avatar matches).
 $people = [
   ['Haziq Iskandar bin Roslan', 'male'],
   ['Kelvin Ong Wei Jie', 'male'],
@@ -91,10 +91,10 @@ $people = [
   ['Elaine Koh Shu Fen', 'female'],
   ['Danial Haikal bin Fauzi', 'male'],
 ];
-$patients = [];
+$clients = [];
 foreach ($people as $index => [$name, $sex]) {
-  $id            = 'PT-' . (1101 + $index);
-  $patients[$id] = [
+  $id           = 'PT-' . (1101 + $index);
+  $clients[$id] = [
     'id'                 => $id,
     'name'               => $name,
     'sex'                => $sex,
@@ -108,18 +108,18 @@ foreach ($people as $index => [$name, $sex]) {
     'products_purchased' => 0,
   ];
 }
-$patient_ids = array_keys($patients);
-$records     = [];
+$client_ids = array_keys($clients);
+$records    = [];
 foreach ($scenarios as $scenario) {
   foreach ($answer_sets as $index => $answers) {
-    $offset     = count($records);
-    $patient_id = $patient_ids[$offset];
-    $records[]  = $scenario + [
-      'id'         => 'AS-' . (3101 + $offset),
-      'patient_id' => $patient_id,
-      'submitted'  => -5 - $index,
-      'answers'    => $answers + [
-        'sex'      => $patients[$patient_id]['sex'],
+    $offset    = count($records);
+    $client_id = $client_ids[$offset];
+    $records[] = $scenario + [
+      'id'        => 'AS-' . (3101 + $offset),
+      'client_id' => $client_id,
+      'submitted' => -5 - $index,
+      'answers'   => $answers + [
+        'sex'      => $clients[$client_id]['sex'],
         'age'      => '25-34',
         'progress' => 'slow',
         'family'   => ['none'],
@@ -178,10 +178,10 @@ $other_cases  = [
 // Answers, submitted date and photos come from the second and third New cases.
 $other_base = [$records[1], $records[2]];
 foreach (array_keys($other_cases) as $index => $id) {
-  $patient_id               = $patient_ids[count($records)];
-  $record                   = ['id' => $id, 'patient_id' => $patient_id] + $other_cases[$id] + $other_base[$index];
-  $record['answers']['sex'] = $patients[$patient_id]['sex'];
+  $client_id                = $client_ids[count($records)];
+  $record                   = ['id' => $id, 'client_id' => $client_id] + $other_cases[$id] + $other_base[$index];
+  $record['answers']['sex'] = $clients[$client_id]['sex'];
   $records[]                = $record;
 }
 
-return ['patients' => $patients, 'records' => $records];
+return ['clients' => $clients, 'records' => $records];

@@ -66,7 +66,7 @@ Rules come in three tiers:
 ## Copywriting
 
 - Dashboard copy: follow `docs/copywriting-dashboard.md`.
-- Public/patient-facing copy: follow `docs/copywriting.md`.
+- Public/client-facing copy: follow `docs/copywriting.md`.
 - Apply only to copy within the requested scope.
 
 ---

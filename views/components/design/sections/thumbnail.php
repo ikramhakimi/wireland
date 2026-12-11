@@ -7,7 +7,7 @@ $design_thumbnail_examples = [
   [
     'title' => 'Avatar',
     'type'  => 'avatar',
-    'note'  => 'Use for doctors, patients and customers. 24 for inline mentions, 32 for chat and table rows, '
+    'note'  => 'Use for doctors, clients and customers. 24 for inline mentions, 32 for chat and table rows, '
       . '40 for compact lists, 48 for lists, 64 for cards, 80 for profile headers.',
   ],
   [

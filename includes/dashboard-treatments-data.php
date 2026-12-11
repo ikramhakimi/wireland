@@ -149,7 +149,7 @@ return [
       ],
       'results'     => [
         'title'    => 'Real results, unretouched.',
-        'subtitle' => 'Photos from our patients at their 6-month review. Results vary between people.',
+        'subtitle' => 'Photos from our clients at their 6-month review. Results vary between people.',
         'cases'    => [
           ['title' => 'Crown',     'treatment' => 'Tablet plan', 'timeframe' => '6 months'],
           ['title' => 'Hairline',  'treatment' => 'Combined plan', 'timeframe' => '9 months'],
@@ -298,7 +298,7 @@ return [
       ],
       'results'     => [
         'title'    => 'Real results, unretouched.',
-        'subtitle' => 'Photos from our patients at their 6-month review. Results vary between people.',
+        'subtitle' => 'Photos from our clients at their 6-month review. Results vary between people.',
         'cases'    => [
           ['title' => 'Crown',            'treatment' => 'Course of 4 sessions', 'timeframe' => '6 months'],
           ['title' => 'Diffuse Thinning', 'treatment' => 'Course of 3 sessions', 'timeframe' => '6 months'],
@@ -437,7 +437,7 @@ return [
       ],
       'results'     => [
         'title'    => 'Real results, unretouched.',
-        'subtitle' => 'Before and after photos from our patients at their 12-month review. Results vary between people.',
+        'subtitle' => 'Before and after photos from our clients at their 12-month review. Results vary between people.',
         'cases'    => [
           ['title' => 'Frontal Hairline', 'treatment' => 'Around 2,500 grafts', 'timeframe' => '12 months'],
           ['title' => 'Temples',          'treatment' => 'Around 1,800 grafts', 'timeframe' => '12 months'],
@@ -570,7 +570,7 @@ return [
       ],
       'results'     => [
         'title'    => 'Real results, unretouched.',
-        'subtitle' => 'Photos from our patients at their 6-month review. Results vary between people.',
+        'subtitle' => 'Photos from our clients at their 6-month review. Results vary between people.',
         'cases'    => [
           ['title' => 'Crown',            'treatment' => '24 sessions', 'timeframe' => '6 months'],
           ['title' => 'Part Line',        'treatment' => '24 sessions with medication', 'timeframe' => '6 months'],
@@ -713,7 +713,7 @@ return [
       ],
       'results'     => [
         'title'    => 'Real results, unretouched.',
-        'subtitle' => 'Photos from our patients at their 4-month review. Results vary between people.',
+        'subtitle' => 'Photos from our clients at their 4-month review. Results vary between people.',
         'cases'    => [
           ['title' => 'Diffuse Thinning', 'treatment' => 'Course of 6 sessions', 'timeframe' => '4 months'],
           ['title' => 'Crown',            'treatment' => 'Course of 4 sessions', 'timeframe' => '4 months'],
@@ -852,7 +852,7 @@ return [
       ],
       'results'     => [
         'title'    => 'Real results, unretouched.',
-        'subtitle' => 'Photos from our patients at their 6-month review. Results vary between people.',
+        'subtitle' => 'Photos from our clients at their 6-month review. Results vary between people.',
         'cases'    => [
           ['title' => 'Diffuse Thinning', 'treatment' => 'Course of 3 sessions', 'timeframe' => '6 months'],
           ['title' => 'Crown',            'treatment' => 'Single session', 'timeframe' => '4 months'],
@@ -1003,7 +1003,7 @@ return [
       ],
       'results'     => [
         'title'    => 'Real results, unretouched.',
-        'subtitle' => 'Photos from our patients at their final review. Results vary between people.',
+        'subtitle' => 'Photos from our clients at their final review. Results vary between people.',
         'cases'    => [
           ['title' => 'Full Scalp',      'treatment' => '3 sessions', 'timeframe' => '1 month'],
           ['title' => 'Crown',           'treatment' => '2 sessions', 'timeframe' => '1 month'],
@@ -1123,7 +1123,7 @@ return [
       ],
       'results'     => [
         'title'    => 'Real results, unretouched.',
-        'subtitle' => 'Photos from our patients at their 1-month review. Results vary between people.',
+        'subtitle' => 'Photos from our clients at their 1-month review. Results vary between people.',
         'cases'    => [
           ['title' => 'Oily Scalp',  'treatment' => '4 sessions', 'timeframe' => '1 month'],
           ['title' => 'Flaky Scalp', 'treatment' => '2 sessions', 'timeframe' => '1 month'],
@@ -1257,7 +1257,7 @@ return [
       ],
       'results'     => [
         'title'    => 'Real results, unretouched.',
-        'subtitle' => 'Photos from our patients at their 9-month review. Results vary between people.',
+        'subtitle' => 'Photos from our clients at their 9-month review. Results vary between people.',
         'cases'    => [
           ['title' => 'Full Beard',    'treatment' => 'Around 1,800 grafts', 'timeframe' => '9 months'],
           ['title' => 'Eyebrows',      'treatment' => 'Around 400 grafts', 'timeframe' => '9 months'],

@@ -1,6 +1,6 @@
 /**
  * Assessment ask
- * Purpose: On the dashboard review page, keeps the Ask the Patient chips in step with the answers ticked in
+ * Purpose: On the dashboard review page, keeps the Ask the Client chips in step with the answers ticked in
  *   Answers: ticking adds a chip (with its hidden about[] input), unticking removes it, and a chip's × unticks
  *   its answer. The hint says whether the question is general or about how many answers.
  * Required DOM hooks: form.js-component-assessment-ask (id, data-answers: JSON question ID => chip label,
@@ -57,7 +57,7 @@
       chips.insertBefore(chip, next || null);
     };
 
-    // When the form sits in a closed tab (Ask Patient beside the decisions), ticking an answer opens that tab.
+    // When the form sits in a closed tab (Ask Client beside the decisions), ticking an answer opens that tab.
     const openPanel = () => {
       const panel = form.closest('[role="tabpanel"]');
       if (!panel || !panel.hidden) return;

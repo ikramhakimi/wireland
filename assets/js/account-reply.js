@@ -1,6 +1,6 @@
 /**
  * Account reply
- * Purpose: Saves a patient's reply to a doctor's question and shows it in the thread. Prototype record:
+ * Purpose: Saves a client's reply to a doctor's question and shows it in the thread. Prototype record:
  *   localStorage, keyed by assessment ID, so the reply survives refreshes and shows on every account page.
  *   After sending, elements marked data-reply-for="<id>" swap from data-reply-show="open" to "sent".
  *   Follow-up rows in the answers list (.js-account-reply-answer) get the reply text too.
@@ -9,7 +9,7 @@
  *   optional .js-account-reply-answer (data-assessment-id) anywhere on the page;
  *   optional .js-component-chat-composer inside (fires chat-composer:send).
  *   Live /account: a root with data-reply-url and data-reply-token posts the reply to the server
- *   (includes/assessments-state.php, action patient_reply) instead of localStorage. Photos are counted, not sent.
+ *   (includes/assessments-state.php, action client_reply) instead of localStorage. Photos are counted, not sent.
  *   If the post fails, the page reloads so it shows the saved state.
  */
 (() => {
@@ -91,7 +91,7 @@
   const post = (root, id, reply) => {
     const body = new URLSearchParams({
       token:         root.dataset.replyToken,
-      action:        'patient_reply',
+      action:        'client_reply',
       return:        'account',
       assessment_id: id,
       message:       reply.text,

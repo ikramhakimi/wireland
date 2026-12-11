@@ -2,12 +2,12 @@
 
 /**
  * Component: Account status tracker
- * Purpose: Shows where the patient is in their care journey: done stages ticked and dated, the active stage
+ * Purpose: Shows where the client is in their care journey: done stages ticked and dated, the active stage
  *          carrying the current status.
  * Structure: <ol> of stages, each a progress bar with label and note (labels from sm). Mobile shows one
  *            summary line ("Step n of 4 · Stage · Note") under the bars instead.
  * Data: stages (list of label, note), active (index of the current stage), icon (registered SVG for the
- *       active stage), attention (bool; amber active stage for a patient action),
+ *       active stage), attention (bool; amber active stage for a client action),
  *       reply_for (optional assessment ID; with attention, the active stage switches to the calm style and
  *       reply_note once assets/js/account-reply.js marks the reply sent), reply_note, class (extra classes).
  */
@@ -24,7 +24,7 @@ if ($stages === [] || !isset($stages[$active])) {
 }
 
 $stage_count = count($stages);
-// Active-stage looks: attention (patient action) and calm. With reply_for both render, toggled by the reply JS.
+// Active-stage looks: attention (client action) and calm. With reply_for both render, toggled by the reply JS.
 $active_looks = $attention
   ? array_filter([
     'open' => ['bar' => 'bg-amber-600', 'note' => 'font-medium color-warning', 'icon' => 'text-amber-600',

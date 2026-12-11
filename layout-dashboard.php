@@ -42,7 +42,7 @@
     <script src="<?= asset_url('assets/js/products.js'); ?>?v=<?= filemtime(__DIR__ . '/assets/js/products.js'); ?>" defer></script>
     <script src="<?= asset_url('assets/js/modal.js'); ?>?v=<?= filemtime(__DIR__ . '/assets/js/modal.js'); ?>" defer></script>
   <?php endif; ?>
-  <?php if (in_array($page_current ?? '', ['assessments', 'patients', 'products', 'treatments', 'workflow-list', 'workflow-list-sidebar', 'workflow-brief'], true)): ?>
+  <?php if (in_array($page_current ?? '', ['assessments', 'clients', 'products', 'treatments', 'workflow-list', 'workflow-list-sidebar', 'workflow-brief'], true)): ?>
     <script src="<?= asset_url('assets/js/overlays.js'); ?>?v=<?= filemtime(__DIR__ . '/assets/js/overlays.js'); ?>" defer></script>
   <?php endif; ?>
   <?php if (!empty($order_delivery_confirmation)
@@ -53,13 +53,13 @@
     <script src="<?= asset_url('assets/vendor/mermaid/mermaid.min.js'); ?>" defer></script>
     <script src="<?= asset_url('assets/js/flow-diagram.js'); ?>?v=<?= filemtime(__DIR__ . '/assets/js/flow-diagram.js'); ?>" defer></script>
   <?php endif; ?>
-  <?php if (($page_current ?? '') === 'patients'): ?>
-    <script src="<?= asset_url('assets/js/patients.js'); ?>?v=<?= filemtime(__DIR__ . '/assets/js/patients.js'); ?>" defer></script>
+  <?php if (($page_current ?? '') === 'clients'): ?>
+    <script src="<?= asset_url('assets/js/clients.js'); ?>?v=<?= filemtime(__DIR__ . '/assets/js/clients.js'); ?>" defer></script>
   <?php endif; ?>
-  <?php if (!empty($refill_reviews) || in_array($page_current ?? '', ['patients', 'follow-ups'], true)): ?>
+  <?php if (!empty($refill_reviews) || in_array($page_current ?? '', ['clients', 'follow-ups'], true)): ?>
     <script src="<?= asset_url('assets/js/drawer.js'); ?>?v=<?= filemtime(__DIR__ . '/assets/js/drawer.js'); ?>" defer></script>
   <?php endif; ?>
-  <?php if (in_array($page_current ?? '', ['ui-overview', 'datatable-base', 'datatable-thumbnail', 'patients'], true)): ?>
+  <?php if (in_array($page_current ?? '', ['ui-overview', 'datatable-base', 'datatable-thumbnail', 'clients', 'doctors', 'orders', 'products', 'treatments'], true)): ?>
     <script src="<?= asset_url('assets/js/ui-overview-table.js'); ?>?v=<?= filemtime(__DIR__ . '/assets/js/ui-overview-table.js'); ?>" defer></script>
   <?php endif; ?>
   <?php if (in_array($page_current ?? '', ['assessments', 'treatments', 'ui-overview', 'workflow-list'], true)): ?>
@@ -84,50 +84,64 @@
   // Pages set $page_full_width = true to drop the centred content width (e.g. wide flow diagrams).
   // Pages set $page_flush = true to drop the default page padding and pad their own inner elements
   // (e.g. full-width tables, sidebar layouts that run edge to edge).
+  // Pages set $page_fit_viewport = true to lock the panel to the viewport from lg, so the page can scroll an
+  // inner region instead of the window (e.g. data tables with a sticky header and an always-visible footer).
   $page_width_class   = empty($page_full_width) ? 'max-w-8xl' : '';
   $page_padding_class = empty($page_flush) ? 'px-4 py-6 md:p-6' : '';
+  $main_fit_class     = empty($page_fit_viewport) ? '' : 'lg:flex lg:flex-col lg:h-[calc(100dvh-1.25rem)]';
+  $page_fit_class     = empty($page_fit_viewport) ? '' : 'lg:flex lg:flex-col lg:flex-1 lg:min-h-0';
+  // Topbar page icon: the sidebar icon of the current nav link (none for links without one).
+  $dashboard_nav      = require __DIR__ . '/includes/dashboard-nav.php';
+  $nav_links          = array_merge(
+    [$dashboard_nav['overview'], $dashboard_nav['settings']],
+    ...array_column($dashboard_nav['groups'], 'links')
+  );
+  $nav_icon           = '';
+  foreach ($nav_links as $nav_link) {
+    if (in_array($page_nav_current ?? $page_current ?? '', $nav_link['current'], true)) {
+      $nav_icon = $nav_link['icon'] ?? '';
+      break;
+    }
+  }
+  // Pages set $page_topbar to change the topbar; keys they set replace the defaults below
+  // (e.g. 'search' => [] for no finder, 'actions' => [] for no button, 'back' or 'breadcrumbs').
+  $topbar_default     = [
+    'title'       => 'Clients',
+    'icon'        => $nav_icon,
+    'search'      => [
+      'action' => asset_url('dashboard/clients/'),
+      'field'  => [
+        'id'          => 'dashboard-menu-search',
+        'name'        => 'q',
+        'label'       => 'Search Clients',
+        'placeholder' => 'Search clients',
+      ],
+    ],
+    'actions'     => [
+      [
+        'label' => 'Register Client',
+        'href'  => asset_url('dashboard/client-register/'),
+        'color' => 'primary',
+      ],
+    ],
+    'width_class' => $page_width_class,
+  ];
+  $topbar             = ($page_topbar ?? []) + $topbar_default;
   ?>
-  <div class="dashboard-shell min-h-dvh">
-    <aside class="dashboard-sidebar hidden lg:border-r lg:border-tone-200 lg:fixed lg:inset-y-0 lg:left-0 lg:w-64 lg:block lg:overflow-y-auto">
+  <div class="dashboard-shell min-h-dvh lg:flow-root">
+    <aside class="dashboard-sidebar hidden lg:fixed lg:inset-y-0 lg:left-0 lg:w-55 lg:block lg:overflow-y-auto">
       <?php component('components/dashboard/sidebar', ['page_current' => $page_nav_current ?? $page_current ?? '']); ?>
     </aside>
     <?php // Below lg the panel is full-bleed; from lg it insets as a rounded panel and the page keeps window scroll. ?>
     <main id="dashboard-content" tabindex="-1"
-      class="dashboard-main min-w-0 lg:min-h-[calc(100dvh-1.25rem)] lg:ml-64 bg-white">
+      class="dashboard-main min-w-0 lg:min-h-[calc(100dvh-1.25rem)] lg:my-2.5 lg:mr-2.5 lg:ml-55 bg-white <?= $main_fit_class; ?>">
       <div class="dashboard-menu px-4 py-2 border-b border-tone-200">
         <div class="lg:hidden">
         <?php component('components/dashboard/menu-toggle'); ?>
         </div>
-        <div class="grid grid-cols-3 items-center gap-1 <?= $page_width_class; ?>">
-          <div class="flex items-center justify-start gap-2">
-            <div class="size-4 bg-tone-200"></div>
-            <div class="font-semibold color-strong text-lg">Patients</div>
-          </div>
-          <form method="get" action="<?= asset_url('dashboard/patients/'); ?>" role="search"
-            class="dashboard-menu-search flex-center">
-            <div class="w-full max-w-sm">
-              <?php component('components/forms/input-group', [
-                'id'           => 'dashboard-menu-search',
-                'variant'      => 'finder',
-                'size'         => 'small',
-                'name'         => 'q',
-                'label'        => 'Search Patients',
-                'label_hidden' => true,
-                'placeholder'  => 'Search patients',
-              ]); ?>
-            </div>
-          </form>
-          <div class="dashboard-menu-actions flex items-center justify-end">
-            <?php component('components/button', [
-              'label' => 'Register Patient',
-              'href'  => asset_url('dashboard/patient-register/'),
-              'size'  => 'small',
-              'color' => 'primary',
-            ]); ?>
-          </div>
-        </div>
+        <?php component('components/dashboard/topbar', $topbar); ?>
       </div>
-      <div class="dashboard-page w-full <?= $page_width_class; ?> <?= $page_padding_class; ?>">
+      <div class="dashboard-page w-full <?= $page_width_class; ?> <?= $page_padding_class; ?> <?= $page_fit_class; ?>">
         <?= $content ?? ''; ?>
       </div>
     </main>
@@ -138,19 +152,19 @@
   // - The frame sits at z-10: sticky elements inside the panel need top-2.5 or more to clear the top bar.
   // - Frame colour lives in three places: body lg:bg-*, the two bars, and the four corner gradients.
   ?>
-  <!-- <div class="dashboard-frame hidden pointer-events-none fixed inset-0 z-10 lg:block" aria-hidden="true">
+  <div class="dashboard-frame hidden pointer-events-none fixed inset-0 z-10 lg:block" aria-hidden="true">
     <div class="dashboard-frame-bar absolute inset-x-0 top-0 h-2.5 bg-tone-100"></div>
     <div class="dashboard-frame-bar absolute inset-x-0 bottom-0 h-2.5 bg-tone-100"></div>
-    <div class="dashboard-frame-corner absolute top-2.5 left-64 size-2
+    <div class="dashboard-frame-corner absolute top-2.5 left-55 size-2
       bg-[radial-gradient(circle_at_100%_100%,transparent_0.5rem,var(--color-tone-100)_calc(0.5rem+0.5px))]"></div>
     <div class="dashboard-frame-corner absolute top-2.5 right-2.5 size-2
       bg-[radial-gradient(circle_at_0_100%,transparent_0.5rem,var(--color-tone-100)_calc(0.5rem+0.5px))]"></div>
-    <div class="dashboard-frame-corner absolute bottom-2.5 left-64 size-2
+    <div class="dashboard-frame-corner absolute bottom-2.5 left-55 size-2
       bg-[radial-gradient(circle_at_100%_0,transparent_0.5rem,var(--color-tone-100)_calc(0.5rem+0.5px))]"></div>
     <div class="dashboard-frame-corner absolute right-2.5 bottom-2.5 size-2
       bg-[radial-gradient(circle_at_0_0,transparent_0.5rem,var(--color-tone-100)_calc(0.5rem+0.5px))]"></div>
-    <div class="dashboard-frame-outline absolute top-2.5 right-2.5 bottom-2.5 left-64 rounded-lg border border-tone-200 shadow-lg shadow-tone-900/5"></div>
-  </div> -->
+    <div class="dashboard-frame-outline absolute top-2.5 right-2.5 bottom-2.5 left-55 rounded-md border border-tone-200"></div>
+  </div>
   <dialog id="dashboard-navigation" aria-label="Dashboard navigation"
     class="dashboard-drawer fixed inset-y-0 left-0 w-72 max-w-[calc(100%-2rem)] h-dvh max-h-none m-0 border-0 bg-tone-100 overflow-y-auto
       backdrop:bg-tone-800/30 js-component-dashboard-drawer">

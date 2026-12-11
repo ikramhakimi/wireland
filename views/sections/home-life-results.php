@@ -4,7 +4,7 @@ $headline_center_no_button = [
   'topic'      => 'Results',
   'emoji'      => '🎉',
   'title'      => 'Results you can actually see. Nothing retouched.',
-  'subtitle'   => 'Before and after photos from patients at their treatment reviews.',
+  'subtitle'   => 'Before and after photos from clients at their treatment reviews.',
   'alignment'  => $headline_alignment ?? 'center',
 ];
 $results_comparison = [

@@ -2,12 +2,14 @@
 
 require_once __DIR__ . '/../../../includes/doctors.php';
 
-$page_title       = 'Doctors';
-$page_description = 'Manage doctor profiles shown on the website and the patients they look after.';
-$page_current     = 'doctors';
-$doctors          = require __DIR__ . '/../../../includes/doctors-data.php';
-$patients         = (static fn (): array => require __DIR__
-  . '/../../../includes/dashboard-patients-state.php')()['patients'];
+$page_title        = 'Doctors';
+$page_description  = 'Manage doctor profiles shown on the website and the clients they look after.';
+$page_current      = 'doctors';
+$page_flush        = true;
+$page_fit_viewport = true;
+$doctors           = require __DIR__ . '/../../../includes/doctors-data.php';
+$clients           = (static fn (): array => require __DIR__
+  . '/../../../includes/dashboard-clients-state.php')()['clients'];
 
 $statuses = [
   'published' => ['label' => 'Published', 'tone' => 'positive'],
@@ -26,22 +28,51 @@ $filter_args = array_filter([
   'status' => $status,
   'sort'   => $sort,
 ], static fn (string $value): bool => $value !== '');
+$page_url    = static fn (int $page, array $overrides = []): string =>
+  '?' . http_build_query(array_filter(
+    array_replace($filter_args, $overrides, ['page' => $page]),
+    static fn ($value): bool => $value !== ''
+  ));
 
-$filtered_doctors = array_filter($doctors, static function (array $doctor) use ($query, $status): bool {
-  $matches_query = $query === ''
-    || stripos($doctor['name'], $query) !== false
-    || stripos($doctor['role'], $query) !== false
-    || stripos($doctor['registration'], $query) !== false;
+// Topbar: the title labels the page section, the finder searches doctors and Add Doctor replaces Register Client.
+$page_topbar = [
+  'title'    => $page_title,
+  'title_id' => 'doctors-title',
+  'search'   => [
+    'action' => asset_url('dashboard/doctors/'),
+    'field'  => [
+      'id'          => 'dashboard-menu-search',
+      'name'        => 'q',
+      'label'       => 'Search Doctors',
+      'placeholder' => 'Search name, role or MMC number',
+      'value'       => $query,
+    ],
+  ],
+  'actions'  => [
+    ['label' => 'Add Doctor', 'href' => asset_url('dashboard/doctor-edit/'), 'color' => 'primary'],
+  ],
+];
 
-  return $matches_query && ($status === '' || ($doctor['status'] ?? 'published') === $status);
-});
+// Status counts follow the search only, so each view shows how many doctors it would list.
+$matched_doctors = array_filter($doctors, static fn (array $doctor): bool => $query === ''
+  || stripos($doctor['name'], $query) !== false
+  || stripos($doctor['role'], $query) !== false
+  || stripos($doctor['registration'], $query) !== false);
+$status_counts   = ['' => count($matched_doctors)];
+foreach ($matched_doctors as $doctor) {
+  $doctor_status                 = $doctor['status'] ?? 'published';
+  $status_counts[$doctor_status] = ($status_counts[$doctor_status] ?? 0) + 1;
+}
+
+$filtered_doctors = array_filter($matched_doctors, static fn (array $doctor): bool =>
+  $status === '' || ($doctor['status'] ?? 'published') === $status);
 if ($sort !== '') {
   uasort($filtered_doctors, static fn (array $left, array $right): int =>
     strcasecmp($left['name'], $right['name']) * ($sort === 'asc' ? 1 : -1)
   );
 }
 
-$page_size    = 10;
+$page_size    = 20;
 $total_rows   = count($filtered_doctors);
 $total_pages  = (int) ceil($total_rows / $page_size);
 $current_page = filter_var($_GET['page'] ?? null, FILTER_VALIDATE_INT) ?: 1;
@@ -51,48 +82,23 @@ $offset     = ($current_page - 1) * $page_size;
 $page_rows  = array_slice($filtered_doctors, $offset, $page_size, true);
 $pagination = [
   'label'        => 'Doctor pagination',
+  'size'         => 'small',
   'guide_note'   => $total_rows > 0
     ? sprintf('Showing %d-%d of %d', $offset + 1, $offset + count($page_rows), $total_rows)
     : '',
   'current_page' => $current_page,
   'total_pages'  => $total_pages,
-  'page_url'     => static fn (int $page): string =>
-    '?' . http_build_query($filter_args + ['page' => $page]) . '#doctors-table',
+  'page_url'     => static fn (int $page): string => $page_url($page) . '#doctors-table',
 ];
 
-$page_header = [
-  'title'       => $page_title,
-  'title_id'    => 'doctors-title',
-  'description' => $page_description,
-  'actions'     => [
-    ['label' => 'Add Doctor', 'href' => asset_url('dashboard/doctor-edit/'), 'color' => 'primary'],
-  ],
-];
-$search = [
-  'id'           => 'doctors-search',
-  'variant'      => 'finder',
-  'name'         => 'q',
-  'label'        => 'Search Doctors',
-  'label_hidden' => true,
-  'placeholder'  => 'Search name, role or MMC number',
-  'value'        => $query,
-];
-$status_options = [['value' => '', 'label' => 'All Statuses']];
+$status_views = [['value' => '', 'label' => 'All']];
 foreach ($statuses as $value => $badge) {
-  $status_options[] = ['value' => $value, 'label' => $badge['label']];
+  $status_views[] = ['value' => $value, 'label' => $badge['label']];
 }
-$status_field = [
-  'id'           => 'doctors-status',
-  'type'         => 'select',
-  'name'         => 'status',
-  'label'        => 'Status',
-  'label_hidden' => true,
-  'value'        => $status,
-  'options'      => $status_options,
-];
-$sort_field = [
+$sort_field  = [
   'id'           => 'doctors-sort',
   'type'         => 'select',
+  'size'         => 'small',
   'name'         => 'sort',
   'label'        => 'Sort by Name',
   'label_hidden' => true,
@@ -103,175 +109,205 @@ $sort_field = [
     ['value' => 'desc', 'label' => 'Name Z–A'],
   ],
 ];
+$view_class  = 'data-table-view flex items-center gap-1 min-h-8 leading-8 px-2.5 text-base whitespace-nowrap rounded-md '
+  . 'focus-visible:outline-2 focus-visible:outline-blue-800';
+$view_states = [
+  'current' => 'bg-tone-100 color-strong ring-1 ring-inset ring-tone-300',
+  'default' => 'color-default hover:bg-tone-100 hover:color-strong',
+];
 
-$columns = [
-  'Doctor'   => 'flex-1 min-w-0',
-  'Role'     => 'w-44 shrink-0 text-right',
-  'Patients' => 'w-20 shrink-0 text-right',
-  'Status'   => 'w-28 shrink-0 text-right',
-  'Actions'  => 'w-24 shrink-0 text-right',
+// Cells pad themselves instead of using a gap, so the column dividers sit centred between columns.
+// Role shows only on wide tables (desktop); narrower tables keep the core columns.
+$cell_class = 'items-center px-3';
+$columns    = [
+  'Doctor'   => 'flex flex-1 min-w-0',
+  'MMC No.'  => 'flex w-32 shrink-0',
+  'Role'     => 'hidden w-48 shrink-0 @5xl:flex',
+  'Clients' => 'flex w-24 shrink-0',
+  'Status'   => 'flex w-32 shrink-0',
+  'Actions'  => 'flex w-24 shrink-0 justify-end text-right',
 ];
 $doctor_url = asset_url('dashboard/doctor/');
 $edit_url   = asset_url('dashboard/doctor-edit/');
 ?>
-<section class="section section-doctors min-w-0 py-0!" aria-labelledby="doctors-title">
-  <?php component('dashboard/header', $page_header); ?>
-
-  <div id="doctors-table" class="data-table @container text-base js-component-ui-overview-table">
-    <form method="get" aria-label="Filter doctors" class="data-table-toolbar grid gap-2 mb-3
-      sm:flex sm:items-center sm:justify-between js-component-ui-overview-filters">
-      <div class="data-table-search min-w-0 sm:flex-1 sm:max-w-lg">
-        <?php component('forms/input-group', $search); ?>
-      </div>
-      <div class="data-table-filters grid grid-cols-2 gap-2 min-w-0">
-        <?php component('forms/field', $status_field); ?>
-        <?php component('forms/field', $sort_field); ?>
-      </div>
-    </form>
-
-    <div class="data-table-header hidden @3xl:flex bg-tone-100 rounded-md">
-      <div class="data-table-header-row flex items-center gap-6 w-full px-4 py-3 text-xs font-medium color-muted">
-        <div class="data-table-heading flex shrink-0 justify-center w-5">
-          <?php component('forms/choice', [
-            'id'           => 'doctors-select-all',
-            'label'        => 'Select all doctors on this page',
-            'label_hidden' => true,
-            'disabled'     => $page_rows === [],
-            'js_hook'      => 'js-component-ui-overview-select-all',
-          ]); ?>
-        </div>
-        <div aria-hidden="true" class="data-table-headings hidden gap-6 flex-1 min-w-0 @3xl:flex">
-          <?php foreach ($columns as $label => $class): ?>
-            <span class="data-table-heading <?= e($class); ?>"><?= e($label); ?></span>
+<section class="@container min-w-0 lg:flex lg:flex-col lg:flex-1 lg:min-h-0" aria-labelledby="doctors-title">
+  <div id="doctors-table"
+    class="data-table @container text-base lg:flex lg:flex-col lg:flex-1 lg:min-h-0 js-component-ui-overview-table">
+    <div class="data-table-toolbar flex flex-wrap items-center justify-between gap-x-4 gap-y-3 mx-4 my-2">
+      <nav aria-label="Status views" class="data-table-views min-w-0 max-w-full overflow-x-auto">
+        <ul class="data-table-view-list flex gap-1" role="list">
+          <?php foreach ($status_views as $view): ?>
+            <?php
+            $is_current = $status === $view['value'];
+            $view_url   = $page_url(1, ['status' => $view['value']]) . '#doctors-table';
+            $view_count = $status_counts[$view['value']] ?? 0;
+            ?>
+            <li>
+              <a href="<?= e($view_url); ?>" <?= $is_current ? 'aria-current="page"' : ''; ?>
+                class="<?= e($view_class . ' ' . $view_states[$is_current ? 'current' : 'default']); ?>">
+                <?= e($view['label']); ?>
+                <span class="data-table-view-count font-normal tabular-nums color-muted"><?= e($view_count); ?></span>
+              </a>
+            </li>
           <?php endforeach; ?>
+        </ul>
+      </nav>
+
+      <form method="get" action="<?= asset_url('dashboard/doctors/'); ?>" aria-label="Filter doctors"
+        class="data-table-filters flex gap-2 w-full min-w-0 sm:w-auto js-component-ui-overview-filters">
+        <?php // The topbar finder owns the search; keep it and the status view when the sort changes. ?>
+        <?php if ($query !== ''): ?>
+          <input type="hidden" name="q" value="<?= e($query); ?>">
+        <?php endif; ?>
+        <?php if ($status !== ''): ?>
+          <input type="hidden" name="status" value="<?= e($status); ?>">
+        <?php endif; ?>
+        <div class="data-table-filter shrink-0">
+          <?php component('forms/field', $sort_field); ?>
         </div>
-      </div>
+      </form>
     </div>
 
-    <?php if ($page_rows === []): ?>
-      <p class="data-table-empty px-4 py-4 color-muted">No matching doctors. Try a different search or filter.</p>
-    <?php endif; ?>
-
-    <ul class="data-table-list @3xl:divide-y @3xl:divide-tone-100" role="list">
-      <?php $index = 0; ?>
-      <?php foreach ($page_rows as $doctor_id => $doctor): ?>
-        <?php
-        $name          = $doctor['name'];
-        $registration  = $doctor['registration'] ?: 'MMC not set';
-        $badge         = $statuses[$doctor['status'] ?? 'published'] ?? $statuses['published'];
-        $patient_count = count(doctor_patients($patients, $doctor_id));
-        $view_href     = $doctor_url . '?id=' . rawurlencode($doctor_id);
-        $edit_href     = $edit_url . '?id=' . rawurlencode($doctor_id);
-        $thumbnail     = [
-          'type'  => 'avatar',
-          'size'  => '64',
-          'src'   => $doctor['image'] ?? '',
-          'class' => 'shrink-0',
-        ];
-        $actions       = [
-          ['key' => 'view', 'label' => 'View Doctor', 'icon' => 'eye-line',  'href' => $view_href],
-          ['key' => 'edit', 'label' => 'Edit Doctor', 'icon' => 'edit-line', 'href' => $edit_href],
-        ];
-        $actions_menu  = [
-          'id'         => 'doctors-actions-' . $doctor_id,
-          'label'      => 'More Actions',
-          'aria_label' => 'More Actions: ' . $name,
-          'trigger'    => 'icon',
-          'size'       => 'small',
-          'align'      => 'end',
-          'groups'     => [['items' => $actions]],
-        ];
-        ?>
-        <li class="data-table-row">
-          <div class="data-table-record<?= $index === 0 ? '' : ' mt-3'; ?> grid gap-2 p-4
-            rounded-lg border border-tone-200 bg-white @3xl:hidden">
-            <div class="data-table-heading flex items-start justify-between gap-3">
-              <div class="data-table-identity flex items-center gap-3 min-w-0">
-                <?php component('thumbnail', $thumbnail); ?>
-                <div class="data-table-identity-content min-w-0">
-                  <p class="data-table-name font-medium color-strong wrap-anywhere"><?= e($name); ?></p>
-                  <p class="data-table-reference mt-0.5 text-base color-muted wrap-anywhere"><?= e($registration); ?></p>
-                </div>
-              </div>
-              <?php component('dropdown', $actions_menu); ?>
-            </div>
-            <div class="data-table-meta flex flex-wrap items-end gap-2 pt-2">
-              <p class="data-table-reference flex flex-wrap items-center gap-3 min-w-0 text-xs color-muted">
-                <?php component('badge', $badge); ?>
-                <?= e($doctor['role']); ?>
-              </p>
-              <p class="data-table-amount ml-auto font-medium tabular-nums color-strong">
-                <?= e($patient_count . ($patient_count === 1 ? ' patient' : ' patients')); ?>
-              </p>
-            </div>
+    <?php // From lg the panel fits the viewport, so the list scrolls here and the column header sticks to its top. ?>
+    <div tabindex="0" role="region" aria-label="Doctor list"
+      class="data-table-scroll lg:relative lg:flex-1 lg:min-h-0 lg:overflow-y-auto lg:overscroll-contain
+        focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-800">
+      <div class="data-table-header hidden @3xl:flex lg:sticky lg:top-0 lg:z-1 bg-tone-50 border-y border-tone-200">
+        <div class="data-table-header-row flex items-center w-full px-1 text-sm font-medium color-muted">
+          <div aria-hidden="true" class="data-table-headings hidden flex-1 min-w-0 divide-x divide-tone-200 @3xl:flex">
+            <?php foreach ($columns as $label => $class): ?>
+              <span class="data-table-heading <?= e($cell_class . ' py-2 ' . $class); ?>"><?= e($label); ?></span>
+            <?php endforeach; ?>
           </div>
+        </div>
+      </div>
 
-          <div class="data-table-columns hidden items-center gap-6 min-w-0 px-4 py-2
-            hover:bg-tone-50 @3xl:flex">
-            <div class="data-table-cell data-table-cell-selection hidden shrink-0 justify-center w-5 @3xl:flex">
-              <?php component('forms/choice', [
-                'id'           => 'doctors-select-' . $doctor_id,
-                'label'        => 'Select doctor ' . $name,
-                'type'         => 'checkbox',
-                'value'        => $doctor_id,
-                'label_hidden' => true,
-                'js_hook'      => 'js-component-ui-overview-select-row',
-              ]); ?>
+      <?php if ($page_rows === []): ?>
+        <p class="data-table-empty px-4 py-4 color-muted md:px-6">No matching doctors. Try a different search or filter.</p>
+      <?php endif; ?>
+
+      <ul class="data-table-list px-4 @3xl:px-0 @3xl:divide-y @3xl:divide-tone-200" role="list">
+        <?php $index = 0; ?>
+        <?php foreach ($page_rows as $doctor_id => $doctor): ?>
+          <?php
+          $name         = $doctor['name'];
+          $registration = $doctor['registration'] ?? '';
+          $badge        = $statuses[$doctor['status'] ?? 'published'] ?? $statuses['published'];
+          $client_count = count(doctor_clients($clients, $doctor_id));
+          $view_href    = $doctor_url . '?id=' . rawurlencode($doctor_id);
+          $edit_href    = $edit_url . '?id=' . rawurlencode($doctor_id);
+          $thumbnail    = [
+            'type'  => 'avatar',
+            'size'  => '24',
+            'src'   => $doctor['image'] ?? '',
+            'class' => 'shrink-0',
+          ];
+          $edit_item     = ['label' => 'Edit Doctor', 'icon' => 'edit-line', 'href' => $edit_href];
+          $more_menu     = [
+            'id'            => 'doctors-actions-' . $doctor_id,
+            'label'         => 'More Actions',
+            'aria_label'    => 'More Actions: ' . $name,
+            'trigger'       => 'icon',
+            'trigger_color' => 'ghost',
+            'size'          => 'small',
+            'align'         => 'end',
+            'groups'        => [['items' => [$edit_item]]],
+          ];
+          // Mobile records have no icon buttons, so their menu also carries View.
+          $record_menu   = array_replace($more_menu, [
+            'id'     => 'doctors-record-actions-' . $doctor_id,
+            'groups' => [
+              ['items' => [['label' => 'View Doctor', 'icon' => 'eye-line', 'href' => $view_href], $edit_item]],
+            ],
+          ]);
+          ?>
+          <li class="data-table-row">
+            <div class="data-table-record<?= $index === 0 ? '' : ' mt-3'; ?> grid gap-2 p-4
+              rounded-lg border border-tone-200 bg-white @3xl:hidden">
+              <div class="data-table-heading flex items-start justify-between gap-3">
+                <div class="data-table-identity flex items-center gap-3 min-w-0">
+                  <?php component('thumbnail', $thumbnail); ?>
+                  <div class="data-table-identity-content min-w-0">
+                    <p class="data-table-name font-medium color-strong wrap-anywhere"><?= e($name); ?></p>
+                    <p class="data-table-reference mt-0.5 text-base color-muted wrap-anywhere">
+                      <?= e($registration !== '' ? $registration : 'MMC not set'); ?>
+                    </p>
+                  </div>
+                </div>
+                <?php component('dropdown', $record_menu); ?>
+              </div>
+              <div class="data-table-meta flex flex-wrap items-end gap-2 pt-2">
+                <p class="data-table-reference flex flex-wrap items-center gap-3 min-w-0 text-xs color-muted">
+                  <?php component('badge', $badge); ?>
+                  <?= e($doctor['role']); ?>
+                </p>
+                <p class="data-table-amount ml-auto font-medium tabular-nums color-strong">
+                  <?= e($client_count . ($client_count === 1 ? ' client' : ' clients')); ?>
+                </p>
+              </div>
             </div>
-            <div class="data-table-content hidden gap-6 flex-1 min-w-0 @3xl:flex @3xl:items-center">
-              <div class="data-table-cell data-table-cell-doctor flex items-center gap-3 <?= $columns['Doctor']; ?>">
-                <?php component('thumbnail', $thumbnail); ?>
-                <div class="data-table-identity min-w-0">
-                  <h4 class="data-table-name font-medium color-strong wrap-anywhere">
+
+            <div class="data-table-columns hidden min-w-0 px-1 hover:bg-tone-50 @3xl:flex">
+              <div class="data-table-content hidden flex-1 min-w-0 min-h-10 divide-x divide-tone-200 @3xl:flex">
+                <div class="data-table-cell data-table-cell-doctor gap-3 <?= $cell_class; ?> <?= $columns['Doctor']; ?>">
+                  <?php component('thumbnail', $thumbnail); ?>
+                  <h4 class="data-table-name min-w-0 color-strong wrap-anywhere">
                     <a href="<?= e($view_href); ?>"
                       class="data-table-link hover:underline focus-visible:outline-2 focus-visible:outline-blue-800">
                       <?= e($name); ?>
                     </a>
                   </h4>
-                  <p class="data-table-reference mt-0.5 text-base color-muted"><?= e($registration); ?></p>
                 </div>
-              </div>
-              <div class="data-table-cell data-table-cell-role <?= $columns['Role']; ?>">
-                <p class="data-table-label sr-only">Role</p>
-                <p class="data-table-value color-default"><?= e($doctor['role']); ?></p>
-              </div>
-              <div class="data-table-cell data-table-cell-patients <?= $columns['Patients']; ?>">
-                <p class="data-table-label sr-only">Patients</p>
-                <p class="data-table-value font-medium tabular-nums color-strong"><?= e($patient_count); ?></p>
-              </div>
-              <div class="data-table-cell data-table-cell-status <?= $columns['Status']; ?>">
-                <p class="data-table-label sr-only">Status</p>
-                <?php component('badge', $badge); ?>
-              </div>
-              <div class="data-table-cell data-table-cell-actions flex items-center justify-end gap-1
-                <?= $columns['Actions']; ?>">
-                <?php foreach ($actions as $action): ?>
+                <div class="data-table-cell data-table-cell-registration <?= $cell_class; ?> <?= $columns['MMC No.']; ?>">
+                  <p class="data-table-label sr-only">MMC No.</p>
+                  <?php if ($registration !== ''): ?>
+                    <p class="data-table-reference tabular-nums color-muted"><?= e($registration); ?></p>
+                  <?php else: ?>
+                    <p class="data-table-value color-muted">
+                      <span aria-hidden="true">&mdash;</span><span class="sr-only">Not set</span>
+                    </p>
+                  <?php endif; ?>
+                </div>
+                <div class="data-table-cell data-table-cell-role <?= $cell_class; ?> <?= $columns['Role']; ?>">
+                  <p class="data-table-label sr-only">Role</p>
+                  <p class="data-table-value truncate"><?= e($doctor['role']); ?></p>
+                </div>
+                <div class="data-table-cell data-table-cell-clients <?= $cell_class; ?> <?= $columns['Clients']; ?>">
+                  <p class="data-table-label sr-only">Clients</p>
+                  <p class="data-table-value tabular-nums"><?= e($client_count); ?></p>
+                </div>
+                <div class="data-table-cell data-table-cell-status <?= $cell_class; ?> <?= $columns['Status']; ?>">
+                  <p class="data-table-label sr-only">Status</p>
+                  <?php component('badge', $badge); ?>
+                </div>
+                <div class="data-table-cell data-table-cell-actions <?= $cell_class; ?> <?= $columns['Actions']; ?>">
                   <?php component('tooltip', [
-                    'id'              => 'doctors-tooltip-' . $action['key'] . '-' . $doctor_id,
-                    'label'           => $action['label'],
-                    'text'            => $action['label'],
-                    'trigger_content' => static function () use ($action, $name): void {
+                    'id'              => 'doctors-tooltip-view-' . $doctor_id,
+                    'label'           => 'View Doctor',
+                    'text'            => 'View Doctor',
+                    'trigger_content' => static function () use ($name, $view_href): void {
                       component('button', [
-                        'label'      => $action['label'],
-                        'href'       => $action['href'],
+                        'label'      => 'View Doctor',
+                        'href'       => $view_href,
                         'size'       => 'small',
                         'variant'    => 'icon-only',
-                        'icon'       => $action['icon'],
-                        'color'      => 'default',
-                        'aria_label' => $action['label'] . ': ' . $name,
+                        'icon'       => 'eye-line',
+                        'color'      => 'ghost',
+                        'aria_label' => 'View Doctor: ' . $name,
                       ]);
                     },
                   ]); ?>
-                <?php endforeach; ?>
+                  <?php component('dropdown', $more_menu); ?>
+                </div>
               </div>
             </div>
-          </div>
-        </li>
-        <?php $index++; ?>
-      <?php endforeach; ?>
-    </ul>
+          </li>
+          <?php $index++; ?>
+        <?php endforeach; ?>
+      </ul>
+    </div>
   </div>
-  <div class="data-table-footer py-6 border-t border-tone-100">
+  <div class="data-table-footer shrink-0 p-4 border-t border-tone-200">
     <?php component('pagination', $pagination); ?>
   </div>
 </section>

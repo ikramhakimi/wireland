@@ -2,10 +2,10 @@
 
 /**
  * Page: Account prescriptions
- * Purpose: Shows the patient's prescriptions, what each one covers and whether it can be ordered.
+ * Purpose: Shows the client's prescriptions, what each one covers and whether it can be ordered.
  * Structure: Account layout; header; a notice while a new review is in progress; prescription cards
  *            (newest first) with items, dosage, validity and an action; or an empty state.
- * Data: includes/account-data.php (prescriptions, prescription_statuses; follows the 'patient' preview
+ * Data: includes/account-data.php (prescriptions, prescription_statuses; follows the 'client' preview
  *       state), includes/dashboard-products-data.php (item names, prices).
  */
 
@@ -20,7 +20,7 @@ $products      = array_column(require __DIR__ . '/../../../includes/dashboard-pr
 $prescriptions = $account['prescriptions'];
 $statuses      = $account['prescription_statuses'];
 $review_status = $account['assessments'][0]['status'] ?? '';
-$state_query   = preview_query('patient');
+$state_query   = preview_query('client');
 
 $review_notices = [
   'pending'    => [
@@ -93,7 +93,7 @@ $prescription_facts = static fn (array $prescription, bool $is_valid): array => 
 $account_layout = [
   'nav'           => $account['nav'],
   'current'       => 'prescriptions',
-  'preview_group' => 'patient',
+  'preview_group' => 'client',
   'content'       => static function () use (
     $products,
     $prescriptions,

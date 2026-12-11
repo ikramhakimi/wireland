@@ -2,13 +2,13 @@
 
 /**
  * Component: Assessment story
- * Purpose: The patient's answers read as one short paragraph, so the doctor takes in the case at a glance; each
+ * Purpose: The client's answers read as one short paragraph, so the doctor takes in the case at a glance; each
  *          answer is a phrase the doctor can tick to ask about it.
  * Structure: One paragraph: the profile (sex, age; plain text, not tickable) as its opening sentence, then
  *            the answers built from story templates in quiz order (questions without a template, such as Profile,
  *            are left out). Each chosen option is a phrase: with ask_form set, a label wrapping a visually hidden
  *            checkbox (.js-assessment-ask-about, form = ask_form, value = option ID) that assets/js/assessment-ask.js
- *            turns into a chip in Ask the Patient; otherwise plain text. Flagged options have a wavy amber underline
+ *            turns into a chip in Ask the Client; otherwise plain text. Flagged options have a wavy amber underline
  *            and an attention alert below with the flag text. Hint line under the paragraph.
  * Data: items (one per chosen option, in quiz order: id ("<question ID>:<option value>"), short, label (full
  *       question), value, flag (text; '' when not flagged), selected (bool)),

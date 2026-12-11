@@ -24,7 +24,7 @@ $note_field = [
   'rows'      => 2,
   'maxlength' => $text_max,
   'value'     => ($old['action'] ?? '') === 'note' ? ($old['note'] ?? '') : '',
-  'helper'    => 'Staff only. Not shown to the patient.',
+  'helper'    => 'Staff only. Not shown to the client.',
 ];
 ?>
 <div class="assessment-notes grid gap-5">

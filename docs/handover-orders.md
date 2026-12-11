@@ -44,7 +44,7 @@ Suggested order fields (adjust if the code shows a better fit, and say why):
 | Field | Meaning |
 |---|---|
 | `id` | `RR-#####` |
-| `patient_id` | `PT-####`, must exist in the follow-ups or patients data |
+| `client_id` | `PT-####`, must exist in the follow-ups or patients data |
 | `items` | List of `product_id`, `qty`, `price`, `prescription_id` (`''` for Basic) |
 | `placed`, `delivered` | Day offsets; `delivered` is `''` until delivered |
 | `delivery` | `packing`, `shipped` or `delivered` |
@@ -160,7 +160,7 @@ or shop webhook. Delivered is the handoff that opens the follow-up chain, so thi
 |---|---|
 | `id` | Next `FU-` ID, same rule as `$next_record_id` in `follow-ups-state.php` |
 | `parent_id` | `''` |
-| `patient_id`, `order_id`, `product_id` | From the order and item |
+| `client_id`, `order_id`, `product_id` | From the order and item |
 | `delivered` | The delivered date |
 | `cycle` | The item's `cycle` |
 | `journey_start` | Earliest `journey_start` of the patient's existing chains for that product, else the delivered date |
@@ -175,9 +175,9 @@ or shop webhook. Delivered is the handoff that opens the follow-up chain, so thi
 
 **Patients missing from Follow-ups (will crash otherwise)**: RR-10618 (PT-1002) and RR-10620 (PT-1001) belong
 to patients that aren't in `follow-ups-data.php` `patients`. `includes/follow-up-item.php:15` and
-`views/pages/dashboard/follow-ups-alt.php:60` read `$config['patients'][...]` with no fallback. Make
-`follow-ups-state.php` fill missing patient IDs from the patient directory (`dashboard-patients-data.php` plus
-`$_SESSION['dashboard_patients']`): name and phone. The directory has no `sex`, so the avatar must fall back to a
+`views/pages/dashboard/follow-ups-alt.php:60` read `$config['clients'][...]` with no fallback. Make
+`follow-ups-state.php` fill missing patient IDs from the patient directory (`dashboard-clients-data.php` plus
+`$_SESSION['dashboard_clients']`): name and phone. The directory has no `sex`, so the avatar must fall back to a
 neutral one without notices. Don't change the follow-ups seed.
 
 **Keep resets in sync**: a delivered order without its chain (or a chain whose order went back to Packing) is a
@@ -222,7 +222,7 @@ Needs Renewal, Stopping, open records and prescription rows without an approval:
 | Field | Value |
 |---|---|
 | `id` | Next `RR-#####` (highest existing + 1) |
-| `patient_id` | From the follow-up record |
+| `client_id` | From the follow-up record |
 | `items` | One item: the record's product, `qty` 1, `price` from `dashboard-products-data.php`, `cycle` = the record's `cycle` + 1, `prescription_id` = the approved prescription's ID for Prescription Required, else `''` |
 | `placed`, `packing` | Today |
 | `shipped`, `delivered`, `courier`, `tracking` | `''` |
@@ -257,7 +257,7 @@ Needs Renewal, Stopping, open records and prescription rows without an approval:
   - Reset on Orders or Follow-ups removes the refill order, the `refill_order` value and any chain it opened.
   - Docs: in `docs/flow-dashboard-operations.md`, Handoffs "Follow-up → Order (Basic)" and "Refill request →
     Order" and Gaps "Refill order opens the next chain" updated (✅ for the demo stand-in, with a note that real
-    checkout doesn't write orders); same gap line in `docs/patient-journey-simple.md`; Changelog lines.
+    checkout doesn't write orders); same gap line in `docs/client-journey-simple.md`; Changelog lines.
 
 ## 4. Out of scope
 

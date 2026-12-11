@@ -3,28 +3,28 @@
 /**
  * State: Follow-ups (demo)
  * Purpose: Follow-up records for the current browser session, the rules that close one record and open the
- *          next, and the lists the dashboard queues and patient account read. They share the session.
+ *          next, and the lists the dashboard queues and client account read. They share the session.
  * Structure: helpers (dates, WhatsApp, rules), session store seeded from includes/follow-ups-data.php,
  *            POST handler (Post/Redirect/Get), lookups.
  * Rules: Going Well closes the chain. Needs Doctor from Operations opens a doctor follow-up due today; from the
  *        doctor it opens another doctor review after 7, 14 or 30 days. No Reply opens a retry with the same team
  *        after retry_days, up to max_attempts; the last one closes the chain.
- * Self check-in: the patient's answers close the due record (or follow Going Well on a prescription). Stopped,
+ * Self check-in: the client's answers close the due record (or follow Going Well on a prescription). Stopped,
  *        worse or side effects hand over to the doctor; a prescription refill also goes to the doctor to approve
- *        (request 'refill'). Approve Refill needs the patient's prescription for the product with orders left;
+ *        (request 'refill'). Approve Refill needs the client's prescription for the product with orders left;
  *        it uses one order of the prescription (session store of includes/assessments-state.php). When the
  *        prescription is stopped, expired or used up, Needs Renewal closes the request instead (note required;
- *        the patient summary defaults to the renewal text). Stopping a prescription closes its open requests.
+ *        the client summary defaults to the renewal text). Stopping a prescription closes its open requests.
  * Data: returns config, products, today, records (id => record), queue (team and order filters, groups, completed),
- *       token, flash, treatment_flash, chains (patient id => current record per order and product, by parent
+ *       token, flash, treatment_flash, chains (client id => current record per order and product, by parent
  *       link (follow_up_chain_latest), newest delivery first),
- *       prescription_of (callable: patient ID, product ID, optional prescription ID => prescription view data).
+ *       prescription_of (callable: client ID, product ID, optional prescription ID => prescription view data).
  *       refill_order_status (callable: record and product => eligibility and existing refill order for the chain).
  *       Read-only callers can set $follow_up_read_only to preserve the active queue and its messages.
  *       Dashboard variants can supply $follow_up_queue_path and $follow_up_queue_params for form redirects.
  *       Staff queues set $follow_up_refill_orders to accept the demo refill order POST.
- *       Assessment reviews set $follow_up_refill_patient to scope decisions and feedback to doctor records opened
- *       by that patient's self check-ins, and $follow_up_refill_assessment for where each can be decided
+ *       Assessment reviews set $follow_up_refill_client to scope decisions and feedback to doctor records opened
+ *       by that client's self check-ins, and $follow_up_refill_assessment for where each can be decided
  *       (can_decide: callable record => bool, the rule the handler enforces).
  */
 
@@ -38,19 +38,19 @@ $products         = dashboard_products_live();
 $timezone         = new DateTimeZone('Asia/Kuala_Lumpur');
 $today            = (new DateTimeImmutable('today', $timezone))->format('Y-m-d');
 $read_only        = $follow_up_read_only ?? false;
-$refill_patient   = $follow_up_refill_patient ?? null;
+$refill_client   = $follow_up_refill_client ?? null;
 $refill_source    = $follow_up_refill_assessment ?? null;
-$decision_flash   = $refill_patient === null ? 'follow_ups_flash' : 'assessment_refill_flash';
-$reset_demo       = !$read_only && $refill_patient === null && isset($_GET['reset']);
+$decision_flash   = $refill_client === null ? 'follow_ups_flash' : 'assessment_refill_flash';
+$reset_demo       = !$read_only && $refill_client === null && isset($_GET['reset']);
 [, $follow_up_config, $seed_date] = (static fn (bool $reset_demo, string $today): array =>
   require __DIR__ . '/orders-follow-ups-session.php')($reset_demo, $today);
 
-$directory_patients = array_merge(
-  require __DIR__ . '/dashboard-patients-data.php',
-  $_SESSION['dashboard_patients'] ?? [],
+$directory_clients = array_merge(
+  require __DIR__ . '/dashboard-clients-data.php',
+  $_SESSION['dashboard_clients'] ?? [],
 );
-foreach ($directory_patients as $patient) {
-  $follow_up_config['patients'][$patient['id']] ??= ['name' => $patient['name'], 'phone' => $patient['phone']];
+foreach ($directory_clients as $client) {
+  $follow_up_config['clients'][$client['id']] ??= ['name' => $client['name'], 'phone' => $client['phone']];
 }
 
 if (!function_exists('follow_up_date')) {
@@ -175,12 +175,12 @@ if (!function_exists('follow_up_renewal_message')) {
 
 if (!function_exists('follow_up_close_requests')) {
   /**
-   * Closes a patient's open refill requests for the given products as Needs Renewal. Used when a doctor stops
+   * Closes a client's open refill requests for the given products as Needs Renewal. Used when a doctor stops
    * the prescription that covers them. Returns how many were closed.
    */
   function follow_up_close_requests(
     array &$records,
-    string $patient_id,
+    string $client_id,
     array $product_ids,
     array $entry,
     string $today
@@ -188,7 +188,7 @@ if (!function_exists('follow_up_close_requests')) {
     $closed = 0;
 
     foreach ($records as $id => $record) {
-      $is_match = $record['patient_id'] === $patient_id && $record['outcome'] === ''
+      $is_match = $record['client_id'] === $client_id && $record['outcome'] === ''
         && ($record['request'] ?? '') === 'refill' && in_array($record['product_id'], $product_ids, true);
 
       if (!$is_match) {
@@ -221,7 +221,7 @@ if (!function_exists('follow_up_close')) {
     $next = [
       'id'            => $next_id,
       'parent_id'     => $record['id'],
-      'patient_id'    => $record['patient_id'],
+      'client_id'     => $record['client_id'],
       'order_id'      => $record['order_id'],
       'product_id'    => $record['product_id'],
       'journey_start' => $record['journey_start'],
@@ -255,7 +255,7 @@ if (!function_exists('follow_up_close')) {
 
 if (!function_exists('follow_up_self_outcome')) {
   /**
-   * Outcome of a patient's self check-in: stopped, worse or any side effect goes to the doctor.
+   * Outcome of a client's self check-in: stopped, worse or any side effect goes to the doctor.
    */
   function follow_up_self_outcome(array $answers): string
   {
@@ -311,14 +311,14 @@ if (!function_exists('follow_up_checkin_of')) {
 
 if (!function_exists('follow_up_checkins')) {
   /**
-   * A patient's self check-ins (/account/treatment/checkin), newest first, shaped for
+   * A client's self check-ins (/account/treatment/checkin), newest first, shaped for
    * dashboard/assessment-checkins. $follow_ups is this file's returned state; $questions are the check-in
    * questions (includes/checkin-data.php), which label the saved answers.
    * Each check-in carries the doctor record it opened (follow_up_checkin_of; the latest in its run) as request,
    * its kind ('refill' for a prescription refill request, 'review' for a clinical review) and its state as
    * decision: Needs Approval or the due timing while open, then the decision with the doctor and date.
    */
-  function follow_up_checkins(array $follow_ups, string $patient_id, array $questions): array
+  function follow_up_checkins(array $follow_ups, string $client_id, array $questions): array
   {
     $config   = $follow_ups['config'];
     $outcomes = $config['outcomes'];
@@ -326,12 +326,12 @@ if (!function_exists('follow_up_checkins')) {
     $records  = array_column($follow_ups['records'], null, 'id');
     $own      = array_filter(
       $records,
-      static fn (array $entry): bool => $entry['patient_id'] === $patient_id && ($entry['source'] ?? '') === 'self',
+      static fn (array $entry): bool => $entry['client_id'] === $client_id && ($entry['source'] ?? '') === 'self',
     );
     $opened   = [];
 
     foreach ($records as $record) {
-      $checkin = $record['patient_id'] === $patient_id ? follow_up_checkin_of($records, $record) : null;
+      $checkin = $record['client_id'] === $client_id ? follow_up_checkin_of($records, $record) : null;
       if ($checkin !== null) {
         $opened[$checkin['id']][$record['id']] = $record;
       }
@@ -379,7 +379,7 @@ if (!function_exists('follow_up_checkins')) {
       ];
     };
 
-    // The patient sends the angles in this order.
+    // The client sends the angles in this order.
     $photo_views = ['Top', 'Front', 'Parting'];
     // One row per question, in question order: its title and the chosen option labels.
     $answers     = static function (array $checkin) use ($questions): array {
@@ -418,7 +418,7 @@ if (!function_exists('follow_up_checkins')) {
 
 if (!function_exists('follow_up_can_check_in')) {
   /**
-   * A patient can check in once per chain: when the operations follow-up is due or overdue, after Going Well
+   * A client can check in once per chain: when the operations follow-up is due or overdue, after Going Well
    * with a prescription refill still to approve, or after we couldn't reach them.
    */
   function follow_up_can_check_in(array $latest, array $chain, array $product, string $today): bool
@@ -440,13 +440,13 @@ if (!function_exists('follow_up_can_check_in')) {
 if (!function_exists('follow_up_refill_placement')) {
   /**
    * Whether an approved prescription refill can still become an order. $prescription is the prescription saved on
-   * the approval, looked up again for the record's patient and product (null when it no longer covers them).
+   * the approval, looked up again for the record's client and product (null when it no longer covers them).
    * Stopped or past valid_until blocks placement. Reaching the refill limit through this approval doesn't, and
    * placement never uses another order. Returns eligible, reason (flash text) and label (short row text).
    */
   function follow_up_refill_placement(string $prescription_id, ?array $prescription, string $today): array
   {
-    $renewal = ' The patient needs a renewal before another order.';
+    $renewal = ' The client needs a renewal before another order.';
 
     if ($prescription === null) {
       return [
@@ -502,7 +502,7 @@ if (!function_exists('follow_up_chain_latest')) {
 }
 
 if (!function_exists('follow_up_blank')) {
-  // Defaults for open records, including staff source and optional patient check-in indicators.
+  // Defaults for open records, including staff source and optional client check-in indicators.
   function follow_up_blank(): array
   {
     return [
@@ -546,7 +546,7 @@ if (!function_exists('follow_up_open_for_delivery')) {
       if ($record['order_id'] === $order['id']) {
         return null;
       }
-      if ($record['patient_id'] === $order['patient_id']
+      if ($record['client_id'] === $order['client_id']
         && ($journey_start === null || $record['journey_start'] < $journey_start)) {
         $journey_start = $record['journey_start'];
       }
@@ -555,7 +555,7 @@ if (!function_exists('follow_up_open_for_delivery')) {
     return [
       'id'            => follow_up_next_record_id($records),
       'parent_id'     => '',
-      'patient_id'    => $order['patient_id'],
+      'client_id'     => $order['client_id'],
       'order_id'      => $order['id'],
       'product_id'    => $product_id,
       'delivered'     => $order['delivered'],
@@ -619,16 +619,16 @@ $chain_of       = static fn (array $records, array $record): array => array_valu
     && $item['product_id'] === $record['product_id'],
 ));
 
-// The patient's prescription for a product, from the assessments session (seeded on first use): assessment ID,
+// The client's prescription for a product, from the assessments session (seeded on first use): assessment ID,
 // prescription, status (ready, active, expired, stopped), status badge, review URL and whether a refill can be approved.
-$prescription_of = static function (string $patient_id, string $product_id, string $prescription_id = '')
-  use ($read_only, $reset_demo, $refill_patient): ?array {
+$prescription_of = static function (string $client_id, string $product_id, string $prescription_id = '')
+  use ($read_only, $reset_demo, $refill_client): ?array {
   static $assessments = null;
   $assessments ??= (static fn (bool $assessment_read_only): array => require __DIR__ . '/assessments-state.php')(
-    $read_only || $reset_demo || $refill_patient !== null,
+    $read_only || $reset_demo || $refill_client !== null,
   );
 
-  $found = assessment_prescription_for($_SESSION['assessments'], $patient_id, $product_id, $prescription_id);
+  $found = assessment_prescription_for($_SESSION['assessments'], $client_id, $product_id, $prescription_id);
 
   if ($found === null) {
     return null;
@@ -648,15 +648,15 @@ $prescription_of = static function (string $patient_id, string $product_id, stri
   ];
 };
 
-// Where an assessment review can decide a doctor record opened by a self check-in: on the patient's one assessment
-// ($refill_source belongs to $refill_patient), while the record is open. Outside an assessment review (no source)
+// Where an assessment review can decide a doctor record opened by a self check-in: on the client's one assessment
+// ($refill_source belongs to $refill_client), while the record is open. Outside an assessment review (no source)
 // every record passes.
-$can_decide = static function (array $record) use (&$records, $refill_patient, $refill_source): bool {
+$can_decide = static function (array $record) use (&$records, $refill_client, $refill_source): bool {
   if ($refill_source === null) {
     return true;
   }
 
-  return $record['patient_id'] === $refill_patient && $record['outcome'] === ''
+  return $record['client_id'] === $refill_client && $record['outcome'] === ''
     && follow_up_checkin_of($records, $record) !== null;
 };
 
@@ -685,7 +685,7 @@ $refill_order_status = static function (array $record, array $product) use (
   $placement = ['eligible' => !$is_rx, 'reason' => '', 'label' => ''];
 
   if ($closed && $is_rx && $rx_id !== '' && $order_id === '') {
-    $found     = $prescription_of($record['patient_id'], $record['product_id'], $rx_id);
+    $found     = $prescription_of($record['client_id'], $record['product_id'], $rx_id);
     $placement = follow_up_refill_placement($rx_id, $found['prescription'] ?? null, $today);
   }
 
@@ -697,7 +697,7 @@ $refill_order_status = static function (array $record, array $product) use (
   ];
 };
 
-if (!$read_only && $refill_patient === null && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST'
+if (!$read_only && $refill_client === null && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST'
   && ($_POST['action'] ?? '') === 'refill_order') {
   $post    = static fn (string $key): string => is_string($_POST[$key] ?? null) ? $_POST[$key] : '';
   $record  = $records[$post('follow_up_id')] ?? null;
@@ -715,14 +715,14 @@ if (!$read_only && $refill_patient === null && ($_SERVER['REQUEST_METHOD'] ?? 'G
     } elseif ($status['reason'] !== '') {
       $flash['title'] = $status['reason'];
     } elseif ($status['eligible']) {
-      // Demo stand-in for the patient buying the refill. Approval already counted the prescription use.
+      // Demo stand-in for the client buying the refill. Approval already counted the prescription use.
       require_once __DIR__ . '/orders-refill.php';
       $orders = (static fn (bool $orders_read_only): array => require __DIR__ . '/orders-state.php')(true)['orders'];
       $order  = order_build_refill($orders, $record, $product, $record['refill_prescription_id'] ?? '', $today);
       $_SESSION['orders'][$order['id']] = $order;
       $records[$record['id']]['refill_order'] = $order['id'];
-      $patient    = $follow_up_config['patients'][$record['patient_id']];
-      $first_name = explode(' ', $patient['name'])[0];
+      $client    = $follow_up_config['clients'][$record['client_id']];
+      $first_name = explode(' ', $client['name'])[0];
       $flash = [
         'tone'   => 'positive',
         'title'  => 'Refill order ' . $order['id'] . ' placed for ' . $first_name
@@ -755,19 +755,19 @@ if (!$read_only && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_P
   ];
   $error  = '';
 
-  // Approve Refill: the patient's prescription for the product must have orders left and be in date.
+  // Approve Refill: the client's prescription for the product must have orders left and be in date.
   $refill_error = static function (array $record) use ($prescription_of, $follow_up_config, $products): string {
-    $found = $prescription_of($record['patient_id'], $record['product_id']);
+    $found = $prescription_of($record['client_id'], $record['product_id']);
 
     if ($found === null) {
       return 'No prescription covers ' . $products[$record['product_id']]['name']
-        . ' for this patient. Ask them to submit an assessment.';
+        . ' for this client. Ask them to submit an assessment.';
     }
 
     if (!$found['can_approve']) {
       return 'Prescription ' . $found['prescription']['id']
         . ($found['status'] === 'stopped' ? ' was stopped' : ' has no orders left or has expired')
-        . '. The patient needs a renewal.';
+        . '. The client needs a renewal.';
     }
 
     return '';
@@ -775,8 +775,8 @@ if (!$read_only && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_P
 
   if (!hash_equals($_SESSION['follow_ups_token'], $post('token'))) {
     $error = 'This form has expired. Reload the page and try again.';
-  } elseif ($refill_patient !== null && $record !== null && $record['outcome'] === ''
-    && ($record['patient_id'] !== $refill_patient || !$can_decide($record))) {
+  } elseif ($refill_client !== null && $record !== null && $record['outcome'] === ''
+    && ($record['client_id'] !== $refill_client || !$can_decide($record))) {
     $error = 'This follow-up can’t be decided from this assessment.';
   } elseif ($record === null || $record['outcome'] !== '') {
     $error = 'This follow-up is already recorded. Check Completed for the result.';
@@ -791,7 +791,7 @@ if (!$read_only && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_P
   } elseif ($input['outcome'] === 'renewal' && $refill_error($record) === '') {
     $error = 'The prescription still covers this refill. Approve it or review again.';
   } elseif ($input['outcome'] === 'renewal' && $input['note'] === '') {
-    $error = 'The note is missing. Say why the patient needs a renewal.';
+    $error = 'The note is missing. Say why the client needs a renewal.';
   } elseif ($input['outcome'] === 'ok' && !isset($follow_up_config['refills'][$input['refill']])) {
     $error = 'The refill choice is missing. Choose one when the follow-up is going well.';
   } elseif ($input['outcome'] === 'issue' && $input['note'] === '') {
@@ -815,7 +815,7 @@ if (!$read_only && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_P
 
     // Approved refill: one more order of the prescription.
     if ($record['request'] === 'refill' && $input['outcome'] === 'ok') {
-      $approved = $prescription_of($record['patient_id'], $record['product_id']);
+      $approved = $prescription_of($record['client_id'], $record['product_id']);
       $records[$closed['id']]['refill_prescription_id'] = $approved['prescription']['id'];
       $_SESSION['assessments'][$approved['assessment_id']]['prescriptions'][$approved['prescription']['id']]['used']
         = ($approved['prescription']['used'] ?? 0) + 1;
@@ -845,7 +845,7 @@ if (!$read_only && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_P
 
     $_SESSION[$decision_flash] = ['tone' => 'positive', 'title' => $message];
     // From an assessment, the next step (refill link, order or renewal link) is in the queue's Completed view.
-    if ($refill_patient !== null && $record['request'] === 'refill'
+    if ($refill_client !== null && $record['request'] === 'refill'
       && in_array($input['outcome'], ['ok', 'renewal'], true)) {
       $_SESSION[$decision_flash]['action'] = [
         'label' => 'Open in Follow-ups',
@@ -862,8 +862,8 @@ if (!$read_only && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_P
   exit;
 }
 
-// Patient self check-in from /account/treatment/checkin. FU-PREVIEW is the page's preview sample: nothing saved.
-if (!$read_only && $refill_patient === null && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST'
+// Client self check-in from /account/treatment/checkin. FU-PREVIEW is the page's preview sample: nothing saved.
+if (!$read_only && $refill_client === null && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST'
   && isset($_POST['checkin_id'])) {
   require __DIR__ . '/checkin-data.php';
 
@@ -913,7 +913,7 @@ if (!$read_only && $refill_patient === null && ($_SERVER['REQUEST_METHOD'] ?? 'G
       'checkin' => $answers,
       'photos'  => $photo_count,
       'summary' => '',
-      'done_by' => 'Patient (self check-in)',
+      'done_by' => 'Client (self check-in)',
       'done_on' => $today,
       'source'  => 'self',
       // Care product with little progress: /account offers an assessment on the card.
@@ -942,7 +942,7 @@ if (!$read_only && $refill_patient === null && ($_SERVER['REQUEST_METHOD'] ?? 'G
       ] + $follow_up_blank + [
         'id'            => $doctor_id,
         'parent_id'     => $self['id'],
-        'patient_id'    => $self['patient_id'],
+        'client_id'     => $self['client_id'],
         'order_id'      => $self['order_id'],
         'product_id'    => $self['product_id'],
         'journey_start' => $self['journey_start'],
@@ -967,10 +967,10 @@ if (!$read_only && $refill_patient === null && ($_SERVER['REQUEST_METHOD'] ?? 'G
 }
 
 $flash           = $read_only ? null : ($_SESSION[$decision_flash] ?? null);
-$treatment_flash = $read_only || $refill_patient !== null ? null : ($_SESSION['treatment_flash'] ?? null);
+$treatment_flash = $read_only || $refill_client !== null ? null : ($_SESSION['treatment_flash'] ?? null);
 if (!$read_only) {
   unset($_SESSION[$decision_flash]);
-  if ($refill_patient === null) {
+  if ($refill_client === null) {
     unset($_SESSION['treatment_flash']);
   }
 }
@@ -1004,22 +1004,22 @@ usort(
   static fn (array $a, array $b): int => [$b['done_on'], $b['id']] <=> [$a['done_on'], $a['id']],
 );
 
-// Current record per product chain for each patient (follow_up_chain_latest), newest delivery first.
+// Current record per product chain for each client (follow_up_chain_latest), newest delivery first.
 $chain_records = [];
 foreach ($records as $record) {
-  $chain_records[$record['patient_id']][$record['order_id'] . ':' . $record['product_id']][] = $record;
+  $chain_records[$record['client_id']][$record['order_id'] . ':' . $record['product_id']][] = $record;
 }
 $chains = [];
-foreach ($chain_records as $patient_id => $patient_chains) {
-  $chains[$patient_id] = array_values(array_map('follow_up_chain_latest', $patient_chains));
+foreach ($chain_records as $client_id => $client_chains) {
+  $chains[$client_id] = array_values(array_map('follow_up_chain_latest', $client_chains));
 }
-foreach ($chains as &$patient_chains) {
+foreach ($chains as &$client_chains) {
   usort(
-    $patient_chains,
+    $client_chains,
     static fn (array $a, array $b): int => [$b['delivered'], $a['id']] <=> [$a['delivered'], $b['id']],
   );
 }
-unset($patient_chains);
+unset($client_chains);
 
 return [
   'config'              => $follow_up_config,

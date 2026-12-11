@@ -4,8 +4,8 @@
  * Page: Workflow List Sidebar
  * Purpose: Workflow List rows in the Assessments sidebar layout. Doctors pick a view from the sidebar, then scan
  *          the queue as datatable rows.
- * Structure: Claim status; sidebar | content. Sidebar (from lg): Mine views (Patient Replies, In Review,
- *            Awaiting Patient, Pending Consult, then a Follow-ups link to the doctor's follow-up queue), Team views
+ * Structure: Claim status; sidebar | content. Sidebar (from lg): Mine views (Client Replies, In Review,
+ *            Awaiting Client, Pending Consult, then a Follow-ups link to the doctor's follow-up queue), Team views
  *            (Open, All Active, Reviewed) and Active by Owner (filters All Active). Below lg the sidebar collapses
  *            into a Browse Queue disclosure above the content.
  *            Sidebar and disclosure start with the finder and end with Reset Demo.
@@ -36,12 +36,12 @@ $query       = trim((string) filter_input(INPUT_GET, 'q'));
 $case_id     = (string) filter_input(INPUT_GET, 'case');
 
 $views = [
-  'replies'  => ['label' => 'Patient Replies', 'icon' => 'chat-history-line', 'empty' => 'No patient replies to review.'],
+  'replies'  => ['label' => 'Client Replies', 'icon' => 'chat-history-line', 'empty' => 'No client replies to review.'],
   'review'   => ['label' => 'In Review', 'icon' => 'file-copy-line', 'empty' => 'No assessments in review.'],
   'waiting'  => [
-    'label' => 'Awaiting Patient',
+    'label' => 'Awaiting Client',
     'icon'  => 'time-line',
-    'empty' => 'No assessments awaiting a patient reply.',
+    'empty' => 'No assessments awaiting a client reply.',
   ],
   'consults' => ['label' => 'Pending Consult', 'icon' => 'calendar-line', 'empty' => 'No pending consultations.'],
   'open'     => ['label' => 'Open', 'icon' => 'stack-line', 'empty' => 'No assessments available to claim.'],
@@ -96,7 +96,7 @@ foreach ($queue['mine'] as $record) {
 }
 $view_counts = array_map('count', $view_rows);
 
-// Default view: patient replies, then In Review; Open while the doctor has no cases. A claim opens its case's view.
+// Default view: client replies, then In Review; Open while the doctor has no cases. A claim opens its case's view.
 if (!isset($views[$view_key])) {
   $view_key = $view_counts['replies'] > 0 ? 'replies' : 'review';
   if ($queue['mine'] === [] && $view_counts['open'] > 0) {
@@ -146,9 +146,9 @@ $rows      = array_values(array_filter($pool_rows, static function (array $recor
   if (!$is_search) {
     return $owner_key === '' || ($record['doctor'] ?? 'unclaimed') === $owner_key;
   }
-  $name = $assessments['patients'][$record['patient_id']]['name'] ?? '';
+  $name = $assessments['clients'][$record['client_id']]['name'] ?? '';
 
-  return stripos(implode(' ', [$name, $record['id'], $record['patient_id']]), $query) !== false;
+  return stripos(implode(' ', [$name, $record['id'], $record['client_id']]), $query) !== false;
 }));
 
 $rows_by_status = [];
@@ -303,7 +303,7 @@ $render_rows = static function (array $group_rows, string $group_key = '') use (
   <div aria-hidden="true" class="data-table-header hidden px-4 py-3
     text-xs font-medium color-muted border-b border-tone-200">
     <div class="data-table-heading-group flex gap-4 min-w-0 basis-2/5 shrink-0">
-      <span class="data-table-heading w-3/4 shrink-0">Patient</span>
+      <span class="data-table-heading w-3/4 shrink-0">Client</span>
       <span class="data-table-heading w-6 shrink-0">Updates</span>
     </div>
     <div class="data-table-heading-group flex flex-1 gap-4 min-w-0">

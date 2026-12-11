@@ -110,20 +110,20 @@ if (!function_exists('asset_url')) {
   }
 }
 
-if (!function_exists('patient_url')) {
+if (!function_exists('client_url')) {
   /**
-   * Dashboard patient page URL. Passes the current page as `from`, so the patient page can link back to it.
+   * Dashboard client page URL. Passes the current page as `from`, so the client page can link back to it.
    * Drops `reset`, so going back never resets a demo.
    */
-  function patient_url(string $patient_id): string
+  function client_url(string $client_id): string
   {
     $current = $_SERVER['REQUEST_URI'] ?? '';
     parse_str((string) parse_url($current, PHP_URL_QUERY), $query);
     unset($query['reset']);
     $from = (string) parse_url($current, PHP_URL_PATH) . ($query !== [] ? '?' . http_build_query($query) : '');
 
-    return asset_url('dashboard/patient/') . '?' . http_build_query([
-      'id'   => $patient_id,
+    return asset_url('dashboard/client/') . '?' . http_build_query([
+      'id'   => $client_id,
       'from' => $from,
     ]);
   }
@@ -160,9 +160,9 @@ if (!function_exists('icon')) {
   }
 }
 
-if (!function_exists('patient_avatar')) {
+if (!function_exists('client_avatar')) {
   /** Builds thumbnail props with the default avatar when sex is unavailable. */
-  function patient_avatar(string $sex, string $size, string $class = ''): array
+  function client_avatar(string $sex, string $size, string $class = ''): array
   {
     $icons = [
       'male'   => ['icon' => 'men-line', 'icon_class' => 'text-blue-600'],

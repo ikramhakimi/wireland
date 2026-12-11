@@ -3,7 +3,7 @@
 /**
  * Data: Assessment review preview states (prototype)
  * Purpose: Sample fields that replace a record's workflow fields for ?state= on /dashboard/assessment, so
- *          reviewers can see every review state on any case. The answers, patient and photos stay the record's own.
+ *          reviewers can see every review state on any case. The answers, client and photos stay the record's own.
  * Structure: state key (includes/preview-states.php 'assessment') => fields merged over the record.
  *            Dates are day offsets from today, like the seed data.
  * Data (in scope): $record (session record), $today (Y-m-d), $signed_in (demo doctor ID).

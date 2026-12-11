@@ -17,7 +17,7 @@ $page_header = [
 // Header and cells share these widths so columns line up: flexible text columns, fixed data columns.
 $overview_table_columns = [
   ['label' => 'Order',             'class' => 'w-28 shrink-0'],
-  ['label' => 'Patient & Product', 'class' => 'flex-1 min-w-0'],
+  ['label' => 'Client & Product', 'class' => 'flex-1 min-w-0'],
   ['label' => 'Date',              'class' => 'w-32 shrink-0 text-right'],
   ['label' => 'Status',            'class' => 'w-28 shrink-0 text-right'],
   ['label' => 'Amount',            'class' => 'w-28 shrink-0 text-right'],
@@ -26,7 +26,7 @@ $overview_table_columns = [
 $overview_table_rows    = [
   [
     'id'      => 'ORD-1042',
-    'patient' => 'Nur Aisyah Binti Rahman',
+    'client'  => 'Nur Aisyah Binti Rahman',
     'product' => 'Minoxidil 5% Solution',
     'date'    => '24 Nov 2026',
     'status'  => ['label' => 'Paid', 'tone' => 'positive'],
@@ -34,7 +34,7 @@ $overview_table_rows    = [
   ],
   [
     'id'      => 'ORD-1041',
-    'patient' => 'Daniel Lim',
+    'client'  => 'Daniel Lim',
     'product' => 'Finasteride 1mg Tablets',
     'date'    => '23 Nov 2026',
     'status'  => ['label' => 'Pending', 'tone' => 'attention'],
@@ -42,7 +42,7 @@ $overview_table_rows    = [
   ],
   [
     'id'      => 'ORD-1040',
-    'patient' => 'Muhammad Hafiz',
+    'client'  => 'Muhammad Hafiz',
     'product' => 'Hair Growth Starter Kit',
     'date'    => '21 Nov 2026',
     'status'  => ['label' => 'Failed', 'tone' => 'negative'],
@@ -50,7 +50,7 @@ $overview_table_rows    = [
   ],
   [
     'id'      => 'ORD-1039',
-    'patient' => 'Aina Zulkifli',
+    'client'  => 'Aina Zulkifli',
     'product' => 'Clarifying Scalp Wash',
     'date'    => '20 Nov 2026',
     'status'  => ['label' => 'Paid', 'tone' => 'positive'],
@@ -58,7 +58,7 @@ $overview_table_rows    = [
   ],
   [
     'id'      => 'ORD-1038',
-    'patient' => 'Marcus Tan',
+    'client'  => 'Marcus Tan',
     'product' => 'Hydrating Hair Mask',
     'date'    => '19 Nov 2026',
     'status'  => ['label' => 'Pending', 'tone' => 'attention'],
@@ -66,7 +66,7 @@ $overview_table_rows    = [
   ],
   [
     'id'      => 'ORD-1037',
-    'patient' => 'Siti Farah',
+    'client'  => 'Siti Farah',
     'product' => 'Daily Repair Conditioner',
     'date'    => '18 Nov 2026',
     'status'  => ['label' => 'Failed', 'tone' => 'negative'],
@@ -74,7 +74,7 @@ $overview_table_rows    = [
   ],
   [
     'id'      => 'ORD-1036',
-    'patient' => 'Arun Kumar',
+    'client'  => 'Arun Kumar',
     'product' => 'Rosemary Scalp Oil',
     'date'    => '17 Nov 2026',
     'status'  => ['label' => 'Paid', 'tone' => 'positive'],
@@ -82,7 +82,7 @@ $overview_table_rows    = [
   ],
   [
     'id'      => 'ORD-1035',
-    'patient' => 'Nadia Ismail',
+    'client'  => 'Nadia Ismail',
     'product' => 'Volume Boost Shampoo',
     'date'    => '16 Nov 2026',
     'status'  => ['label' => 'Pending', 'tone' => 'attention'],
@@ -90,7 +90,7 @@ $overview_table_rows    = [
   ],
   [
     'id'      => 'ORD-1034',
-    'patient' => 'Hannah Lee',
+    'client'  => 'Hannah Lee',
     'product' => 'Overnight Scalp Serum',
     'date'    => '15 Nov 2026',
     'status'  => ['label' => 'Failed', 'tone' => 'negative'],
@@ -98,7 +98,7 @@ $overview_table_rows    = [
   ],
   [
     'id'      => 'ORD-1033',
-    'patient' => 'Amir Hakim',
+    'client'  => 'Amir Hakim',
     'product' => 'Smooth Finish Hair Oil',
     'date'    => '14 Nov 2026',
     'status'  => ['label' => 'Paid', 'tone' => 'positive'],
@@ -106,7 +106,7 @@ $overview_table_rows    = [
   ],
   [
     'id'      => 'ORD-1032',
-    'patient' => 'Chloe Wong',
+    'client'  => 'Chloe Wong',
     'product' => 'Sensitive Scalp Cleanser',
     'date'    => '13 Nov 2026',
     'status'  => ['label' => 'Pending', 'tone' => 'attention'],
@@ -114,7 +114,7 @@ $overview_table_rows    = [
   ],
   [
     'id'      => 'ORD-1031',
-    'patient' => 'Izzat Hassan',
+    'client'  => 'Izzat Hassan',
     'product' => 'Strengthening Hair Mask',
     'date'    => '12 Nov 2026',
     'status'  => ['label' => 'Failed', 'tone' => 'negative'],
@@ -122,7 +122,7 @@ $overview_table_rows    = [
   ],
   [
     'id'      => 'ORD-1030',
-    'patient' => 'Kavitha Devi',
+    'client'  => 'Kavitha Devi',
     'product' => 'Daily Scalp Mist',
     'date'    => '11 Nov 2026',
     'status'  => ['label' => 'Paid', 'tone' => 'positive'],
@@ -130,7 +130,7 @@ $overview_table_rows    = [
   ],
   [
     'id'      => 'ORD-1029',
-    'patient' => 'Farid Rahman',
+    'client'  => 'Farid Rahman',
     'product' => 'Moisture Lock Conditioner',
     'date'    => '10 Nov 2026',
     'status'  => ['label' => 'Pending', 'tone' => 'attention'],
@@ -138,7 +138,7 @@ $overview_table_rows    = [
   ],
   [
     'id'      => 'ORD-1028',
-    'patient' => 'Mei Lin',
+    'client'  => 'Mei Lin',
     'product' => 'Deep Clean Shampoo',
     'date'    => '9 Nov 2026',
     'status'  => ['label' => 'Failed', 'tone' => 'negative'],
@@ -369,13 +369,13 @@ if ($overview_category !== '') {
   );
 }
 
-$overview_table_rows = $filter_overview_rows($overview_table_rows, 'patient', ['id', 'patient', 'product']);
+$overview_table_rows = $filter_overview_rows($overview_table_rows, 'client', ['id', 'client', 'product']);
 $overview_product_rows = $filter_overview_rows($overview_product_rows, 'name', ['sku', 'name', 'category']);
 
 $overview_text_actions = ['View', 'Refund'];
 $paginate_overview_rows = static function (array $rows, string $key, string $tab, string $anchor, string $label)
   use ($datatable_variant): array {
-  $page_size    = 10;
+  $page_size    = 20;
   $total_rows   = count($rows);
   $total_pages  = (int) ceil($total_rows / $page_size);
   $current_page = filter_var($_GET[$key] ?? null, FILTER_VALIDATE_INT) ?: 1;
@@ -529,7 +529,7 @@ $render_overview_selection = static function (string $table_id, string $row_id, 
 $render_overview_record = static function (string $table_id, array $row, array $actions, bool $first): void {
   $is_product   = isset($row['sku']);
   $reference    = $is_product ? $row['sku'] : $row['id'];
-  $name         = $is_product ? $row['name'] : $row['patient'];
+  $name         = $is_product ? $row['name'] : $row['client'];
   $context      = $is_product ? $row['category'] : $row['product'];
   $amount       = $is_product ? $row['price'] : $row['amount'];
   $status       = $is_product ? $row['stock'] : $row['status'];
@@ -619,9 +619,9 @@ $render_overview_table = static function () use (
                 <p class="data-table-label text-xs color-muted @3xl:sr-only">Order</p>
                 <p class="data-table-value mt-1 color-muted truncate @3xl:mt-0"><?= e($row['id']); ?></p>
               </div>
-              <div class="data-table-cell data-table-cell-patient min-w-0 @3xl:flex-1">
-                <p class="data-table-label text-xs color-muted @3xl:sr-only">Patient</p>
-                <h4 class="data-table-name font-medium color-strong truncate"><?= e($row['patient']); ?></h4>
+              <div class="data-table-cell data-table-cell-client min-w-0 @3xl:flex-1">
+                <p class="data-table-label text-xs color-muted @3xl:sr-only">Client</p>
+                <h4 class="data-table-name font-medium color-strong truncate"><?= e($row['client']); ?></h4>
                 <p class="data-table-label text-xs color-muted @3xl:sr-only">Product</p>
                 <p class="data-table-product mt-0.5 color-muted truncate"><?= e($row['product']); ?></p>
               </div>
@@ -795,7 +795,7 @@ $render_overview_table_text_actions = static function () use (
             <div class="data-table-content hidden gap-6 flex-1 min-w-0 @3xl:flex @3xl:items-center">
               <div class="data-table-cell data-table-cell-order col-span-2 min-w-0 @3xl:flex-1">
                 <p class="data-table-reference text-xs color-muted"><?= e($row['id']); ?></p>
-                <h4 class="data-table-name mt-1 font-medium color-strong wrap-anywhere"><?= e($row['patient']); ?></h4>
+                <h4 class="data-table-name mt-1 font-medium color-strong wrap-anywhere"><?= e($row['client']); ?></h4>
               </div>
               <div class="data-table-cell data-table-cell-product col-span-2 min-w-0 @3xl:flex-1">
                 <p class="data-table-label text-xs color-muted @3xl:sr-only">Product</p>

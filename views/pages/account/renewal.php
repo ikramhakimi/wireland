@@ -2,7 +2,7 @@
 
 /**
  * Page: Prescription renewal
- * Purpose: A short assessment after the patient's prescription expires (refills used or past its date) or is
+ * Purpose: A short assessment after the client's prescription expires (refills used or past its date) or is
  *          stopped: photos, the check-in questions and the Health question, instead of the full quiz. A doctor
  *          reviews it in the Assessments queue as a Renewal.
  * Structure: Quiz focus header; photo step (Top, Front, Crown, all required); check-in question steps
@@ -10,7 +10,7 @@
  *            (assets/js/assessment-quiz.js with config.submit), photos included. Unavailable state when there is
  *            nothing to renew or a renewal is already with the doctor.
  * Data: includes/assessments-state.php (renewal: from, previous prescription, can_start, error; handles the
- *       renewal_submit POST), the live /account patient only. ?from=FU-#### renews the product of that Needs
+ *       renewal_submit POST), the live /account client only. ?from=FU-#### renews the product of that Needs
  *       Renewal follow-up. Flow: docs/flow-assessment.md → Renewal.
  */
 

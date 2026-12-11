@@ -51,13 +51,13 @@ $button_examples = [
 
 $button_icon_examples = [
   [
-    'label'   => 'View Patient',
+    'label'   => 'View Client',
     'element' => 'button',
     'variant' => 'icon-only',
     'icon'    => 'eye-line',
   ],
   [
-    'label'   => 'Edit Patient',
+    'label'   => 'Edit Client',
     'element' => 'button',
     'variant' => 'icon-only',
     'icon'    => 'edit-line',

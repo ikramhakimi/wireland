@@ -21,7 +21,7 @@ $page_header = [
 ];
 
 if ($order !== null) {
-  $patient_id  = $order['patient_id'];
+  $client_id   = $order['client_id'];
   $label_date  = $order_state['label_date'];
   $label_total = $order_state['label_total'];
   $follow_ups  = ($order_state['follow_ups'])();
@@ -30,9 +30,9 @@ if ($order !== null) {
   $sources     = ['shop' => 'Shop', 'care_plan' => 'Care Plan', 'refill' => 'Refill'];
   $summary     = [
     [
-      'label' => 'Patient',
-      'value' => $order_state['patients'][$patient_id]['name'],
-      'href'  => isset($order_state['directory'][$patient_id]) ? patient_url($patient_id) : '',
+      'label' => 'Client',
+      'value' => $order_state['clients'][$client_id]['name'],
+      'href'  => isset($order_state['directory'][$client_id]) ? client_url($client_id) : '',
     ],
     ['label' => 'Placed', 'value' => $label_date($order['placed'])],
     ['label' => 'Total', 'value' => $label_total($order_state['totals'][$order_id])],
@@ -123,7 +123,7 @@ if ($order !== null) {
     $items[]    = $item + [
       'name'         => $order_state['products'][$product_id]['name'],
       'href'         => asset_url('dashboard/product/') . '?id=' . rawurlencode($product_id),
-      'prescription' => $rx_id === '' ? null : ($follow_ups['prescription_of'])($patient_id, $product_id, $rx_id),
+      'prescription' => $rx_id === '' ? null : ($follow_ups['prescription_of'])($client_id, $product_id, $rx_id),
       'history'      => ($order_state['chain'])($order, $product_id),
     ];
   }

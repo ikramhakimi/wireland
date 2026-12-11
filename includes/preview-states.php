@@ -14,12 +14,12 @@
 
 return [
   // Full version at /account/full and the other account pages.
-  'patient' => [
+  'client' => [
     'routes'  => ['/account'],
-    'title'   => 'Patient state',
+    'title'   => 'Client state',
     'default' => 'pending',
     'states'  => [
-      'new'            => ['label' => 'New patient', 'text' => 'No assessment yet'],
+      'new'            => ['label' => 'New client', 'text' => 'No assessment yet'],
       'pending'        => ['label' => 'Pending', 'text' => 'Doctor is reviewing'],
       'needs_info'     => ['label' => 'Needs info', 'text' => 'Doctor asked a question'],
       'plan_ready'     => ['label' => 'Plan ready', 'text' => 'Prescription ready to order'],
@@ -31,15 +31,15 @@ return [
       'plan_updated'   => ['label' => 'Check-in reviewed', 'text' => 'Doctor replied, refill and next check-in'],
     ],
   ],
-  // /account (simplified overview). Assessment states reuse the 'patient' data; the rest are product follow-ups.
-  // 'live' reads the session shared with /dashboard/follow-ups. Same keys as 'patient' keep the same meaning.
+  // /account (simplified overview). Assessment states reuse the 'client' data; the rest are product follow-ups.
+  // 'live' reads the session shared with /dashboard/follow-ups. Same keys as 'client' keep the same meaning.
   'overview' => [
     'routes'  => ['/account'],
-    'title'   => 'Patient journey',
+    'title'   => 'Client journey',
     'default' => 'live',
     'states'  => [
       'live'       => ['label' => 'Live', 'text' => 'Follows what staff record in the dashboard'],
-      'new'        => ['label' => 'New patient', 'text' => 'No assessment yet'],
+      'new'        => ['label' => 'New client', 'text' => 'No assessment yet'],
       'pending'    => ['label' => 'Pending', 'text' => 'Doctor is reviewing'],
       'needs_info' => ['label' => 'Needs info', 'text' => 'Doctor asked a question'],
       'plan_ready' => ['label' => 'Plan ready', 'text' => 'Prescription ready to order'],
@@ -53,7 +53,7 @@ return [
       'done_care'  => ['label' => 'Done, care product', 'text' => 'Order the refill directly'],
       'closed'     => ['label' => 'Closed', 'text' => 'No reply after 3 attempts'],
       'renewal'    => ['label' => 'Needs renewal', 'text' => 'Refill closed, renew the prescription'],
-      'stopped'    => ['label' => 'Stopped', 'text' => 'Patient stopped, card archived'],
+      'stopped'    => ['label' => 'Stopped', 'text' => 'Client stopped, card archived'],
       'care_shipped'    => ['label' => 'No assessment: on the way', 'text' => 'Bought a care product'],
       'care_upcoming'   => ['label' => 'No assessment: follow-up soon', 'text' => 'Assessment offer on top'],
       'care_contacting' => ['label' => 'No assessment: follow-up today', 'text' => 'Check-in open'],
@@ -95,8 +95,8 @@ return [
       'live'         => ['label' => 'Live', 'text' => 'The case as saved in this session'],
       'new'          => ['label' => 'New', 'text' => 'Not claimed yet'],
       'in_review'    => ['label' => 'In Review', 'text' => 'Claimed by you, no questions'],
-      'awaiting'     => ['label' => 'Awaiting Patient', 'text' => 'You asked, no reply yet'],
-      'replied'      => ['label' => 'Patient Replied', 'text' => 'Back with you after the reply'],
+      'awaiting'     => ['label' => 'Awaiting Client', 'text' => 'You asked, no reply yet'],
+      'replied'      => ['label' => 'Client Replied', 'text' => 'Back with you after the reply'],
       'other_doctor' => ['label' => 'Claimed by Another Doctor', 'text' => 'Read only'],
       'pending'      => ['label' => 'Consultation Pending', 'text' => 'Plan with a clinic visit'],
       'done'         => ['label' => 'Outcome Saved', 'text' => 'Visit done, prescription issued'],

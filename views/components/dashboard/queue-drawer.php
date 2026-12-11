@@ -14,7 +14,7 @@ $has_refill = $item['refill_href'] !== '' || $item['refill_order']['href'] !== '
 ?>
 <?php component('drawer', [
   'id'          => $item['drawer_id'],
-  'title'       => $item['patient']['name'],
+  'title'       => $item['client']['name'],
   'description' => $record['id'] . ' · ' . $item['team']['label'] . ' follow-up',
   'content'     => static function () use ($item, $follow_ups, $config, $form_id): void {
     component('dashboard/queue-record', [

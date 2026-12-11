@@ -2,31 +2,31 @@
 
 /**
  * Component: Queue card
- * Purpose: Share the patient card layout across assessment and follow-up queues.
- * Structure: List item with a card, patient heading, optional status, details, and a metadata/action footer.
+ * Purpose: Share the client card layout across assessment and follow-up queues.
+ * Structure: List item with a card, client heading, optional status, details, and a metadata/action footer.
  * Data: layout (assessment or follow-up), item from the queue formatter, and optional assessment
- *       token, action_url, and release_id. For standalone examples, pass patient_name, patient_sex, patient_href, record_id,
+ *       token, action_url, and release_id. For standalone examples, pass client_name, client_sex, client_href, record_id,
  *       case_age or outcome (component props), details, metadata, actions, and optional after_card (callbacks).
  *       The metadata callback renders any content after the record ID, including its separator.
  */
 $is_assessment = $layout === 'assessment';
 
 if (isset($item)) {
-  $record       = $item['record'];
-  $record_id    = $record['id'];
-  $patient_name = $item['patient']['name'];
+  $record      = $item['record'];
+  $record_id   = $record['id'];
+  $client_name = $item['client']['name'];
 
   if ($is_assessment) {
-    $token       = $token ?? '';
-    $action_url  = $action_url ?? '';
-    $release_id  = $release_id ?? '';
-    $renewal     = $item['renewal'] ?? '';
-    $changes     = $renewal === '' ? $item['changes'] : $renewal . ' : ' . $item['changes'];
-    $context     = trim($item['context'] ?? '');
-    $assignee    = $item['doctor'];
-    $patient_sex = $record['answers']['sex'] ?? '';
+    $token      = $token ?? '';
+    $action_url = $action_url ?? '';
+    $release_id = $release_id ?? '';
+    $renewal    = $item['renewal'] ?? '';
+    $changes    = $renewal === '' ? $item['changes'] : $renewal . ' : ' . $item['changes'];
+    $context    = trim($item['context'] ?? '');
+    $assignee   = $item['doctor'];
+    $client_sex = $record['answers']['sex'] ?? '';
 
-    // Waiting age: since submission for open cases, since the doctor's question for cases awaiting the patient.
+    // Waiting age: since submission for open cases, since the doctor's question for cases awaiting the client.
     $is_awaiting = $record['status'] === 'awaiting';
     $age_label   = $is_awaiting ? ($item['asked_age'] ?? '') : $item['age'];
     $age_heat    = $is_awaiting ? ($item['asked_heat'] ?? '') : $item['heat'];
@@ -46,8 +46,8 @@ if (isset($item)) {
 
     $flags         = $item['flags'];
     $shows_release = $release_id !== '' && !empty($item['can_release']);
-    // Patient name opens the same page as Review (the latest reply when there is one), else the assessment.
-    $patient_href  = $item['action'] === 'review' && ($item['reply_href'] ?? '') !== ''
+    // Client name opens the same page as Review (the latest reply when there is one), else the assessment.
+    $client_href  = $item['action'] === 'review' && ($item['reply_href'] ?? '') !== ''
       ? $item['reply_href'] : $item['review_href'];
     $action        = [
       'item'         => $item,
@@ -92,11 +92,11 @@ if (isset($item)) {
         <?php
       endif;
     };
-    $actions  = static function () use ($shows_release, $release_id, $patient_name, $action): void {
+    $actions  = static function () use ($shows_release, $release_id, $client_name, $action): void {
       if ($shows_release):
         ?>
         <button type="button" aria-controls="<?= e($release_id); ?>"
-          aria-label="<?= e('Release assessment for ' . $patient_name); ?>"
+          aria-label="<?= e('Release assessment for ' . $client_name); ?>"
           class="queue-action-release link text-base font-medium js-component-modal-open">
           Release
         </button>
@@ -119,14 +119,14 @@ if (isset($item)) {
     $contact_href  = $is_open && !$item['is_request'] ? $item['whatsapp_href']
       : ($is_renewal ? $item['renewal_href'] : $item['refill_href']);
     $contact_label = $is_open ? 'WhatsApp' : ($is_renewal ? 'Send Renewal Link' : 'Send Refill Link');
-    $drawer_aria   = $action_label . ' for ' . $patient_name . ' (' . $record['id'] . ')';
+    $drawer_aria   = $action_label . ' for ' . $client_name . ' (' . $record['id'] . ')';
     $case_age      = $is_open ? [
       'age'        => $item['due_age'],
       'heat_level' => $item['due_heat'],
       'sr_suffix'  => $item['due_age_sr'],
     ] : [];
-    $patient_sex   = $item['patient']['sex'] ?? '';
-    $patient_href  = $item['patient_href'];
+    $client_sex   = $item['client']['sex'] ?? '';
+    $client_href  = $item['client_href'];
     $outcome       = $is_open ? [] : $item['outcome'];
 
     $details  = static function () use ($item, $record): void {
@@ -182,7 +182,7 @@ if (isset($item)) {
     };
     $metadata = static function () use ($record): void {
       ?>
-      · <?= e($record['patient_id']); ?>
+      · <?= e($record['client_id']); ?>
       <?php
     };
     $actions = static function () use (
@@ -191,11 +191,11 @@ if (isset($item)) {
       $contact_label,
       $action_label,
       $drawer_aria,
-      $patient_name
+      $client_name
     ): void {
       if ($contact_href !== ''):
         ?>
-        <a href="<?= e($contact_href); ?>" aria-label="<?= e($contact_label . ' for ' . $patient_name); ?>"
+        <a href="<?= e($contact_href); ?>" aria-label="<?= e($contact_label . ' for ' . $client_name); ?>"
           class="queue-contact link text-base font-medium"><?= e($contact_label); ?></a>
         <?php
       endif;
@@ -219,14 +219,14 @@ $status_class  = $is_assessment ? 'shrink-0' : '';
 $footer_class  = $is_assessment ? 'gap-x-4 gap-y-3 pt-4' : 'gap-3';
 $meta_class    = $is_assessment ? 'truncate' : '';
 $actions_class = $is_assessment ? 'shrink-0' : 'flex-wrap';
-$patient_href  = $patient_href ?? '';
+$client_href   = $client_href ?? '';
 $case_age      = $case_age ?? [];
 $outcome       = $outcome ?? [];
 $after_card    = $after_card ?? null;
 
-$avatar       = patient_avatar($patient_sex ?? '', '24');
+$avatar       = client_avatar($client_sex ?? '', '24');
 $avatar_icon  = $avatar['icon'] ?? 'user-line';
-$avatar_class = 'queue-patient-icon size-4 shrink-0 ' . ($avatar['icon_class'] ?? 'color-muted');
+$avatar_class = 'queue-client-icon size-4 shrink-0 ' . ($avatar['icon_class'] ?? 'color-muted');
 ?>
 <li class="<?= e($item_class); ?>">
   <?php component('card', [
@@ -242,8 +242,8 @@ $avatar_class = 'queue-patient-icon size-4 shrink-0 ' . ($avatar['icon_class'] ?
       $footer_class,
       $meta_class,
       $actions_class,
-      $patient_name,
-      $patient_href,
+      $client_name,
+      $client_href,
       $avatar_icon,
       $avatar_class,
       $case_age,
@@ -256,15 +256,15 @@ $avatar_class = 'queue-patient-icon size-4 shrink-0 ' . ($avatar['icon_class'] ?
       ?>
       <div class="queue-layout <?= e($layout_class); ?>">
         <header class="queue-header flex items-start justify-between <?= e($header_class); ?>">
-          <div class="queue-patient flex items-center gap-2 min-w-0">
+          <div class="queue-client flex items-center gap-2 min-w-0">
             <?php svg($avatar_icon, $avatar_class); ?>
-            <h3 class="queue-patient-name min-w-0 text-lg font-semibold color-strong <?= e($name_class); ?>"
-              <?php if ($is_assessment): ?>title="<?= e($patient_name); ?>"<?php endif; ?>>
-              <?php if ($patient_href !== ''): ?>
-                <a href="<?= e($patient_href); ?>"
-                  class="queue-title-link <?= e($link_class); ?>"><?= e($patient_name); ?></a>
+            <h3 class="queue-client-name min-w-0 text-lg font-semibold color-strong <?= e($name_class); ?>"
+              <?php if ($is_assessment): ?>title="<?= e($client_name); ?>"<?php endif; ?>>
+              <?php if ($client_href !== ''): ?>
+                <a href="<?= e($client_href); ?>"
+                  class="queue-title-link <?= e($link_class); ?>"><?= e($client_name); ?></a>
               <?php else: ?>
-                <?= e($patient_name); ?>
+                <?= e($client_name); ?>
               <?php endif; ?>
             </h3>
           </div>

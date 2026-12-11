@@ -2,9 +2,9 @@
 
 /**
  * Page: Account overview, full version (internal reference at /account/full; not in the account nav)
- * Purpose: The detailed patient journey. /account (simplified) includes this page for the assessment stages
+ * Purpose: The detailed client journey. /account (simplified) includes this page for the assessment stages
  *          (new, pending, needs_info, plan_ready) and sets $account_preview_state and $overview_preview_group.
- *          Originally: where patients land after sign-up. Leads with the one thing to do next, based on the
+ *          Originally: where clients land after sign-up. Leads with the one thing to do next, based on the
  *          current assessment.
  * Structure: Account layout; greeting; status section (account/status-tracker, the mode's content and main
  *            action, key facts); further sections under filled heading bars (cart/checkout style). Modes:
@@ -18,7 +18,7 @@
  *   checkin_due  check-in due → check-in steps + start check-in (account/checkin); answers.
  *   checkin_review check-in sent → what happens next; answers.
  *   plan_updated   check-in reviewed → doctor's note + changes + next check-ins + refill; answers.
- * Data: includes/account-data.php (sample patient; ?state= previews a mode),
+ * Data: includes/account-data.php (sample client; ?state= previews a mode),
  *       includes/assessment-quiz-data.php (questions, products). assets/js/assessment-quiz.js fills
  *       answers and picks products from localStorage.
  */
@@ -42,7 +42,7 @@ if (isset($account_live_assessment) && $current !== null) {
 $treatment     = $account['treatment'];
 $plan_order    = $account['plan_order'];
 $mode          = $current === null ? 'new' : ($treatment['status'] ?? $plan_order['status'] ?? $current['status']);
-$first_name    = $account['patient']['first_name'];
+$first_name    = $account['client']['first_name'];
 
 $whatsapp_href = static fn (string $text): string => 'https://wa.me/601116741858?text=' . rawurlencode($text);
 
@@ -131,14 +131,14 @@ $start_button = [
 ];
 $order_button = [
   'label' => 'Order Your Plan',
-  'href'  => asset_url('account/prescriptions') . preview_query('patient'),
+  'href'  => asset_url('account/prescriptions') . preview_query('client'),
   'size'  => 'large',
   'color' => 'primary',
   'class' => 'account-order w-full sm:w-auto',
 ];
 $track_button = [
   'label' => 'Track Delivery',
-  'href'  => asset_url('account/orders') . preview_query('patient'),
+  'href'  => asset_url('account/orders') . preview_query('client'),
   'size'  => 'large',
   'color' => 'primary',
   'class' => 'account-track w-full sm:w-auto',
@@ -155,7 +155,7 @@ $start_treatment_button = [
 ];
 $refill_button = [
   'label' => 'Order Your Refill',
-  'href'  => asset_url('account/prescriptions') . preview_query('patient'),
+  'href'  => asset_url('account/prescriptions') . preview_query('client'),
   'size'  => 'large',
   'color' => 'primary',
   'class' => 'account-refill w-full sm:w-auto',
@@ -396,7 +396,7 @@ $supply_alert = $supply_low && $mode !== 'plan_updated'
     'text'   => 'Order your refill now so you don’t miss a day.',
     'action' => [
       'label' => 'Order Your Refill',
-      'href'  => asset_url('account/prescriptions') . preview_query('patient'),
+      'href'  => asset_url('account/prescriptions') . preview_query('client'),
       'size'  => 'small',
       'color' => 'default',
     ],
@@ -509,7 +509,7 @@ if (!empty($account_embed)) {
 $account_layout = [
   'nav'           => $account['nav'],
   'current'       => 'overview',
-  'preview_group' => $overview_preview_group ?? 'patient',
+  'preview_group' => $overview_preview_group ?? 'client',
   'content'       => static function () use (
     $status_view,
     $account,

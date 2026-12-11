@@ -2,8 +2,8 @@
 
 /**
  * Component: Account doctor thread
- * Purpose: A doctor's questions on an assessment and the patient's replies.
- * Structure: Earlier rounds (history: doctor and patient bubbles); the current doctor message bubble; patient reply
+ * Purpose: A doctor's questions on an assessment and the client's replies.
+ * Structure: Earlier rounds (history: doctor and client bubbles); the current doctor message bubble; client reply
  *            bubble (filled from the saved record); then either the chat composer or a link to it, and a sent
  *            confirmation. Without a message, only the history renders (read only).
  * Data: assessment_id, doctor (name), asked_at (display time), message, review_time,
@@ -11,9 +11,9 @@
  *       false), class (extra classes).
  *       history (optional): earlier rounds, oldest first: question, about, items, asked_at, reply, replied_at,
  *       photos (count).
- *       about (optional): the patient's answer the current message is about; shown above the bubble.
+ *       about (optional): the client's answer the current message is about; shown above the bubble.
  *       items (optional, here and per history round): several questions in one round, each its own bubble:
- *       list of about (the patient's answer or answers: a string or a list), text and photo (bool: the doctor
+ *       list of about (the client's answer or answers: a string or a list), text and photo (bool: the doctor
  *       asked for a photo). They replace message/question and about.
  *       reply_url and reply_token (optional, live /account): the reply posts to the dashboard session
  *       (includes/assessments-state.php) instead of localStorage, and Clear Reply is hidden.
@@ -74,7 +74,7 @@ $render_bubbles = static function (array $questions): void {
   }
 };
 
-// One round: the doctor's questions, then the patient's reply when there is one.
+// One round: the doctor's questions, then the client's reply when there is one.
 $render_round = static function (array $round) use ($doctor, $render_bubbles): void {
   $photos = (int) ($round['photos'] ?? 0);
   ?>
