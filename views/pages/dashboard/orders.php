@@ -144,7 +144,15 @@ $status_squares = [
   'positive'  => 'bg-emerald-600',
   'negative'  => 'bg-red-600',
 ];
-$order_url     = asset_url('dashboard/order/');
+// Delivery label shows as colored text (column and mobile card), in the same shade as the square.
+$status_texts = [
+  'neutral'   => 'color-default',
+  'info'      => 'text-blue-600',
+  'attention' => 'text-amber-600',
+  'positive'  => 'text-emerald-600',
+  'negative'  => 'text-red-600',
+];
+$order_url    = asset_url('dashboard/order/');
 $link_class    = 'data-table-link hover:underline focus-visible:outline-2 focus-visible:outline-blue-800';
 $id_link_class = 'data-table-reference shrink-0 tabular-nums color-muted hover:underline hover:color-strong '
   . 'focus-visible:outline-2 focus-visible:outline-blue-800';
@@ -244,7 +252,10 @@ $id_link_class = 'data-table-reference shrink-0 tabular-nums color-muted hover:u
               </p>
               <div class="data-table-meta flex flex-wrap items-end gap-2 pt-2">
                 <p class="data-table-reference flex flex-wrap items-center gap-3 min-w-0 text-xs color-muted">
-                  <?php component('badge', $badge); ?>
+                  <span class="data-table-status font-medium
+                    <?= $status_texts[$badge['tone'] ?? 'neutral'] ?? $status_texts['neutral']; ?>">
+                    <?= e($badge['label']); ?>
+                  </span>
                   <a href="<?= e($order_href); ?>" class="<?= $link_class; ?> tabular-nums"><?= e($id); ?></a>
                   <time datetime="<?= e($order['placed']); ?>"><?= e($placed); ?></time>
                 </p>
@@ -281,7 +292,10 @@ $id_link_class = 'data-table-reference shrink-0 tabular-nums color-muted hover:u
                 </div>
                 <div class="data-table-cell data-table-cell-status <?= $cell_class; ?> <?= $columns['Delivery']; ?>">
                   <p class="data-table-label sr-only">Delivery</p>
-                  <?php component('badge', $badge); ?>
+                  <p class="data-table-value font-medium
+                    <?= $status_texts[$badge['tone'] ?? 'neutral'] ?? $status_texts['neutral']; ?>">
+                    <?= e($badge['label']); ?>
+                  </p>
                 </div>
                 <div class="data-table-cell data-table-cell-amount <?= $cell_class; ?> <?= $columns['Total']; ?>">
                   <p class="data-table-label sr-only">Total</p>

@@ -141,14 +141,15 @@ $view_states        = [
 // Cells pad themselves instead of using a gap, so the column dividers sit centred between columns.
 // Category shows only on wide tables (desktop); narrower tables keep the core columns.
 $cell_class = 'items-center px-3';
+// Every column is left aligned; only Actions sits right so the Edit link lines up at the row's end.
 $columns    = [
+  'SKU'      => 'flex w-24 shrink-0',
   'Product'  => 'flex flex-1 min-w-0',
-  'SKU'      => 'flex w-32 shrink-0',
   'Category' => 'hidden w-40 shrink-0 @5xl:flex',
-  'Price'    => 'flex w-28 shrink-0 justify-end text-right',
+  'Price'    => 'flex w-28 shrink-0',
   'Stock'    => 'flex w-44 shrink-0',
   'Status'   => 'flex w-28 shrink-0',
-  'Actions'  => 'flex w-24 shrink-0 justify-end text-right',
+  'Actions'  => 'flex w-20 shrink-0 justify-end text-right',
 ];
 ?>
 <section class="@container min-w-0 lg:flex lg:flex-col lg:flex-1 lg:min-h-0" aria-labelledby="products-title">

@@ -244,9 +244,15 @@
       ['name', 'sku', 'category'].forEach((name) => all(name).forEach((element) => {
         element.textContent = product[name];
       }));
-      all('price').forEach((element) => { element.textContent = money(product.price); });
+      // The RM prefix is its own muted span, so the hook holds the amount only.
+      all('price').forEach((element) => { element.textContent = Number(product.price).toFixed(2); });
       all('stock').forEach((element) => {
         element.textContent = stockNumber(product.stock) === null ? 'Not Set' : `${product.stock} units`;
+        element.classList.toggle('color-negative', needsRestock(product));
+      });
+      all('name').forEach((element) => {
+        element.classList.toggle('color-negative', needsRestock(product));
+        element.classList.toggle('font-normal', needsRestock(product));
       });
       all('restock').forEach((element) => {
         element.textContent = restockLabel(product);
