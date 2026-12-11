@@ -191,7 +191,7 @@ separate claim step: the decision is one short form.
 | Prescription | The client’s latest prescription covering the product (`assessment_prescription_for()`, assessments session) |
 | Approve Refill | Allowed only with a prescription that has orders left, is in date and isn’t stopped; otherwise disabled with the reason. Saves Going Well + Wants Refill and adds one to the prescription’s `used` |
 | After approval | `/account` card shows Order Refill; Send Refill Link sends “your doctor approved your next …” with the product link |
-| No prescription | e.g. Aisyah (PT-2001): her prescription lives in sample data only, so Approve is disabled until she has one from an assessment |
+| No prescription | e.g. Aisyah (CL-2001): her prescription lives in sample data only, so Approve is disabled until she has one from an assessment |
 | Stopped | Stopped on the review page (Stop Prescription, with a reason). Approve Refill is disabled with “was stopped”; open refill requests close as Needs Renewal; the client renews from `/account` |
 | Needs Renewal | Closed request: Send Refill Link becomes **Send Renewal Link** (WhatsApp with `/account/renewal`) |
 
@@ -238,7 +238,7 @@ Status from the latest record of each chain:
 | Item | Status | Notes |
 |---|---|---|
 | Follow-up queue, record form, rules | ✅ | Session demo, no database |
-| Simplified Overview with active and past cards | ✅ | Sample client `PT-2001` |
+| Simplified Overview with active and past cards | ✅ | Sample client `CL-2001` |
 | Prescription refill approval after check-in | ✅ | Needs Approval record in the chain; Approve Refill uses one order of the prescription |
 | Refill order opens the next chain | ✅ | Place Refill Order (Demo) creates the order. Delivery opens the next chain. Real checkout does not write orders |
 | Category default intervals | ❌ | Uses `default_interval` until categories have rules |

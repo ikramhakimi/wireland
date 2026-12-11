@@ -20,7 +20,7 @@ require __DIR__ . '/../../../../includes/checkin-data.php';
 $record_id  = is_string($_GET['id'] ?? null) ? $_GET['id'] : '';
 $is_preview = $record_id === 'FU-PREVIEW';
 $record     = $is_preview
-  ? ['id' => 'FU-PREVIEW', 'product_id' => 'PRD-006']
+  ? ['id' => 'FU-PREVIEW', 'product_id' => 'PR-006']
   : ($follow_ups['records'][$record_id] ?? null);
 $product    = $follow_ups['products'][$record['product_id'] ?? ''] ?? null;
 $can_start  = $is_preview || ($record !== null && $product !== null && follow_up_can_check_in(

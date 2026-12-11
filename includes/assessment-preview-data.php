@@ -70,11 +70,11 @@ return array_map(static fn (array $fields): array => array_merge($preview_blank,
     'prescription' => assessment_prescription(
       $record['id'],
       $today,
-      [['product_id' => 'PRD-006', 'dosage' => '1 ml on a dry scalp, twice a day.', 'supply_days' => 30]],
+      [['product_id' => 'PR-006', 'dosage' => '1 ml on a dry scalp, twice a day.', 'supply_days' => 30]],
       5,
       6,
     ),
-    'products'     => ['PRD-002'],
+    'products'     => ['PR-002'],
   ] + $preview_plan,
   'not_suitable' => [
     'status'     => 'not_suitable',

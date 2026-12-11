@@ -173,7 +173,7 @@ $scope_groups = [
 ];
 
 
-// Demo queries (e.g. id=PT-1001) so detail pages open with sample data.
+// Demo queries (e.g. id=CL-1001) so detail pages open with sample data.
 $scope_page_queries = [];
 foreach (require __DIR__ . '/../../includes/demo-pages.php' as $demo_group) {
   foreach ($demo_group['pages'] as $demo_page) {

@@ -66,7 +66,7 @@ if ($store_post && $store_valid && $store_lines !== [] && ($_POST['checkout_acti
     $store_error = 'Your cart has changed. Check your order summary and place your order again.';
   } elseif ($errors === []) {
     $_SESSION['store_order'] = [
-      'reference' => 'RR-' . strtoupper(bin2hex(random_bytes(4))),
+      'reference' => 'OD-' . strtoupper(bin2hex(random_bytes(4))),
       'lines'     => $store_lines,
       'total'     => $store_total,
       'payment'   => $payment_methods[$payment_method],
@@ -144,7 +144,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
     <?php if ($store_lines === []): ?>
       <div class="checkout-empty grid justify-items-start gap-5 mt-10">
         <p class="checkout-empty-message">Add a product to your cart before checking out.</p>
-        <?php component('button', ['label' => 'View Product', 'href' => asset_url('product/?id=PRD-001')]); ?>
+        <?php component('button', ['label' => 'View Product', 'href' => asset_url('product/?id=PR-001')]); ?>
       </div>
     <?php else: ?>
       <nav aria-label="Checkout progress" class="checkout-progress mt-6">

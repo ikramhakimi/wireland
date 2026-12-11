@@ -605,7 +605,7 @@ $records        = &$_SESSION['follow_ups'];
 $team           = in_array($_GET['team'] ?? '', ['ops', 'doctor'], true) ? $_GET['team'] : '';
 $order_query    = $_GET['order'] ?? '';
 $order_filter   = !empty($follow_up_order_filter) && is_string($order_query)
-  && preg_match('/^RR-\d{5}$/D', $order_query) === 1 ? $order_query : '';
+  && preg_match('/^OD-\d{5}$/D', $order_query) === 1 ? $order_query : '';
 $queue_params   = ($follow_up_queue_params ?? []) + array_filter([
   'team'  => $team,
   'order' => $order_filter,

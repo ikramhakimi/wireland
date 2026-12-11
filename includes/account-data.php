@@ -35,7 +35,7 @@ $current_prescription = [
   'status'        => $is_ordered || $is_treating ? 'active' : 'ready',
   'items'         => [
     [
-      'product_id' => 'PRD-006',
+      'product_id' => 'PR-006',
       'dosage'     => '1 ml on a dry scalp, twice a day.',
       'supply'     => '30 days per bottle · ' . ($is_ordered || $is_treating ? '4' : '5') . ' refills left',
     ],
@@ -50,7 +50,7 @@ $past_prescription = [
   'status'        => 'expired',
   'items'         => [
     [
-      'product_id' => 'PRD-008',
+      'product_id' => 'PR-008',
       'dosage'     => '1 ml on a dry scalp, twice a day.',
       'supply'     => '30 days per bottle · No refills left',
     ],
@@ -124,7 +124,7 @@ return [
       'message'      => 'Have you started or stopped any medication in the last 3 months? '
         . 'Please include supplements.',
       'plan'         => [
-        'product_ids' => ['PRD-006', 'PRD-002'],
+        'product_ids' => ['PR-006', 'PR-002'],
         'note'        => 'Apply the solution to a dry scalp twice a day. Use the shampoo 3 times a week. '
           . 'We’ll check in after 4 weeks.',
       ],
@@ -159,7 +159,7 @@ return [
   // 'steps' is the delivery progress; done steps carry a date.
   'plan_order' => $is_ordered ? [
     'status'      => $preview_state,
-    'id'          => 'RR-10531',
+    'id'          => 'OD-10531',
     'placed_on'   => '21 Nov 2026',
     'courier'     => 'J&T Express',
     'tracking'    => 'JT6012349876',
@@ -182,7 +182,7 @@ return [
   // checkin_index points at the next check-in; 'review' is the doctor's outcome of the last one.
   'treatment' => $is_treating ? [
     'status'        => $preview_state,
-    'order_id'      => 'RR-10531',
+    'order_id'      => 'OD-10531',
     'ordered_on'    => '21 Nov 2026',
     'started_on'    => '22 Nov 2026',
     'supply_day'    => ['on_treatment' => 18, 'plan_updated' => 29][$preview_state] ?? 28,
@@ -207,7 +207,7 @@ return [
   // Once the plan is ordered, the plan order comes first.
   'orders' => $is_new_client ? [] : array_values(array_filter([
     $is_ordered || $is_treating ? [
-      'id'           => 'RR-10531',
+      'id'           => 'OD-10531',
       'placed_on'    => '21 Nov 2026',
       'status'       => $preview_state === 'ordered' ? 'shipped' : 'delivered',
       'status_note'  => [
@@ -218,12 +218,12 @@ return [
       'address'      => 'Taman Tun Dr Ismail, Kuala Lumpur',
       'prescription' => 'RX-2043',
       'items'        => [
-        ['product_id' => 'PRD-006', 'quantity' => 1],
-        ['product_id' => 'PRD-002', 'quantity' => 1],
+        ['product_id' => 'PR-006', 'quantity' => 1],
+        ['product_id' => 'PR-002', 'quantity' => 1],
       ],
     ] : null,
     [
-      'id'           => 'RR-10482',
+      'id'           => 'OD-10482',
       'placed_on'    => '20 Nov 2026',
       'status'       => 'shipped',
       'status_note'  => 'Arriving 22 Nov 2026',
@@ -232,12 +232,12 @@ return [
       'address'      => 'Taman Tun Dr Ismail, Kuala Lumpur',
       'prescription' => '',
       'items'        => [
-        ['product_id' => 'PRD-004', 'quantity' => 1],
-        ['product_id' => 'PRD-001', 'quantity' => 2],
+        ['product_id' => 'PR-004', 'quantity' => 1],
+        ['product_id' => 'PR-001', 'quantity' => 2],
       ],
     ],
     [
-      'id'           => 'RR-09127',
+      'id'           => 'OD-09127',
       'placed_on'    => '5 Mar 2026',
       'status'       => 'delivered',
       'status_note'  => 'Delivered 7 Mar 2026',
@@ -246,8 +246,8 @@ return [
       'address'      => 'Taman Tun Dr Ismail, Kuala Lumpur',
       'prescription' => 'RX-1187',
       'items'        => [
-        ['product_id' => 'PRD-008', 'quantity' => 1],
-        ['product_id' => 'PRD-002', 'quantity' => 1],
+        ['product_id' => 'PR-008', 'quantity' => 1],
+        ['product_id' => 'PR-002', 'quantity' => 1],
       ],
     ],
   ])),

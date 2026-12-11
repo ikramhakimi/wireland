@@ -11,7 +11,7 @@
  *            Mobile order: gallery → info → details. Desktop places details under the gallery via grid rows.
  * Data: includes/store.php ($store_products, delivery facts, assurances), includes/doctors-data.php.
  *       Product picked by ?id=. Mockup copy (doctor's note, suitability, reviews, FAQ, routine) is written for
- *       PRD-001. [confirm] Doctor's note, KKM notification no., manufacturer and reviews are placeholders until
+ *       PR-001. [confirm] Doctor's note, KKM notification no., manufacturer and reviews are placeholders until
  *       clinic sign-off; reviews must come from verified purchases before publishing.
  *       JS hooks: js-component-product-purchase, js-component-product-sticky, js-component-product-share,
  *       js-component-product-column (mockup script at the bottom of this file).
@@ -103,7 +103,7 @@ $benefit_items = array_values(array_filter([
     'list'  => $product_highlights,
   ],
 ], $has_detail_content));
-// Right column, below Key Benefits. Matches the quiz mapping for PRD-001 (normal and oily scalps).
+// Right column, below Key Benefits. Matches the quiz mapping for PR-001 (normal and oily scalps).
 $product_suitability = [
   'suitable' => [
     'Scalps with no particular concerns',
@@ -218,9 +218,9 @@ $render_stars = static function (float $rating, string $class): void {
 $routine_steps = array_values(array_filter(array_map(
   static fn (array $step): array => $step + ['product' => $store_products[$step['id']] ?? null],
   [
-    ['id' => 'PRD-001', 'label' => 'Step 1 · Cleanse'],
-    ['id' => 'PRD-003', 'label' => 'Step 2 · Condition'],
-    ['id' => 'PRD-010', 'label' => 'Once a week · Mask'],
+    ['id' => 'PR-001', 'label' => 'Step 1 · Cleanse'],
+    ['id' => 'PR-003', 'label' => 'Step 2 · Condition'],
+    ['id' => 'PR-010', 'label' => 'Once a week · Mask'],
   ],
 ), static fn (array $step): bool => ($step['product']['status'] ?? '') === 'Active'));
 $show_routine     = in_array($product_id, array_column($routine_steps, 'id'), true);
@@ -229,14 +229,14 @@ $routine_headline = [
   'subtitle'  => 'Products from our range that work alongside this one.',
   'alignment' => 'left',
 ];
-$duo_product   = $store_products['PRD-019'] ?? null;
-$duo_parts     = ['PRD-001', 'PRD-003'];
+$duo_product   = $store_products['PR-019'] ?? null;
+$duo_parts     = ['PR-001', 'PR-003'];
 $duo_separate  = array_sum(array_map(static fn (string $id): float => (float) ($store_products[$id]['price'] ?? 0), $duo_parts));
 $duo_saving    = $duo_separate - (float) ($duo_product['price'] ?? 0);
 $show_duo      = ($duo_product['status'] ?? '') === 'Active' && in_array($product_id, $duo_parts, true) && $duo_saving > 0;
 $duo_button    = [
   'label' => 'View Set',
-  'href'  => $product_href('PRD-019'),
+  'href'  => $product_href('PR-019'),
   'size'  => 'small',
 ];
 

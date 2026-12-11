@@ -54,7 +54,7 @@ flowchart TD
 4. **A consultation stays with the plan's doctor.** The client books on WhatsApp. The case stays in
    that doctor's Pending Consult until they record the outcome, which can add products and, only if none
    was issued, a prescription.
-5. **The client sees it on `/account`.** The demo client (PT-2001, AS-2950) shares the session store.
+5. **The client sees it on `/account`.** The demo client (CL-2001, AS-2950) shares the session store.
    She sees the open question and replies in place, then sees the plan, the booking button or the
    Not Suitable advice.
 6. **After the order, Follow-ups take over.** Refill approvals, Needs Renewal and Stop Prescription
@@ -162,7 +162,7 @@ Agreed 2026-12-02.
 | Scope | One assessment per client while the clinic treats hair only. If another condition is added, it becomes one per client per condition |
 | Replacing a prescription | A new prescription stops the client's earlier Ready or Active prescriptions that share a product, with the reason Replaced by `RX-…` |
 | Concern limit | One open Concern at a time. A second one joins the open round |
-| Seed data | One record per client. Demo stories: AS-2950 (PT-2001, the `/account` client: expired Plan v1, Returning round in Open), AS-2984 (PT-1011: Plan v1 care products, Concern round in Open with a client note), AS-2992 (PT-1006: expired RX-2992, Renewal round decided as Plan v2 with a pending video call), AS-3100 (expired RX-3100, Renewal round in Open). Workflow demo cases each have their own demo client (PT-1101 onwards) |
+| Seed data | One record per client. Demo stories: AS-2950 (CL-2001, the `/account` client: expired Plan v1, Returning round in Open), AS-2984 (CL-1011: Plan v1 care products, Concern round in Open with a client note), AS-2992 (CL-1006: expired RX-2992, Renewal round decided as Plan v2 with a pending video call), AS-3100 (expired RX-3100, Renewal round in Open). Workflow demo cases each have their own demo client (CL-1101 onwards) |
 
 ### Build status
 
@@ -208,15 +208,15 @@ P1 leaves a case stuck or a loop unfinished. P2 makes the queue harder to read o
 
 | Priority | Gap | Proposed change and acceptance criteria |
 |---|---|---|
-| P1 | **A Ready prescription never becomes Active.** `/account/prescriptions` reads sample data from `includes/account-data.php`, not the session. Checkout does not know about the prescription, so only seeded `used` counts and approved refills move it. | Show the live prescription on `/account/prescriptions` for PT-2001. Add a demo order step that counts one use, like Place Refill Order in Follow-ups. Verify a new Ready prescription shows on `/account` and becomes Active after one order, and a stopped one cannot be ordered. |
+| P1 | **A Ready prescription never becomes Active.** `/account/prescriptions` reads sample data from `includes/account-data.php`, not the session. Checkout does not know about the prescription, so only seeded `used` counts and approved refills move it. | Show the live prescription on `/account/prescriptions` for CL-2001. Add a demo order step that counts one use, like Place Refill Order in Follow-ups. Verify a new Ready prescription shows on `/account` and becomes Active after one order, and a stopped one cannot be ordered. |
 | P1 | **Pending consultations depend on one doctor.** Only the plan's doctor can record the outcome. Release ends at the decision, and Pending Consult cards show no age. The demo doctor holds 7. | Show days since the plan on Pending Consult cards and in All Active. Add Hand Over for the plan's doctor and Take Over for any doctor after 3 days (see Decisions). Verify another doctor can record the outcome after a takeover, and the timeline shows who handed over or took over. |
 | P1 | **A consultation can only end with a plan.** The outcome form adds products or a prescription. It has no way to record that the client did not attend or was found unsuitable, so those cases stay in Pending Consult. | Add a result to the outcome form: Plan Confirmed, Not Suitable (with a reason, see Decisions) or Did Not Attend. Verify each one closes Pending Consult and shows the right state on `/account`. |
 | P1 | **Awaiting Client never ends.** There is no reminder or close, so an unanswered case stays in Mine and holds the doctor's claim. | Add the day-3 reminder and day-14 close from Decisions, with a Closed status, a reason on the timeline and a restart link on `/account`. Verify a case asked 14 days ago leaves Mine and the client sees how to start again. |
 | P1 | **A saved decision cannot be corrected.** A wrong product, wrong consultation type or mistaken Not Suitable stays as saved. The only fix is to stop a prescription and wait for a renewal. | Add Amend Plan for the deciding doctor. It records the previous plan on the timeline and replaces what `/account` shows. A prescription change still stops the old one and issues a new one. Verify the timeline shows both versions and `/account` shows only the current plan. |
-| P1 | **Two doctors can decide for one client.** Open listed AS-3001 and AS-3101 (a renewal) for PT-1001. | Resolved 2026-12-02 by the target model: one assessment per client, so a renewal reopens the client's assessment (AS-3100 shows it as Renewal · Round 2). |
+| P1 | **Two doctors can decide for one client.** Open listed AS-3001 and AS-3101 (a renewal) for CL-1001. | Resolved 2026-12-02 by the target model: one assessment per client, so a renewal reopens the client's assessment (AS-3100 shows it as Renewal · Round 2). |
 | P2 | **Replies are sorted and aged by submission date.** Client Replies cards show days since the quiz, not since the reply, so a reply from today looks the same as one from last week. | Age and sort replied cases by the reply date. Verify a reply added today shows Today and sorts after an older reply. |
 | P2 | **Not Suitable has no reason.** It saves only the message, so the clinic cannot see why clients are turned away. | Add the required reason from Decisions next to the message. Verify the reason shows on the review page and in Reviewed, and not on `/account`. |
-| P2 | **The demo client has no record link.** PT-2001 is only in `includes/assessments-data.php`, so View Client Record is hidden on AS-2950. Overview's View Assessments link is `#`. | Add PT-2001 to the Clients directory and point View Assessments at the queue. Verify AS-2950 links to the client record and Overview opens the queue. |
+| P2 | **The demo client has no record link.** CL-2001 is only in `includes/assessments-data.php`, so View Client Record is hidden on AS-2950. Overview's View Assessments link is `#`. | Add CL-2001 to the Clients directory and point View Assessments at the queue. Verify AS-2950 links to the client record and Overview opens the queue. |
 | P2 | **Default dosage and supply cannot be edited.** `rx_dosage` and `rx_supply_days` prefill the Care Plan form but exist only in `includes/dashboard-products-data.php`. | Add both fields to the product edit form for Prescription Required products. Verify a change prefills the next care plan and leaves issued prescriptions unchanged. |
 
 ## Decisions

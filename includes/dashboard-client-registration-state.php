@@ -39,7 +39,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
   }
 
   if ($errors === []) {
-    $client_id = 'PT-' . strtoupper(bin2hex(random_bytes(4)));
+    $client_id = 'CL-' . strtoupper(bin2hex(random_bytes(4)));
     $_SESSION['dashboard_clients'][$client_id] = [
       'id'                 => $client_id,
       'name'               => $values['name'],

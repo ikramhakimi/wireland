@@ -158,14 +158,14 @@ $quiz_questions = [
 
 // Basic (non-prescription) products only. Each matching "question:value" adds one point.
 $quiz_recommendations = [
-  'PRD-005' => ['changes:hairline', 'changes:crown', 'changes:overall', 'changes:part', 'goal:slow', 'goal:regrow'],
-  'PRD-004' => ['scalp:dry', 'scalp:itchy', 'scalp:sensitive', 'goal:scalp', 'changes:shedding'],
-  'PRD-002' => ['scalp:itchy', 'scalp:flaky', 'scalp:sensitive', 'scalp:oily', 'goal:scalp'],
-  'PRD-001' => ['scalp:normal', 'scalp:oily', 'goal:explore'],
-  'PRD-010' => ['changes:breakage', 'scalp:dry'],
-  'PRD-014' => ['changes:overall', 'changes:shedding', 'goal:regrow'],
+  'PR-005' => ['changes:hairline', 'changes:crown', 'changes:overall', 'changes:part', 'goal:slow', 'goal:regrow'],
+  'PR-004' => ['scalp:dry', 'scalp:itchy', 'scalp:sensitive', 'goal:scalp', 'changes:shedding'],
+  'PR-002' => ['scalp:itchy', 'scalp:flaky', 'scalp:sensitive', 'scalp:oily', 'goal:scalp'],
+  'PR-001' => ['scalp:normal', 'scalp:oily', 'goal:explore'],
+  'PR-010' => ['changes:breakage', 'scalp:dry'],
+  'PR-014' => ['changes:overall', 'changes:shedding', 'goal:regrow'],
 ];
-$quiz_default_products = ['PRD-005', 'PRD-004', 'PRD-001'];
+$quiz_default_products = ['PR-005', 'PR-004', 'PR-001'];
 $quiz_result_limit     = 3;
 
 $quiz_total         = count($quiz_questions);

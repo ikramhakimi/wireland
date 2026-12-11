@@ -31,7 +31,7 @@ $design_facts_examples = [
       'layout'  => 'grid',
       'columns' => 3,
       'items'   => [
-        ['label' => 'Order', 'value' => 'RR-10531'],
+        ['label' => 'Order', 'value' => 'OD-10531'],
         ['label' => 'Courier', 'value' => 'J&T Express'],
         ['label' => 'Tracking', 'value' => 'JT6012349876'],
       ],

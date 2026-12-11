@@ -14,7 +14,7 @@ $query       = trim(substr($params['q'], 0, 150));
 $delivery    = isset($order_state['delivery_badges'][$params['delivery']]) ? $params['delivery'] : '';
 $rx_only     = $params['prescription'] === '1';
 $oldest      = $params['sort'] === 'oldest';
-$product_id  = preg_match('/^(?:PRD-\d+|NEW-[a-z0-9-]+)$/iD', $params['product']) === 1 ? $params['product'] : '';
+$product_id  = preg_match('/^(?:PR-\d+|NEW-[a-z0-9-]+)$/iD', $params['product']) === 1 ? $params['product'] : '';
 $orders      = $product_id === '' ? $order_state['orders'] : ($order_state['by_product'][$product_id] ?? []);
 $filter_args = array_filter([
   'q'            => $query,

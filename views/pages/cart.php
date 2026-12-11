@@ -46,7 +46,7 @@ $breadcrumb_items = [
   ['label' => 'Cart'],
 ];
 $continue_button = [
-  'label' => 'Continue Shopping', 'href' => asset_url('product/?id=PRD-001'), 'color' => 'default',
+  'label' => 'Continue Shopping', 'href' => asset_url('product/?id=PR-001'), 'color' => 'default',
 ];
 
 $cart_ids        = array_column(array_column($store_lines, 'product'), 'id');

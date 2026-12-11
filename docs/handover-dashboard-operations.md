@@ -30,7 +30,7 @@ All decisions were confirmed by the owner on 1 Dec 2026.
 | D2 | F2 | Product rules that drive operations (`requirement`, `status`, follow-up interval, reminder) are stored in the PHP session. The browser editor may keep `sessionStorage` for display-only fields | Locked |
 | D3 | F4 | The Doctors roster shows the **patient's doctor** (longitudinal, from the directory). The assessment's claiming doctor is the **case owner** and shows only on the assessment and patient page, labelled "Reviewing doctor" | Locked |
 | D4 | F5 | Renewal with no source prescription for the product still creates the assessment, with `source_prescription` empty and a "No earlier prescription found for this product" note for the doctor. The patient is never blocked | Locked |
-| D5 | F6, F7 | The demo account patient is **PT-2001**. Add PT-2001 to the staff patient directory seed. Shop checkout writes a session order for PT-2001. Prescription purchase through the shop stays out of scope (refills keep using Place Refill Order) | Locked |
+| D5 | F6, F7 | The demo account patient is **CL-2001**. Add CL-2001 to the staff patient directory seed. Shop checkout writes a session order for CL-2001. Prescription purchase through the shop stays out of scope (refills keep using Place Refill Order) | Locked |
 | D6 | F8 | `suggest` is **display-only** for staff: a badge and line on the chain. No staff task, no public-quiz rewrite | Locked |
 | D7 | F9 | Doctor profile edits save to the session (`$_SESSION['doctors']`) and every doctor surface reads the merged list | Locked |
 | D8 | F10 | Orders/Follow-ups reset also restores `used` of the prescriptions those follow-ups approved, from the assessments seed. Other assessment work is kept | Locked |
@@ -48,7 +48,7 @@ All decisions were confirmed by the owner on 1 Dec 2026.
   accept it. The `refill_order` POST handler calls the same function before writing.
 - Rejected placement: no order, negative flash with an action, e.g. "RX-2990 was stopped on 1 Dec 2026. Send a
   renewal link instead." / "RX-2990 expired on … . Send a renewal link instead."
-- An existing `refill_order` on the chain still wins: replay returns "Refill order RR-… is already placed."
+- An existing `refill_order` on the chain still wins: replay returns "Refill order OD-… is already placed."
 - **Done when**:
   - FU-3011 approved → RX-2990 stopped from AS-2990 → the queue row shows no Place Refill Order; a replayed POST
     creates no order and shows the stopped message.
@@ -67,8 +67,8 @@ All decisions were confirmed by the owner on 1 Dec 2026.
 - Missing source prescription: D4.
 - Resubmitting the same renewal (same follow-up) returns the existing assessment instead of a second one.
 - **Done when**:
-  - PT-2001 FU-3001 (PRD-006, RR-10531) → Needs Renewal → renewal submitted → the new assessment's product is
-    PRD-006 and its source is the PRD-006 prescription (or the D4 note if none exists in the seed), never RX-2950 / PRD-008.
+  - CL-2001 FU-3001 (PR-006, OD-10531) → Needs Renewal → renewal submitted → the new assessment's product is
+    PR-006 and its source is the PR-006 prescription (or the D4 note if none exists in the seed), never RX-2950 / PR-008.
   - A patient with prescriptions for two products: renewing from each follow-up links to the matching prescription.
   - Resubmitting creates no second assessment.
   - The assessment review links to the follow-up that prompted it.
@@ -93,10 +93,10 @@ All decisions were confirmed by the owner on 1 Dec 2026.
 - Order items keep their stored snapshot (price, requirement at order time). Only new deliveries use the new rule.
 - Relabel **Use Category Default** to what it does today: "Use Clinic Default (23 days)" (value from the rules).
 - **Done when**:
-  - PRD-003 interval 9, reminder 1 → save → ship and deliver RR-10618 today → flash "First follow-up due"
+  - PR-003 interval 9, reminder 1 → save → ship and deliver OD-10618 today → flash "First follow-up due"
     today + 9 days.
   - Switching back to the default → next delivery uses 23 days.
-  - Changing a product to Prescription Required shows the Rx badge on new refill orders only; RR-10618's items
+  - Changing a product to Prescription Required shows the Rx badge on new refill orders only; OD-10618's items
     are unchanged.
   - Product detail, editor and delivery agree after a reload.
 
@@ -105,7 +105,7 @@ All decisions were confirmed by the owner on 1 Dec 2026.
 - Replace the "largest `FU-` number" pick in the `$chains` loop (`includes/follow-ups-state.php` ~line 751) with a
   pure function that returns the chain's terminal record: the one no other record in the chain names as
   `parent_id`. Reuse it wherever a single "current" record per chain is needed (`follow-ups-data.php` ~line 442).
-- **Done when**: PT-1009 RR-10614 on the patient page shows FU-3025 (upcoming second attempt) with the same due date
+- **Done when**: CL-1009 OD-10614 on the patient page shows FU-3025 (upcoming second attempt) with the same due date
   as the queue. Retry, doctor escalation, closed chains and two products on one order each show the same record
   on patient page, queue and account.
 
@@ -118,7 +118,7 @@ All decisions were confirmed by the owner on 1 Dec 2026.
   directory keeps only identity and doctor assignment.
 - Doctor pages label the relationship (D3): roster "Patient's doctor"; the reviewing doctor only on the case.
 - **Done when**:
-  - AS-3002 claimed → Not Suitable → PT-1004 shows Reviewed in the Patients list, drawer and Safwan's table;
+  - AS-3002 claimed → Not Suitable → CL-1004 shows Reviewed in the Patients list, drawer and Safwan's table;
     Safwan's pending count drops by one.
   - A new follow-up or a completed one moves the patient's next follow-up in the list and on the doctor page.
   - `docs/flow-assessment.md` and `docs/flow-dashboard-operations.md` mention the roster rule.
@@ -129,26 +129,26 @@ Start only after D5 is confirmed.
 
 #### T7. Staff can open the demo patient (F7)
 
-- Add PT-2001 to `includes/dashboard-clients-data.php` with the account's name and phone (D5).
-- `/account/prescriptions` reads PT-2001's prescriptions from the assessments session (the same lookup the
+- Add CL-2001 to `includes/dashboard-clients-data.php` with the account's name and phone (D5).
+- `/account/prescriptions` reads CL-2001's prescriptions from the assessments session (the same lookup the
   dashboard uses), keeping the account sample only for fields the session doesn't have.
 - **Done when**:
   - RX-3133 issued on the renewal appears in the account Prescriptions list with its status; stopping it shows
     Stopped there.
-  - Staff open PT-2001 from the order, follow-up and assessment, and the back link returns to each origin.
+  - Staff open CL-2001 from the order, follow-up and assessment, and the back link returns to each origin.
 
 #### T8. Checkout writes one real session order (F6)
 
-- Checkout creates one order in `$_SESSION['orders']` for PT-2001: next `RR-` ID, items with `product_id`, `qty`,
+- Checkout creates one order in `$_SESSION['orders']` for CL-2001: next `OD-` ID, items with `product_id`, `qty`,
   price snapshot in **RM** (convert from store cents once, in one function), `source` `shop`, `delivery` `packing`.
 - Order Received, dashboard Orders and `/account/orders` read that order by its ID. Reloading the confirmation
   doesn't create a second order.
 - Shop still sells Basic products only (D5).
 - **Done when**:
-  - Buy 1 × PRD-001 → Order Received shows the new ID and RM 68.00 → the same order in dashboard Orders and
+  - Buy 1 × PR-001 → Order Received shows the new ID and RM 68.00 → the same order in dashboard Orders and
     account history.
   - Reload confirmation → still one order.
-  - Ship → Deliver from the dashboard → a new follow-up chain for PT-2001.
+  - Ship → Deliver from the dashboard → a new follow-up chain for CL-2001.
 
 ### Phase 4 — Secondary (F8, F9)
 

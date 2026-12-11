@@ -40,10 +40,10 @@ $plan_proof_stats = [
 ];
 
 $plan_routine = [
-  ['id' => 'PRD-001', 'name' => 'Daily Balance Shampoo', 'price' => 68],
-  ['id' => 'PRD-004', 'name' => 'Scalp Hydration Serum', 'price' => 98],
+  ['id' => 'PR-001', 'name' => 'Daily Balance Shampoo', 'price' => 68],
+  ['id' => 'PR-004', 'name' => 'Scalp Hydration Serum', 'price' => 98],
 ];
-$plan_rx      = ['id' => 'PRD-006', 'name' => 'Minoxidil 5% Solution'];
+$plan_rx      = ['id' => 'PR-006', 'name' => 'Minoxidil 5% Solution'];
 
 $plan_card = [
   'title'       => 'Your hair plan',

@@ -64,7 +64,7 @@ foreach ($back_pages as $path => $label) {
   }
 }
 
-// Back + breadcrumb topbar: (Back) (Page Icon) Client > PT-1001. No finder, no Register Client.
+// Back + breadcrumb topbar: (Back) (Page Icon) Client > CL-1001. No finder, no Register Client.
 $page_topbar = [
   'back'        => ['label' => $back_button['label'], 'href' => $back_button['href']],
   'search'      => [],

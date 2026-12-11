@@ -64,7 +64,7 @@ $design_queue_cards = [
       ]);
     },
     'metadata'     => static function (): void {
-      ?> · PT-2031<?php
+      ?> · CL-2031<?php
     },
     'actions'      => static function (): void {
       ?>

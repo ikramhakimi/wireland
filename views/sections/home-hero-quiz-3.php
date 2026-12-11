@@ -40,7 +40,7 @@ $hq3_questions = [
         'short'     => 'a receding hairline',
         'assess'    => 'hairline',
         'icon'      => '',
-        'products'  => ['PRD-001', 'PRD-009', 'PRD-016'],
+        'products'  => ['PR-001', 'PR-009', 'PR-016'],
         'hair_loss' => true,
       ],
       'crown'    => [
@@ -48,7 +48,7 @@ $hq3_questions = [
         'short'     => 'thinning on top',
         'assess'    => 'crown',
         'icon'      => '',
-        'products'  => ['PRD-004', 'PRD-002', 'PRD-015'],
+        'products'  => ['PR-004', 'PR-002', 'PR-015'],
         'hair_loss' => true,
       ],
       'thinning' => [
@@ -56,7 +56,7 @@ $hq3_questions = [
         'short'     => 'thinning all over',
         'assess'    => 'overall',
         'icon'      => '',
-        'products'  => ['PRD-004', 'PRD-009', 'PRD-015'],
+        'products'  => ['PR-004', 'PR-009', 'PR-015'],
         'hair_loss' => true,
       ],
       'shedding' => [
@@ -64,7 +64,7 @@ $hq3_questions = [
         'short'     => 'more shedding',
         'assess'    => 'shedding',
         'icon'      => '',
-        'products'  => ['PRD-002', 'PRD-010', 'PRD-016'],
+        'products'  => ['PR-002', 'PR-010', 'PR-016'],
         'hair_loss' => false,
       ],
       'scalp'    => [
@@ -72,7 +72,7 @@ $hq3_questions = [
         'short'     => 'a dry, itchy scalp',
         'assess'    => 'breakage',
         'icon'      => '',
-        'products'  => ['PRD-009', 'PRD-002', 'PRD-004'],
+        'products'  => ['PR-009', 'PR-002', 'PR-004'],
         'hair_loss' => false,
       ],
       'care'     => [
@@ -80,7 +80,7 @@ $hq3_questions = [
         'short'     => 'everyday care',
         'assess'    => '',
         'icon'      => '',
-        'products'  => ['PRD-019', 'PRD-003', 'PRD-011'],
+        'products'  => ['PR-019', 'PR-003', 'PR-011'],
         'hair_loss' => false,
       ],
     ],

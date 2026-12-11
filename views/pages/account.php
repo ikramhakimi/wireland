@@ -9,7 +9,7 @@
  *            active cards (latest order per product: 4-stage tracker, status, delivery timeline or supply,
  *            doctor summary, facts, actions); past orders (older orders and stopped products) as muted cards below, always shown.
  * Data: includes/follow-ups-state.php (session demo follow-ups shared with /dashboard/follow-ups),
- *       includes/account-data.php (client, nav; mapped to its on_treatment data). Sample client PT-2001.
+ *       includes/account-data.php (client, nav; mapped to its on_treatment data). Sample client CL-2001.
  * Preview: the 'overview' group in includes/preview-states.php. 'live' (default) reads the session; the
  *          other follow-up states show a fixed sample with two archived past orders. care_* states show a client
  *          without an assessment: care product cards, the assessment offer on top, and on the card after a
@@ -86,8 +86,8 @@ if ($preview === 'live') {
     // The doctor's plan products: prescription items or recommended products. Sample products only for plans
     // saved without items.
     $samples  = [
-      'prescription' => ['PRD-006', 'PRD-002'],
-      'basic'        => $quiz_default_products ?? ['PRD-005', 'PRD-004'],
+      'prescription' => ['PR-006', 'PR-002'],
+      'basic'        => $quiz_default_products ?? ['PR-005', 'PR-004'],
       'consultation' => [],
     ];
     // A stopped prescription leaves the plan: its items can't be ordered, the recommended products stay.
@@ -174,7 +174,7 @@ $account_preview_state ??= $is_care_preview ? 'new' : 'on_treatment';
 require __DIR__ . '/../../includes/assessment-quiz-data.php';
 $account    = require __DIR__ . '/../../includes/account-data.php';
 $follow_ups = require __DIR__ . '/../../includes/follow-ups-state.php';
-$client_id  = 'PT-2001';
+$client_id  = 'CL-2001';
 $today      = $follow_ups['today'];
 $rules      = $follow_ups['config']['rules'];
 
@@ -182,8 +182,8 @@ $rules      = $follow_ups['config']['rules'];
 $sample      = static fn (array $changes): array => array_merge([
   'id'            => 'FU-PREVIEW',
   'client_id'     => $client_id,
-  'order_id'      => 'RR-10531',
-  'product_id'    => 'PRD-006',
+  'order_id'      => 'OD-10531',
+  'product_id'    => 'PR-006',
   'journey_start' => follow_up_date($today, -83),
   'delivered'     => follow_up_date($today, -23),
   'cycle'         => 3,
@@ -214,7 +214,7 @@ $doctor_note = 'Shedding in month 3 is expected. Keep applying twice a day, and 
 // Older orders of the sample product, shown under Past orders.
 $past_samples = [
   $sample([
-    'order_id'  => 'RR-09980',
+    'order_id'  => 'OD-09980',
     'delivered' => follow_up_date($today, -83),
     'cycle'     => 1,
     'outcome'   => 'ok',
@@ -222,7 +222,7 @@ $past_samples = [
     'done_on'   => follow_up_date($today, -60),
   ]),
   $sample([
-    'order_id'  => 'RR-10240',
+    'order_id'  => 'OD-10240',
     'delivered' => follow_up_date($today, -53),
     'cycle'     => 2,
     'outcome'   => 'ok',
@@ -240,7 +240,7 @@ $samples     = [
   'doctor'     => [$sample(['team' => 'doctor', 'due' => follow_up_date($today, 13), 'summary' => $doctor_note])],
   'done'       => [$sample(['outcome' => 'ok', 'refill' => 'yes', 'done_on' => $today, 'summary' => $doctor_note])],
   'done_care'  => [$sample([
-    'product_id'    => 'PRD-002',
+    'product_id'    => 'PR-002',
     'journey_start' => follow_up_date($today, -25),
     'delivered'     => follow_up_date($today, -25),
     'cycle'         => 1,
@@ -260,8 +260,8 @@ $samples     = [
 ];
 // No assessment: the same loop with a care product (first order, no prescription).
 $care          = static fn (array $changes): array => $sample(array_merge([
-  'order_id'      => 'RR-10560',
-  'product_id'    => 'PRD-002',
+  'order_id'      => 'OD-10560',
+  'product_id'    => 'PR-002',
   'journey_start' => follow_up_date($today, -23),
   'delivered'     => follow_up_date($today, -23),
   'cycle'         => 1,

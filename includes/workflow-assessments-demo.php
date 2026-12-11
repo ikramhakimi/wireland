@@ -2,7 +2,7 @@
 
 /**
  * Additional demo assessments for the workflow queue, including two active cases claimed by another doctor.
- * Dates are relative to the seed date. One assessment per client: each case has its own demo client (PT-1101
+ * Dates are relative to the seed date. One assessment per client: each case has its own demo client (CL-1101
  * onwards, fictional, not in the Clients directory). AS-3100 has two rounds: an expired prescription, then a
  * renewal waiting in Open.
  * Returns clients (by ID, same fields as includes/assessments-data.php clients) and records.
@@ -42,7 +42,7 @@ $scenarios = [
   [
     'decision' => 'basic',
     'message'  => 'See the care plan for the recommended products.',
-    'products' => ['PRD-002'],
+    'products' => ['PR-002'],
   ] + $reviewed,
   [
     'status'   => 'not_suitable',
@@ -93,7 +93,7 @@ $people = [
 ];
 $clients = [];
 foreach ($people as $index => [$name, $sex]) {
-  $id           = 'PT-' . (1101 + $index);
+  $id           = 'CL-' . (1101 + $index);
   $clients[$id] = [
     'id'                 => $id,
     'name'               => $name,
@@ -147,7 +147,7 @@ $records[0] = [
       'photos'       => 3,
       'prescription' => [
         'items'        => [
-          ['product_id' => 'PRD-006', 'dosage' => '1 ml on a dry scalp, twice a day.', 'supply_days' => 30],
+          ['product_id' => 'PR-006', 'dosage' => '1 ml on a dry scalp, twice a day.', 'supply_days' => 30],
         ],
         'refills'      => 5,
         'valid_months' => 6,

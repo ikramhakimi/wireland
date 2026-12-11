@@ -57,7 +57,7 @@ $design_topbar_examples = [
       'back'        => ['label' => 'Back to Clients', 'href' => asset_url('dashboard/clients/')],
       'breadcrumbs' => [
         ['label' => 'Client', 'href' => asset_url('dashboard/clients/')],
-        ['label' => 'PT-1001'],
+        ['label' => 'CL-1001'],
       ],
       'search'      => ['field' => ['id' => 'design-topbar-search-crumb']] + $design_topbar_search,
     ],

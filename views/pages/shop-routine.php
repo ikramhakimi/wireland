@@ -28,32 +28,32 @@ $routine_steps_config = [
     'title'    => 'Cleanse',
     'text'     => 'Every wash. Pick one shampoo, or the set.',
     'type'     => 'radio',
-    'products' => ['PRD-001', 'PRD-002', 'PRD-019', 'PRD-013'],
+    'products' => ['PR-001', 'PR-002', 'PR-019', 'PR-013'],
   ],
   [
     'key'      => 'condition',
     'title'    => 'Condition',
     'text'     => 'After you rinse. Optional.',
     'type'     => 'radio',
-    'products' => ['PRD-003', 'PRD-011', 'PRD-014'],
+    'products' => ['PR-003', 'PR-011', 'PR-014'],
   ],
   [
     'key'      => 'treat',
     'title'    => 'Weekly and scalp care',
     'text'     => 'A step on top of washing. Optional.',
     'type'     => 'radio',
-    'products' => ['PRD-010', 'PRD-004', 'PRD-009'],
+    'products' => ['PR-010', 'PR-004', 'PR-009'],
   ],
   [
     'key'      => 'tools',
     'title'    => 'Tools',
     'text'     => 'Choose any, or none.',
     'type'     => 'checkbox',
-    'products' => ['PRD-015', 'PRD-016', 'PRD-017'],
+    'products' => ['PR-015', 'PR-016', 'PR-017'],
   ],
 ];
 // The set covers the Condition step, so choosing it skips that step.
-$routine_bundle = ['product_id' => 'PRD-019', 'covers' => 'condition', 'note' => 'Included in your Daily Care Duo.'];
+$routine_bundle = ['product_id' => 'PR-019', 'covers' => 'condition', 'note' => 'Included in your Daily Care Duo.'];
 
 $routine_steps = [];
 foreach ($routine_steps_config as $step) {

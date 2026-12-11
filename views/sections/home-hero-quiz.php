@@ -24,37 +24,37 @@ $hc_concerns = [
     'label'    => 'Hairline and temples',
     'short'    => 'a receding hairline',
     'icon'     => 'assets/images/bald/bald-temples.svg',
-    'products' => ['PRD-001', 'PRD-009', 'PRD-016'],
+    'products' => ['PR-001', 'PR-009', 'PR-016'],
   ],
   'crown'    => [
     'label'    => 'Top of the head',
     'short'    => 'thinning on top',
     'icon'     => 'assets/images/bald/bald-temples-crown.svg',
-    'products' => ['PRD-004', 'PRD-002', 'PRD-015'],
+    'products' => ['PR-004', 'PR-002', 'PR-015'],
   ],
   'thinning' => [
     'label'    => 'Thinning all over',
     'short'    => 'thinning hair',
     'icon'     => 'assets/images/bald/bald-moderate.svg',
-    'products' => ['PRD-004', 'PRD-009', 'PRD-015'],
+    'products' => ['PR-004', 'PR-009', 'PR-015'],
   ],
   'shedding' => [
     'label'    => 'More shedding',
     'short'    => 'shedding',
     'icon'     => 'assets/images/bald/bald-patchy.svg',
-    'products' => ['PRD-002', 'PRD-010', 'PRD-016'],
+    'products' => ['PR-002', 'PR-010', 'PR-016'],
   ],
   'scalp'    => [
     'label'    => 'Dry or itchy scalp',
     'short'    => 'a dry, itchy scalp',
     'icon'     => '',
-    'products' => ['PRD-009', 'PRD-002', 'PRD-004'],
+    'products' => ['PR-009', 'PR-002', 'PR-004'],
   ],
   'care'     => [
     'label'    => 'Nothing yet, just care',
     'short'    => 'everyday care',
     'icon'     => '',
-    'products' => ['PRD-019', 'PRD-003', 'PRD-011'],
+    'products' => ['PR-019', 'PR-003', 'PR-011'],
   ],
 ];
 $hc_noticed = [

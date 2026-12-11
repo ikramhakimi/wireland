@@ -5,7 +5,7 @@ require_once __DIR__ . '/../../includes/store.php';
 // Prototype: always shows sample order data so the confirmation UI is stable.
 $sample_lines = store_sample_lines($store_products);
 $order        = [
-  'reference' => 'RR-10482',
+  'reference' => 'OD-10482',
   'lines'     => $sample_lines,
   'total'     => array_sum(array_column($sample_lines, 'amount')),
   'payment'   => 'Credit or Debit Card',
@@ -22,7 +22,7 @@ $breadcrumb_items = [
   ['label' => 'Home', 'href' => asset_url('')],
   ['label' => 'Order Received'],
 ];
-$continue_button = ['label' => 'Continue Shopping', 'href' => asset_url('product/?id=PRD-001')];
+$continue_button = ['label' => 'Continue Shopping', 'href' => asset_url('product/?id=PR-001')];
 
 component('navbar', ['cart_href' => asset_url('cart/')]);
 ?>

@@ -17,14 +17,14 @@ Generated IDs and dates depend on the session.
 
 | Handoff and owner | Action and observed result | Evidence |
 |---|---|---|
-| Product → Orders, Operations | Opened PRD-003 and its filtered order list. Both included RR-10618. Editing its interval and delivering that order exposed finding 2. | HTTP and browser |
-| Orders → Follow-ups, Operations | Shipped RR-10618 with courier and tracking, then delivered it. It opened one chain for the product despite quantity two. Delivering the two-product RR-10619 opened FU-3032 and FU-3033. Resubmitting delivery returned a status-changed message and the queue still had two forms. | HTTP forms |
-| Operations → doctor → closure | On the RR-10618 chain, Needs Doctor created a doctor record. Review Again with 14 days created its successor. Going Well + Stopping closed it. Third No Reply on FU-2995 left no open form for RR-10477. The handler supports 7, 14 and 30 days and earlier No Reply retries. | HTTP forms and handler |
+| Product → Orders, Operations | Opened PR-003 and its filtered order list. Both included OD-10618. Editing its interval and delivering that order exposed finding 2. | HTTP and browser |
+| Orders → Follow-ups, Operations | Shipped OD-10618 with courier and tracking, then delivered it. It opened one chain for the product despite quantity two. Delivering the two-product OD-10619 opened FU-3032 and FU-3033. Resubmitting delivery returned a status-changed message and the queue still had two forms. | HTTP forms |
+| Operations → doctor → closure | On the OD-10618 chain, Needs Doctor created a doctor record. Review Again with 14 days created its successor. Going Well + Stopping closed it. Third No Reply on FU-2995 left no open form for OD-10477. The handler supports 7, 14 and 30 days and earlier No Reply retries. | HTTP forms and handler |
 | Completed Basic follow-up → refill → delivery | Placed a demo refill from FU-3027. A second placement returned the existing order ID. Shipping and delivering the refill opened a new follow-up on that order. | HTTP forms |
-| Prescription check-in → doctor → order or renewal | FU-3011 approval moved RX-2990 usage from 1/5 to 2/5. A valid placement produced a Packing order linked to RX-2990. In a separate session the PT-2001 self check-in on FU-3001 created Needs Approval. Needs Renewal exposed Send Renewal Link. | HTTP forms and synthetic photo fixtures |
-| Renewal → assessment → care plan | Submitted the PT-2001 renewal, found AS-3133 by ID in the queue, claimed it and issued RX-3133 with a Video Call. The review displayed the saved consultation outcome. Findings 5 and 7 cover the source and destination of that renewal. | HTTP forms |
-| Assessments → Patients → Doctors | Claimed AS-3002, released and reclaimed it, asked a question, added a demo reply, then recorded Not Suitable. Compared PT-1004 on all three surfaces in the same session. | HTTP forms |
-| Patient → stage records | PT-1002 showed RR-10618. PT-1009 linked to the correct order-filtered follow-up queue, but the patient card and the queue disagreed on the latest attempt. | Rendered HTML |
+| Prescription check-in → doctor → order or renewal | FU-3011 approval moved RX-2990 usage from 1/5 to 2/5. A valid placement produced a Packing order linked to RX-2990. In a separate session the CL-2001 self check-in on FU-3001 created Needs Approval. Needs Renewal exposed Send Renewal Link. | HTTP forms and synthetic photo fixtures |
+| Renewal → assessment → care plan | Submitted the CL-2001 renewal, found AS-3133 by ID in the queue, claimed it and issued RX-3133 with a Video Call. The review displayed the saved consultation outcome. Findings 5 and 7 cover the source and destination of that renewal. | HTTP forms |
+| Assessments → Patients → Doctors | Claimed AS-3002, released and reclaimed it, asked a question, added a demo reply, then recorded Not Suitable. Compared CL-1004 on all three surfaces in the same session. | HTTP forms |
+| Patient → stage records | CL-1002 showed OD-10618. CL-1009 linked to the correct order-filtered follow-up queue, but the patient card and the queue disagreed on the latest attempt. | Rendered HTML |
 | Doctors → profile | Edited the existing Safwan profile, selected Save Changes and reloaded. The original name returned. | Browser |
 | Shop → checkout → order confirmation | Submitted a one-unit Basic order and compared the receipt, Orders list and account history. The confirmation used a fixed two-product example. | HTTP forms and source |
 
@@ -36,7 +36,7 @@ reasoning setting**. Tickets that introduce real identity, storage or payments n
 
 ### 1. P0 · Revalidate the specific approved prescription at placement
 
-- **Reproduce.** In a fresh session, approve FU-3011 on RR-10388, then stop RX-2990 from AS-2990 with a reason.
+- **Reproduce.** In a fresh session, approve FU-3011 on OD-10388, then stop RX-2990 from AS-2990 with a reason.
   The assessment confirmed that refills had stopped. Reloading the order-filtered Follow-ups queue still
   rendered Place Refill Order (Demo). The placement handler accepts the saved approval ID and writes an order
   without looking up the prescription again. The stale action was observed live. The write path after stop and
@@ -51,8 +51,8 @@ reasoning setting**. Tickets that introduce real identity, storage or payments n
 
 ### 2. P1 · Make saved product rules reach delivery scheduling
 
-- **Reproduce.** On PRD-003 set Product-specific Interval to 9 days and reminder to 1, then save. Reopening the
-  editor showed 9. In the same browser, ship RR-10618 and confirm delivery on 1 Dec. The flash said
+- **Reproduce.** On PR-003 set Product-specific Interval to 9 days and reminder to 1, then save. Reopening the
+  editor showed 9. In the same browser, ship OD-10618 and confirm delivery on 1 Dec. The flash said
   “First follow-up due 24 Dec 2026.” The saved rule implies 10 Dec. The editor writes browser sessionStorage.
   Delivery reads the PHP catalogue. Requirement edits have the same storage split by inspection.
 - [ ] Give the editor and operational readers a common product source. Verify a saved interval on a subsequent
@@ -64,7 +64,7 @@ reasoning setting**. Tickets that introduce real identity, storage or payments n
 
 ### 3. P1 · Use the latest contact attempt on patient records
 
-- **Reproduce.** Open PT-1009 and follow the RR-10614 card into Follow-ups. The card shows the parent's No Reply.
+- **Reproduce.** Open CL-1009 and follow the OD-10614 card into Follow-ups. The card shows the parent's No Reply.
   The queue shows FU-3025 as an upcoming second attempt. Its parent FU-3029 has a larger numeric ID. The shared
   chain summary picks the largest ID, which can also affect which open dates are available to a summary.
 - [ ] Select the terminal record through the parent relationship. Verify retry, doctor escalation, closure
@@ -75,14 +75,14 @@ reasoning setting**. Tickets that introduce real identity, storage or payments n
 
 ### 4. P1 · Bring patient and doctor summaries into sync with the queues
 
-- **Reproduce.** Record Not Suitable on AS-3002 after claiming it. PT-1004's detail immediately shows that
+- **Reproduce.** Record Not Suitable on AS-3002 after claiming it. CL-1004's detail immediately shows that
   decision. Its Patients list entry still reads Pending Review, and Safwan's patient table still shows Pending
   Review. The documented directory mapping for a final Not Suitable decision is Reviewed. Both summaries
   currently use directory fields. The doctor's pending count and next follow-up also use those fields.
 - [ ] Reuse a live patient summary for directory filters, preview drawer, doctor rows and totals. Verify a
   decision removes the patient from Pending Review, and a new or completed follow-up updates the due grouping.
   Keep the detailed decision on the patient page.
-- **Decision.** The directory assigns PT-1004 to Safwan while Rujhan can claim the assessment. Is the roster
+- **Decision.** The directory assigns CL-1004 to Safwan while Rujhan can claim the assessment. Is the roster
   showing the longitudinal patient doctor or the current case owner? If both matter, label each relationship
   explicitly. Keep the shared doctor follow-up queue and the assessment self-claim rules distinct.
 - **Owner / dependency.** Patients + Doctors + Assessments. Depends on finding 3 for follow-up dates and the
@@ -91,10 +91,10 @@ reasoning setting**. Tickets that introduce real identity, storage or payments n
 
 ### 5. P1 · Carry the originating refill into a renewal
 
-- **Reproduce.** The demo patient's FU-3001 concerns PRD-006 on RR-10531. Submit a self check-in requesting a
+- **Reproduce.** The demo patient's FU-3001 concerns PR-006 on OD-10531. Submit a self check-in requesting a
   refill, record Needs Renewal and complete the linked renewal form. The new AS-3133 points to AS-2950 /
-  RX-2950, covering PRD-008. The link passes no request ID and the renewal handler picks the patient's latest
-  prescription across all products. The order seed references RX-2948 for PRD-006. The demo data therefore
+  RX-2950, covering PR-008. The link passes no request ID and the renewal handler picks the patient's latest
+  prescription across all products. The order seed references RX-2948 for PR-006. The demo data therefore
   also exposes a missing-source case.
 - [ ] Carry the selected request through renewal, resolve its patient, product and source, and define the next
   step when the source is missing. Verify two prescriptions for different products and repeated submission.
@@ -105,8 +105,8 @@ reasoning setting**. Tickets that introduce real identity, storage or payments n
 
 ### 6. P1 for end-to-end commerce · Connect checkout, confirmation and order history
 
-- **Reproduce.** Buy one PRD-001 at RM 68. Checkout accepts the order. Order Received shows the fixed reference
-  RR-10482 and RM 264, including two units of a different product. Checkout saved a generated reference to
+- **Reproduce.** Buy one PR-001 at RM 68. Checkout accepts the order. Order Received shows the fixed reference
+  OD-10482 and RM 264, including two units of a different product. Checkout saved a generated reference to
   store_order, the confirmation builds a sample order, dashboard Orders reads a separate store, and account
   history reads sample records. The sample reference already appearing in account history can mask the gap.
 - [ ] Decide whether this milestone includes a session-backed patient purchase. If included, create one order
@@ -123,7 +123,7 @@ reasoning setting**. Tickets that introduce real identity, storage or payments n
 ### 7. P1 for the patient handoff · Surface the issued prescription and the demo patient's record
 
 - **Reproduce.** Issue RX-3133 on the renewal. The assessment review shows the issued ID. In the same session
-  the dedicated account Prescriptions list omits it. That page reads account sample data. PT-2001 also lives
+  the dedicated account Prescriptions list omits it. That page reads account sample data. CL-2001 also lives
   outside the staff Patients directory, leaving staff without the usual client-detail link for the account
   used to exercise the live renewal.
 - [ ] Resolve the same patient and prescription records on both sides. Accept when the patient can open the

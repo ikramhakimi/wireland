@@ -33,11 +33,11 @@ return [
   'signed_in'       => 'rujhan',
   // The signed-in client on /account (live). Their latest assessment shows above their orders there, and
   // their replies post back to this session.
-  'account_client' => 'PT-2001',
+  'account_client' => 'CL-2001',
   // Clients missing from includes/dashboard-clients-data.php (same fields).
   'clients'        => [
-    'PT-2001' => [
-      'id'                 => 'PT-2001',
+    'CL-2001' => [
+      'id'                 => 'CL-2001',
       'name'               => 'Aisyah Rahman',
       'email'              => 'aisyah@example.com',
       'phone'              => '012-345 6789',
@@ -155,7 +155,7 @@ return [
     // sample in includes/account-data.php); round 2 is her new quiz. Claim it, ask a question, reply from /account.
     [
       'id'           => 'AS-2950',
-      'client_id'   => 'PT-2001',
+      'client_id'   => 'CL-2001',
       'rounds'       => [
         [
           'submitted'    => -268,
@@ -167,7 +167,7 @@ return [
           'message'      => 'Apply 1 ml to a dry scalp twice a day. Shedding in the first weeks is normal.',
           'prescription' => [
             'items'        => [
-              ['product_id' => 'PRD-008', 'dosage' => '1 ml on a dry scalp, twice a day.', 'supply_days' => 30],
+              ['product_id' => 'PR-008', 'dosage' => '1 ml on a dry scalp, twice a day.', 'supply_days' => 30],
             ],
             'refills'      => 6,
             'valid_months' => 6,
@@ -207,7 +207,7 @@ return [
     ],
     [
       'id'        => 'AS-3001',
-      'client_id' => 'PT-1001',
+      'client_id' => 'CL-1001',
       'submitted' => 0,
       'status'    => 'new',
       'answers'   => [
@@ -226,7 +226,7 @@ return [
     ],
     [
       'id'        => 'AS-3002',
-      'client_id' => 'PT-1004',
+      'client_id' => 'CL-1004',
       'submitted' => -1,
       'status'    => 'new',
       'answers'   => [
@@ -245,7 +245,7 @@ return [
     ],
     [
       'id'        => 'AS-3003',
-      'client_id' => 'PT-1010',
+      'client_id' => 'CL-1010',
       'submitted' => -2,
       'status'    => 'new',
       'answers'   => [
@@ -264,7 +264,7 @@ return [
     ],
     [
       'id'         => 'AS-2998',
-      'client_id'  => 'PT-1007',
+      'client_id'  => 'CL-1007',
       'submitted'  => -3,
       'status'     => 'in_review',
       'doctor'     => 'rujhan',
@@ -300,7 +300,7 @@ return [
     ],
     [
       'id'         => 'AS-2999',
-      'client_id'  => 'PT-1013',
+      'client_id'  => 'CL-1013',
       'submitted'  => -2,
       'status'     => 'in_review',
       'doctor'     => 'rujhan',
@@ -321,7 +321,7 @@ return [
     ],
     [
       'id'         => 'AS-2995',
-      'client_id'  => 'PT-1014',
+      'client_id'  => 'CL-1014',
       'submitted'  => -4,
       'status'     => 'awaiting',
       'doctor'     => 'rujhan',
@@ -361,7 +361,7 @@ return [
     // before deciding on a new prescription.
     [
       'id'           => 'AS-2992',
-      'client_id'   => 'PT-1006',
+      'client_id'   => 'CL-1006',
       'rounds'       => [
         [
           'submitted'    => -214,
@@ -373,7 +373,7 @@ return [
           'message'      => 'Apply the solution to a dry scalp twice a day. We’ll check in after 4 weeks.',
           'prescription' => [
             'items'        => [
-              ['product_id' => 'PRD-006', 'dosage' => '1 ml on a dry scalp, twice a day.', 'supply_days' => 30],
+              ['product_id' => 'PR-006', 'dosage' => '1 ml on a dry scalp, twice a day.', 'supply_days' => 30],
             ],
             'refills'      => 6,
             'valid_months' => 12,
@@ -415,7 +415,7 @@ return [
     ],
     [
       'id'           => 'AS-2990',
-      'client_id'    => 'PT-1005',
+      'client_id'    => 'CL-1005',
       'submitted'    => -32,
       'status'       => 'reviewed',
       'doctor'       => 'rujhan',
@@ -425,7 +425,7 @@ return [
       'message'      => 'Apply the solution to a dry scalp twice a day. We’ll check in after 4 weeks.',
       'prescription' => [
         'items'        => [
-          ['product_id' => 'PRD-006', 'dosage' => '1 ml on a dry scalp, twice a day.', 'supply_days' => 30],
+          ['product_id' => 'PR-006', 'dosage' => '1 ml on a dry scalp, twice a day.', 'supply_days' => 30],
         ],
         'refills'      => 5,
         'valid_months' => 6,
@@ -448,7 +448,7 @@ return [
     ],
     [
       'id'         => 'AS-2987',
-      'client_id'  => 'PT-1002',
+      'client_id'  => 'CL-1002',
       'submitted'  => -3,
       'status'     => 'not_suitable',
       'doctor'     => 'safwan',
@@ -474,7 +474,7 @@ return [
     // in Open as a Concern.
     [
       'id'           => 'AS-2984',
-      'client_id'   => 'PT-1011',
+      'client_id'   => 'CL-1011',
       'rounds'       => [
         [
           'submitted'  => -42,
@@ -484,7 +484,7 @@ return [
           'decided_on' => -40,
           'decision'   => 'basic',
           'message'    => 'Your scalp looks healthy. Use the shampoo and mask 3 times a week to reduce breakage.',
-          'products'   => ['PRD-002', 'PRD-010'],
+          'products'   => ['PR-002', 'PR-010'],
           'photos'     => 2,
         ],
       ],

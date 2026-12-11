@@ -25,7 +25,7 @@ $overview_table_columns = [
 ];
 $overview_table_rows    = [
   [
-    'id'      => 'ORD-1042',
+    'id'      => 'OD-1042',
     'client'  => 'Nur Aisyah Binti Rahman',
     'product' => 'Minoxidil 5% Solution',
     'date'    => '24 Nov 2026',
@@ -33,7 +33,7 @@ $overview_table_rows    = [
     'amount'  => 'RM 189.00',
   ],
   [
-    'id'      => 'ORD-1041',
+    'id'      => 'OD-1041',
     'client'  => 'Daniel Lim',
     'product' => 'Finasteride 1mg Tablets',
     'date'    => '23 Nov 2026',
@@ -41,7 +41,7 @@ $overview_table_rows    = [
     'amount'  => 'RM 145.00',
   ],
   [
-    'id'      => 'ORD-1040',
+    'id'      => 'OD-1040',
     'client'  => 'Muhammad Hafiz',
     'product' => 'Hair Growth Starter Kit',
     'date'    => '21 Nov 2026',
@@ -49,7 +49,7 @@ $overview_table_rows    = [
     'amount'  => 'RM 320.00',
   ],
   [
-    'id'      => 'ORD-1039',
+    'id'      => 'OD-1039',
     'client'  => 'Aina Zulkifli',
     'product' => 'Clarifying Scalp Wash',
     'date'    => '20 Nov 2026',
@@ -57,7 +57,7 @@ $overview_table_rows    = [
     'amount'  => 'RM 72.00',
   ],
   [
-    'id'      => 'ORD-1038',
+    'id'      => 'OD-1038',
     'client'  => 'Marcus Tan',
     'product' => 'Hydrating Hair Mask',
     'date'    => '19 Nov 2026',
@@ -65,7 +65,7 @@ $overview_table_rows    = [
     'amount'  => 'RM 85.00',
   ],
   [
-    'id'      => 'ORD-1037',
+    'id'      => 'OD-1037',
     'client'  => 'Siti Farah',
     'product' => 'Daily Repair Conditioner',
     'date'    => '18 Nov 2026',
@@ -73,7 +73,7 @@ $overview_table_rows    = [
     'amount'  => 'RM 64.00',
   ],
   [
-    'id'      => 'ORD-1036',
+    'id'      => 'OD-1036',
     'client'  => 'Arun Kumar',
     'product' => 'Rosemary Scalp Oil',
     'date'    => '17 Nov 2026',
@@ -81,7 +81,7 @@ $overview_table_rows    = [
     'amount'  => 'RM 58.00',
   ],
   [
-    'id'      => 'ORD-1035',
+    'id'      => 'OD-1035',
     'client'  => 'Nadia Ismail',
     'product' => 'Volume Boost Shampoo',
     'date'    => '16 Nov 2026',
@@ -89,7 +89,7 @@ $overview_table_rows    = [
     'amount'  => 'RM 74.00',
   ],
   [
-    'id'      => 'ORD-1034',
+    'id'      => 'OD-1034',
     'client'  => 'Hannah Lee',
     'product' => 'Overnight Scalp Serum',
     'date'    => '15 Nov 2026',
@@ -97,7 +97,7 @@ $overview_table_rows    = [
     'amount'  => 'RM 105.00',
   ],
   [
-    'id'      => 'ORD-1033',
+    'id'      => 'OD-1033',
     'client'  => 'Amir Hakim',
     'product' => 'Smooth Finish Hair Oil',
     'date'    => '14 Nov 2026',
@@ -105,7 +105,7 @@ $overview_table_rows    = [
     'amount'  => 'RM 79.00',
   ],
   [
-    'id'      => 'ORD-1032',
+    'id'      => 'OD-1032',
     'client'  => 'Chloe Wong',
     'product' => 'Sensitive Scalp Cleanser',
     'date'    => '13 Nov 2026',
@@ -113,7 +113,7 @@ $overview_table_rows    = [
     'amount'  => 'RM 69.00',
   ],
   [
-    'id'      => 'ORD-1031',
+    'id'      => 'OD-1031',
     'client'  => 'Izzat Hassan',
     'product' => 'Strengthening Hair Mask',
     'date'    => '12 Nov 2026',
@@ -121,7 +121,7 @@ $overview_table_rows    = [
     'amount'  => 'RM 92.00',
   ],
   [
-    'id'      => 'ORD-1030',
+    'id'      => 'OD-1030',
     'client'  => 'Kavitha Devi',
     'product' => 'Daily Scalp Mist',
     'date'    => '11 Nov 2026',
@@ -129,7 +129,7 @@ $overview_table_rows    = [
     'amount'  => 'RM 56.00',
   ],
   [
-    'id'      => 'ORD-1029',
+    'id'      => 'OD-1029',
     'client'  => 'Farid Rahman',
     'product' => 'Moisture Lock Conditioner',
     'date'    => '10 Nov 2026',
@@ -137,7 +137,7 @@ $overview_table_rows    = [
     'amount'  => 'RM 67.00',
   ],
   [
-    'id'      => 'ORD-1028',
+    'id'      => 'OD-1028',
     'client'  => 'Mei Lin',
     'product' => 'Deep Clean Shampoo',
     'date'    => '9 Nov 2026',
@@ -155,8 +155,8 @@ $overview_product_columns = [
 ];
 $overview_product_rows    = [
   [
-    'id'       => 'PRD-001',
-    'sku'      => 'RR-0001',
+    'id'       => 'PR-001',
+    'sku'      => 'PR-001',
     'name'     => 'Daily Balance Shampoo',
     'image'    => 'assets/images/mockup-bottle-01.webp',
     'category' => 'Hair Care',
@@ -164,8 +164,8 @@ $overview_product_rows    = [
     'stock'    => ['label' => '48 in stock', 'tone' => 'positive'],
   ],
   [
-    'id'       => 'PRD-004',
-    'sku'      => 'RR-0004',
+    'id'       => 'PR-004',
+    'sku'      => 'PR-004',
     'name'     => 'Scalp Hydration Serum',
     'image'    => 'assets/images/mockup-bottle-01.webp',
     'category' => 'Scalp Care',
@@ -173,8 +173,8 @@ $overview_product_rows    = [
     'stock'    => ['label' => '4 left', 'tone' => 'attention'],
   ],
   [
-    'id'       => 'PRD-005',
-    'sku'      => 'RR-0005',
+    'id'       => 'PR-005',
+    'sku'      => 'PR-005',
     'name'     => 'Hair Density Tonic',
     'image'    => 'assets/images/mockup-bottle-01.webp',
     'category' => 'Scalp Care',
@@ -182,8 +182,8 @@ $overview_product_rows    = [
     'stock'    => ['label' => 'Out of stock', 'tone' => 'negative'],
   ],
   [
-    'id'       => 'PRD-006',
-    'sku'      => 'RR-0006',
+    'id'       => 'PR-006',
+    'sku'      => 'PR-006',
     'name'     => 'Clarifying Scalp Wash',
     'image'    => 'assets/images/mockup-bottle-01.webp',
     'category' => 'Scalp Care',
@@ -191,8 +191,8 @@ $overview_product_rows    = [
     'stock'    => ['label' => '24 in stock', 'tone' => 'positive'],
   ],
   [
-    'id'       => 'PRD-007',
-    'sku'      => 'RR-0007',
+    'id'       => 'PR-007',
+    'sku'      => 'PR-007',
     'name'     => 'Hydrating Hair Mask',
     'image'    => 'assets/images/mockup-bottle-01.webp',
     'category' => 'Hair Care',
@@ -200,8 +200,8 @@ $overview_product_rows    = [
     'stock'    => ['label' => '3 left', 'tone' => 'attention'],
   ],
   [
-    'id'       => 'PRD-008',
-    'sku'      => 'RR-0008',
+    'id'       => 'PR-008',
+    'sku'      => 'PR-008',
     'name'     => 'Daily Repair Conditioner',
     'image'    => 'assets/images/mockup-bottle-01.webp',
     'category' => 'Hair Care',
@@ -209,8 +209,8 @@ $overview_product_rows    = [
     'stock'    => ['label' => 'Out of stock', 'tone' => 'negative'],
   ],
   [
-    'id'       => 'PRD-009',
-    'sku'      => 'RR-0009',
+    'id'       => 'PR-009',
+    'sku'      => 'PR-009',
     'name'     => 'Rosemary Scalp Oil',
     'image'    => 'assets/images/mockup-bottle-01.webp',
     'category' => 'Scalp Care',
@@ -218,8 +218,8 @@ $overview_product_rows    = [
     'stock'    => ['label' => '24 in stock', 'tone' => 'positive'],
   ],
   [
-    'id'       => 'PRD-010',
-    'sku'      => 'RR-0010',
+    'id'       => 'PR-010',
+    'sku'      => 'PR-010',
     'name'     => 'Volume Boost Shampoo',
     'image'    => 'assets/images/mockup-bottle-01.webp',
     'category' => 'Hair Care',
@@ -227,8 +227,8 @@ $overview_product_rows    = [
     'stock'    => ['label' => '3 left', 'tone' => 'attention'],
   ],
   [
-    'id'       => 'PRD-011',
-    'sku'      => 'RR-0011',
+    'id'       => 'PR-011',
+    'sku'      => 'PR-011',
     'name'     => 'Overnight Scalp Serum',
     'image'    => 'assets/images/mockup-bottle-01.webp',
     'category' => 'Scalp Care',
@@ -236,8 +236,8 @@ $overview_product_rows    = [
     'stock'    => ['label' => 'Out of stock', 'tone' => 'negative'],
   ],
   [
-    'id'       => 'PRD-012',
-    'sku'      => 'RR-0012',
+    'id'       => 'PR-012',
+    'sku'      => 'PR-012',
     'name'     => 'Smooth Finish Hair Oil',
     'image'    => 'assets/images/mockup-bottle-01.webp',
     'category' => 'Hair Care',
@@ -245,8 +245,8 @@ $overview_product_rows    = [
     'stock'    => ['label' => '24 in stock', 'tone' => 'positive'],
   ],
   [
-    'id'       => 'PRD-013',
-    'sku'      => 'RR-0013',
+    'id'       => 'PR-013',
+    'sku'      => 'PR-013',
     'name'     => 'Sensitive Scalp Cleanser',
     'image'    => 'assets/images/mockup-bottle-01.webp',
     'category' => 'Scalp Care',
@@ -254,8 +254,8 @@ $overview_product_rows    = [
     'stock'    => ['label' => '3 left', 'tone' => 'attention'],
   ],
   [
-    'id'       => 'PRD-014',
-    'sku'      => 'RR-0014',
+    'id'       => 'PR-014',
+    'sku'      => 'PR-014',
     'name'     => 'Strengthening Hair Mask',
     'image'    => 'assets/images/mockup-bottle-01.webp',
     'category' => 'Hair Care',
@@ -263,8 +263,8 @@ $overview_product_rows    = [
     'stock'    => ['label' => 'Out of stock', 'tone' => 'negative'],
   ],
   [
-    'id'       => 'PRD-015',
-    'sku'      => 'RR-0015',
+    'id'       => 'PR-015',
+    'sku'      => 'PR-015',
     'name'     => 'Daily Scalp Mist',
     'image'    => 'assets/images/mockup-bottle-01.webp',
     'category' => 'Scalp Care',
@@ -272,8 +272,8 @@ $overview_product_rows    = [
     'stock'    => ['label' => '24 in stock', 'tone' => 'positive'],
   ],
   [
-    'id'       => 'PRD-016',
-    'sku'      => 'RR-0016',
+    'id'       => 'PR-016',
+    'sku'      => 'PR-016',
     'name'     => 'Moisture Lock Conditioner',
     'image'    => 'assets/images/mockup-bottle-01.webp',
     'category' => 'Hair Care',
@@ -281,8 +281,8 @@ $overview_product_rows    = [
     'stock'    => ['label' => '3 left', 'tone' => 'attention'],
   ],
   [
-    'id'       => 'PRD-017',
-    'sku'      => 'RR-0017',
+    'id'       => 'PR-017',
+    'sku'      => 'PR-017',
     'name'     => 'Deep Clean Shampoo',
     'image'    => 'assets/images/mockup-bottle-01.webp',
     'category' => 'Hair Care',

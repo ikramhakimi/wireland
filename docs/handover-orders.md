@@ -28,7 +28,7 @@ described in section 5.
 
 ## 2. Data decisions (locked)
 
-- Order IDs already exist as `order_id` on follow-up records in `includes/follow-ups-data.php` (24 unique `RR-#####`
+- Order IDs already exist as `order_id` on follow-up records in `includes/follow-ups-data.php` (24 unique `OD-#####`
   IDs). **Every one of them must exist as an order**, with the same patient and product. Don't change follow-up
   seed data.
 - Add a few orders with **no follow-up yet** (packing or on the way) so every delivery status shows.
@@ -43,8 +43,8 @@ Suggested order fields (adjust if the code shows a better fit, and say why):
 
 | Field | Meaning |
 |---|---|
-| `id` | `RR-#####` |
-| `client_id` | `PT-####`, must exist in the follow-ups or patients data |
+| `id` | `OD-#####` |
+| `client_id` | `CL-####`, must exist in the follow-ups or patients data |
 | `items` | List of `product_id`, `qty`, `price`, `prescription_id` (`''` for Basic) |
 | `placed`, `delivered` | Day offsets; `delivered` is `''` until delivered |
 | `delivery` | `packing`, `shipped` or `delivered` |
@@ -58,7 +58,7 @@ Suggested order fields (adjust if the code shows a better fit, and say why):
 
 - Add `includes/orders-data.php` (seed) and `includes/orders-state.php` (session store, reset with `?reset=1`,
   lookups: by ID, by patient, by product; total; follow-up chain per item).
-- **Done when**: all 24 `RR-` IDs from the follow-ups seed resolve to an order with the same patient and product;
+- **Done when**: all 24 `OD-` IDs from the follow-ups seed resolve to an order with the same patient and product;
   `php -l` passes; a small check script (in your report, not committed) prints any mismatch and prints none.
 
 ### T2. Orders list (`/dashboard/orders`)
@@ -79,7 +79,7 @@ Suggested order fields (adjust if the code shows a better fit, and say why):
 - **Done when**: page renders at 360px and desktop with no horizontal scroll; the mobile record summary expands;
   every seed order is reachable via pagination; each filter and the sort change the list.
 
-### T3. Order detail (`/dashboard/order?id=RR-#####`)
+### T3. Order detail (`/dashboard/order?id=OD-#####`)
 
 - `views/pages/dashboard/order.php`, `$page_current = 'orders'`, 404 state for an unknown ID (same as
   `product.php`).
@@ -90,22 +90,22 @@ Suggested order fields (adjust if the code shows a better fit, and say why):
   - Delivery timeline: Placed → Packing → Shipped → Delivered with dates, courier and tracking.
   - Follow-ups: per item, the chain from the follow-ups session (attempt, team, outcome, refill, done by, date,
     note) with **Open in Follow-ups**.
-- **Done when**: RR-10531 (Aisyah, prescription) and one Basic order both show a full page; links to patient,
+- **Done when**: OD-10531 (Aisyah, prescription) and one Basic order both show a full page; links to patient,
   product, assessment and follow-ups all resolve (no `#`).
 
 ### T4. Follow-ups deep link
 
-- Follow-ups has no way to open one order today. Add the smallest extension: a `?order=RR-#####` filter on
-  `/dashboard/follow-ups` (keep `team` working alongside it), with a visible "Showing order RR-… · Clear" line.
+- Follow-ups has no way to open one order today. Add the smallest extension: a `?order=OD-#####` filter on
+  `/dashboard/follow-ups` (keep `team` working alongside it), with a visible "Showing order OD-… · Clear" line.
 - **Done when**: **Open in Follow-ups** from T3 shows only that order's rows; Clear returns to the full queue;
   existing team filter and Record drawer still work.
 
 ### T5. Product → its orders
 
 - On `/dashboard/product?id=`, add a **Recent Orders** card (latest 5: order ID, patient, date, delivery
-  status) with **View All Orders** linking to `/dashboard/orders?product=PRD-###`. Support that `product`
+  status) with **View All Orders** linking to `/dashboard/orders?product=PR-###`. Support that `product`
   filter in T2 (shown as a "Product: … · Clear" line above the table).
-- **Done when**: PRD-006 shows its orders; a product with no orders shows a short empty state
+- **Done when**: PR-006 shows its orders; a product with no orders shows a short empty state
   (`directory-empty` component if it fits).
 
 ### T6. Follow-up row → order (and assessment)
@@ -118,7 +118,7 @@ Suggested order fields (adjust if the code shows a better fit, and say why):
 
 - `views/components/dashboard/sidebar.php`: Orders `href` → `asset_url('dashboard/orders/')`,
   `current` → `['orders']`. Don't reorder the nav.
-- `includes/demo-pages.php`: add `dashboard/orders` and `dashboard/order` (`query => 'id=RR-10531'`) after
+- `includes/demo-pages.php`: add `dashboard/orders` and `dashboard/order` (`query => 'id=OD-10531'`) after
   `dashboard/follow-ups`.
 - **Done when**: sidebar highlights Orders on both pages; demo nav opens both.
 
@@ -150,7 +150,7 @@ or shop webhook. Delivered is the handoff that opens the follow-up chain, so thi
 - POST is handled in `includes/orders-state.php`, only when `$orders_read_only` is not set. Use a session token
   like Follow-ups, then redirect back to the order (POST → redirect → GET) with a flash shown through the
   `alert` component. Errors keep the entered values and show the message by the field. Copy follows
-  `docs/copywriting-dashboard.md` (e.g. "RR-10620 marked as shipped.", "RR-10620 delivered. First follow-up due
+  `docs/copywriting-dashboard.md` (e.g. "OD-10620 marked as shipped.", "OD-10620 delivered. First follow-up due
   24 Dec 2026.").
 - Remove "Read-only" from the doc headers of `orders-data.php` and `orders-state.php`.
 
@@ -173,7 +173,7 @@ or shop webhook. Delivered is the handoff that opens the follow-up chain, so thi
   and writes the result. Don't copy follow-up rules into Orders.
 - Skip an item if a record with the same `order_id` + `product_id` already exists (double submit, back button).
 
-**Patients missing from Follow-ups (will crash otherwise)**: RR-10618 (PT-1002) and RR-10620 (PT-1001) belong
+**Patients missing from Follow-ups (will crash otherwise)**: OD-10618 (CL-1002) and OD-10620 (CL-1001) belong
 to patients that aren't in `follow-ups-data.php` `patients`. `includes/follow-up-item.php:15` and
 `views/pages/dashboard/follow-ups-alt.php:60` read `$config['clients'][...]` with no fallback. Make
 `follow-ups-state.php` fill missing patient IDs from the patient directory (`dashboard-clients-data.php` plus
@@ -185,14 +185,14 @@ broken demo. `?reset=1` on Orders and **Reset Demo** on Follow-ups each reset bo
 either (seed data changed) clears the other so it reseeds too.
 
 - **Done when**:
-  - RR-10620: Mark as Shipped → On the Way with courier and tracking; Mark as Delivered → Delivered. The order's
+  - OD-10620: Mark as Shipped → On the Way with courier and tracking; Mark as Delivered → Delivered. The order's
     Follow-ups section shows a new ops record due on delivered + interval.
-  - That record appears on `/dashboard/follow-ups` (Upcoming) with the PT-1001 patient's name from the directory; WhatsApp and the Record drawer
-    work; `/dashboard/follow-ups-alt` and `/dashboard/patient?id=PT-1001` render it with no notices.
-  - RR-10619 (two items) → Delivered opens two chains.
+  - That record appears on `/dashboard/follow-ups` (Upcoming) with the CL-1001 patient's name from the directory; WhatsApp and the Record drawer
+    work; `/dashboard/follow-ups-alt` and `/dashboard/patient?id=CL-1001` render it with no notices.
+  - OD-10619 (two items) → Delivered opens two chains.
   - Resubmitting the Delivered POST adds no second chain.
   - Empty tracking, a future date, or delivered before shipped → error, nothing changes.
-  - Reset on either page returns RR-10620 to Packing and removes the added chain.
+  - Reset on either page returns OD-10620 to Packing and removes the added chain.
   - Orders list, product Recent Orders and the patient page show the new status without other changes.
   - `docs/flow-dashboard-operations.md`: Order → Follow-up handoff and the Stages row updated; Changelog line.
 
@@ -221,7 +221,7 @@ Needs Renewal, Stopping, open records and prescription rows without an approval:
 
 | Field | Value |
 |---|---|
-| `id` | Next `RR-#####` (highest existing + 1) |
+| `id` | Next `OD-#####` (highest existing + 1) |
 | `client_id` | From the follow-up record |
 | `items` | One item: the record's product, `qty` 1, `price` from `dashboard-products-data.php`, `cycle` = the record's `cycle` + 1, `prescription_id` = the approved prescription's ID for Prescription Required, else `''` |
 | `placed`, `packing` | Today |
@@ -231,7 +231,7 @@ Needs Renewal, Stopping, open records and prescription rows without an approval:
 - **Don't touch the prescription's `used`.** Approve Refill already adds one (`follow-ups-state.php:514`). The
   order uses that approval.
 - **One refill order per chain**: store the new order ID on the follow-up record (new field `refill_order`, `''`
-  by default in `$follow_up_blank`). When it's set, the row and drawer show "Refill order RR-…" linking to the
+  by default in `$follow_up_blank`). When it's set, the row and drawer show "Refill order OD-…" linking to the
   order instead of the button. A replayed POST creates nothing.
 - POST action `refill_order` on `/dashboard/follow-ups`, handled in `includes/follow-ups-state.php` with its
   existing token, POST → redirect → GET, and the existing flash. Keep the current `team` and `order` filters in
@@ -239,20 +239,20 @@ Needs Renewal, Stopping, open records and prescription rows without an approval:
 - Build the order in a pure function (inputs: orders, record, product, prescription ID, today → new order),
   guarded by `function_exists`, in a place both states can load without a circular `require`
   (`orders-state.php` already loads `follow-ups-state.php` read-only). Don't copy order rules into Follow-ups.
-- Flash: "Refill order RR-10621 placed for Arjun. Mark it shipped from the order." with a **View Order** link
+- Flash: "Refill order OD-10621 placed for Arjun. Mark it shipped from the order." with a **View Order** link
   (copy per `docs/copywriting-dashboard.md`).
 - After that, nothing new: T9's Mark as Shipped → Mark as Delivered opens the next chain with the item's
   `cycle` and the earliest `journey_start` of that product.
 
 - **Done when**:
-  - Arjun, FU-3011 (RX-2990 refill request on RR-10388, cycle 1): Approve Refill → **Place Refill Order** → new
-    order in Packing, PRD-006 × 1, `cycle` 2, `prescription_id` RX-2990, source Refill. RX-2990 `used` is
+  - Arjun, FU-3011 (RX-2990 refill request on OD-10388, cycle 1): Approve Refill → **Place Refill Order** → new
+    order in Packing, PR-006 × 1, `cycle` 2, `prescription_id` RX-2990, source Refill. RX-2990 `used` is
     the same before and after Place Refill Order.
   - That order: Mark as Shipped → Mark as Delivered → a new ops chain with that cycle and Arjun's original
     `journey_start`, visible in Follow-ups, the order, the patient page and the product's Recent Orders.
-  - Basic: FU-3027 (PT-1012, PRD-001, Wants Refill, cycle 1) → Place Refill Order → order with cycle 2 and no
+  - Basic: FU-3027 (CL-1012, PR-001, Wants Refill, cycle 1) → Place Refill Order → order with cycle 2 and no
     `prescription_id`, then the same Ship → Deliver → next chain. FU-3026 (Not Yet) also shows the button.
-  - Clicking or replaying the POST again creates no second order; the row shows the "Refill order RR-…" link.
+  - Clicking or replaying the POST again creates no second order; the row shows the "Refill order OD-…" link.
   - Aisyah's, Daniel's and Siti's prescription rows (no prescription, Approve disabled) never show the button.
   - Reset on Orders or Follow-ups removes the refill order, the `refill_order` value and any chain it opened.
   - Docs: in `docs/flow-dashboard-operations.md`, Handoffs "Follow-up → Order (Basic)" and "Refill request →
@@ -275,7 +275,7 @@ End with:
 
 1. Files added / changed, one line each on what changed.
 2. Commands run and their output (`php -l …`, the T1 check script, `tail` of `php_error.log`).
-3. URLs to open: orders list, two order details (prescription and Basic), follow-ups with `?order=`, PRD-006.
+3. URLs to open: orders list, two order details (prescription and Basic), follow-ups with `?order=`, PR-006.
 4. Each task T1–T10: done / partial / skipped, with the reason for anything not done. For T9 and T10, list each
    **Done when** line with what you did to check it.
 7. Any file you changed that this spec didn't ask for, and why. Don't leave changes out of the report.

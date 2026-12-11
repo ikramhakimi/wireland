@@ -8,7 +8,7 @@
  *            then one drawer per listed follow-up with its history and the record form.
  * Data: includes/follow-ups-state.php (session demo records, rules, POST handling), includes/follow-up-item.php.
  *       ?view=<action|upcoming|completed>, ?team=<ops|doctor>, ?q=<name, follow-up, client or order ID>,
- *       ?order=<RR-#####> (from Orders, the client record and assessments; completed history is not limited to
+ *       ?order=<OD-#####> (from Orders, the client record and assessments; completed history is not limited to
  *       14 days, and the first view with follow-ups opens when no view is given).
  */
 
