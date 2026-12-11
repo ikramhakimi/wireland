@@ -154,7 +154,7 @@ $preview_card = [
 ];
 
 ?>
-<section class="section min-w-0 py-0!" aria-labelledby="category-title">
+<section class="min-w-0" aria-labelledby="category-title">
   <?php component('dashboard/header', $page_header); ?>
   <?php if ($category_found): ?>
     <form method="dialog" data-category-id="<?= e($category_id); ?>"

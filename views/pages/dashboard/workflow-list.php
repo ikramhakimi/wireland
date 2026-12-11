@@ -373,7 +373,7 @@ $queue_tabs['items']['activity'] = [
   },
 ];
 ?>
-<section class="section section-assessments py-0!" aria-labelledby="assessments-title">
+<section class="section-assessments" aria-labelledby="assessments-title">
   <?php component('dashboard/header', $page_header); ?>
 
   <?php if ($assessments['flash'] !== null): ?>

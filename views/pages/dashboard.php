@@ -35,11 +35,11 @@ $page_header = [
 ];
 
 ?>
-<section class="section section-overview py-0!" aria-labelledby="dashboard-title">
+<section class="section-overview" aria-labelledby="dashboard-title">
   <div class="section-content">
     <?php component('dashboard/header', $page_header); ?>
 
-    <section class="section section-business mt-10 py-0!" aria-labelledby="business-title">
+    <section class="section-business mt-10" aria-labelledby="business-title">
       <div class="summary-cards grid gap-4">
         <?php component('components/dashboard/sales-chart', $sales_chart); ?>
       </div>

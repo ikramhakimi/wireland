@@ -6,7 +6,7 @@ $design_drawer = [
   'description' => 'A brief summary before opening the full record.',
   'content'     => static function (): void {
     ?>
-    <section class="section py-0!" aria-labelledby="drawer-summary-title">
+    <section aria-labelledby="drawer-summary-title">
       <h3 id="drawer-summary-title" class="section-title text-base font-medium color-strong">Record Summary</h3>
       <p class="section-description mt-3 text-sm leading-relaxed">
         Show the information someone needs to decide their next step. Keep the full history on the details page.

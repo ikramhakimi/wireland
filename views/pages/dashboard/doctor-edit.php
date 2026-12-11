@@ -116,7 +116,7 @@ $photo_card = [
 ];
 
 ?>
-<section class="section min-w-0 py-0!" aria-labelledby="doctor-title">
+<section class="min-w-0" aria-labelledby="doctor-title">
   <?php component('dashboard/header', $page_header); ?>
   <?php if ($doctor_found): ?>
     <form method="dialog" data-doctor-id="<?= e($doctor_id); ?>"

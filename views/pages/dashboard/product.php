@@ -309,7 +309,7 @@ $page_header = [
           </div>
           <div class="product-disclosures grid gap-5">
             <?php foreach ($detail_content_fields as $key => $label): ?>
-              <section class="section product-disclosure py-0!">
+              <section class="product-disclosure">
                 <div class="collapse-heading">
                   <?php component('toggle-collapse', [
                     'variant'     => 'filled',

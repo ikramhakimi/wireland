@@ -104,7 +104,7 @@ $render_navigation = static function (string $prefix) use (
 };
 
 ?>
-<section class="section section-queue py-0!" aria-labelledby="<?= e($title_id); ?>">
+<section class="section-queue" aria-labelledby="<?= e($title_id); ?>">
   <div class="queue px-4 py-6 md:p-6 lg:flex lg:gap-8 lg:min-h-dvh lg:py-0">
     <aside class="queue-sidebar hidden lg:block lg:w-80 lg:shrink-0 lg:py-6 lg:pr-6 lg:border-r lg:border-tone-200"
       aria-label="<?= e($sidebar_label); ?>">

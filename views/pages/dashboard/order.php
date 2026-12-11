@@ -289,7 +289,7 @@ if ($order !== null) {
   ];
 }
 ?>
-<section class="section section-order py-0!" aria-labelledby="order-title">
+<section class="section-order" aria-labelledby="order-title">
   <?php component('dashboard/header', $page_header); ?>
   <?php if ($order !== null): ?>
     <?php if ($delivery_flash !== null): ?>

@@ -329,7 +329,7 @@ $render_rows = static function (array $group_rows, string $group_key = '') use (
 };
 
 ?>
-<section class="section section-workflow-sidebar py-0!" aria-labelledby="workflow-sidebar-title">
+<section class="section-workflow-sidebar" aria-labelledby="workflow-sidebar-title">
   <div class="workflow-sidebar px-4 py-6 md:p-6 lg:flex lg:gap-8 lg:min-h-dvh lg:py-0">
     <aside class="workflow-sidebar-sidebar hidden lg:block md:w-70 lg:w-80 lg:py-6 lg:pr-6 shrink-0 lg:border-r lg:border-tone-200"
       aria-label="Review queue">

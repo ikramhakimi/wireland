@@ -198,7 +198,7 @@ $activity_cards = array_merge(
 
 ?>
 <?php // Min height: dashboard-main (100dvh - 1.25rem) minus the 49px menu, so the sidebar border reaches the bottom. ?>
-<section class="section doctor-page py-0! lg:flex lg:min-h-[calc(100dvh-1.25rem-3.0625rem)]"
+<section class="doctor-page lg:flex lg:min-h-[calc(100dvh-1.25rem-3.0625rem)]"
   aria-labelledby="doctor-title">
   <div class="doctor-sidebar min-w-0 lg:w-100 lg:shrink-0 lg:border-r lg:border-tone-200">
     <div class="doctor-sidebar-header px-4 py-6 md:p-6">

@@ -114,7 +114,7 @@ $cancel_button = [
 ];
 
 ?>
-<section class="section min-w-0 py-0!" aria-labelledby="register-client-title">
+<section class="min-w-0" aria-labelledby="register-client-title">
   <header class="section-header">
     <h1 id="register-client-title" class="section-title text-xl font-medium color-strong">Register Client</h1>
   </header>

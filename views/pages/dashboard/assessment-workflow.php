@@ -373,7 +373,7 @@ foreach ($workflow_sections as $workflow_section) {
 }
 
 ?>
-<section class="section min-w-0 py-0!" aria-labelledby="workflow-title">
+<section class="min-w-0" aria-labelledby="workflow-title">
   <header class="section-header">
     <p class="section-label mb-2 text-xs font-medium color-muted">Working Draft · Version 0.1</p>
     <h1 id="workflow-title" class="section-title text-xl font-medium color-strong">Assessment Workflow</h1>

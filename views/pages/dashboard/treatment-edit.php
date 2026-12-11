@@ -427,7 +427,7 @@ $editor_tabs = [
 ];
 
 ?>
-<section class="section min-w-0 py-0!" aria-labelledby="treatment-title">
+<section class="min-w-0" aria-labelledby="treatment-title">
   <?php component('dashboard/header', $page_header); ?>
   <?php if ($treatment_found): ?>
     <form method="dialog" data-treatment-id="<?= e($treatment_id); ?>"
