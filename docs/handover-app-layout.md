@@ -52,8 +52,8 @@ identical to the pre-refactor output, ignoring whitespace.
   - `search` replaces the nav finder's action, label, placeholder and value. The nav field id and
     `tone => inverse` are kept.
   - The topbar default (Clients title, clients finder, Register Client) is not carried over.
-  - `back` and `breadcrumbs` become `$page_back` (label, href) and `$page_breadcrumbs` (items). They render
-    as a trail above the `<h1>`: a small back link, then `breadcrumbs` with `tone => inverse`.
+  - Dashboard pages have no back link or breadcrumbs above the `<h1>`; `$page_back` and `$page_breadcrumbs`
+    were removed on 2026-12-18. The `breadcrumbs` component stays for public pages.
 - Layout flags: `$page_flush`, `$page_panel`. Every page uses the same centred width (`max-w-6xl`);
   `$page_full_width` was removed on 2026-12-17. Pages scroll in the window; `$page_fit_viewport` was removed
   on 2026-12-17 (no page locks to the viewport or scrolls an inner region).

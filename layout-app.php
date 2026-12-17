@@ -3,7 +3,7 @@
 /**
  * Layout: App
  * Purpose: Render the app pages under /dashboard/.
- * Structure: Document head, skip link, header (navigation, trail, page heading with optional avatar and actions,
+ * Structure: Document head, skip link, header (navigation, page heading with optional avatar and actions,
  *            optional tabs), main content landmark and the demo nav.
  * Data: $page_title, $page_current and the rendered page $content from index.php.
  *       Optional page variables:
@@ -11,11 +11,10 @@
  *         the h1), $page_avatar (thumbnail config beside the heading), $page_subtitle (visible text under it).
  *       - $page_description: meta description only.
  *       - $page_actions: button configs, small by default.
- *       - $page_back (label, href) and $page_breadcrumbs (breadcrumbs items): a trail above the heading.
  *       - $page_tabs: tabs config; links mode with tone inverse suits the dark header.
  *       Dashboard configs fill what the page leaves unset, in this order:
  *       - $page_header (dashboard/header): title, title_id, title_hook, avatar, description → subtitle, actions.
- *       - $page_topbar (dashboard topbar): title, title_id, actions, back, breadcrumbs, search → the nav finder.
+ *       - $page_topbar (dashboard topbar): title, title_id, actions, search → the nav finder.
  *       The layout renders the page h1, so pages do not render their own.
  *       Layout flags: $page_flush; $page_panel (default true): content on a white panel, false for pages designed
  *       for the tone-100 page. Every page uses the same centred width (max-w-6xl).
@@ -36,8 +35,6 @@ $page_avatar       = $page_avatar ?? ($header['avatar'] ?? []);
 $page_subtitle     = $page_subtitle ?? ($header['description'] ?? '');
 $page_description  = $page_description ?? '';
 $page_actions      = $page_actions ?? ($header['actions'] ?? ($topbar['actions'] ?? []));
-$page_back         = $page_back ?? ($topbar['back'] ?? []);
-$page_breadcrumbs  = $page_breadcrumbs ?? ($topbar['breadcrumbs'] ?? []);
 $page_tabs         = $page_tabs ?? [];
 // A page finder (e.g. a list filtered by q) replaces the navigation finder's target, label and value.
 if (!empty($topbar['search']) && $app_nav['search'] !== []) {
@@ -94,19 +91,6 @@ $main_padding_class = $page_panel
     <div class="max-w-6xl mx-auto px-4 xl:px-0">
       <div class="app-headline flex flex-wrap items-end justify-between gap-4 pt-10">
         <div class="app-headline-text min-w-0">
-          <?php if ($page_back !== [] || $page_breadcrumbs !== []): ?>
-            <div class="app-trail flex flex-wrap items-center gap-x-4 gap-y-1 mb-2">
-              <?php if ($page_back !== []): ?>
-                <a href="<?= e($page_back['href']); ?>"
-                  class="app-back inline-flex items-center gap-1 text-xs rounded-sm color-invert-muted
-                    hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-                  <?php svg('arrow-left-line', 'app-back-icon size-4 shrink-0'); ?>
-                  <?= e($page_back['label']); ?>
-                </a>
-              <?php endif; ?>
-              <?php component('breadcrumbs', ['items' => $page_breadcrumbs, 'tone' => 'inverse']); ?>
-            </div>
-          <?php endif; ?>
           <div class="app-heading flex items-center gap-4 min-w-0">
             <?php if ($page_avatar !== []): ?>
               <?php component('thumbnail', ['class' => trim('app-avatar shrink-0 ' . ($page_avatar['class'] ?? ''))]

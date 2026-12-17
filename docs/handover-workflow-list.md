@@ -54,7 +54,7 @@ Goal of the next thread: raise it on desktop and mobile without overbuilding.
 - Claim flash: "Assessment claimed for <patient>. It's now in Mine." with a **Review** button.
 - Lost claim: "Dr X claimed this assessment first. Choose another from Open."
 - Claiming your own case again: "You already claimed this assessment. It's in Mine."
-- The review page opened from the list keeps `?queue=workflow-list`, so the breadcrumb, Back, the sidebar
+- The review page opened from the list keeps `?queue=workflow-list`, so the sidebar
   highlight (`$page_nav_current`) and the forms all return to the list. `$page_current` stays `assessments`
   because it loads `assessment-ask.js`.
 - Update icons only mark a patient reply or a pending consult; the group heading gives the status.

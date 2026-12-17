@@ -3,7 +3,7 @@
 /**
  * Page: Dashboard client registration
  * Purpose: Create a client record from the dashboard.
- * Structure: Topbar (back to Clients, breadcrumbs), title, error alert after a failed submit, Client card
+ * Structure: Title, error alert after a failed submit, Client card
  *            (name, date of birth, sex), Contact card (email, phone), Address card (street, city, district,
  *            postcode, state; district optional), submit and cancel actions.
  * Data: includes/dashboard-client-registration-state.php (values, errors, token). On success the state
@@ -18,15 +18,10 @@ $registration     = require __DIR__ . '/../../../includes/dashboard-client-regis
 $malaysia_states  = require __DIR__ . '/../../../includes/malaysia-states.php';
 $clients_url      = asset_url('dashboard/clients/');
 
-// Back + breadcrumb topbar: no finder, and no Register Client action on its own page.
+// No finder, and no Register Client action on its own page.
 $page_topbar = [
-  'back'        => ['label' => 'Back to Clients', 'href' => $clients_url],
-  'search'      => [],
-  'breadcrumbs' => [
-    ['label' => 'Clients', 'href' => $clients_url],
-    ['label' => $page_title],
-  ],
-  'actions'     => [],
+  'search'  => [],
+  'actions' => [],
 ];
 
 $client_fields = [
