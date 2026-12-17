@@ -122,7 +122,6 @@ each item. Staff can simulate a refill purchase from a completed follow-up. Real
 | Client → Assessment | Staff open a client | Assessments and Prescriptions cards link to each review | ✅ |
 | Order, Assessment, Doctor → Client | Staff select the client | Opens the client page | ✅ |
 | Follow-up, Orders list → Client | Staff select the client | Names in rows and cards, and the drawer's Client row, open the client page. The demo `/account` client has no client page | ✅ |
-| Client → back | Staff select the back link | Returns to the dashboard page that opened the client (`from`, set by `client_url()`), with its filters; Clients otherwise | ✅ |
 
 ---
 

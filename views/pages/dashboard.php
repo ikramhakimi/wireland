@@ -3,6 +3,8 @@
 $page_title       = 'Overview';
 $page_description = '';
 $page_current     = 'dashboard';
+// Sections sit directly on the page background, so no content panel.
+$page_panel       = false;
 
 $overview       = require __DIR__ . '/../../includes/dashboard-overview-data.php';
 $business_cards = [$overview['summary_cards'][0], $overview['summary_cards'][2], $overview['summary_cards'][1]];
@@ -38,7 +40,7 @@ $page_header = [
 <section class="section-overview" aria-labelledby="dashboard-title">
   <div class="section-content">
 
-    <section class="section-business mt-10" aria-labelledby="business-title">
+    <section class="section-business" aria-labelledby="business-title">
       <div class="summary-cards grid gap-4">
         <?php component('components/dashboard/sales-chart', $sales_chart); ?>
       </div>

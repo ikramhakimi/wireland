@@ -112,20 +112,11 @@ if (!function_exists('asset_url')) {
 
 if (!function_exists('client_url')) {
   /**
-   * Dashboard client page URL. Passes the current page as `from`, so the client page can link back to it.
-   * Drops `reset`, so going back never resets a demo.
+   * Dashboard client page URL.
    */
   function client_url(string $client_id): string
   {
-    $current = $_SERVER['REQUEST_URI'] ?? '';
-    parse_str((string) parse_url($current, PHP_URL_QUERY), $query);
-    unset($query['reset']);
-    $from = (string) parse_url($current, PHP_URL_PATH) . ($query !== [] ? '?' . http_build_query($query) : '');
-
-    return asset_url('dashboard/client/') . '?' . http_build_query([
-      'id'   => $client_id,
-      'from' => $from,
-    ]);
+    return asset_url('dashboard/client/') . '?' . http_build_query(['id' => $client_id]);
   }
 }
 

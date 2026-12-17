@@ -15,7 +15,7 @@ $list     = $list + ['empty' => $view['empty'], 'view' => $view_key];
 ?>
 <?php if ($view['sections'] === []): ?>
   <?php // Pending Consult holds one status and Open is almost all New, so they skip the headings. ?>
-  <div class="assessments-panel mt-2 rounded-lg">
+  <div class="assessments-panel rounded-lg">
     <?php component('dashboard/assessment-queue-list', $list + ['rows' => $view['rows']]); ?>
   </div>
 <?php else: ?>

@@ -112,7 +112,7 @@ $render_stock = static function () use ($stock_label, $restock, $stock): void {
     </div>
   </div>
 
-  <div class="data-table-columns hidden min-w-0 px-1 hover:bg-tone-50 @3xl:flex">
+  <div class="data-table-columns hidden min-w-0 px-2 hover:bg-tone-50 @3xl:flex">
     <div class="data-table-content hidden flex-1 min-w-0 min-h-10 divide-x divide-tone-200 @3xl:flex">
       <div class="data-table-cell data-table-cell-sku <?= $cell_class; ?> <?= $columns['SKU']; ?>">
         <p class="data-table-label sr-only">SKU</p>

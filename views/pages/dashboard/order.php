@@ -15,13 +15,7 @@ $page_header = [
   'title'       => $order['id'] ?? 'Order Not Found',
   'title_id'    => 'order-title',
   'description' => $order === null ? 'Return to Orders and select another order.' : '',
-  'actions'     => [
-    ['label' => 'Back to Orders', 'href' => asset_url('dashboard/orders/'), 'color' => 'default'],
-  ],
 ];
-// App layout: the back link sits in the trail above the heading instead of a header button.
-$page_back    = ['label' => 'Back to Orders', 'href' => asset_url('dashboard/orders/')];
-$page_actions = [];
 
 if ($order !== null) {
   $client_id   = $order['client_id'];

@@ -12,6 +12,7 @@ $page_title       = 'Register Client';
 $page_heading_id  = 'register-client-title';
 $page_description = 'Register a client from the dashboard.';
 $page_current     = 'clients';
+$page_panel       = false;
 $registration     = require __DIR__ . '/../../../includes/dashboard-client-registration-state.php';
 $clients_url      = asset_url('dashboard/clients/');
 
@@ -61,12 +62,12 @@ $client_card = [
   'content' => static function () use ($client_fields, $sex_options, $registration, $render_fields): void {
     $sex_error = $registration['errors']['sex'] ?? '';
     ?>
-    <div class="client-fields grid min-w-0 gap-6">
+    <div class="client-fields grid min-w-0 gap-5">
       <?php $render_fields($client_fields); ?>
       <fieldset class="client-sex field min-w-0"
         <?php if ($sex_error !== ''): ?>aria-describedby="client-sex-error"<?php endif; ?>>
         <legend class="field-label mb-2">Sex <span class="field-required">Required</span></legend>
-        <div class="client-sex-options flex flex-wrap gap-x-6 gap-y-3">
+        <div class="client-sex-options flex flex-wrap gap-x-5 gap-y-3">
           <?php foreach ($sex_options as $option): ?>
             <?php component('forms/choice', [
               'id'       => 'client-sex-' . $option['value'],
@@ -91,7 +92,7 @@ $contact_card = [
   'title'   => 'Contact',
   'content' => static function () use ($contact_fields, $render_fields): void {
     ?>
-    <div class="client-fields grid min-w-0 gap-6">
+    <div class="client-fields grid min-w-0 gap-5">
       <?php $render_fields($contact_fields); ?>
     </div>
     <?php
@@ -117,13 +118,13 @@ $cancel_button = [
 ?>
 <section class="min-w-0" aria-labelledby="register-client-title">
   <form action="<?= e(asset_url('dashboard/client-register/')); ?>" method="post"
-    class="client-registration grid min-w-0 max-w-2xl gap-4 mt-6">
+    class="client-registration grid min-w-0 max-w-2xl gap-4">
     <input type="hidden" name="token" value="<?= e($registration['token']); ?>">
     <?php if ($registration['errors'] !== []): ?>
       <?php component('alert', $error_alert); ?>
     <?php endif; ?>
-    <?php component('card', $client_card); ?>
-    <?php component('card', $contact_card); ?>
+    <?php component('card', $client_card + ['class' => 'ring-tone-300', 'size' => 'medium']); ?>
+    <?php component('card', $contact_card + ['class' => 'ring-tone-300', 'size' => 'medium']); ?>
     <footer class="client-actions flex flex-wrap items-center gap-3 py-4">
       <?php component('button', $submit_button); ?>
       <?php component('button', $cancel_button); ?>

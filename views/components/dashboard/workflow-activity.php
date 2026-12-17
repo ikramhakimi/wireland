@@ -9,7 +9,7 @@
 
 ?>
 <?php if ($days === []): ?>
-  <div class="assessments-panel mt-2 rounded-lg bg-white">
+  <div class="assessments-panel rounded-lg bg-white">
     <p class="assessments-empty p-4 text-base color-muted"><?= e($empty); ?></p>
   </div>
 <?php else: ?>

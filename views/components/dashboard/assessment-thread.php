@@ -9,22 +9,12 @@
  *            doctor's side.
  * Data: thread (list of question, items (about, text, photo), about (question IDs), asked_on, reply, reply_photos,
  *       replied_on), doctor_name, client_name (default 'Client'),
- *       answers (question ID => short, value; the answers a question is about show as badges),
- *       reply_anchor (optional id for the latest reply, the target of a "Read reply" link).
+ *       answers (question ID => short, value; the answers a question is about show as badges).
  */
-$thread       = $thread ?? [];
-$doctor_name  = $doctor_name ?? '';
-$client_name  = ($client_name ?? '') !== '' ? $client_name : 'Client';
-$answers      = $answers ?? [];
-$reply_anchor = $reply_anchor ?? '';
-
-// Latest round with a reply; its reply message carries reply_anchor.
-$latest_reply = null;
-foreach ($thread as $index => $entry) {
-  if ($entry['reply'] !== '') {
-    $latest_reply = $index;
-  }
-}
+$thread      = $thread ?? [];
+$doctor_name = $doctor_name ?? '';
+$client_name = ($client_name ?? '') !== '' ? $client_name : 'Client';
+$answers     = $answers ?? [];
 
 // Questions in one round. Rounds saved before items existed have one question; about may be one ID or a list.
 $round_items = static fn (array $entry): array => $entry['items'] ?? [[
@@ -73,9 +63,7 @@ if ($thread === []) {
         <?php endforeach; ?>
       </div>
     </li>
-    <?php // The anchor sits on the reply, so "Read reply" lands on the client's words. ?>
-    <li<?= $reply_anchor !== '' && $index === $latest_reply ? ' id="' . e($reply_anchor) . '"' : ''; ?>
-      class="assessment-thread-message assessment-thread-message-client scroll-mt-6 flex gap-3">
+    <li class="assessment-thread-message assessment-thread-message-client flex gap-3">
       <?php component('thumbnail', ['type' => 'avatar', 'size' => '32', 'class' => 'assessment-thread-avatar shrink-0']); ?>
       <div class="assessment-thread-content flex flex-col items-start min-w-0 max-w-lg">
         <?php if ($entry['reply'] !== ''): ?>

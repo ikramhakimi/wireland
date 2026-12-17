@@ -13,7 +13,7 @@ $create = $create ?? [];
 $search = $search ?? [];
 
 ?>
-<nav aria-label="<?= e($nav_label); ?>" class="app-nav flex flex-wrap items-center gap-x-3 gap-y-1 px-4 md:px-0 mb-5">
+<nav aria-label="<?= e($nav_label); ?>" class="app-nav flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2 md:px-0  ">
   <a href="<?= e($brand['href']); ?>" aria-label="<?= e($brand['label']); ?>"
     class="app-nav-brand hidden! inline-flex shrink-0 items-center min-h-10 text-lg color-strong
       focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">

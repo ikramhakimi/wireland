@@ -151,9 +151,9 @@ return static function (array $record) use (
     'consult'     => assessment_consultation_pending($record)
       ? $config['consultation']['modes'][$record['consultation']['mode']] . ' Pending' : '',
     'review_href' => ($assessments['review_url'])($record['id']),
-    // Review page opened at the latest reply (Review tab), or '' when the case has no reply to read.
+    // Review page opened on the Review tab, or '' when the case has no reply to read.
     'reply_href'  => $latest_reply !== null
-      ? ($assessments['review_url'])($record['id']) . '&tab=review#assessment-reply-latest' : '',
+      ? ($assessments['review_url'])($record['id']) . '&tab=review' : '',
     // Tooltip text for the Replied update, e.g. 'Replied 1 day ago: “…”', or '' without a reply.
     'reply_note'  => $reply_note,
   ];

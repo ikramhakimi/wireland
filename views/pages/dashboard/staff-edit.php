@@ -15,6 +15,7 @@
 require_once __DIR__ . '/../../../includes/staff.php';
 
 $page_current     = 'staff';
+$page_panel       = false;
 $staff            = require __DIR__ . '/../../../includes/staff-data.php';
 $doctors          = require __DIR__ . '/../../../includes/doctors-data.php';
 $staff_id         = is_string($_GET['id'] ?? null) ? $_GET['id'] : '';
@@ -114,10 +115,10 @@ $access_card = [
   'title'   => 'Role & Access',
   'content' => static function () use ($roles, $access_areas, $member_roles, $member_access): void {
     ?>
-    <div class="staff-fields grid gap-6">
+    <div class="staff-fields grid gap-5">
       <fieldset class="staff-roles field min-w-0" aria-describedby="staff-roles-help">
         <legend class="field-label mb-2">Roles</legend>
-        <div class="staff-role-options flex flex-wrap gap-x-6 gap-y-3">
+        <div class="staff-role-options flex flex-wrap gap-x-5 gap-y-3">
           <?php foreach ($roles as $role_key => $role): ?>
             <?php component('forms/choice', [
               'id'      => 'staff-role-' . $role_key,
@@ -222,11 +223,11 @@ $doctor_card = [
   <?php if ($member_found): ?>
     <form method="dialog" data-staff-id="<?= e($staff_id); ?>"
       data-role-presets="<?= e(json_encode($role_presets)); ?>"
-      class="staff-editor grid min-w-0 gap-4 mt-10 js-staff-access">
-      <?php component('card', $account_card); ?>
-      <?php component('card', $access_card); ?>
+      class="staff-editor grid min-w-0 gap-4 js-staff-access">
+      <?php component('card', $account_card + ['class' => 'ring-tone-300', 'size' => 'medium']); ?>
+      <?php component('card', $access_card + ['class' => 'ring-tone-300', 'size' => 'medium']); ?>
       <div id="staff-doctor-profile" class="staff-doctor-profile min-w-0" <?= $is_doctor ? '' : 'hidden'; ?>>
-        <?php component('card', $doctor_card); ?>
+        <?php component('card', $doctor_card + ['class' => 'ring-tone-300', 'size' => 'medium']); ?>
       </div>
       <footer class="staff-actions flex flex-wrap items-center gap-3 py-4">
         <?php component('button', [

@@ -3,6 +3,7 @@
 $page_title       = 'Edit Product';
 $page_description = 'Update product information, pricing and care requirements.';
 $page_current     = 'products';
+$page_panel       = false;
 require __DIR__ . '/../../../includes/dashboard-products-state.php';
 // The default timing is the clinic-wide interval from the follow-up rules; the stored value keeps its name.
 $default_interval = (static fn (): array => require __DIR__ . '/../../../includes/follow-ups-data.php')()
@@ -86,9 +87,9 @@ if ($product !== null) {
       'content' => static function () use ($group, $product): void {
         ?>
         <?php if ($group['title'] === 'Inventory'): ?>
-          <p role="status" class="product-restock mb-6 text-base color-muted js-component-products-restock-notice">Enter a stock quantity and restock threshold to see stock status.</p>
+          <p role="status" class="product-restock mb-5 text-base color-muted js-component-products-restock-notice">Enter a stock quantity and restock threshold to see stock status.</p>
         <?php endif; ?>
-        <div class="product-fields grid min-w-0 items-start gap-x-6 gap-y-8
+        <div class="product-fields grid min-w-0 items-start gap-x-5 gap-y-8
           md:grid-cols-2">
           <?php foreach ($group['fields'] as $field): ?>
             <?php
@@ -122,7 +123,7 @@ if ($product !== null) {
                   <?php endif; ?>
                 </fieldset>
                 <?php if ($field['name'] === 'precautions'): ?>
-                  <div class="product-custom mt-6">
+                  <div class="product-custom mt-5">
                     <?php component('forms/field', [
                       'id' => 'product-precautions-custom', 'name' => 'precautions_custom',
                       'label' => 'Other Precautions', 'type' => 'textarea',
@@ -131,7 +132,7 @@ if ($product !== null) {
                     ]); ?>
                   </div>
                 <?php elseif ($field['name'] === 'dispatch_time'): ?>
-                  <div class="product-custom mt-6 js-component-products-dispatch-custom">
+                  <div class="product-custom mt-5 js-component-products-dispatch-custom">
                     <?php component('forms/field', [
                       'id' => 'product-dispatch-custom', 'name' => 'dispatch_time',
                       'label' => 'Custom Dispatch Time', 'value' => $field['value'],
@@ -141,7 +142,7 @@ if ($product !== null) {
               <?php else: ?>
                 <?php component('forms/field', $field); ?>
                 <?php if ($field['name'] === 'name'): ?>
-                  <div class="product-type flex flex-wrap items-center gap-x-6 gap-y-3 mt-2">
+                  <div class="product-type flex flex-wrap items-center gap-x-5 gap-y-3 mt-2">
                     <?php component('forms/choice', [
                       'id' => 'product-type', 'name' => 'product_type', 'type' => 'switch',
                       'label' => 'Product Collection', 'value' => 'combo',
@@ -167,7 +168,7 @@ if ($product !== null) {
               Choose at least 2 different products, set quantities, then set the collection price below.
             </p>
             <div class="product-items grid divide-y divide-dashed divide-tone-200 js-component-products-items"></div>
-            <div class="product-actions flex flex-wrap items-center gap-4 mt-6">
+            <div class="product-actions flex flex-wrap items-center gap-4 mt-5">
               <?php component('button', [
                 'label' => 'Add More Products',
                 'element' => 'button',
@@ -229,7 +230,7 @@ if ($product !== null) {
             </template>
           </section>
           <div class="product-pricing mt-8">
-            <div class="product-fields grid min-w-0 items-start gap-x-6 gap-y-8
+            <div class="product-fields grid min-w-0 items-start gap-x-5 gap-y-8
               md:grid-cols-2">
               <div class="product-field min-w-0 js-component-products-base-price-field">
                 <?php component('forms/input-group', [
@@ -331,11 +332,11 @@ $page_header = [
 
 ?>
   <?php if ($product !== null): ?>
-    <form method="dialog" data-product-id="<?= e($product['id']); ?>" class="product-editor grid min-w-0 gap-6 mt-10 js-component-products-editor">
-      <?php component('card', $edit_cards[0]); ?>
-      <?php component('card', $image_card); ?>
+    <form method="dialog" data-product-id="<?= e($product['id']); ?>" class="product-editor grid min-w-0 gap-5 js-component-products-editor">
+      <?php component('card', $edit_cards[0] + ['class' => 'ring-tone-300', 'size' => 'medium']); ?>
+      <?php component('card', $image_card + ['class' => 'ring-tone-300', 'size' => 'medium']); ?>
       <?php foreach (array_slice($edit_cards, 1) as $edit_card): ?>
-        <?php component('card', $edit_card); ?>
+        <?php component('card', $edit_card + ['class' => 'ring-tone-300', 'size' => 'medium']); ?>
       <?php endforeach; ?>
       <p role="status" class="product-feedback text-base color-negative js-component-products-feedback"></p>
       <div class="product-completion grid gap-2" aria-labelledby="product-completion-label">

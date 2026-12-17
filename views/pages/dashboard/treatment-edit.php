@@ -1,6 +1,7 @@
 <?php
 
 $page_current = 'treatments';
+$page_panel   = false;
 $treatments   = require __DIR__ . '/../../../includes/dashboard-treatments-data.php';
 $treatment_id = is_string($_GET['id'] ?? null) ? $_GET['id'] : '';
 $is_new       = $treatment_id === '';
@@ -162,7 +163,7 @@ $field_card = static fn (string $title, array $fields, string $description = '')
   'description' => $description,
   'content'     => static function () use ($fields): void {
     ?>
-    <div class="treatment-fields grid gap-6">
+    <div class="treatment-fields grid gap-5">
       <?php foreach ($fields as [$field_component, $field_config]): ?>
         <?php component($field_component, $field_config); ?>
       <?php endforeach; ?>
@@ -335,7 +336,7 @@ $doctors_card = [
   'content' => static function () use ($doctors, $treatment_page, $intro_field): void {
     $doctor_ids = $treatment_page['doctors']['ids'] ?? [];
     ?>
-    <div class="treatment-fields grid gap-6">
+    <div class="treatment-fields grid gap-5">
       <?php component(...$intro_field('doctors', 'doctors')); ?>
       <fieldset aria-describedby="treatment-doctors-help" class="treatment-choices field min-w-0">
         <legend class="field-label mb-2">Doctors on This Page</legend>
@@ -418,7 +419,7 @@ $editor_tabs = [
       ?>
       <div class="treatment-panel grid min-w-0 gap-4">
         <?php foreach ($section['cards'] as $card): ?>
-          <?php component('card', $card); ?>
+          <?php component('card', $card + ['class' => 'ring-tone-300', 'size' => 'medium']); ?>
         <?php endforeach; ?>
       </div>
       <?php
@@ -430,7 +431,7 @@ $editor_tabs = [
 <section class="min-w-0" aria-labelledby="treatment-title">
   <?php if ($treatment_found): ?>
     <form method="dialog" data-treatment-id="<?= e($treatment_id); ?>"
-      class="treatment-editor grid min-w-0 gap-4 mt-8">
+      class="treatment-editor grid min-w-0 gap-4">
       <?php component('tabs', $editor_tabs); ?>
       <footer class="treatment-actions flex flex-wrap items-center gap-3 py-4">
         <?php component('button', [

@@ -190,6 +190,13 @@ $design_card_compare = [
       <?php component('card', ['size' => 'compact'] + $design_card); ?>
     </div>
     <div class="section-demo p-10 text-base rounded-md border border-tone-200 bg-white">
+      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Medium Card</h3>
+      <p class="section-demo-note -mt-6 mb-8 text-sm leading-relaxed">
+        Set <code>size: 'medium'</code> for 20px padding in form sections, such as the dashboard edit pages.
+      </p>
+      <?php component('card', ['size' => 'medium'] + $design_card); ?>
+    </div>
+    <div class="section-demo p-10 text-base rounded-md border border-tone-200 bg-white">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Queue Card</h3>
       <p class="section-demo-note -mt-6 mb-8 text-sm leading-relaxed">
         Assessment and follow-up queues share the client heading, status and footer layout.

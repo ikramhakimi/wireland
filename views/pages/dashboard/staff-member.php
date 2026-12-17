@@ -10,7 +10,7 @@
  *            qualifications, website status) and Summary (clients, pending review, next follow-up, treatment
  *            pages) as facts rows. Right (content centred at max-w-3xl): compact cards, those with data first:
  *            Access (every area, on or off) and, for doctors, Clients and Related Content. The topbar carries
- *            Back, breadcrumbs and Edit Staff.
+ *            Edit Staff.
  * Data: includes/staff-data.php (staff member), includes/doctors-data.php (doctor profile via doctor_id),
  *       includes/dashboard-clients-state.php (clients, read only), includes/dashboard-treatments-data.php.
  *       ?id=<staff id>.
@@ -38,15 +38,10 @@ if ($member === null) {
   http_response_code(404);
 }
 
-// Back + breadcrumb topbar: (Back) (Page Icon) Staff > Dr Rujhan. No finder; Edit Staff as the page action.
+// Topbar: no finder; Edit Staff as the page action.
 $page_topbar = [
-  'back'        => ['label' => 'Back to Staff', 'href' => $staff_url],
-  'search'      => [],
-  'breadcrumbs' => [
-    ['label' => 'Staff', 'href' => $staff_url],
-    ['label' => $member['short_name'] ?? 'Not Found'],
-  ],
-  'actions'     => $member === null ? [] : [
+  'search'  => [],
+  'actions' => $member === null ? [] : [
     [
       'label' => 'Edit Staff',
       'href'  => asset_url('dashboard/staff-edit/') . '?id=' . rawurlencode($staff_id),

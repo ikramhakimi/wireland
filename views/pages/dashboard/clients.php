@@ -112,7 +112,7 @@ $doctors          = require __DIR__ . '/../../../includes/doctors-data.php';
 
   <div id="clients-table"
     class="data-table @container text-base js-component-ui-overview-table">
-    <div class="data-table-toolbar flex flex-wrap items-center justify-between gap-x-4 gap-y-3 mx-4 my-2">
+    <div class="data-table-toolbar flex flex-wrap items-center justify-between gap-x-4 gap-y-3 mx-5 my-2">
       <nav aria-label="Assessment views" class="data-table-views min-w-0 max-w-full overflow-x-auto">
         <ul class="data-table-view-list flex gap-1" role="list">
           <?php foreach ($assessment_views as $view): ?>
@@ -151,7 +151,7 @@ $doctors          = require __DIR__ . '/../../../includes/doctors-data.php';
     <?php // The page scrolls in the window; the column header sticks to the top of the viewport from lg. ?>
     <div class="data-table-scroll">
       <div class="data-table-header hidden @3xl:flex lg:sticky lg:top-0 lg:z-1 bg-tone-50 border-y border-tone-200">
-        <div class="data-table-header-row flex items-center w-full px-1 text-sm font-medium color-muted">
+        <div class="data-table-header-row flex items-center w-full px-2 text-sm font-medium color-muted">
           <div aria-hidden="true" class="data-table-headings hidden flex-1 min-w-0 divide-x divide-tone-200 @3xl:flex">
             <?php foreach ($columns as $label => $class): ?>
               <span class="data-table-heading <?= e($cell_class . ' py-2 ' . $class); ?>"><?= e($label); ?></span>
@@ -223,7 +223,7 @@ $doctors          = require __DIR__ . '/../../../includes/doctors-data.php';
               </div>
             </div>
 
-            <div class="data-table-columns hidden min-w-0 px-1 hover:bg-tone-50 @3xl:flex">
+            <div class="data-table-columns hidden min-w-0 px-2 hover:bg-tone-50 @3xl:flex">
               <div class="data-table-content hidden flex-1 min-w-0 min-h-10 divide-x divide-tone-200 @3xl:flex">
                 <div class="data-table-cell data-table-cell-client gap-2 <?= $cell_class; ?> <?= $columns['Client']; ?>">
                   <a href="<?= e($view_href); ?>" class="<?= e($id_link_class); ?>"><?= e($client['id']); ?></a>

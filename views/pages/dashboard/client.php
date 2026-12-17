@@ -4,8 +4,7 @@
  * Page: Dashboard client record
  * Purpose: One client across the operations loop: record, orders, follow-ups, assessments and prescriptions.
  * Structure: Flush page; two columns from lg, at least the viewport tall. Left (fixed width, border on its
- *            right; content sticky from lg): header (the back link, to the page in ?from= when it is a known dashboard
- *            page, else Clients, renders in the dashboard topbar), the client header (48px avatar, name, "30 years old,
+ *            right; content sticky from lg): the client header (48px avatar, name, "30 years old,
  *            born <date> · Client since <month year>" without the parts not recorded, assessment badge, ID), Contact
  *            (phone, email as links, address, postcode, district, state) as facts rows, rows without a value skipped;
  *            everything else lives in the cards. Right (fills the rest, content centred at max-w-3xl): compact cards,
@@ -19,7 +18,7 @@
  *            version, issued, valid until, refills, source assessment link), Orders (newest first: ID, placed, items,
  *            total, delivery, View), Clinic (visits, last visit, note; at the top); empty text when there are none.
  * Data: includes/dashboard-clients-state.php (client), includes/assessments-state.php, includes/orders-state.php
- *       and its follow-ups session (all read only). ?id=<client id>, ?from= (set by client_url()).
+ *       and its follow-ups session (all read only). ?id=<client id>.
  *       Flow: docs/flow-dashboard-operations.md.
  */
 
@@ -42,43 +41,14 @@ if ($selected_client === null) {
   http_response_code(404);
 }
 
-// Back to the dashboard page that opened this one (`from`, set by client_url()), or to Clients.
-$back_pages = [
-  'dashboard/clients/'      => 'Back to Clients',
-  'dashboard/orders/'       => 'Back to Orders',
-  'dashboard/order/'        => 'Back to Order',
-  'dashboard/assessment/'   => 'Back to Assessment',
-  'dashboard/staff-member/' => 'Back to Staff',
-  'dashboard/follow-ups/'   => 'Back to Follow-ups',
-];
-$from        = is_string($_GET['from'] ?? null) ? $_GET['from'] : '';
-$from_path   = rtrim((string) parse_url($from, PHP_URL_PATH), '/');
-$back_button = [
-  'label' => 'Back to Clients',
-  'href'  => asset_url('dashboard/clients/'),
-  'color' => 'default',
-];
-
-foreach ($back_pages as $path => $label) {
-  if (parse_url($from, PHP_URL_HOST) === null && $from_path === rtrim(asset_url($path), '/')) {
-    $back_button = ['label' => $label, 'href' => $from] + $back_button;
-    break;
-  }
-}
-
 // App layout heading: the client's name. The sidebar card keeps the photo, meta and status.
 $page_heading    = $selected_client['name'] ?? 'Client Not Found';
 $page_heading_id = 'client-title';
 
-// Back + breadcrumb topbar: (Back) (Page Icon) Client > CL-1001. No finder, no Register Client.
+// Topbar: no finder, no Register Client.
 $page_topbar = [
-  'back'        => ['label' => $back_button['label'], 'href' => $back_button['href']],
-  'search'      => [],
-  'breadcrumbs' => [
-    ['label' => 'Client', 'href' => asset_url('dashboard/clients/')],
-    ['label' => $selected_client['id'] ?? 'Not Found'],
-  ],
-  'actions'     => [],
+  'search'  => [],
+  'actions' => [],
 ];
 
 // Rows by their 'rank' (lowest first), keeping the incoming order within a rank (PHP 7 usort is not stable).

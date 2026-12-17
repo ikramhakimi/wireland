@@ -7,7 +7,8 @@
  * Data: title, description (requires title), header_number, header_icon (optional SVG name), content (callable), actions (callable or null),
  *       content_wrap (bool, default true), content_flush (bool, default false),
  *       actions_flush (bool, default false), actions_border (bool, default true),
- *       size ('default' 24px padding, 'compact' 16px padding for dense dashboard columns),
+ *       size ('default' 24px padding, 'medium' 20px padding for form sections,
+ *       'compact' 16px padding for dense dashboard columns),
  *       class (additional descriptive/utility classes).
  *       Set content_wrap to false when the content callback supplies its own layout wrapper and padding.
  *       Omit actions or pass null when there is no action content; supplied callbacks render their own markup.
@@ -27,12 +28,17 @@ $actions_flush  = $actions_flush ?? false;
 $actions_border = $actions_border ?? true;
 $size           = $size ?? 'default';
 $class          = $class ?? '';
-$is_compact     = $size === 'compact';
+$padding_sizes  = [
+  'default' => ['header' => 'px-6 pt-6', 'body' => 'p-6'],
+  'medium'  => ['header' => 'px-5 pt-5', 'body' => 'p-5'],
+  'compact' => ['header' => 'px-4 pt-4', 'body' => 'p-4'],
+];
+$padding        = $padding_sizes[$size] ?? $padding_sizes['default'];
 
 ?>
 <article class="card <?= e($class); ?> flex flex-col min-w-0 ring-1 ring-tone-200 shadow-md--shadow-tone-800/5 rounded-lg bg-white">
   <?php if ($title !== ''): ?>
-    <header class="card-header flex <?= ($header_number !== '' || $header_icon !== '') ? 'items-center gap-3' : 'flex-col gap-1'; ?> <?= $is_compact ? 'px-4 pt-4' : 'px-6 pt-6'; ?>">
+    <header class="card-header flex <?= ($header_number !== '' || $header_icon !== '') ? 'items-center gap-3' : 'flex-col gap-1'; ?> <?= $padding['header']; ?>">
       <?php if ($header_number !== '' || $header_icon !== ''): ?>
         <span class="<?= $header_icon !== '' ? 'card-icon' : 'card-number'; ?> flex shrink-0 items-center justify-center size-12 font-medium bg-tone-200 color-strong rounded-md">
           <?php if ($header_icon !== ''): ?>
@@ -53,7 +59,7 @@ $is_compact     = $size === 'compact';
     </header>
   <?php endif; ?>
   <?php if ($content_wrap): ?>
-    <div class="card-content flex-1 <?= $content_flush ? '' : ($is_compact ? 'p-4' : 'p-6'); ?>">
+    <div class="card-content flex-1 <?= $content_flush ? '' : $padding['body']; ?>">
       <?php if (is_callable($content)): ?>
         <?php $content(); ?>
       <?php endif; ?>
@@ -62,7 +68,7 @@ $is_compact     = $size === 'compact';
     <?php $content(); ?>
   <?php endif; ?>
   <?php if (is_callable($actions)): ?>
-    <div class="card-actions <?= $actions_border ? 'border-t border-tone-100' : ''; ?> <?= $actions_flush ? '' : 'flex flex-wrap items-center gap-2 ' . ($is_compact ? 'p-4' : 'p-6'); ?>">
+    <div class="card-actions <?= $actions_border ? 'border-t border-tone-100' : ''; ?> <?= $actions_flush ? '' : 'flex flex-wrap items-center gap-2 ' . $padding['body']; ?>">
       <?php $actions(); ?>
     </div>
   <?php endif; ?>

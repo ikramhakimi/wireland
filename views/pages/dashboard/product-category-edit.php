@@ -1,6 +1,7 @@
 <?php
 
 $page_current = 'products';
+$page_panel   = false;
 require __DIR__ . '/../../../includes/dashboard-products-state.php';
 $category_id     = is_string($_GET['id'] ?? null) ? $_GET['id'] : '';
 $is_new_category = $category_id === '';
@@ -157,11 +158,11 @@ $preview_card = [
 <section class="min-w-0" aria-labelledby="category-title">
   <?php if ($category_found): ?>
     <form method="dialog" data-category-id="<?= e($category_id); ?>"
-      class="category-editor grid min-w-0 gap-4 mt-10 js-component-categories-editor">
-      <?php component('card', $category_card); ?>
-      <?php component('card', $photo_card); ?>
-      <?php component('card', $seo_card); ?>
-      <?php component('card', $preview_card); ?>
+      class="category-editor grid min-w-0 gap-4 js-component-categories-editor">
+      <?php component('card', $category_card + ['class' => 'ring-tone-300', 'size' => 'medium']); ?>
+      <?php component('card', $photo_card + ['class' => 'ring-tone-300', 'size' => 'medium']); ?>
+      <?php component('card', $seo_card + ['class' => 'ring-tone-300', 'size' => 'medium']); ?>
+      <?php component('card', $preview_card + ['class' => 'ring-tone-300', 'size' => 'medium']); ?>
       <p role="status" class="category-feedback text-base color-negative js-component-categories-feedback"></p>
       <footer class="category-actions flex flex-wrap items-center gap-3 py-4">
         <?php component('button', [

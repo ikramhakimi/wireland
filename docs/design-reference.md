@@ -22,7 +22,7 @@ Section files are named after the component they document: `components/badge.php
 |---|---|
 | Button | `views/components/design/sections/button.php` (`$button_sizes`, `$button_colors`) |
 | Dashboard Header | `views/components/design/sections/dashboard-header.php` (`component('dashboard/header', ...)`) |
-| Card | `views/components/design/sections/card.php` (`component('card', ...)`) |
+| Card | `views/components/design/sections/card.php` (`component('card', ...)`). `size`: `default` (24px padding), `medium` (20px, dashboard form sections), `compact` (16px, dense dashboard columns). |
 | Dashboard Queue Card | [Queue component callers](queue-components.md) and the Queue Card demo in `card.php` |
 | Form Field | `views/components/design/sections/field.php` (`component('forms/field', ...)`) |
 | Description List | `views/components/design/sections/facts.php` (`component('facts', ...)`). Rows default to `text-sm`; pass `text_size => 'inherit'` to follow the parent. |

@@ -59,8 +59,8 @@ $layout_scripts = ['overlays'];
 $page_panel         = $page_panel ?? true;
 $page_padding_class = empty($page_flush) ? 'px-4 py-6 md:p-6' : '';
 $main_padding_class = $page_panel
-  ? 'px-4 xl:px-0 py-6'
-  : (empty($page_flush) ? 'px-4 xl:px-0 pt-10 pb-50' : '');
+  ? 'px-4 xl:px-0 py-5'
+  : (empty($page_flush) ? 'px-4 xl:px-0 pt-5 pb-50' : '');
 
 ?>
 <!doctype html>
@@ -82,13 +82,17 @@ $main_padding_class = $page_panel
   <?php include __DIR__ . '/includes/dashboard-scripts.php'; ?>
 </head>
 <?php // app-body applies the app type scale (13px base; assets/css/foundations.css). ?>
-<body class="app-body min-h-dvh font-sans tracking-tight bg-tone-100 text-base color-default">
+<body class="app-body min-h-dvh font-sans tracking-tight bg-tone-200 text-base color-default">
   <a href="#app-content" class="app-skip sr-only
     focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:w-auto focus:h-auto focus:p-3 focus:bg-white focus:color-strong focus:not-sr-only">Skip to content</a>
-  <header class="app-top pt-2 bg-tone-900">
+  <header class="app-top bg-tone-900">
     <div class="max-w-6xl mx-auto px-4 xl:px-0">
       <?php component('app/navigation', $app_nav); ?>
-      <div class="app-headline flex flex-wrap items-end justify-between gap-4 pb-5 pt-10">
+    </div>
+  </header>
+  <header class="app-top bg-tone-200">
+    <div class="max-w-6xl mx-auto px-4 xl:px-0">
+      <div class="app-headline flex flex-wrap items-end justify-between gap-4 pt-10">
         <div class="app-headline-text min-w-0">
           <?php if ($page_back !== [] || $page_breadcrumbs !== []): ?>
             <div class="app-trail flex flex-wrap items-center gap-x-4 gap-y-1 mb-2">
@@ -110,10 +114,10 @@ $main_padding_class = $page_panel
             <?php endif; ?>
             <div class="app-heading-text min-w-0">
               <h1 <?php if ($page_heading_id !== ''): ?>id="<?= e($page_heading_id); ?>"<?php endif; ?>
-                class="app-title text-3xl font-medium color-invert-strong leading-10 wrap-anywhere
+                class="app-title text-xl font-medium color-strong leading-8 wrap-anywhere
                   <?= e($page_heading_hook); ?>"><?= e($page_heading); ?></h1>
               <?php if ($page_subtitle !== ''): ?>
-                <p class="app-subtitle leading-5 color-invert-muted mt-0.5"><?= e($page_subtitle); ?></p>
+                <p class="app-subtitle leading-5 color-muted mt-0.5"><?= e($page_subtitle); ?></p>
               <?php endif; ?>
             </div>
           </div>
@@ -127,7 +131,7 @@ $main_padding_class = $page_panel
         <?php endif; ?>
       </div>
       <?php if ($page_tabs !== []): ?>
-        <div class="app-tabs">
+        <div class="app-tabs mt-5">
           <?php component('tabs', $page_tabs); ?>
         </div>
       <?php endif; ?>
@@ -136,7 +140,7 @@ $main_padding_class = $page_panel
   <main id="app-content" tabindex="-1"
     class="app-main w-full max-w-6xl mx-auto <?= $main_padding_class; ?>">
     <?php if ($page_panel): ?>
-      <div class="app-panel min-w-0 bg-white border border-tone-200 rounded-md overflow-clip
+      <div class="app-panel min-w-0 bg-white border border-tone-300 rounded-md overflow-clip
         <?= $page_padding_class; ?>">
         <?= $content ?? ''; ?>
       </div>
