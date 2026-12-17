@@ -3,17 +3,15 @@
 // First-pass mock data for the business-owner overview. Replace with reporting data at integration.
 // All period metrics cover the same seven-day window.
 // Product sales total RM 12,480 across 60 units. The 42 purchases represent 42 unique eligible clients.
+// The window is the last seven days of includes/dashboard-sales-data.php, ending today.
+$overview_sales = array_slice((require __DIR__ . '/dashboard-sales-data.php')['daily_sales'], -7);
+
 return [
-  'period' => ['start' => '2026-11-04', 'end' => '2026-11-10'],
-  'daily_sales' => [
-    ['date' => '2026-11-04', 'value' => 1200],
-    ['date' => '2026-11-05', 'value' => 1600],
-    ['date' => '2026-11-06', 'value' => 1400],
-    ['date' => '2026-11-07', 'value' => 2100],
-    ['date' => '2026-11-08', 'value' => 1700],
-    ['date' => '2026-11-09', 'value' => 2000],
-    ['date' => '2026-11-10', 'value' => 2480],
+  'period'      => [
+    'start' => $overview_sales[0]['date'],
+    'end'   => $overview_sales[count($overview_sales) - 1]['date'],
   ],
+  'daily_sales' => $overview_sales,
   'summary_cards' => [
     [
       'label'            => 'Sales',

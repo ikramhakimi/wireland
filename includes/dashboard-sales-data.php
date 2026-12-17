@@ -1,68 +1,28 @@
 <?php
 
 // Fixed dummy data for the 60-day sales chart; the final week matches the overview snapshot.
+// Dates are relative: the last value is today (Asia/Kuala_Lumpur), so the chart never goes stale.
+$sales_values = [
+  1450, 1960, 2280, 2300, 2070, 1740, 1010, 1080, 1430, 1960,
+  2450, 2200, 2170, 1910, 1600, 1430, 1540, 1400, 1940, 2410,
+  2640, 2570, 1760, 1450, 1320, 1480, 1900, 2440, 2360, 2540,
+  2440, 2140, 1840, 1220, 1420, 1880, 2410, 2830, 2970, 2290,
+  1980, 1710, 1660, 1900, 1850, 2390, 2770, 2860, 2680, 2360,
+  1580, 1570, 1860, 1200, 1600, 1400, 2100, 1700, 2000, 2480,
+];
+
+$sales_end   = new DateTimeImmutable('today', new DateTimeZone('Asia/Kuala_Lumpur'));
+$sales_start = $sales_end->modify('-' . (count($sales_values) - 1) . ' days');
+$sales_days  = [];
+
+foreach ($sales_values as $index => $value) {
+  $sales_days[] = [
+    'date'  => $sales_start->modify('+' . $index . ' days')->format('Y-m-d'),
+    'value' => $value,
+  ];
+}
+
 return [
-  'period' => ['start' => '2026-09-12', 'end' => '2026-11-10'],
-  'daily_sales' => [
-    ['date' => '2026-09-12', 'value' => 1450],
-    ['date' => '2026-09-13', 'value' => 1960],
-    ['date' => '2026-09-14', 'value' => 2280],
-    ['date' => '2026-09-15', 'value' => 2300],
-    ['date' => '2026-09-16', 'value' => 2070],
-    ['date' => '2026-09-17', 'value' => 1740],
-    ['date' => '2026-09-18', 'value' => 1010],
-    ['date' => '2026-09-19', 'value' => 1080],
-    ['date' => '2026-09-20', 'value' => 1430],
-    ['date' => '2026-09-21', 'value' => 1960],
-    ['date' => '2026-09-22', 'value' => 2450],
-    ['date' => '2026-09-23', 'value' => 2200],
-    ['date' => '2026-09-24', 'value' => 2170],
-    ['date' => '2026-09-25', 'value' => 1910],
-    ['date' => '2026-09-26', 'value' => 1600],
-    ['date' => '2026-09-27', 'value' => 1430],
-    ['date' => '2026-09-28', 'value' => 1540],
-    ['date' => '2026-09-29', 'value' => 1400],
-    ['date' => '2026-09-30', 'value' => 1940],
-    ['date' => '2026-10-01', 'value' => 2410],
-    ['date' => '2026-10-02', 'value' => 2640],
-    ['date' => '2026-10-03', 'value' => 2570],
-    ['date' => '2026-10-04', 'value' => 1760],
-    ['date' => '2026-10-05', 'value' => 1450],
-    ['date' => '2026-10-06', 'value' => 1320],
-    ['date' => '2026-10-07', 'value' => 1480],
-    ['date' => '2026-10-08', 'value' => 1900],
-    ['date' => '2026-10-09', 'value' => 2440],
-    ['date' => '2026-10-10', 'value' => 2360],
-    ['date' => '2026-10-11', 'value' => 2540],
-    ['date' => '2026-10-12', 'value' => 2440],
-    ['date' => '2026-10-13', 'value' => 2140],
-    ['date' => '2026-10-14', 'value' => 1840],
-    ['date' => '2026-10-15', 'value' => 1220],
-    ['date' => '2026-10-16', 'value' => 1420],
-    ['date' => '2026-10-17', 'value' => 1880],
-    ['date' => '2026-10-18', 'value' => 2410],
-    ['date' => '2026-10-19', 'value' => 2830],
-    ['date' => '2026-10-20', 'value' => 2970],
-    ['date' => '2026-10-21', 'value' => 2290],
-    ['date' => '2026-10-22', 'value' => 1980],
-    ['date' => '2026-10-23', 'value' => 1710],
-    ['date' => '2026-10-24', 'value' => 1660],
-    ['date' => '2026-10-25', 'value' => 1900],
-    ['date' => '2026-10-26', 'value' => 1850],
-    ['date' => '2026-10-27', 'value' => 2390],
-    ['date' => '2026-10-28', 'value' => 2770],
-    ['date' => '2026-10-29', 'value' => 2860],
-    ['date' => '2026-10-30', 'value' => 2680],
-    ['date' => '2026-10-31', 'value' => 2360],
-    ['date' => '2026-11-01', 'value' => 1580],
-    ['date' => '2026-11-02', 'value' => 1570],
-    ['date' => '2026-11-03', 'value' => 1860],
-    ['date' => '2026-11-04', 'value' => 1200],
-    ['date' => '2026-11-05', 'value' => 1600],
-    ['date' => '2026-11-06', 'value' => 1400],
-    ['date' => '2026-11-07', 'value' => 2100],
-    ['date' => '2026-11-08', 'value' => 1700],
-    ['date' => '2026-11-09', 'value' => 2000],
-    ['date' => '2026-11-10', 'value' => 2480],
-  ],
+  'period'      => ['start' => $sales_start->format('Y-m-d'), 'end' => $sales_end->format('Y-m-d')],
+  'daily_sales' => $sales_days,
 ];
