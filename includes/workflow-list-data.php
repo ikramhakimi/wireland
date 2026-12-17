@@ -4,7 +4,9 @@
  * Workflow List data: queue views, Activity and the headline summary for the doctor review queue.
  * Used by the dashboard Workflow List page and the app doctor page.
  * Requires $assessments (includes/assessments-state.php) in scope; call it inside a function to keep scope clean.
+ * Optional $query in scope: search text (client name, assessment ID or client ID).
  * Returns: summary (headline text, '' when nothing applies), views (key => label, empty, rows, sections),
+ *          search (a view like those in views, for $query; null without a query),
  *          workload (All Active cases per doctor), activity_days, activity_empty, active_view (default view key),
  *          queue_list (assessment-queue-list props except empty, view, rows and id_prefix).
  */
@@ -72,6 +74,43 @@ foreach ($views as $view_key => $view) {
   $views[$view_key] += [
     'rows'     => $view_rows[$view_key],
     'sections' => array_filter($sections),
+  ];
+}
+
+// Search: every active case and every decided case, also those older than the Reviewed window, matched on client
+// name, assessment ID or client ID. Headed by status; decided cases newest first.
+$search_query = trim($query ?? '');
+$search_view  = null;
+if ($search_query !== '') {
+  $decided_rows = array_filter(
+    $assessments['records'],
+    static fn (array $record): bool => in_array($record['status'], ['reviewed', 'not_suitable'], true),
+  );
+  usort($decided_rows, static fn (array $a, array $b): int => strcmp($b['decided_on'], $a['decided_on']));
+  $search_pool  = array_column(array_merge($assessments['queue']['all'], $decided_rows), null, 'id');
+  $search_rows  = array_values(array_filter($search_pool, static function (array $record) use (
+    $assessments,
+    $search_query
+  ): bool {
+    $name = $assessments['clients'][$record['client_id']]['name'] ?? '';
+
+    return stripos(implode(' ', [$name, $record['id'], $record['client_id']]), $search_query) !== false;
+  }));
+
+  $search_by_status = [];
+  foreach ($search_rows as $record) {
+    $search_by_status[$record['status']][] = $record;
+  }
+  $search_sections = [];
+  foreach (array_intersect_key($config['statuses'], $search_by_status) as $status_key => $status) {
+    $search_sections[$status['label']] = $search_by_status[$status_key];
+  }
+
+  $search_view = [
+    'label'    => 'Results for “' . $search_query . '”',
+    'empty'    => 'No assessments match “' . $search_query . '”. Try another name or ID.',
+    'rows'     => $search_rows,
+    'sections' => $search_sections,
   ];
 }
 
@@ -190,6 +229,7 @@ if ($assessments['queue']['mine'] === [] && $view_rows['open'] !== []) {
 return [
   'summary'        => $queue_summary === [] ? '' : implode(' · ', $queue_summary) . '.',
   'views'          => $views,
+  'search'         => $search_view,
   'workload'       => $workload,
   'activity_days'  => $activity_days,
   'activity_empty' => $activity_empty,

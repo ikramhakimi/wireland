@@ -18,7 +18,7 @@ $nav_groups   = [
       [
         'label'   => t('dashboard.nav.clinical.assessments'),
         'href'    => asset_url('dashboard/assessments/'),
-        'current' => ['assessments', 'workflow-brief'],
+        'current' => ['assessments'],
         'icon'    => 'survey-line',
       ],
       [

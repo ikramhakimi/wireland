@@ -23,6 +23,7 @@ if ($uri === '') {
 // Retired routes: redirect with the query string.
 $retired_routes = [
   'dashboard/workflow-brief'       => 'dashboard/assessments/',
+  'doctor'                         => 'dashboard/assessments/',
   'dashboard/follow-ups-alt'       => 'dashboard/follow-ups/',
   'dashboard/patients'             => 'dashboard/clients/',
   'dashboard/patient'              => 'dashboard/client/',
@@ -60,9 +61,8 @@ if ($route === '' && preg_match('/^shop\/([a-z0-9]+(?:-[a-z0-9]+)*)$/', $uri, $r
   $route_params['slug'] = $route_match[1];
 }
 
-// Layout for the route: design reference, app (dashboard and doctor pages) or the public site.
-$is_app_route = $uri === 'dashboard' || strpos($uri, 'dashboard/') === 0
-  || $uri === 'doctor' || strpos($uri, 'doctor/') === 0;
+// Layout for the route: design reference, app (dashboard pages) or the public site.
+$is_app_route = $uri === 'dashboard' || strpos($uri, 'dashboard/') === 0;
 if ($uri === 'design') {
   $layout_file = 'layout-design.php';
 } elseif ($is_app_route) {

@@ -7,12 +7,9 @@
  * Links come from includes/dashboard-nav.php (Overview, group links, Settings), flattened in order, with the
  * app's own targets applied by dashboard href.
  */
-$workflow_url  = asset_url('doctor/');
 $dashboard_nav = require __DIR__ . '/dashboard-nav.php';
 $link_changes  = [
-  // Assessments opens the Workflow List, which runs at /doctor/.
-  asset_url('dashboard/assessments/') => ['href' => $workflow_url, 'current' => ['doctor']],
-  asset_url('dashboard/follow-ups/')  => ['href' => asset_url('dashboard/follow-ups/') . '?team=doctor'],
+  asset_url('dashboard/follow-ups/') => ['href' => asset_url('dashboard/follow-ups/') . '?team=doctor'],
 ];
 $nav_links     = array_merge([$dashboard_nav['overview']], ...array_column($dashboard_nav['groups'], 'links'));
 $nav_links[]   = $dashboard_nav['settings'];

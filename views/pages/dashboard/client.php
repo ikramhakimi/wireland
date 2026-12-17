@@ -3,7 +3,7 @@
 /**
  * Page: Dashboard client record
  * Purpose: One client across the operations loop: record, orders, follow-ups, assessments and prescriptions.
- * Structure: Flush, full-width page; two columns from lg, at least the viewport tall. Left (fixed width, border on its
+ * Structure: Flush page; two columns from lg, at least the viewport tall. Left (fixed width, border on its
  *            right; content sticky from lg): header (the back link, to the page in ?from= when it is a known dashboard
  *            page, else Clients, renders in the dashboard topbar), the client header (48px avatar, name, "30 years old,
  *            born <date> · Client since <month year>" without the parts not recorded, assessment badge, ID), Contact
@@ -27,7 +27,6 @@ $page_title       = 'Client Details';
 $page_description = 'Read-only client record.';
 $page_current     = 'clients';
 $page_flush       = true;
-$page_full_width  = true;
 $directory        = require __DIR__ . '/../../../includes/dashboard-clients-state.php';
 $client_id        = is_string($_GET['id'] ?? null) ? $_GET['id'] : '';
 $selected_client  = null;

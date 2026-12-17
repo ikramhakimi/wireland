@@ -3,7 +3,7 @@
 /**
  * Page: Dashboard doctor profile
  * Purpose: One doctor's profile, the clients assigned to them and the website pages that show them.
- * Structure: Flush, full-width page; two columns from lg, at least the viewport tall (same layout as the client
+ * Structure: Flush page; two columns from lg, at least the viewport tall (same layout as the client
  *            record). Left (fixed width, border on its right): header (photo, name, website status, role and MMC
  *            number), Profile (role, MMC registration, qualifications) and Summary (clients, pending review, next
  *            follow-up, treatment pages) as facts rows. Right (content centred at max-w-3xl): compact cards, those
@@ -17,7 +17,6 @@ require_once __DIR__ . '/../../../includes/doctors.php';
 
 $page_current    = 'doctors';
 $page_flush      = true;
-$page_full_width = true;
 $doctors         = require __DIR__ . '/../../../includes/doctors-data.php';
 // Clients with their live assessment status and next follow-up, so the roster agrees with the queues.
 $clients        = (static fn (): array => require __DIR__

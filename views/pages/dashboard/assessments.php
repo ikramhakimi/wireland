@@ -1,29 +1,50 @@
 <?php
 
 /**
- * Page: Doctor assessments (app)
+ * Page: Dashboard assessments
  * Purpose: Workflow List review queue in the app layout: claim, release and follow up on assessments.
  * Structure: Header tabs (layout) link to one view per URL (?view=); the page renders the flash notice and the
  *            active view: Mine, Pending Consult, Open, All Active, Reviewed or Activity.
+ *            The navigation finder searches assessments (?q=): results replace the view and the tabs, grouped by
+ *            status, with Clear Search in the header actions.
  * Data: includes/assessments-state.php (session demo records, claim POST handling),
- *       includes/workflow-list-data.php (views, workload, Activity, headline summary).
+ *       includes/workflow-list-data.php (views, search, workload, Activity, headline summary).
  * Flow and rules: docs/flow-assessment.md.
  */
 
-$page_title            = t('dashboard.nav.clinical.assessments');
-$page_current          = 'doctor';
+$page_title   = t('dashboard.nav.clinical.assessments');
+$page_current = 'assessments';
 // Designed for the tone-100 page: rows are white cards, so no content panel.
-$page_panel            = false;
-$assessment_queue_path = 'doctor/';
+$page_panel   = false;
 
-$assessments = require __DIR__ . '/../../includes/assessments-state.php';
-$workflow    = (static function () use ($assessments): array {
-  return require __DIR__ . '/../../includes/workflow-list-data.php';
+$assessments = require __DIR__ . '/../../../includes/assessments-state.php';
+$query       = trim((string) filter_input(INPUT_GET, 'q'));
+$workflow    = (static function () use ($assessments, $query): array {
+  return require __DIR__ . '/../../../includes/workflow-list-data.php';
 })();
+$search_view = $workflow['search'];
 
 $view_keys   = array_merge(array_keys($workflow['views']), ['activity']);
 $active_view = in_array($_GET['view'] ?? '', $view_keys, true) ? $_GET['view'] : $workflow['active_view'];
 $view_url    = static fn (string $view_key): string => $assessments['queue_url'] . '?view=' . rawurlencode($view_key);
+$active_list = $workflow['views'][$active_view] ?? null;
+if ($search_view !== null) {
+  $active_view = 'search';
+  $active_list = $search_view;
+}
+
+// The navigation finder searches this queue and keeps the current search.
+$page_topbar = [
+  'search' => [
+    'action' => $assessments['queue_url'],
+    'field'  => [
+      'name'        => 'q',
+      'label'       => 'Search Assessments',
+      'placeholder' => 'Search name or ID',
+      'value'       => $query,
+    ],
+  ],
+];
 
 $page_subtitle    = $workflow['summary'] !== ''
   ? $workflow['summary']
@@ -36,7 +57,7 @@ $page_actions     = [
   ],
 ];
 $page_tabs        = [
-  'id'               => 'doctor-queue',
+  'id'               => 'assessments-queue',
   'label'            => 'Review queue views',
   'mode'             => 'links',
   'tone'             => 'inverse',
@@ -59,7 +80,20 @@ $page_tabs['items']['activity'] = [
   'href'  => $view_url('activity'),
 ];
 
-$queue_list = $workflow['queue_list'] + ['id_prefix' => 'doctor'];
+// Search results stand in for the views: the heading names the search, the tabs give way to Clear Search.
+if ($search_view !== null) {
+  $result_count  = count($search_view['rows']);
+  $page_heading  = $search_view['label'];
+  $page_subtitle = $result_count . ($result_count === 1 ? ' assessment' : ' assessments');
+  $page_tabs     = [];
+  array_unshift($page_actions, [
+    'label' => 'Clear Search',
+    'href'  => $assessments['queue_url'],
+    'color' => 'default',
+  ]);
+}
+
+$queue_list = $workflow['queue_list'] + ['id_prefix' => 'assessments'];
 
 ?>
 <?php if ($assessments['flash'] !== null): ?>
@@ -82,7 +116,7 @@ $queue_list = $workflow['queue_list'] + ['id_prefix' => 'doctor'];
   <?php else: ?>
     <?php component('dashboard/workflow-view', [
       'view_key' => $active_view,
-      'view'     => $workflow['views'][$active_view],
+      'view'     => $active_list,
       'list'     => $queue_list,
       'workload' => $workflow['workload'],
     ]); ?>

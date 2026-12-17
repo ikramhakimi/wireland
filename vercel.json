@@ -12,6 +12,11 @@
       "permanent": true
     },
     {
+      "source": "/doctor",
+      "destination": "/dashboard/assessments",
+      "permanent": true
+    },
+    {
       "source": "/dashboard/follow-ups-alt",
       "destination": "/dashboard/follow-ups",
       "permanent": true

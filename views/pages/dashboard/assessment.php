@@ -40,15 +40,11 @@ $list_queues      = [
   'workflow-list-sidebar' => 'dashboard.nav.system.workflow_list_sidebar',
 ];
 $queue_key        = is_string($_GET['queue'] ?? null) ? $_GET['queue'] : '';
-$from_list        = $queue_key === 'doctor' || isset($list_queues[$queue_key]);
-$page_nav_current = $from_list && $queue_key !== 'doctor' ? $queue_key : 'assessments';
-$queue_label      = $queue_key === 'doctor'
-  ? 'Doctor Dashboard'
-  : t($list_queues[$queue_key] ?? 'dashboard.nav.clinical.assessments');
+$from_list        = isset($list_queues[$queue_key]);
+$page_nav_current = $from_list ? $queue_key : 'assessments';
+$queue_label      = t($list_queues[$queue_key] ?? 'dashboard.nav.clinical.assessments');
 
-if ($queue_key === 'doctor') {
-  $assessment_queue_path = 'doctor/';
-} elseif ($from_list) {
+if ($from_list) {
   $assessment_queue_path = 'dashboard/' . $queue_key . '/';
 }
 

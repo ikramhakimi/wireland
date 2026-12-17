@@ -1,7 +1,7 @@
 # Handover: App layout (`layout-app.php`)
 
 Date: 2026-12-17. Status: **complete, uncommitted.**
-- `layout-app.php` is the only layout for `/dashboard/` and `/doctor/`.
+- `layout-app.php` is the only layout for `/dashboard/`. `/doctor/` redirects to `/dashboard/assessments/`.
 - `layout-dashboard.php` and the sidebar shell were removed.
 - All 13 tasks below are done.
 - What is left: "Follow-ups after cutover" at the end.
@@ -9,10 +9,10 @@ Date: 2026-12-17. Status: **complete, uncommitted.**
 ## What exists now
 
 The app layout has a dark header (`bg-tone-900`) with navigation, a page heading, actions, and optional tabs.
-Content renders below it, on a white panel by default, on `bg-tone-100`. `/doctor/` runs the full Workflow List
+Content renders below it, on a white panel by default, on `bg-tone-100`. `/dashboard/assessments/` runs the full Workflow List
 without a panel.
 
-Routing: [index.php](../index.php) sends `dashboard`, `dashboard/*`, `doctor` and `doctor/*` to `layout-app.php`.
+Routing: [index.php](../index.php) sends `dashboard` and `dashboard/*` to `layout-app.php`; `doctor` redirects to `dashboard/assessments/`.
 
 ### Files
 
@@ -23,7 +23,7 @@ Routing: [index.php](../index.php) sends `dashboard`, `dashboard/*`, `doctor` an
 | `includes/dashboard-nav.php` | Nav links (source of truth). `includes/app-nav.php` flattens and adapts them |
 | `includes/app-nav.php` | Nav data: links, Create menu, finder. Layout adds `page_current` |
 | `views/components/app/navigation.php` | Nav component: links, then `app-nav-actions` (Create dropdown, finder) |
-| `views/pages/doctor.php` | Workflow List in the app layout. One view per URL (`?view=`) |
+| `views/pages/dashboard/assessments.php` | Workflow List in the app layout (moved from `views/pages/doctor.php`). One view per URL (`?view=`) |
 | `includes/workflow-list-data.php` | Shared Workflow List data (summary, views, sections, workload, activity) |
 | `views/components/dashboard/workflow-view.php` | One queue view (flat list, or headed sections + workload) |
 | `views/components/dashboard/workflow-activity.php` | Activity view |
@@ -54,7 +54,9 @@ identical to the pre-refactor output, ignoring whitespace.
   - The topbar default (Clients title, clients finder, Register Client) is not carried over.
   - `back` and `breadcrumbs` become `$page_back` (label, href) and `$page_breadcrumbs` (items). They render
     as a trail above the `<h1>`: a small back link, then `breadcrumbs` with `tone => inverse`.
-- Layout flags, as in the dashboard: `$page_full_width`, `$page_flush`, `$page_fit_viewport`.
+- Layout flags: `$page_flush`, `$page_panel`. Every page uses the same centred width (`max-w-6xl`);
+  `$page_full_width` was removed on 2026-12-17. Pages scroll in the window; `$page_fit_viewport` was removed
+  on 2026-12-17 (no page locks to the viewport or scrolls an inner region).
 
 ### Component extensions added (all documented in their doc blocks and demos)
 
@@ -77,7 +79,7 @@ identical to the pre-refactor output, ignoring whitespace.
 - Create trigger uses `secondary` (tone-800), matching the inverse finder. The user asked for something like
   tone-600. A lighter button color would need new CSS in `button.css` and user approval.
 - Settings is a regular nav link after Treatments.
-- Nav: links come from `includes/dashboard-nav.php` (task 5). Overview → `dashboard/`; Assessments → `doctor/`.
+- Nav: links come from `includes/dashboard-nav.php` (task 5). Overview → `dashboard/`; Assessments → `dashboard/assessments/`.
 - Tab counts use `color-muted` (3.75:1 on tone-900). The user chose this knowingly.
 - Workflow view panels have no `bg-white`: rows are white cards on the tone-100 page (`$page_panel = false`).
   Other pages get the white content panel by default (task 8).
@@ -130,14 +132,15 @@ Gap today: `layout-dashboard.php` provides these, and `layout-app.php` does not 
    Done 2026-12-17.
    - The layout reads the same page flags as the dashboard: `$page_full_width`, `$page_flush` and
      `$page_fit_viewport`.
-   - Full width drops `max-w-6xl` from both the header and `<main>`. They keep a `px-4` gutter.
+   - Full width dropped `max-w-6xl` from both the header and `<main>`. Removed later on 2026-12-17: every page
+     now uses the fixed width.
    - Flush drops all `<main>` padding.
    - Fit locks the body to the viewport from lg (`lg:flex lg:flex-col lg:h-dvh`). `<main>` then fills the rest
      (`lg:flex-1 lg:min-h-0`).
    - Flush pages were built for the white dashboard panel, so check their own padding on tone-100 in Phase 2.
 4. ~~Map `$topbar` onto the app header.~~ Done 2026-12-17 (see the page contract above).
    - Mapped: title, title_id, actions, and search, which feeds the nav finder.
-   - `$page_subtitle` was split from `$page_description`. `views/pages/doctor.php` now uses `$page_subtitle`.
+   - `$page_subtitle` was split from `$page_description`. `views/pages/dashboard/assessments.php` now uses `$page_subtitle`.
    - The `<meta description>` part of task 6 is also done.
    - Back and breadcrumbs: the user chose `breadcrumbs` `tone => inverse` (utilities only, demo in `/design`).
      Back is a text link with an arrow in the same row, before the crumbs. It is not an icon button, so no
@@ -184,7 +187,7 @@ Gap today: `layout-dashboard.php` provides these, and `layout-app.php` does not 
      - The page padding (`px-4 py-6 md:p-6`, dropped when flush) moved into the panel, as in `dashboard-page`.
        `<main>` keeps the gutter plus `py-6`.
      - Fit pages flex the panel too.
-     - `views/pages/doctor.php` sets `$page_panel = false`, because the Workflow List is designed for tone-100.
+     - `views/pages/dashboard/assessments.php` sets `$page_panel = false`, because the Workflow List is designed for tone-100.
    - Verified at 1440×900 on all pages:
      - the panel lines up with the header (1152px; 1408px plus a 16px gutter when full width)
      - no horizontal overflow
@@ -291,7 +294,7 @@ Scripts loaded on every dashboard page (not listed per row): `toggle-collapse`, 
 Legend:
 - Topbar: `default` means the page sets no `$page_topbar`. It gets title "Clients", the clients finder and
   Register Client.
-- Layout flags: `flush` = `$page_flush`, `full` = `$page_full_width`, `fit` = `$page_fit_viewport`.
+- Layout flags: `flush` = `$page_flush`, `fit` = `$page_fit_viewport` (`full` = `$page_full_width` was removed).
 - Heading:
   - `header` = renders `dashboard/header` (an `<h1>`).
   - `own h1` = custom `<h1>` markup.
@@ -303,16 +306,15 @@ Legend:
 | `dashboard.php` (Overview) | `dashboard` | default | — | header | — | Uses the global `sales-chart` and `product-spotlight` |
 | `assessment-workflow` | `assessment-workflow` | default | — | own h1 | `workflow-review` | |
 | `assessment` | `assessments` (+ `$page_nav_current`) | default | flush | header + avatar | `assessment-ask`, `assessment-preview`, `tabs`, `modal`, `overlays` | Ask/preview/tabs/modal hooks depend on state |
-| `assessments` | `workflow-brief` | default | flush | queue-page | `modal` | `overlays` loaded, no hooks found |
 | `client-register` | `clients` | back + breadcrumbs, no finder or actions | — | own h1 | — | `overlays` and `ui-overview-table` loaded, not used |
-| `client` | `clients` | back + breadcrumbs, no finder or actions | flush, full | own h1 | — | Same unused scripts as client-register |
+| `client` | `clients` | back + breadcrumbs, no finder or actions | flush | own h1 | — | Same unused scripts as client-register |
 | `clients` | `clients` | title + finder | flush, fit | none | `overlays`, `ui-overview-table` | Header call is commented out |
 | `datatable-base` | `datatable-base` | default | — | header (via ui-overview) | `ui-overview-table`, **`overlays` missing** | |
 | `datatable-thumbnail` | `datatable-thumbnail` | default | — | header (via ui-overview) | `ui-overview-table`, **`overlays` missing** | |
 | `doctor-edit` | `doctors` | default | — | header | — | `ui-overview-table` loaded, not used |
-| `doctor` | `doctors` | back + breadcrumbs + Edit Doctor | flush, full | own h1 | — | `ui-overview-table` loaded, not used |
+| `doctor` | `doctors` | back + breadcrumbs + Edit Doctor | flush | own h1 | — | `ui-overview-table` loaded, not used |
 | `doctors` | `doctors` | title + finder + Add Doctor | flush, fit | none | `ui-overview-table`, **`overlays` missing** | |
-| `flow-*` (4 pages) | `flow-*` | default | full | header | `mermaid`, `flow-diagram` | |
+| `flow-*` (4 pages) | `flow-*` | default | — | header | `mermaid`, `flow-diagram` | |
 | `follow-ups` | `follow-ups` | default | flush | queue-page | `drawer` | |
 | `order` | `orders` | default | — | header + actions | `modal` when shipped | Uses `$order_delivery_confirmation`. `ui-overview-table` loaded, not used |
 | `orders` | `orders` | title + finder | flush, fit | none | `ui-overview-table` | |
@@ -336,7 +338,7 @@ Legend:
    - `includes/app-nav.php` already has 8 of them. Only Doctors is missing.
    - The two files use different `current` keys:
      - app-nav: one string, e.g. `overview` or `doctor`.
-     - dashboard-nav: an array, e.g. `['dashboard']` or `['assessments', 'workflow-brief']`, plus
+     - dashboard-nav: an array, e.g. `['dashboard']` or `['assessments']`, plus
        `$page_nav_current`.
    - Task 5 is therefore mostly about current-matching, not fitting links.
 2. **21 of 30 pages use the default topbar.**
@@ -363,7 +365,7 @@ Legend:
      "Assessment review.".
    - **Decided 2026-12-17: split it.** `$page_description` becomes meta only, in both layouts. A new variable
      (e.g. `$page_subtitle`) holds the visible subtitle under the app `<h1>`. Implement it in task 4/6 and move
-     `views/pages/doctor.php` to the new variable.
+     `views/pages/dashboard/assessments.php` to the new variable.
 6. **Script gaps and dead conditions** (they exist before this work and are not fixed here):
    - `overlays.js` is missing on `datatable-base`, `datatable-thumbnail`, `doctors` and `ui-overview`, which
      render dropdown and tooltip hooks.

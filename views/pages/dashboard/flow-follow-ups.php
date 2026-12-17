@@ -5,7 +5,6 @@ require_once __DIR__ . '/../../../includes/flow-docs.php';
 $page_title       = 'Follow-ups Flow';
 $page_description = 'Diagrams from docs/flow-follow-ups.md. Select a blue step to open its screen.';
 $page_current     = 'flow-follow-ups';
-$page_full_width  = true;
 
 $page_header = [
   'title'       => $page_title,
@@ -34,7 +33,7 @@ $flow_links = [
   'concern'        => 'account/concern/',
   'decide'         => 'dashboard/follow-ups/?team=doctor',
   'reopen'         => 'dashboard/assessments/?view=open',
-  'join'           => 'dashboard/assessments/?view=replies',
+  'join'           => 'dashboard/assessments/?view=mine',
 ];
 
 $flow_diagrams = flow_doc_diagrams('flow-follow-ups.md');

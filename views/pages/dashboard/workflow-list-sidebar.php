@@ -21,6 +21,7 @@
 
 $page_title            = t('dashboard.nav.system.workflow_list_sidebar');
 $page_current          = 'workflow-list-sidebar';
+$page_subtitle         = 'Claim new client assessments and follow up on cases in review.';
 $page_flush            = true;
 $assessment_queue_path = 'dashboard/workflow-list-sidebar/';
 

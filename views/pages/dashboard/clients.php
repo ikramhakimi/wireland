@@ -4,7 +4,6 @@ $page_title        = 'Clients';
 $page_description  = 'Client directory and follow-up overview.';
 $page_current      = 'clients';
 $page_flush        = true;
-$page_fit_viewport = true;
 $directory         = require __DIR__ . '/../../../includes/dashboard-clients-state.php';
 $registered        = $_SESSION['dashboard_client_registered'] ?? false;
 unset($_SESSION['dashboard_client_registered']);
@@ -106,13 +105,13 @@ $id_link_class    = 'data-table-reference shrink-0 tabular-nums color-muted hove
   . 'focus-visible:outline-2 focus-visible:outline-blue-800';
 $doctors          = require __DIR__ . '/../../../includes/doctors-data.php';
 ?>
-<section class="@container min-w-0 lg:flex lg:flex-col lg:flex-1 lg:min-h-0" aria-labelledby="clients-title">
+<section class="@container min-w-0" aria-labelledby="clients-title">
   <?php if ($registered): ?>
     <p role="status" class="section-status mb-4 px-4 text-base color-strong md:px-6">Client registered.</p>
   <?php endif; ?>
 
   <div id="clients-table"
-    class="data-table @container text-base lg:flex lg:flex-col lg:flex-1 lg:min-h-0 js-component-ui-overview-table">
+    class="data-table @container text-base js-component-ui-overview-table">
     <div class="data-table-toolbar flex flex-wrap items-center justify-between gap-x-4 gap-y-3 mx-4 my-2">
       <nav aria-label="Assessment views" class="data-table-views min-w-0 max-w-full overflow-x-auto">
         <ul class="data-table-view-list flex gap-1" role="list">
@@ -149,10 +148,8 @@ $doctors          = require __DIR__ . '/../../../includes/doctors-data.php';
       </form>
     </div>
 
-    <?php // From lg the panel fits the viewport, so the list scrolls here and the column header sticks to its top. ?>
-    <div tabindex="0" role="region" aria-label="Client list"
-      class="data-table-scroll lg:relative lg:flex-1 lg:min-h-0 lg:overflow-y-auto lg:overscroll-contain
-        focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-800">
+    <?php // The page scrolls in the window; the column header sticks to the top of the viewport from lg. ?>
+    <div class="data-table-scroll">
       <div class="data-table-header hidden @3xl:flex lg:sticky lg:top-0 lg:z-1 bg-tone-50 border-y border-tone-200">
         <div class="data-table-header-row flex items-center w-full px-1 text-sm font-medium color-muted">
           <div aria-hidden="true" class="data-table-headings hidden flex-1 min-w-0 divide-x divide-tone-200 @3xl:flex">

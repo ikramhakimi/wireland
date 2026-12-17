@@ -5,7 +5,6 @@ require_once __DIR__ . '/../../../includes/flow-docs.php';
 $page_title       = 'Assessment Flow';
 $page_description = 'Diagrams from docs/flow-assessment.md. Select a blue step to open its screen.';
 $page_current     = 'flow-assessment';
-$page_full_width  = true;
 
 $page_header = [
   'title'       => $page_title,
@@ -20,8 +19,8 @@ $flow_links = [
   'new'           => 'dashboard/assessments/?view=open',
   'reopened'      => 'dashboard/assessments/?view=open',
   'awaiting_open' => 'dashboard/assessments/?view=open',
-  'in_review'     => 'dashboard/assessments/?view=review',
-  'awaiting'      => 'dashboard/assessments/?view=waiting',
+  'in_review'     => 'dashboard/assessments/?view=mine',
+  'awaiting'      => 'dashboard/assessments/?view=mine',
   'consult'       => 'dashboard/assessments/?view=consults',
   'reviewed'      => 'dashboard/assessments/?view=reviewed',
   'reviewed_done' => 'dashboard/assessments/?view=reviewed',

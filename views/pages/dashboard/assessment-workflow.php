@@ -4,6 +4,7 @@ $page_title       = 'Assessment Workflow';
 $page_heading_id  = 'workflow-title';
 $page_description = 'Shared workflow reference for product owners, developers and doctors.';
 $page_current     = 'assessment-workflow';
+$page_subtitle    = $page_description;
 
 $workflow_sections = [
   [

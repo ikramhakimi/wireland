@@ -5,7 +5,6 @@ require_once __DIR__ . '/../../../includes/flow-docs.php';
 $page_title       = 'Operations Flow';
 $page_description = 'Diagram from docs/flow-dashboard-operations.md. Select a blue step to open its screen.';
 $page_current     = 'flow-dashboard-operations';
-$page_full_width  = true;
 
 $page_header = [
   'title'       => $page_title,

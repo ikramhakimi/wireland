@@ -20,9 +20,8 @@ $overlay_pages        = [
   'treatments',
   'workflow-list',
   'workflow-list-sidebar',
-  'workflow-brief',
 ];
-$modal_pages          = ['assessments', 'doctor', 'workflow-list', 'workflow-list-sidebar', 'workflow-brief'];
+$modal_pages          = ['assessments', 'workflow-list', 'workflow-list-sidebar'];
 $overview_table_pages = [
   'ui-overview',
   'datatable-base',

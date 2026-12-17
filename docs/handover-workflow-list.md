@@ -32,7 +32,7 @@ Goal of the next thread: raise it on desktop and mobile without overbuilding.
 ## 2. Product goal and locked decisions
 
 - Workflow List is available at `/dashboard/workflow-list/`. The default Assessments queue is at
-  `/dashboard/assessments/`.
+  `/dashboard/assessments/` (`/doctor/` redirects there).
 - Goal:
   - Claim cases easily, with no overlap between doctors.
   - Manage your own cases.

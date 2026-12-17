@@ -9,8 +9,8 @@ and `.queue-note-text`.
 
 | Component | Direct callers | Where it renders |
 |---|---|---|
-| `queue-page.php` | [Assessments](../views/pages/dashboard/assessments.php), [Follow-ups](../views/pages/dashboard/follow-ups.php) | Dashboard queue page shell |
-| `queue-card.php` | [Assessments](../views/pages/dashboard/assessments.php), [Follow-ups](../views/pages/dashboard/follow-ups.php), [Card demo](../views/components/design/sections/card.php) | Both queue pages and `/design` |
+| `queue-page.php` | [Follow-ups](../views/pages/dashboard/follow-ups.php) | Dashboard queue page shell |
+| `queue-card.php` | [Follow-ups](../views/pages/dashboard/follow-ups.php), [Card demo](../views/components/design/sections/card.php) | Follow-ups queue and `/design` |
 | `queue-thread.php` | `queue-card.php` (assessment), Card demo | Question and reply preview in the assessment queue card |
 | `queue-note.php` | `queue-card.php` (follow-up), Card demo | Handover preview in the follow-up queue card |
 | `queue-age.php` | `queue-card.php`, `queue-row.php` | Both queue cards and Workflow List rows |

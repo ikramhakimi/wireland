@@ -2,7 +2,8 @@
 
 /**
  * Component: Workflow view
- * Purpose: Render one Workflow List queue view (Mine, Pending Consult, Open, All Active or Reviewed).
+ * Purpose: Render one Workflow List queue view (Mine, Pending Consult, Open, All Active, Reviewed or search
+ *          results).
  * Structure: A flat assessment list when the view has no headed sections; otherwise headed sections,
  *            with the per-doctor workload line first in All Active.
  * Data: view_key, view (empty, rows, sections from includes/workflow-list-data.php),

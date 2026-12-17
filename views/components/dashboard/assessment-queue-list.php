@@ -29,7 +29,7 @@
         'token'        => $token,
         'action_url'   => $action_url,
         'datatable'    => true,
-        'show_doctor'  => $view === 'all',
+        'show_doctor'  => in_array($view, ['all', 'search'], true),
         // Release applies to In Review and Awaiting Client cases only, so Pending Consult skips the menu slot.
         'show_release' => $view === 'mine',
         'flags_id'     => $id_prefix . '-flags-' . $view . '-' . $record['id'],

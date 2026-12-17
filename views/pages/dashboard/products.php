@@ -3,8 +3,8 @@
 $page_title        = 'Products';
 $page_description  = 'Manage the product catalogue and prescription requirements.';
 $page_current      = 'products';
+$page_subtitle     = 'Manage the catalogue, stock and prescription requirements.';
 $page_flush        = true;
-$page_fit_viewport = true;
 require __DIR__ . '/../../../includes/dashboard-products-state.php';
 
 // Filters live in the URL. This first render applies them to the seed catalogue; assets/js/products.js then
@@ -152,10 +152,9 @@ $columns    = [
   'Actions'  => 'flex w-20 shrink-0 justify-end text-right',
 ];
 ?>
-<section class="@container min-w-0 lg:flex lg:flex-col lg:flex-1 lg:min-h-0" aria-labelledby="products-title">
+<section class="@container min-w-0" aria-labelledby="products-title">
   <div id="products-table"
-    class="data-table @container text-base lg:flex lg:flex-col lg:flex-1 lg:min-h-0
-      js-component-ui-overview-table js-component-products-filters">
+    class="data-table @container text-base js-component-ui-overview-table js-component-products-filters">
     <div class="data-table-toolbar flex flex-wrap items-center justify-between gap-x-4 gap-y-3 mx-4 my-2">
       <nav aria-label="Product views" class="data-table-views min-w-0 max-w-full overflow-x-auto">
         <ul class="data-table-view-list flex gap-1" role="list">
@@ -194,10 +193,8 @@ $columns    = [
       </form>
     </div>
 
-    <?php // From lg the panel fits the viewport, so the list scrolls here and the column header sticks to its top. ?>
-    <div tabindex="0" role="region" aria-label="Product list"
-      class="data-table-scroll lg:relative lg:flex-1 lg:min-h-0 lg:overflow-y-auto lg:overscroll-contain
-        focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-800">
+    <?php // The page scrolls in the window; the column header sticks to the top of the viewport from lg. ?>
+    <div class="data-table-scroll">
       <div class="data-table-header hidden @3xl:flex lg:sticky lg:top-0 lg:z-1 bg-tone-50 border-y border-tone-200">
         <div class="data-table-header-row flex items-center w-full px-1 text-sm font-medium color-muted">
           <div aria-hidden="true" class="data-table-headings hidden flex-1 min-w-0 divide-x divide-tone-200 @3xl:flex">

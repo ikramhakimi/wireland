@@ -2,7 +2,7 @@
 
 /**
  * Layout: App
- * Purpose: Render the app pages: /dashboard/ and /doctor/.
+ * Purpose: Render the app pages under /dashboard/.
  * Structure: Document head, skip link, header (navigation, trail, page heading with optional avatar and actions,
  *            optional tabs), main content landmark and the demo nav.
  * Data: $page_title, $page_current and the rendered page $content from index.php.
@@ -17,8 +17,8 @@
  *       - $page_header (dashboard/header): title, title_id, title_hook, avatar, description → subtitle, actions.
  *       - $page_topbar (dashboard topbar): title, title_id, actions, back, breadcrumbs, search → the nav finder.
  *       The layout renders the page h1, so pages do not render their own.
- *       Layout flags: $page_full_width, $page_flush, $page_fit_viewport.
- *       $page_panel (default true): content on a white panel; false for pages designed for the tone-100 page.
+ *       Layout flags: $page_flush; $page_panel (default true): content on a white panel, false for pages designed
+ *       for the tone-100 page. Every page uses the same centred width (max-w-6xl).
  *       Navigation comes from includes/app-nav.php. Scripts come from includes/dashboard-scripts.php.
  */
 
@@ -49,23 +49,18 @@ if (!empty($topbar['search']) && $app_nav['search'] !== []) {
   ];
 }
 // The Create menu in the navigation is a dropdown on every page.
-$layout_scripts   = ['overlays'];
+$layout_scripts = ['overlays'];
+// Every page shares one centred width (max-w-6xl) for the header and <main>, with a gutter below xl.
 // Layout flags set by pages:
-// - $page_full_width drops the centred width (header and content keep a gutter).
 // - $page_flush drops the content padding; the page pads its own inner elements.
-// - $page_fit_viewport locks the page to the viewport from lg, so an inner region scrolls instead of the window.
-// $page_panel (default true) puts the content on a white panel, as in the dashboard. Pages designed for the
-// tone-100 page (e.g. the Workflow List at /doctor/) set it to false.
+// - $page_panel (default true) puts the content on a white panel, as in the dashboard. Pages designed for the
+//   tone-100 page (e.g. the Assessments queue) set it to false.
 // overflow-clip keeps edge-to-edge content inside the rounded corners without breaking sticky elements.
 $page_panel         = $page_panel ?? true;
-$page_width_class   = empty($page_full_width) ? 'max-w-6xl' : '';
-$page_gutter_class  = empty($page_full_width) ? 'px-4 xl:px-0' : 'px-4';
 $page_padding_class = empty($page_flush) ? 'px-4 py-6 md:p-6' : '';
 $main_padding_class = $page_panel
-  ? $page_gutter_class . ' py-6'
-  : (empty($page_flush) ? $page_gutter_class . ' pt-10 pb-50' : '');
-$body_fit_class     = empty($page_fit_viewport) ? '' : 'lg:flex lg:flex-col lg:h-dvh';
-$page_fit_class     = empty($page_fit_viewport) ? '' : 'lg:flex lg:flex-col lg:flex-1 lg:min-h-0';
+  ? 'px-4 xl:px-0 py-6'
+  : (empty($page_flush) ? 'px-4 xl:px-0 pt-10 pb-50' : '');
 
 ?>
 <!doctype html>
@@ -87,12 +82,11 @@ $page_fit_class     = empty($page_fit_viewport) ? '' : 'lg:flex lg:flex-col lg:f
   <?php include __DIR__ . '/includes/dashboard-scripts.php'; ?>
 </head>
 <?php // app-body applies the app type scale (13px base; assets/css/foundations.css). ?>
-<body class="app-body min-h-dvh font-sans tracking-tight bg-tone-100 text-base color-default
-  <?= $body_fit_class; ?>">
+<body class="app-body min-h-dvh font-sans tracking-tight bg-tone-100 text-base color-default">
   <a href="#app-content" class="app-skip sr-only
     focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:w-auto focus:h-auto focus:p-3 focus:bg-white focus:color-strong focus:not-sr-only">Skip to content</a>
   <header class="app-top pt-2 bg-tone-900">
-    <div class="<?= $page_width_class; ?> mx-auto <?= $page_gutter_class; ?>">
+    <div class="max-w-6xl mx-auto px-4 xl:px-0">
       <?php component('app/navigation', $app_nav); ?>
       <div class="app-headline flex flex-wrap items-end justify-between gap-4 pb-5 pt-10">
         <div class="app-headline-text min-w-0">
@@ -140,10 +134,10 @@ $page_fit_class     = empty($page_fit_viewport) ? '' : 'lg:flex lg:flex-col lg:f
     </div>
   </header>
   <main id="app-content" tabindex="-1"
-    class="app-main w-full mx-auto <?= $page_width_class; ?> <?= $main_padding_class; ?> <?= $page_fit_class; ?>">
+    class="app-main w-full max-w-6xl mx-auto <?= $main_padding_class; ?>">
     <?php if ($page_panel): ?>
       <div class="app-panel min-w-0 bg-white border border-tone-200 rounded-md overflow-clip
-        <?= $page_padding_class; ?> <?= $page_fit_class; ?>">
+        <?= $page_padding_class; ?>">
         <?= $content ?? ''; ?>
       </div>
     <?php else: ?>

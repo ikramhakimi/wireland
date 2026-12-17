@@ -240,7 +240,8 @@ Pending Consult 7), Open 7, All Active 34 (You 19, Dr Safwan Jamael 8, Unclaimed
 Open listed AS-3001 and AS-3101 for the same client. POST actions, the review page pad states and
 `/account` replies were traced in code, not clicked through.
 
-- Queue and review: [queue page](../views/pages/dashboard/assessments.php),
+- Queue and review: [queue page](../views/pages/dashboard/assessments.php) (data in
+  [workflow-list-data](../includes/workflow-list-data.php)),
   [review page](../views/pages/dashboard/assessment.php),
   [Workflow List](../views/pages/dashboard/workflow-list.php).
 - State and handlers: [assessments state](../includes/assessments-state.php) (claim, release, decide,

@@ -15,6 +15,7 @@
 $page_title       = 'Follow-ups';
 $page_description = 'Clients to contact after delivery.';
 $page_current     = 'follow-ups';
+$page_subtitle    = 'Contact clients after delivery and record each follow-up.';
 $page_flush       = true;
 
 $views = [

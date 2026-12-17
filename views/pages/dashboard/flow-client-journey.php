@@ -5,7 +5,6 @@ require_once __DIR__ . '/../../../includes/flow-docs.php';
 $page_title       = 'Client Journey Flow';
 $page_description = 'Diagrams from the client journey docs. Select a blue step to open its screen.';
 $page_current     = 'flow-client-journey';
-$page_full_width  = true;
 
 $page_header = [
   'title'       => $page_title,
