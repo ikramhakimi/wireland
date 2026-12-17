@@ -5,7 +5,7 @@
 // doctor: assigned doctor ID from includes/doctors-data.php; null until an assessment is submitted.
 // date_of_birth, registered_on: Y-m-d. registered_on comes before the client's first visit, order or assessment.
 // address: street, city, postcode, district, state (state key from includes/malaysia-states.php), same shape as
-// includes/account-data.php. null when not recorded (registrations from the dashboard form).
+// includes/account-data.php. null when not recorded.
 return [
   [
     'id'            => 'CL-1001',
