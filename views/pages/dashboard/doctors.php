@@ -155,7 +155,7 @@ $edit_url   = asset_url('dashboard/doctor-edit/');
 
       <form method="get" action="<?= asset_url('dashboard/doctors/'); ?>" aria-label="Filter doctors"
         class="data-table-filters flex gap-2 w-full min-w-0 sm:w-auto js-component-ui-overview-filters">
-        <?php // The topbar finder owns the search; keep it and the status view when the sort changes. ?>
+        <?php // The navigation finder owns the search; keep it and the status view when the sort changes. ?>
         <?php if ($query !== ''): ?>
           <input type="hidden" name="q" value="<?= e($query); ?>">
         <?php endif; ?>

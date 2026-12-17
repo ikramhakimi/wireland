@@ -162,6 +162,7 @@ $render_results = static function () use ($items_by_group, $active_view, $view_k
 component('dashboard/queue-page', [
   'id'             => 'follow-ups',
   'title'          => $active_view['label'],
+  'title_level'    => 2,
   'count_label'    => $count_label,
   'sidebar_label'  => 'Follow-up queue',
   'nav_label'      => 'Follow-up queue views and teams',

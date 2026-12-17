@@ -21,7 +21,8 @@
 
 @source "../../index.php";
 @source "../../layout.php";
-@source "../../layout-dashboard.php";
+@source "../../layout-design.php";
+@source "../../layout-app.php";
 @source "../../assets/js";
 @source "../../includes";
 @source "../../views";

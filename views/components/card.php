@@ -43,7 +43,7 @@ $is_compact     = $size === 'compact';
         </span>
         <div class="card-heading flex flex-col min-w-0">
       <?php endif; ?>
-      <h3 class="card-title text-base font-medium color-strong"><?= e($title); ?></h3>
+      <h3 class="card-title text-base font-semibold color-strong"><?= e($title); ?></h3>
       <?php if ($description !== ''): ?>
         <p class="card-description text-sm leading-relaxed text-pretty color-muted"><?= e($description); ?></p>
       <?php endif; ?>

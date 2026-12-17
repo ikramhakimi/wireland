@@ -8,6 +8,7 @@
  *       disabled, readonly, required, button_label, select (id, label, name, value, options).
  *       label_hidden keeps the label available to screen readers.
  *       variant (finder) uses a search input and a left submit icon. Finder size is default (40px) or small (32px).
+ *       tone (default, inverse) — inverse is finder-only, for a dark surface (e.g. tone-900).
  *       Affix IDs are {id}-before and {id}-after.
  *       button_label defaults to Search for Finder and plain groups. Other groups omit it by default.
  *       Pass an empty button_label to omit it. Submit buttons require a surrounding form.
@@ -29,6 +30,16 @@ $required     = $required ?? false;
 $select       = $select ?? null;
 $finder       = ($variant ?? '') === 'finder';
 $finder_small = $finder && ($size ?? '') === 'small';
+$inverse      = $finder && ($tone ?? '') === 'inverse';
+$text_muted   = $inverse ? 'color-invert-muted' : 'color-muted';
+$control_tone = $inverse
+  ? 'color-invert-strong placeholder:color-invert-muted disabled:color-invert-muted'
+  : 'color-strong placeholder:color-muted disabled:color-muted';
+$outline_tone = $inverse
+  ? 'border-tone-700 bg-tone-800 focus-within:border-blue-400 focus-within:ring-2 focus-within:ring-blue-400/40
+      data-[disabled=true]:border-tone-800 data-[disabled=true]:bg-tone-900 data-[readonly=true]:bg-tone-900'
+  : 'focus-within:border-blue-600 focus-within:ring-2 focus-within:ring-blue-600/40
+      data-[disabled=true]:border-tone-200 data-[disabled=true]:bg-tone-100 data-[readonly=true]:bg-tone-100';
 $button_label = $button_label ?? ($finder || ($before === '' && $after === '' && $select === null) ? 'Search' : '');
 $input_type   = $finder ? 'search' : 'text';
 $outline_size = $finder ? ($finder_small ? 'h-8 px-2' : 'h-10 px-4')
@@ -59,16 +70,15 @@ if ($id === '' || $label === '') {
   <div data-disabled="<?= $disabled ? 'true' : 'false'; ?>" data-readonly="<?= $readonly ? 'true' : 'false'; ?>"
     <?php if ($error !== ''): ?>aria-invalid="true"<?php endif; ?>
     class="input-group-outline field-control flex items-center <?= $finder ? 'gap-2' : 'gap-0.5'; ?> min-w-0 <?= e($outline_size); ?>
-      focus-within:border-blue-600 focus-within:ring-2 focus-within:ring-blue-600/40
-      data-[disabled=true]:border-tone-200 data-[disabled=true]:bg-tone-100 data-[readonly=true]:bg-tone-100">
+      <?= $outline_tone; ?>">
     <?php if ($finder && $button_label !== ''): ?>
       <button type="submit" aria-label="<?= e($button_label); ?>" <?= $disabled || $readonly ? 'disabled' : ''; ?>
-        class="input-group-search flex shrink-0 items-center color-muted">
+        class="input-group-search flex shrink-0 items-center <?= $text_muted; ?>">
         <?php svg('search-line', $finder_small ? 'size-4' : 'size-5'); ?>
       </button>
     <?php endif; ?>
     <?php if ($before !== ''): ?>
-      <span id="<?= e($id); ?>-before" class="input-group-text shrink-0 text-sm color-muted"><?= e($before); ?></span>
+      <span id="<?= e($id); ?>-before" class="input-group-text shrink-0 text-sm <?= $text_muted; ?>"><?= e($before); ?></span>
     <?php endif; ?>
     <input id="<?= e($id); ?>" type="<?= e($input_type); ?>" value="<?= e($value); ?>"
       <?php if ($name !== ''): ?>name="<?= e($name); ?>"<?php endif; ?>
@@ -79,18 +89,18 @@ if ($id === '' || $label === '') {
       <?php if ($required): ?>required<?php endif; ?>
       <?php if ($described_by !== ''): ?>aria-describedby="<?= e($described_by); ?>"<?php endif; ?>
       <?php if ($error !== ''): ?>aria-invalid="true"<?php endif; ?>
-      class="input-group-control flex-1 min-w-0 w-full <?= e($control_size); ?> font-normal border-0 bg-transparent color-strong
-        placeholder:color-muted focus:outline-none disabled:color-muted disabled:cursor-not-allowed">
+      class="input-group-control flex-1 min-w-0 w-full <?= e($control_size); ?> font-normal border-0 bg-transparent <?= $control_tone; ?>
+        focus:outline-none disabled:cursor-not-allowed">
     <?php if ($after !== ''): ?>
-      <span id="<?= e($id); ?>-after" class="input-group-text shrink-0 text-sm color-muted tabular-nums"><?= e($after); ?></span>
+      <span id="<?= e($id); ?>-after" class="input-group-text shrink-0 text-sm <?= $text_muted; ?> tabular-nums"><?= e($after); ?></span>
     <?php endif; ?>
     <?php if ($select !== null): ?>
       <div class="input-group-select relative shrink-0">
         <label for="<?= e($select['id']); ?>" class="input-group-label sr-only"><?= e($select['label']); ?></label>
         <select id="<?= e($select['id']); ?>" name="<?= e($select['name']); ?>"
           <?php if ($disabled || $readonly): ?>disabled<?php endif; ?>
-          class="input-group-select-control <?= $finder_small || (!$finder && $button_label !== '') ? 'h-8' : 'h-9'; ?> max-w-32 pe-6 text-right text-sm border-0 bg-transparent color-strong appearance-none
-            focus:outline-none disabled:color-muted disabled:cursor-not-allowed">
+          class="input-group-select-control <?= $finder_small || (!$finder && $button_label !== '') ? 'h-8' : 'h-9'; ?> max-w-32 pe-6 text-right text-sm border-0 bg-transparent <?= $control_tone; ?> appearance-none
+            focus:outline-none disabled:cursor-not-allowed">
           <?php foreach ($select['options'] as $option): ?>
             <option value="<?= e($option['value']); ?>" <?= (string) ($select['value'] ?? '') === (string) $option['value'] ? 'selected' : ''; ?>>
               <?= e($option['label']); ?>

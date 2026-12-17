@@ -5,12 +5,15 @@
  * Purpose: Share the responsive navigation and content shell across dashboard queues.
  * Structure: Desktop sidebar and mobile disclosure, then alert, heading, and queue results.
  * Data: id, title, count_label, sidebar_label, nav_label, nav_groups, search_url, search_params, query,
- *       notice, meta, empty, render_results, inline_heading, content_container.
+ *       notice, meta, empty, render_results, inline_heading, content_container,
+ *       title_level (1 by default; 2 when the layout renders the page h1, e.g. the app layout).
  *       nav_groups are keyed by ID suffix, with a label, optional meta and links. Links have a label, href,
  *       and optional current, icon, count and progress values. An empty state takes precedence over render_results.
  */
 
 $title_id     = $id . '-title';
+$title_level  = ($title_level ?? 1) === 2 ? 2 : 1;
+$title_class  = 'queue-title text-2xl font-semibold color-strong';
 $search_field = [
   'variant'      => 'finder',
   'size'         => 'small',
@@ -134,9 +137,15 @@ $render_navigation = static function (string $prefix) use (
       <?php endif; ?>
 
       <header class="queue-page-header <?= !empty($inline_heading) ? 'flex min-w-0 items-baseline gap-4 mb-6' : 'mb-4'; ?>">
-        <h1 id="<?= e($title_id); ?>" class="queue-title text-2xl font-semibold color-strong">
-          <?= e($title); ?>
-        </h1>
+        <?php if ($title_level === 2): ?>
+          <h2 id="<?= e($title_id); ?>" class="<?= $title_class; ?>">
+            <?= e($title); ?>
+          </h2>
+        <?php else: ?>
+          <h1 id="<?= e($title_id); ?>" class="<?= $title_class; ?>">
+            <?= e($title); ?>
+          </h1>
+        <?php endif; ?>
         <p class="queue-page-meta mt-1 text-base color-muted">
           <?= e($count_label); ?>
           <?php foreach ($meta as $entry): ?>

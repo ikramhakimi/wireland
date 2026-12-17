@@ -235,7 +235,6 @@ $page_header = [
 ];
 
 ?>
-  <?php component('dashboard/header', $page_header); ?>
   <?php if ($product !== null): ?>
     <div class="section-content grid min-w-0 gap-6 mt-10">
       <div aria-label="Product Images" class="product-gallery grid grid-cols-4 gap-3 js-component-products-gallery">

@@ -269,6 +269,7 @@ $render_results = static function () use (
 component('dashboard/queue-page', [
   'id'                => 'workflow-brief',
   'title'             => $content_title,
+  'title_level'       => 2,
   'count_label'       => $row_count . ($row_count === 1 ? ' assessment' : ' assessments'),
   'sidebar_label'     => 'Review queue',
   'nav_label'         => 'Review queue sections',

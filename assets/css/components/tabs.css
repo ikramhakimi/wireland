@@ -11,8 +11,8 @@
     white-space: nowrap;
   }
 
-  /* Dashboard tabs use the dashboard base size (13px); tabs-small below still wins. */
-  :where(.dashboard-body) .tabs .tabs-trigger {
+  /* App tabs use the app base size (13px); tabs-small below still wins. */
+  :where(.app-body) .tabs .tabs-trigger {
     @apply text-base;
   }
 
@@ -75,6 +75,23 @@
     @apply color-invert-strong bg-tone-800;
   }
 
+  /* Inverse (underline only) sits on a dark surface; the surface edge replaces the tab list divider. */
+  .tabs-inverse .tabs-list {
+    box-shadow: none;
+  }
+
+  .tabs-inverse .tabs-trigger {
+    @apply color-invert-muted;
+  }
+
+  .tabs-inverse .tabs-trigger:is([aria-selected="true"], [aria-pressed="true"], [aria-current="page"]) {
+    @apply color-invert-strong border-white;
+  }
+
+  .tabs-inverse :is(.tabs-trigger, .tabs-panel):focus-visible {
+    @apply outline-white;
+  }
+
   @media (hover: hover) {
     .tabs .tabs-trigger:hover {
       @apply color-strong;
@@ -86,6 +103,9 @@
       @apply bg-tone-300;
     }
     .tabs-pill .tabs-trigger:is([aria-selected="true"], [aria-pressed="true"], [aria-current="page"]):hover {
+      @apply color-invert-strong;
+    }
+    .tabs-inverse .tabs-trigger:hover {
       @apply color-invert-strong;
     }
   }

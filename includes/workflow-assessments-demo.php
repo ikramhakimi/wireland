@@ -95,17 +95,13 @@ $clients = [];
 foreach ($people as $index => [$name, $sex]) {
   $id           = 'CL-' . (1101 + $index);
   $clients[$id] = [
-    'id'                 => $id,
-    'name'               => $name,
-    'sex'                => $sex,
-    'email'              => '',
-    'phone'              => '',
-    'last_visit'         => '',
-    'clinic_visits'      => 0,
-    'treatment'          => '',
-    'purchase'           => '',
-    'purchase_date'      => '',
-    'products_purchased' => 0,
+    'id'            => $id,
+    'name'          => $name,
+    'sex'           => $sex,
+    'email'         => '',
+    'phone'         => '',
+    'last_visit'    => '',
+    'clinic_visits' => 0,
   ];
 }
 $client_ids = array_keys($clients);

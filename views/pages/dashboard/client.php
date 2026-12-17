@@ -4,17 +4,20 @@
  * Page: Dashboard client record
  * Purpose: One client across the operations loop: record, orders, follow-ups, assessments and prescriptions.
  * Structure: Flush, full-width page; two columns from lg, at least the viewport tall. Left (fixed width, border on its
- *            right): header (the back link, to the page in ?from= when it is a known dashboard page, else
- *            Clients, renders in the dashboard topbar),
- *            Contact (phone, email as links) and Clinic (last visit, note) as facts rows; everything else lives in the
- *            cards. Right (fills the rest, content centred at max-w-3xl): compact cards, those with data first, then
- *            empty ones; priority order within each: Assessment (the client's one assessment: its rounds, current
- *            first, with reason, date, plan version, doctor and status; Review/View link), Follow-ups (latest record
- *            per order and product, open first by urgency, then done: order, team or done by, due or recorded date,
- *            badge, Open in Follow-ups), Check-ins (dashboard/assessment-checkins: the client's self check-ins with
- *            answers, newest first), Prescriptions (every prescription on the assessment, usable first, then newest:
- *            ID, status, items with dosage, plan version, issued, valid until, refills, source assessment link), Orders
- *            (newest first: ID, placed, items, total, delivery, View); empty text when there are none.
+ *            right; content sticky from lg): header (the back link, to the page in ?from= when it is a known dashboard
+ *            page, else Clients, renders in the dashboard topbar), the client header (48px avatar, name, "30 years old,
+ *            born <date> · Client since <month year>" without the parts not recorded, assessment badge, ID), Contact
+ *            (phone, email as links, address, postcode, district, state) as facts rows, rows without a value skipped;
+ *            everything else lives in the cards. Right (fills the rest, content centred at max-w-3xl): compact cards,
+ *            Clinic always first, then those with data first, then empty ones; priority order within each: Assessment
+ *            (the client's one assessment: a case overview, the newest round's answers as one plain paragraph via
+ *            dashboard/assessment-story, then its rounds, current first, with reason, date, plan version, doctor and
+ *            status; Review/View link), Follow-ups (latest record per order and product, open first by urgency, then
+ *            done: order, team or done by, due or recorded date, badge, Open in Follow-ups), Check-ins
+ *            (dashboard/assessment-checkins: the client's self check-ins with answers, newest first), Prescriptions
+ *            (every prescription on the assessment, usable first, then newest: ID, status, items with dosage, plan
+ *            version, issued, valid until, refills, source assessment link), Orders (newest first: ID, placed, items,
+ *            total, delivery, View), Clinic (visits, last visit, note; at the top); empty text when there are none.
  * Data: includes/dashboard-clients-state.php (client), includes/assessments-state.php, includes/orders-state.php
  *       and its follow-ups session (all read only). ?id=<client id>, ?from= (set by client_url()).
  *       Flow: docs/flow-dashboard-operations.md.
@@ -64,6 +67,10 @@ foreach ($back_pages as $path => $label) {
   }
 }
 
+// App layout heading: the client's name. The sidebar card keeps the photo, meta and status.
+$page_heading    = $selected_client['name'] ?? 'Client Not Found';
+$page_heading_id = 'client-title';
+
 // Back + breadcrumb topbar: (Back) (Page Icon) Client > CL-1001. No finder, no Register Client.
 $page_topbar = [
   'back'        => ['label' => $back_button['label'], 'href' => $back_button['href']],
@@ -94,7 +101,7 @@ $load_assessments = static function (string $client_id) use ($client_sort_by_ran
   $record      = $assessments['records'][assessment_of_client($assessments['records'], $client_id)] ?? null;
 
   if ($record === null) {
-    return ['assessment' => null, 'rounds' => [], 'prescriptions' => []];
+    return ['assessment' => null, 'rounds' => [], 'prescriptions' => [], 'story' => null];
   }
 
   $product_name = static fn (string $id): string => $assessments['products'][$id]['name'] ?? $id;
@@ -146,7 +153,39 @@ $load_assessments = static function (string $client_id) use ($client_sort_by_ran
     'current' => $round['round'] === $record['round'],
   ], $rounds);
 
+  // Case overview: the newest round's quiz answers as one plain paragraph (dashboard/assessment-story), no ticking
+  // or flags. Rounds without answers (a check-in renewal) fall back to the round before.
+  $answered = array_values(array_filter($rounds, static fn (array $round): bool => ($round['answers'] ?? []) !== []));
+  $answers  = $answered[0]['answers'] ?? [];
+  $items    = [];
+  foreach ($assessments['questions'] as $question_id => $question) {
+    if (!array_key_exists($question_id, $answers)) {
+      continue;
+    }
+
+    $values = (array) $answers[$question_id];
+    foreach (assessment_answer_labels($question, $values) as $position => $label) {
+      $items[] = [
+        'id'    => $question_id . ':' . $values[$position],
+        'group' => $config['answer_labels'][$question_id]['group'] ?? 'health',
+        'short' => $config['answer_labels'][$question_id]['short'] ?? $question['title'],
+        'label' => $question['title'],
+        'value' => $label,
+        'flag'  => '',
+      ];
+    }
+  }
+  $story = $items === [] ? null : [
+    'items'     => $items,
+    'templates' => $config['story_templates'],
+    'profile'   => implode(', ', array_column(array_filter(
+      $items,
+      static fn (array $item): bool => $item['group'] === 'profile',
+    ), 'value')),
+  ];
+
   return [
+    'story'         => $story,
     'assessment'    => [
       'id'      => $record['id'],
       'href'    => ($assessments['review_url'])($record['id']),
@@ -217,13 +256,14 @@ $load_orders = static function (string $client_id) use ($client_sort_by_rank): a
 
 $client_records       = $selected_client !== null
   ? $load_assessments($selected_client['id'])
-  : ['assessment' => null, 'rounds' => [], 'prescriptions' => []];
+  : ['assessment' => null, 'rounds' => [], 'prescriptions' => [], 'story' => null];
 $client_activity      = $selected_client !== null
   ? $load_orders($selected_client['id'])
   : ['orders' => [], 'follow_ups' => [], 'checkins' => []];
 $client_assessment    = $client_records['assessment'];
 $client_rounds        = $client_records['rounds'];
 $client_prescriptions = $client_records['prescriptions'];
+$client_story         = $client_records['story'];
 $client_orders        = $client_activity['orders'];
 $client_follow_ups    = $client_activity['follow_ups'];
 $client_checkins      = $client_activity['checkins'];
@@ -318,15 +358,19 @@ $assessments_card = [
         . $client_assessment['id'],
     ]);
   },
-  'content' => static function () use ($client_rounds): void {
+  'content' => static function () use ($client_rounds, $client_story): void {
     if ($client_rounds === []) {
       ?>
       <p class="client-assessments-empty text-base text-pretty color-muted">No assessment submitted.</p>
       <?php
       return;
     }
+
+    if ($client_story !== null) {
+      component('dashboard/assessment-story', $client_story + ['ask_form' => '', 'hint' => '']);
+    }
     ?>
-    <ol class="client-assessments grid gap-3" role="list">
+    <ol class="client-assessments grid gap-3 <?= $client_story !== null ? 'mt-4' : ''; ?>" role="list">
       <?php foreach ($client_rounds as $item): ?>
         <li class="client-assessment flex flex-wrap items-center justify-between gap-3 p-4 rounded-lg bg-tone-50">
           <div class="client-assessment-heading min-w-0">
@@ -390,9 +434,24 @@ $prescriptions_card = [
   },
 ];
 
-// Sidebar keeps only what the cards don't show: contact and clinic history. Assessment, doctor, treatment,
-// next follow-up, progress and latest purchase live in the cards on the right.
+// Sidebar keeps only who the client is and how to reach them: header (name, age, client since) and contact.
+// Clinic history, assessment, treatment, follow-ups and orders live in the cards on the right.
 $last_visit       = $selected_client['last_visit'] ?? null;
+$malaysia_states  = require __DIR__ . '/../../../includes/malaysia-states.php';
+$client_today     = new DateTimeImmutable('today', new DateTimeZone('Asia/Kuala_Lumpur'));
+$label_date       = static fn (string $date): string => $date !== ''
+  ? (new DateTimeImmutable($date))->format('j M Y')
+  : '';
+// Address as street and city, then postcode, district and state on their own rows. Empty when not recorded.
+$address          = $selected_client['address'] ?? null;
+$address_rows     = $address === null ? [] : [
+  ['label' => 'Address', 'value' => $address['street'] . ', ' . $address['city']],
+  ['label' => 'Postcode', 'value' => $address['postcode']],
+  ['label' => 'District', 'value' => $address['district'] ?? ''],
+  ['label' => 'State', 'value' => $malaysia_states[$address['state']] ?? ''],
+];
+$date_of_birth    = (string) ($selected_client['date_of_birth'] ?? '');
+$age              = $date_of_birth !== '' ? (new DateTimeImmutable($date_of_birth))->diff($client_today)->y : null;
 $sidebar_contact  = $selected_client === null ? [] : [
   [
     'label' => 'Phone',
@@ -404,17 +463,46 @@ $sidebar_contact  = $selected_client === null ? [] : [
     'value' => $selected_client['email'],
     'href'  => 'mailto:' . $selected_client['email'],
   ],
-];
-$sidebar_clinic   = $selected_client === null ? [] : [
-  [
-    'label' => 'Last Visit',
-    'value' => $last_visit !== null ? (new DateTimeImmutable($last_visit))->format('j M Y') : '',
-  ],
-  ['label' => 'Note', 'value' => $selected_client['clinic_note']],
+  ...$address_rows,
 ];
 $sidebar_sections = [
   ['id' => 'client-contact-title', 'title' => 'Contact', 'items' => $sidebar_contact],
-  ['id' => 'client-clinic-title', 'title' => 'Clinic', 'items' => $sidebar_clinic],
+];
+// Header line under the name: "30 years old, born 14 Dec 1995 · Client since Oct 2026". Either part is left out
+// when not recorded.
+$registered_on    = (string) ($selected_client['registered_on'] ?? '');
+$client_meta      = array_filter([
+  'age'   => $age !== null ? [
+    'text'       => $age . ' years old, born ',
+    'date'       => $date_of_birth,
+    'date_label' => $label_date($date_of_birth),
+  ] : null,
+  'since' => $registered_on !== '' ? [
+    'text'       => 'Client since ',
+    'date'       => $registered_on,
+    'date_label' => (new DateTimeImmutable($registered_on))->format('M Y'),
+  ] : null,
+]);
+// Clinic history: visits, last visit and the clinic's note. Empty text until the first visit.
+$clinic_visits    = (int) ($selected_client['clinic_visits'] ?? 0);
+$clinic_facts     = [
+  ['label' => 'Visits', 'value' => (string) $clinic_visits],
+  ['label' => 'Last Visit', 'value' => $label_date((string) $last_visit)],
+  ['label' => 'Note', 'value' => $selected_client['clinic_note'] ?? ''],
+];
+$clinic_card      = [
+  'size'    => 'compact',
+  'title'   => 'Clinic',
+  'content' => static function () use ($clinic_visits, $clinic_facts): void {
+    if ($clinic_visits === 0) {
+      ?>
+      <p class="client-clinic-empty text-base text-pretty color-muted">No clinic visits yet.</p>
+      <?php
+      return;
+    }
+
+    component('facts', ['layout' => 'grid', 'columns' => 3, 'items' => $clinic_facts]);
+  },
 ];
 // Assessment status badge under the name, same labels and tones as the Clients list.
 $assessment_tones = [
@@ -427,9 +515,9 @@ $status_badge     = $selected_client === null ? null : [
   'tone'  => $assessment_tones[$selected_client['assessment']] ?? 'neutral',
 ];
 // Gender avatar, same as the Clients list; matches the photo slot on the doctor profile.
-$photo            = client_avatar($selected_client['sex'] ?? '', '64', 'client-photo shrink-0 mb-4');
+$photo            = client_avatar($selected_client['sex'] ?? '', '48', 'client-photo shrink-0 mb-3');
 
-// Right column: cards with data first, then empty ones; priority order within each group.
+// Right column: Clinic always first, then cards with data, then empty ones; priority order within each group.
 $activity_cards = [
   ['card' => $assessments_card, 'has_data' => $client_rounds !== []],
   ['card' => $follow_ups_card, 'has_data' => $client_follow_ups !== []],
@@ -438,54 +526,68 @@ $activity_cards = [
   ['card' => $orders_card, 'has_data' => $client_orders !== []],
 ];
 $activity_cards = array_merge(
+  [['card' => $clinic_card]],
   array_filter($activity_cards, static fn (array $item): bool => $item['has_data']),
   array_filter($activity_cards, static fn (array $item): bool => !$item['has_data']),
 );
 
 ?>
-<?php // Min height: dashboard-main (100dvh - 1.25rem) minus the 49px menu, so the sidebar border reaches the bottom. ?>
-<section class="client-page lg:flex lg:min-h-[calc(100dvh-1.25rem-3.0625rem)]"
+<section class="client-page lg:flex"
   aria-labelledby="client-title">
   <div class="client-sidebar min-w-0 lg:w-100 lg:shrink-0 lg:border-r lg:border-tone-200">
-    <div class="client-sidebar-header px-4 py-6 md:p-6">
-      <header class="section-header">
-        <?php if ($selected_client !== null): ?>
-          <?php component('thumbnail', $photo); ?>
+    <?php // Sticky with a small top offset (top-2.5) while the cards scroll. ?>
+    <div class="client-sidebar-inner lg:sticky lg:top-2.5">
+      <div class="client-sidebar-header p-4">
+        <header class="section-header">
+          <?php if ($selected_client !== null): ?>
+            <?php component('thumbnail', $photo); ?>
+          <?php endif; ?>
+          <?php if ($client_meta !== []): ?>
+            <p class="client-meta mt-1 text-sm text-pretty color-muted">
+              <?php foreach (array_values($client_meta) as $index => $part): ?>
+                <?php if ($index > 0): ?>
+                  <span class="client-meta-divider" aria-hidden="true">·</span>
+                <?php endif; ?>
+                <span class="client-meta-item"><?= e($part['text']); ?><time datetime="<?= e($part['date']); ?>"><?=
+                  e($part['date_label']);
+                ?></time></span>
+              <?php endforeach; ?>
+            </p>
+          <?php endif; ?>
+          <?php if ($status_badge !== null): ?>
+            <div class="client-status mt-3">
+              <?php component('badge', $status_badge); ?>
+            </div>
+          <?php endif; ?>
+          <p class="section-description <?= $status_badge !== null ? 'mt-2' : ''; ?> text-sm color-muted">
+            <?= e($selected_client !== null
+              ? $selected_client['id'] . ' · Client record'
+              : 'This client record is unavailable.'); ?>
+          </p>
+        </header>
+      </div>
+      <?php foreach ($sidebar_sections as $sidebar_section): ?>
+        <?php if ($sidebar_section['items'] !== []): ?>
+          <section class="client-sidebar-section p-4"
+            aria-labelledby="<?= e($sidebar_section['id']); ?>">
+            <div id="<?= e($sidebar_section['id']); ?>" class="hidden client-sidebar-title text-sm color-muted">
+              <?= e($sidebar_section['title']); ?>
+            </div>
+            <?php component('facts', [
+              'layout'      => 'rows',
+              'text_size'   => 'inherit',
+              'label_width' => 'third',
+              'size'        => 'compact',
+              'dividers'    => false,
+              'items'       => $sidebar_section['items'],
+            ]); ?>
+          </section>
         <?php endif; ?>
-        <h1 id="client-title" class="section-title text-xl font-medium color-strong">
-          <?= e($selected_client['name'] ?? 'Client Not Found'); ?>
-        </h1>
-        <?php if ($status_badge !== null): ?>
-          <div class="client-status mt-2">
-            <?php component('badge', $status_badge); ?>
-          </div>
-        <?php endif; ?>
-        <p class="section-description <?= $status_badge !== null ? 'mt-2' : ''; ?> text-sm color-muted">
-          <?= e($selected_client !== null
-            ? $selected_client['id'] . ' · Client record'
-            : 'This client record is unavailable.'); ?>
-        </p>
-      </header>
+      <?php endforeach; ?>
     </div>
-    <?php foreach ($sidebar_sections as $sidebar_section): ?>
-      <?php if ($sidebar_section['items'] !== []): ?>
-        <section class="client-sidebar-section px-4 py-6 border-t border-tone-200 md:p-6"
-          aria-labelledby="<?= e($sidebar_section['id']); ?>">
-          <h2 id="<?= e($sidebar_section['id']); ?>" class="client-sidebar-title text-sm color-muted">
-            <?= e($sidebar_section['title']); ?>
-          </h2>
-          <?php component('facts', [
-            'layout'    => 'rows',
-            'text_size' => 'inherit',
-            'items'     => $sidebar_section['items'],
-            'class'     => 'mt-3',
-          ]); ?>
-        </section>
-      <?php endif; ?>
-    <?php endforeach; ?>
   </div>
   <?php if ($selected_client !== null): ?>
-    <div class="client-main flex-1 min-w-0 px-4 py-6 border-t border-tone-200 md:p-6 lg:border-t-0">
+    <div class="client-main flex-1 min-w-0 p-4 border-t border-tone-200 lg:border-t-0">
       <div class="client-activity grid gap-4 max-w-3xl mx-auto">
         <?php foreach ($activity_cards as $activity_card): ?>
           <?php component('card', $activity_card['card']); ?>

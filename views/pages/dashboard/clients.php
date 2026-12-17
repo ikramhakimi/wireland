@@ -107,7 +107,6 @@ $id_link_class    = 'data-table-reference shrink-0 tabular-nums color-muted hove
 $doctors          = require __DIR__ . '/../../../includes/doctors-data.php';
 ?>
 <section class="@container min-w-0 lg:flex lg:flex-col lg:flex-1 lg:min-h-0" aria-labelledby="clients-title">
-  <?php // component('dashboard/header', $page_header); ?>
   <?php if ($registered): ?>
     <p role="status" class="section-status mb-4 px-4 text-base color-strong md:px-6">Client registered.</p>
   <?php endif; ?>
@@ -136,7 +135,7 @@ $doctors          = require __DIR__ . '/../../../includes/doctors-data.php';
 
       <form method="get" action="<?= asset_url('dashboard/clients/'); ?>" aria-label="Filter clients"
         class="data-table-filters flex gap-2 w-full min-w-0 sm:w-auto js-component-ui-overview-filters">
-        <?php // The topbar finder owns the search; keep it and the assessment view when the follow-up filter changes. ?>
+        <?php // The navigation finder owns the search; keep it and the assessment view when the follow-up filter changes. ?>
         <?php if ($directory['query'] !== ''): ?>
           <input type="hidden" name="q" value="<?= e($directory['query']); ?>">
         <?php endif; ?>

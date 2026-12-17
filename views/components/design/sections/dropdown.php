@@ -31,6 +31,12 @@ $design_dropdown_examples = [
   ['id' => 'design-dropdown-end', 'label' => 'Align Right', 'align' => 'end', 'groups' => [
     ['items' => $design_dropdown_items],
   ]],
+  ['id' => 'design-dropdown-trigger-icon', 'label' => 'Create', 'trigger_icon' => 'add-line', 'groups' => [
+    ['items' => [
+      ['label' => 'Product', 'href' => '#design-dropdown'],
+      ['label' => 'Client', 'href' => '#design-dropdown'],
+    ]],
+  ]],
   ['id' => 'design-dropdown-modal', 'label' => 'Opens Modal', 'groups' => [
     ['items' => [
       ['label' => 'Review Changes', 'icon' => 'eye-line', 'modal' => 'design-review-modal'],
@@ -45,7 +51,7 @@ $design_dropdown_examples = [
     <p class="section-description mt-3 text-sm leading-relaxed">
       Use dropdowns for actions and links. Open below or above the trigger, with automatic fallback when space is limited.
       Use arrow keys, Home and End to navigate; Escape closes the menu and returns focus.
-      Use Select for form values. Demo actions only report your selection; they do not change records.
+      Set trigger_icon to replace the chevron, e.g. add-line for a Create menu. Use Select for form values. Demo actions only report your selection; they do not change records.
     </p>
     <p class="section-source mt-3 text-sm color-muted">
       Source: <code>views/components/dropdown.php</code> · <code>assets/js/overlays.js</code>

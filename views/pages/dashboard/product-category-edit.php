@@ -155,7 +155,6 @@ $preview_card = [
 
 ?>
 <section class="min-w-0" aria-labelledby="category-title">
-  <?php component('dashboard/header', $page_header); ?>
   <?php if ($category_found): ?>
     <form method="dialog" data-category-id="<?= e($category_id); ?>"
       class="category-editor grid min-w-0 gap-4 mt-10 js-component-categories-editor">

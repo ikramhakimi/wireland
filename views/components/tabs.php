@@ -12,12 +12,16 @@
  *       items may set content (callable) to render their own panel markup instead of title/description,
  *       e.g. form fields; tabs.js opens the panel holding the first invalid control on submit.
  *       variant (underline default, segmented, pill), size (default 40px/14px, small 32px/12px), active.
+ *       tone (default, inverse) — inverse is underline-only, for triggers on a dark surface (e.g. tone-900);
+ *       panel content keeps default colors, so pair inverse with controls mode or panels on a light surface.
  *       count_variant (solid default, plain for muted counts without a background).
- *       mode (panels default, controls), js_hook (controls only); controls emit data-value and aria-pressed.
+ *       mode (panels default, controls, links), js_hook (controls only); controls emit data-value and aria-pressed.
  *       Controls mode renders no panels and leaves behavior to the caller.
+ *       Links mode renders a nav of links (items need href; the active item gets aria-current="page") and no
+ *       panels; the page renders the active view. Links support divider_before and split_at_divider.
  *       Load assets/js/tabs.js for automatic activation and arrow/Home/End keyboard navigation.
  */
-$mode    = ($mode ?? 'panels') === 'controls' ? 'controls' : 'panels';
+$mode    = in_array($mode ?? '', ['controls', 'links'], true) ? $mode : 'panels';
 $js_hook = $js_hook ?? '';
 $id      = $id ?? '';
 $label   = $label ?? 'Content views';
@@ -25,10 +29,12 @@ $items   = $items ?? [];
 $variant = in_array($variant ?? '', ['underline', 'segmented', 'pill'], true) ? $variant : 'underline';
 $size    = ($size ?? 'default') === 'small' ? 'small' : 'default';
 $active  = array_key_exists($active ?? '', $items) ? $active : array_key_first($items);
+$tone    = ($tone ?? 'default') === 'inverse' && $variant === 'underline' ? 'inverse' : 'default';
 $split_at_divider = $split_at_divider ?? false;
 $full_width       = $full_width ?? false;
 $list_width       = $split_at_divider || $full_width ? ' w-full' : '';
 $trigger_width    = $full_width ? ' flex-1' : '';
+$tone_class       = $tone === 'inverse' ? ' tabs-inverse' : '';
 
 if ($id === '' || $items === []) {
   return;
@@ -63,9 +69,31 @@ $render_trigger = static function (array $item) use ($count_variant): void {
   <?php
 };
 
+$render_divider = static function (array $item) use ($split_at_divider): void {
+  if (!($item['divider_before'] ?? false)) {
+    return;
+  }
+  ?>
+  <span aria-hidden="true"
+    class="tabs-divider w-px self-center h-3<?= $split_at_divider ? ' shrink-0 ml-auto' : ''; ?> bg-tone-300">
+  </span>
+  <?php
+};
+
 ?>
-<?php if ($mode === 'controls'): ?>
-<div class="tabs tabs-<?= e($variant); ?> tabs-<?= e($size); ?> min-w-0">
+<?php if ($mode === 'links'): ?>
+<nav aria-label="<?= e($label); ?>" class="tabs tabs-<?= e($variant); ?> tabs-<?= e($size); ?><?= $tone_class; ?> min-w-0">
+  <div class="tabs-list<?= $list_width; ?>">
+    <?php foreach ($items as $item_key => $item): ?>
+      <?php $render_divider($item); ?>
+      <a id="<?= e($id . '-link-' . $item_key); ?>" href="<?= e($item['href'] ?? ''); ?>"
+        <?= $item_key === $active ? 'aria-current="page"' : ''; ?>
+        class="tabs-trigger<?= $trigger_width; ?> inline-flex items-center"><?php $render_trigger($item); ?></a>
+    <?php endforeach; ?>
+  </div>
+</nav>
+<?php elseif ($mode === 'controls'): ?>
+<div class="tabs tabs-<?= e($variant); ?> tabs-<?= e($size); ?><?= $tone_class; ?> min-w-0">
   <div role="group" aria-label="<?= e($label); ?>" class="tabs-list<?= $list_width; ?>">
     <?php foreach ($items as $item_key => $item): ?>
       <button id="<?= e($id . '-control-' . $item_key); ?>" type="button"
@@ -75,14 +103,10 @@ $render_trigger = static function (array $item) use ($count_variant): void {
   </div>
 </div>
 <?php else: ?>
-<div class="tabs tabs-<?= e($variant); ?> tabs-<?= e($size); ?> min-w-0 js-component-tabs">
+<div class="tabs tabs-<?= e($variant); ?> tabs-<?= e($size); ?><?= $tone_class; ?> min-w-0 js-component-tabs">
   <div role="tablist" aria-label="<?= e($label); ?>" class="tabs-list<?= $list_width; ?>">
     <?php foreach ($items as $item_key => $item): ?>
-      <?php if ($item['divider_before'] ?? false): ?>
-        <span aria-hidden="true"
-          class="tabs-divider w-px self-center h-3<?= $split_at_divider ? ' shrink-0 ml-auto' : ''; ?> bg-tone-300">
-        </span>
-      <?php endif; ?>
+      <?php $render_divider($item); ?>
       <button id="<?= e($id . '-tab-' . $item_key); ?>" type="button" role="tab"
         aria-controls="<?= e($id . '-panel-' . $item_key); ?>"
         aria-selected="<?= $item_key === $active ? 'true' : 'false'; ?>"

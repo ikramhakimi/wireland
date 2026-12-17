@@ -37,7 +37,6 @@ $page_header = [
 ?>
 <section class="section-overview" aria-labelledby="dashboard-title">
   <div class="section-content">
-    <?php component('dashboard/header', $page_header); ?>
 
     <section class="section-business mt-10" aria-labelledby="business-title">
       <div class="summary-cards grid gap-4">

@@ -10,8 +10,10 @@
  * Data: items (list of label, value, href optional: renders the value as a link, e.g. mailto:/tel:), layout ('inline' | 'grid' | 'rows'; default 'grid'),
  *       columns (2 | 3, grid only; default 2), class (extra classes). Items with an empty value are skipped.
  *       Grid only: value_size ('default' | 'large').
- *       Rows only: size ('default' | 'comfortable' | 'spacious'), value_align ('left' | 'right'),
- *       text_size ('small' | 'inherit'; default 'small': 'inherit' drops text-sm so the list follows its parent).
+ *       Rows only: size ('compact' | 'default' | 'comfortable' | 'spacious'), dividers (bool; default true),
+ *       value_align ('left' | 'right'),
+ *       text_size ('small' | 'inherit'; default 'small': 'inherit' drops text-sm so the list follows its parent),
+ *       label_width ('half' | 'third'; default 'half': 'third' gives the value two of three columns).
  */
 $items   = array_values(array_filter(
   $items ?? [],
@@ -20,11 +22,15 @@ $items   = array_values(array_filter(
 $layout  = in_array($layout ?? '', ['inline', 'grid', 'rows'], true) ? $layout : 'grid';
 $columns = ($columns ?? 2) === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2';
 $class   = $class ?? '';
-$row_padding = ['default' => 'py-1.5', 'comfortable' => 'py-2', 'spacious' => 'py-3'];
+$row_padding = ['compact' => 'py-1', 'default' => 'py-1.5', 'comfortable' => 'py-2', 'spacious' => 'py-3'];
 $row_pad     = $row_padding[$size ?? 'default'] ?? $row_padding['default'];
+$row_dividers = ($dividers ?? true) ? ' divide-y divide-dashed divide-tone-200' : '';
 $value_align = ($value_align ?? 'left') === 'right' ? ' text-right' : '';
 $rows_text   = ($text_size ?? 'small') === 'inherit' ? '' : ' text-sm';
 $grid_value_size = ($value_size ?? 'default') === 'large' ? 'text-lg' : 'text-sm';
+$label_third     = ($label_width ?? 'half') === 'third';
+$rows_columns    = $label_third ? 'grid-cols-3' : 'grid-cols-2';
+$rows_value_span = $label_third ? ' col-span-2' : '';
 $styles  = [
   'inline' => [
     'list'  => 'flex flex-wrap gap-x-6 gap-y-1 text-xs',
@@ -39,10 +45,10 @@ $styles  = [
     'value' => 'mt-1 ' . $grid_value_size . ' font-medium text-pretty color-strong',
   ],
   'rows'   => [
-    'list'  => 'grid' . $rows_text . ' divide-y divide-dashed divide-tone-300',
-    'item'  => 'grid grid-cols-2 items-baseline gap-4 ' . $row_pad,
+    'list'  => 'grid' . $rows_text . $row_dividers,
+    'item'  => 'grid ' . $rows_columns . ' items-baseline gap-4 ' . $row_pad,
     'label' => 'color-muted',
-    'value' => 'text-pretty color-strong' . $value_align,
+    'value' => 'text-pretty color-strong' . $rows_value_span . $value_align,
   ],
 ];
 $style = $styles[$layout];

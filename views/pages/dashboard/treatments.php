@@ -142,7 +142,7 @@ $edit_url   = asset_url('dashboard/treatment-edit/');
 
       <form method="get" action="<?= asset_url('dashboard/treatments/'); ?>" aria-label="Filter treatments"
         class="data-table-filters flex gap-2 w-full min-w-0 sm:w-auto js-component-ui-overview-filters">
-        <?php // The topbar finder owns the search; keep it and the status view when the type filter changes. ?>
+        <?php // The navigation finder owns the search; keep it and the status view when the type filter changes. ?>
         <?php foreach (['q' => $query, 'status' => $status] as $name => $value): ?>
           <?php if ($value !== ''): ?>
             <input type="hidden" name="<?= e($name); ?>" value="<?= e($value); ?>">

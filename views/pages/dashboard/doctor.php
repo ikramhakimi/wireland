@@ -26,6 +26,7 @@ $treatments      = require __DIR__ . '/../../../includes/dashboard-treatments-da
 $doctor_id       = is_string($_GET['id'] ?? null) ? $_GET['id'] : '';
 $doctor          = $doctors[$doctor_id] ?? null;
 $page_title      = $doctor['name'] ?? 'Doctor Not Found';
+$page_heading_id = 'doctor-title';
 $doctors_url     = asset_url('dashboard/doctors/');
 if ($doctor === null) {
   http_response_code(404);
@@ -197,8 +198,7 @@ $activity_cards = array_merge(
 );
 
 ?>
-<?php // Min height: dashboard-main (100dvh - 1.25rem) minus the 49px menu, so the sidebar border reaches the bottom. ?>
-<section class="doctor-page lg:flex lg:min-h-[calc(100dvh-1.25rem-3.0625rem)]"
+<section class="doctor-page lg:flex"
   aria-labelledby="doctor-title">
   <div class="doctor-sidebar min-w-0 lg:w-100 lg:shrink-0 lg:border-r lg:border-tone-200">
     <div class="doctor-sidebar-header px-4 py-6 md:p-6">
@@ -206,9 +206,6 @@ $activity_cards = array_merge(
         <?php if ($doctor !== null): ?>
           <?php component('thumbnail', $photo); ?>
         <?php endif; ?>
-        <h1 id="doctor-title" class="section-title text-xl font-medium color-strong">
-          <?= e($page_title); ?>
-        </h1>
         <?php if ($status_badge !== null): ?>
           <div class="doctor-status mt-2">
             <?php component('badge', $status_badge); ?>

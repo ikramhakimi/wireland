@@ -17,24 +17,7 @@ $page_current     = 'account-profile';
 $account = require __DIR__ . '/../../../includes/account-data.php';
 $client  = $account['client'];
 
-$malaysia_states = [
-  'johor'           => 'Johor',
-  'kedah'           => 'Kedah',
-  'kelantan'        => 'Kelantan',
-  'kuala-lumpur'    => 'W.P. Kuala Lumpur',
-  'labuan'          => 'W.P. Labuan',
-  'melaka'          => 'Melaka',
-  'negeri-sembilan' => 'Negeri Sembilan',
-  'pahang'          => 'Pahang',
-  'penang'          => 'Pulau Pinang',
-  'perak'           => 'Perak',
-  'perlis'          => 'Perlis',
-  'putrajaya'       => 'W.P. Putrajaya',
-  'sabah'           => 'Sabah',
-  'sarawak'         => 'Sarawak',
-  'selangor'        => 'Selangor',
-  'terengganu'      => 'Terengganu',
-];
+$malaysia_states = require __DIR__ . '/../../../includes/malaysia-states.php';
 
 $details_fields = [
   [

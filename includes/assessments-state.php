@@ -474,6 +474,7 @@ $queue_url   = asset_url($queue_path);
 $queue_keys  = [
   'dashboard/workflow-list/'         => 'workflow-list',
   'dashboard/workflow-list-sidebar/' => 'workflow-list-sidebar',
+  'doctor/'                          => 'doctor',
 ];
 $queue_query = isset($queue_keys[$queue_path]) ? '&queue=' . $queue_keys[$queue_path] : '';
 $review_url  = static fn (string $id): string => asset_url('dashboard/assessment/')

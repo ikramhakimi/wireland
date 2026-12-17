@@ -9,6 +9,7 @@
  *       redirects to Clients, which shows "Client registered."
  */
 $page_title       = 'Register Client';
+$page_heading_id  = 'register-client-title';
 $page_description = 'Register a client from the dashboard.';
 $page_current     = 'clients';
 $registration     = require __DIR__ . '/../../../includes/dashboard-client-registration-state.php';
@@ -115,9 +116,6 @@ $cancel_button = [
 
 ?>
 <section class="min-w-0" aria-labelledby="register-client-title">
-  <header class="section-header">
-    <h1 id="register-client-title" class="section-title text-xl font-medium color-strong">Register Client</h1>
-  </header>
   <form action="<?= e(asset_url('dashboard/client-register/')); ?>" method="post"
     class="client-registration grid min-w-0 max-w-2xl gap-4 mt-6">
     <input type="hidden" name="token" value="<?= e($registration['token']); ?>">

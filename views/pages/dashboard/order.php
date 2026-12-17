@@ -19,6 +19,9 @@ $page_header = [
     ['label' => 'Back to Orders', 'href' => asset_url('dashboard/orders/'), 'color' => 'default'],
   ],
 ];
+// App layout: the back link sits in the trail above the heading instead of a header button.
+$page_back    = ['label' => 'Back to Orders', 'href' => asset_url('dashboard/orders/')];
+$page_actions = [];
 
 if ($order !== null) {
   $client_id   = $order['client_id'];
@@ -48,6 +51,46 @@ if ($order !== null) {
       'done'  => $order[$key] !== '',
     ];
   }
+  // Ship To: the client's address from the Clients directory, as label lines. The district line is left out when it
+  // repeats the city (Kuala Lumpur, Kuala Lumpur).
+  $client          = $order_state['directory'][$client_id] ?? [];
+  $address         = $client['address'] ?? null;
+  $malaysia_states = require __DIR__ . '/../../../includes/malaysia-states.php';
+  $ship_to         = $address === null ? [] : array_values(array_filter([
+    $address['street'],
+    $address['postcode'] . ' ' . $address['city'],
+    implode(', ', array_filter([
+      ($address['district'] ?? '') !== $address['city'] ? ($address['district'] ?? '') : '',
+      $malaysia_states[$address['state']] ?? '',
+    ], 'strlen')),
+  ], 'strlen'));
+  $ship_to_card    = [
+    'title'   => 'Ship To',
+    'content' => static function () use ($order_state, $client_id, $client, $ship_to): void {
+      if ($ship_to === []) {
+        ?>
+        <p class="order-ship-to-empty text-base text-pretty color-muted">No delivery address recorded.</p>
+        <?php
+        return;
+      }
+      ?>
+      <address class="order-ship-to grid gap-1 text-base not-italic color-default">
+        <span class="order-ship-to-name font-medium color-strong">
+          <?= e($order_state['clients'][$client_id]['name']); ?>
+        </span>
+        <?php foreach ($ship_to as $line): ?>
+          <span class="order-ship-to-line"><?= e($line); ?></span>
+        <?php endforeach; ?>
+        <?php if (($client['phone'] ?? '') !== ''): ?>
+          <a href="tel:<?= e(preg_replace('/[^0-9+]/', '', $client['phone'])); ?>"
+            class="order-ship-to-phone mt-2 tabular-nums color-strong underline-offset-4 hover:underline">
+            <?= e($client['phone']); ?>
+          </a>
+        <?php endif; ?>
+      </address>
+      <?php
+    },
+  ];
   $shipment = [
     ['label' => 'Courier', 'value' => $order['courier']],
     ['label' => 'Tracking Number', 'value' => $order['tracking']],
@@ -290,7 +333,6 @@ if ($order !== null) {
 }
 ?>
 <section class="section-order" aria-labelledby="order-title">
-  <?php component('dashboard/header', $page_header); ?>
   <?php if ($order !== null): ?>
     <?php if ($delivery_flash !== null): ?>
       <?php component('alert', $delivery_flash); ?>
@@ -301,7 +343,8 @@ if ($order !== null) {
         <?php component('card', $items_card); ?>
         <?php component('card', $follow_ups_card); ?>
       </div>
-      <aside class="order-shipment min-w-0" aria-label="Delivery">
+      <aside class="order-shipment grid min-w-0 gap-6" aria-label="Delivery">
+        <?php component('card', $ship_to_card); ?>
         <?php component('card', $delivery_card); ?>
       </aside>
     </div>

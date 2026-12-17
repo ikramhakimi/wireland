@@ -80,10 +80,10 @@ return [
     'approve'  => 'Approve Refill',
   ],
   'clients' => [
-    'CL-2001' => ['name' => 'Aisyah Rahman', 'phone' => '012-345 6789', 'sex' => 'female'],
+    'CL-2001' => ['name' => 'Aisyah Rahman', 'phone' => '012-345-6789', 'sex' => 'female'],
     'CL-1003' => ['name' => 'Daniel Tan Jun Wei', 'phone' => '012-8800-0102', 'sex' => 'male'],
     'CL-1004' => ['name' => 'Siti Farah binti Mohd Azman', 'phone' => '019-6630-0245', 'sex' => 'female'],
-    'CL-1005' => ['name' => 'Arjun Kumar Rajendran', 'phone' => '017-2210-0311', 'sex' => 'male'],
+    'CL-1005' => ['name' => 'Arjun Kumar Rajendran', 'phone' => '016-5580-0316', 'sex' => 'male'],
   ] + $follow_up_clients,
   'records'  => [
     // Aisyah: first two orders of her prescription solution, archived on /account by the newer order.

@@ -33,7 +33,8 @@ $design_finder_sizes = [
       A text input and action button inside one field outline. The action uses the shared small button (32px).
       Use <code>'variant' => 'finder'</code> for a search input with a submit icon on the left.
       Choose <code>'size' => 'small'</code> (32 px) for compact toolbars or <code>'size' => 'default'</code> (40 px)
-      for standard forms. Place the component inside a form to submit its value.
+      for standard forms. Set <code>'tone' => 'inverse'</code> on a finder that sits on a dark surface.
+      Place the component inside a form to submit its value.
     </p>
     <p class="section-source mt-3 text-sm color-muted">
       Source: <code>views/components/forms/input-group.php</code>
@@ -61,6 +62,15 @@ $design_finder_sizes = [
           ])); ?>
         </form>
       <?php endforeach; ?>
+      <form action="<?= asset_url('design'); ?>#design-input-group" method="get"
+        class="input-group-demo input-group-demo-inverse max-w-xl p-4 rounded-md bg-tone-900">
+        <h4 class="input-group-demo-title mb-2 text-sm font-medium color-invert-strong">Inverse (Small)</h4>
+        <?php component('forms/input-group', array_replace($design_finder, [
+          'id'   => 'design-finder-inverse',
+          'size' => 'small',
+          'tone' => 'inverse',
+        ])); ?>
+      </form>
     </div>
   </div>
 </section>

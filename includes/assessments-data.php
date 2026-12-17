@@ -35,20 +35,7 @@ return [
   // their replies post back to this session.
   'account_client' => 'CL-2001',
   // Clients missing from includes/dashboard-clients-data.php (same fields).
-  'clients'        => [
-    'CL-2001' => [
-      'id'                 => 'CL-2001',
-      'name'               => 'Aisyah Rahman',
-      'email'              => 'aisyah@example.com',
-      'phone'              => '012-345 6789',
-      'last_visit'         => '',
-      'clinic_visits'      => 0,
-      'treatment'          => 'Prescription solution (online plan)',
-      'purchase'           => 'Minoxidil 5% Solution',
-      'purchase_date'      => '',
-      'products_purchased' => 3,
-    ],
-  ],
+  'clients'        => [],
   'rules'           => [
     'reviewed_days' => 14,
     'text_max'      => 1000,
@@ -147,6 +134,18 @@ return [
     'tried'    => ['short' => 'Tried', 'group' => 'hair'],
     'health'   => ['short' => 'Health', 'group' => 'health'],
     'goal'     => ['short' => 'Goal', 'group' => 'health'],
+  ],
+  // Answers as one paragraph (dashboard/assessment-story): text around each answer, by quiz question ID.
+  // Profile answers have no template; they open the paragraph. Used by the assessment and client pages.
+  'story_templates' => [
+    'changes'  => ['before' => '', 'after' => ', first noticed '],
+    'duration' => ['before' => '', 'after' => ' and '],
+    'progress' => ['before' => '', 'after' => '. '],
+    'family'   => ['before' => 'Family history: ', 'after' => '. '],
+    'scalp'    => ['before' => 'Scalp: ', 'after' => '. '],
+    'tried'    => ['before' => 'Tried: ', 'after' => '. '],
+    'health'   => ['before' => 'Health: ', 'after' => '. '],
+    'goal'     => ['before' => 'Goal: ', 'after' => '.'],
   ],
   // Demo only: stands in for the client's answer until /account replies reach the dashboard.
   'demo_reply'      => 'Thanks, doctor. Here is the extra information you asked for.',

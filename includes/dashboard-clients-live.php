@@ -9,7 +9,8 @@
  * Data: assessment (Pending Review | Reviewed | Not Submitted, mapping in docs/flow-assessment.md), assessment_detail
  *       (status · ID · submitted, of the current round), treatment, reviewing_doctor (claiming doctor of the current
  *       round, '' when unclaimed), next_follow_up (Y-m-d of the earliest open follow-up, or null), follow_up_status (Overdue | Due |
- *       Upcoming | Not Scheduled), progress, purchase, purchase_date, purchase_total, purchase_status.
+ *       Upcoming | Not Scheduled), progress, purchase, purchase_date, purchase_total, purchase_status,
+ *       products_purchased (units across all the client's orders).
  */
 
 $live_assessments = (static fn (bool $assessment_read_only): array => require __DIR__ . '/assessments-state.php')(true);
@@ -79,33 +80,39 @@ return static function (string $client_id) use (
   $last      = $recorded[0] ?? null;
   $last_item = $last !== null ? $live_row_item($last) : null;
 
-  // Orders: the newest order.
-  $order      = array_values($live_orders['by_client'][$client_id] ?? [])[0] ?? null;
+  // Orders: the newest order, and every unit the client has ordered.
+  $own_orders = array_values($live_orders['by_client'][$client_id] ?? []);
+  $order      = $own_orders[0] ?? null;
+  $units      = array_sum(array_map(
+    static fn (array $order): int => array_sum(array_column($order['items'], 'qty')),
+    $own_orders,
+  ));
   $item_names = static fn (array $order): string => implode(', ', array_map(
     static fn (array $item): string => $live_orders['products'][$item['product_id']]['name'] ?? $item['product_id'],
     $order['items'],
   ));
 
   return [
-    'assessment'        => $latest === null ? 'Not Submitted' : $directory_status[$latest['status']],
-    'assessment_detail' => $latest === null ? 'Not Submitted' : implode(' · ', [
+    'assessment'         => $latest === null ? 'Not Submitted' : $directory_status[$latest['status']],
+    'assessment_detail'  => $latest === null ? 'Not Submitted' : implode(' · ', [
       $config['statuses'][$latest['status']]['label'],
       $latest['id'],
       'Submitted ' . assessment_label_date($latest['submitted']),
     ]),
-    'treatment'         => $treatment,
-    'reviewing_doctor'  => $live_assessments['doctors'][$latest['doctor'] ?? '']['name'] ?? '',
-    'next_follow_up'    => $next !== null ? $next['due'] : null,
-    'follow_up_status'  => $next === null ? 'Not Scheduled'
+    'treatment'          => $treatment,
+    'reviewing_doctor'   => $live_assessments['doctors'][$latest['doctor'] ?? '']['name'] ?? '',
+    'next_follow_up'     => $next !== null ? $next['due'] : null,
+    'follow_up_status'   => $next === null ? 'Not Scheduled'
       : ($next['due'] < $today ? 'Overdue' : ($next['due'] === $today ? 'Due' : 'Upcoming')),
-    'progress'          => $last_item === null ? 'No follow-up recorded yet.' : implode(' · ', [
+    'progress'           => $last_item === null ? 'No follow-up recorded yet.' : implode(' · ', [
       $last_item['outcome']['label'],
       $last_item['product']['name'],
       follow_up_label_date($last['done_on']),
     ]),
-    'purchase'          => $order !== null ? $item_names($order) : 'No orders yet',
-    'purchase_date'     => $order !== null ? ($live_orders['label_date'])($order['placed']) : '',
-    'purchase_total'    => $order !== null ? ($live_orders['label_total'])($live_orders['totals'][$order['id']]) : '',
-    'purchase_status'   => $order !== null ? $live_orders['delivery_badges'][$order['delivery']]['label'] : '',
+    'purchase'           => $order !== null ? $item_names($order) : 'No orders yet',
+    'purchase_date'      => $order !== null ? ($live_orders['label_date'])($order['placed']) : '',
+    'purchase_total'     => $order !== null ? ($live_orders['label_total'])($live_orders['totals'][$order['id']]) : '',
+    'purchase_status'    => $order !== null ? $live_orders['delivery_badges'][$order['delivery']]['label'] : '',
+    'products_purchased' => $units,
   ];
 };

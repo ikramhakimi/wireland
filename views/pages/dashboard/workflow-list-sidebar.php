@@ -368,9 +368,10 @@ $render_rows = static function (array $group_rows, string $group_key = '') use (
       <?php endif; ?>
       <header class="workflow-sidebar-content-header mb-4">
         <div class="workflow-sidebar-heading min-w-0">
-          <h1 id="workflow-sidebar-title" class="workflow-sidebar-title text-3xl font-semibold color-strong">
+          <?php // The layout renders the page h1, so the view title is an h2. ?>
+          <h2 id="workflow-sidebar-title" class="workflow-sidebar-title text-3xl font-semibold color-strong">
             <?= e($content_title); ?>
-          </h1>
+          </h2>
           <p class="workflow-sidebar-meta mt-1 text-base color-muted">
             <?= $row_count; ?> <?= $row_count === 1 ? 'assessment' : 'assessments'; ?>
             <?php if ($is_search && $rows !== []): ?>

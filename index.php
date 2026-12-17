@@ -60,6 +60,17 @@ if ($route === '' && preg_match('/^shop\/([a-z0-9]+(?:-[a-z0-9]+)*)$/', $uri, $r
   $route_params['slug'] = $route_match[1];
 }
 
+// Layout for the route: design reference, app (dashboard and doctor pages) or the public site.
+$is_app_route = $uri === 'dashboard' || strpos($uri, 'dashboard/') === 0
+  || $uri === 'doctor' || strpos($uri, 'doctor/') === 0;
+if ($uri === 'design') {
+  $layout_file = 'layout-design.php';
+} elseif ($is_app_route) {
+  $layout_file = 'layout-app.php';
+} else {
+  $layout_file = 'layout.php';
+}
+
 ob_start();
 if ($route !== '') {
   include $route;
@@ -69,10 +80,4 @@ if ($route !== '') {
 }
 $content = ob_get_clean();
 
-if ($uri === 'design') {
-  include __DIR__ . '/layout-design.php';
-} elseif ($uri === 'dashboard' || strpos($uri, 'dashboard/') === 0) {
-  include __DIR__ . '/layout-dashboard.php';
-} else {
-  include __DIR__ . '/layout.php';
-}
+include __DIR__ . '/' . $layout_file;

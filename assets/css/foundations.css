@@ -86,9 +86,10 @@
   }
 }
 
-/* Dashboard uses a denser type scale: lg 15px, base 13px (default text and controls), sm 12px, xs 11px. */
+/* The app (dashboard and design reference) uses a denser type scale: lg 15px, base 13px (default text and
+   controls), sm 12px, xs 11px. */
 @layer base {
-  .dashboard-body {
+  .app-body {
     --text-lg:   0.9375rem;
     --text-base: 0.8125rem;
     --text-sm:   0.75rem;

@@ -68,6 +68,7 @@ return [
       'street'   => '12, Jalan Datuk Sulaiman, Taman Tun Dr Ismail',
       'city'     => 'Kuala Lumpur',
       'postcode' => '60000',
+      'district' => 'Kuala Lumpur',
       'state'    => 'kuala-lumpur',
     ],
     // Contact preferences; keys match the profile switches.

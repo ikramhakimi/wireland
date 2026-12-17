@@ -141,8 +141,10 @@ $team_members = [
   ['name' => 'Farid Hassan', 'email' => 'farid@wireland.my', 'role' => 'Operations'],
 ];
 
-$page_title = $settings_sections[$section_key]['label'] . ' Settings';
-$page_header = [
+$page_title   = $settings_sections[$section_key]['label'] . ' Settings';
+// App layout heading: "Store Settings" reads clearer above the page than the section label alone.
+$page_heading = $page_title;
+$page_header  = [
   'title'    => $settings_sections[$section_key]['label'],
   'title_id' => 'settings-title',
 ];
@@ -234,7 +236,6 @@ $render_navigation = static function (string $id_prefix) use ($settings_sections
     </details>
 
     <div class="settings-content min-w-0 flex-1 lg:py-6">
-      <?php component('dashboard/header', $page_header); ?>
 
       <?php if ($section_key === 'team'): ?>
         <?php component('card', [

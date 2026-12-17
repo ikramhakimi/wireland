@@ -4,7 +4,7 @@
  * Component: Dashboard Header
  * Purpose: Consistent page heading and navigation for dashboard pages.
  * Structure: Optional avatar beside title and description, optional button actions.
- *            Breadcrumbs render in the dashboard topbar.
+ *            Used by the design reference layout; app pages pass this config as $page_header to layout-app.php.
  * Data: title (required), title_id, title_hook, description, actions (button configs),
  *       avatar (thumbnail config, optional; e.g. a client's gender avatar).
  *       title_hook preserves page-specific JS bindings.

@@ -7,7 +7,7 @@
 $config   = $follow_ups['config'];
 $products = $follow_ups['products'];
 $today    = $follow_ups['today'];
-// Clients with a dashboard client page (the demo /account client is not in the directory).
+// Clients with a dashboard client page (the Workflow List demo clients are not in the directory).
 $directory_ids = array_column(
   array_merge(array_values($_SESSION['dashboard_clients'] ?? []), require __DIR__ . '/dashboard-clients-data.php'),
   'id',

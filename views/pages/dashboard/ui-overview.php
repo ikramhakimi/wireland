@@ -865,7 +865,6 @@ $overview_tabs = [
 ?>
 <section class="section-ui-overview" aria-labelledby="<?= e($page_header['title_id']); ?>">
   <div class="section-content">
-    <?php component('dashboard/header', $page_header); ?>
     <?php if ($datatable_variant !== null): ?>
       <div class="section-demo pb-6">
         <?php if ($datatable_variant === 'thumbnail'): ?>

@@ -41,23 +41,18 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
   if ($errors === []) {
     $client_id = 'CL-' . strtoupper(bin2hex(random_bytes(4)));
     $_SESSION['dashboard_clients'][$client_id] = [
-      'id'                 => $client_id,
-      'name'               => $values['name'],
-      'sex'                => $values['sex'],
-      'email'              => $values['email'],
-      'phone'              => $values['phone'],
-      'assessment'         => 'Not Submitted',
-      'last_visit'         => null,
-      'clinic_visits'      => 0,
-      'next_follow_up'     => null,
-      'treatment'          => 'No prescription recorded',
-      'progress'           => 'No progress update recorded.',
-      'purchase'           => 'No purchase recorded',
-      'purchase_date'      => '',
-      'purchase_total'     => '',
-      'purchase_status'    => '',
-      'products_purchased' => 0,
-      'clinic_note'        => 'No clinic visit recorded.',
+      'id'            => $client_id,
+      'name'          => $values['name'],
+      'sex'           => $values['sex'],
+      'email'         => $values['email'],
+      'phone'         => $values['phone'],
+      // The form does not collect these yet: the client page skips empty rows.
+      'date_of_birth' => '',
+      'registered_on' => (new DateTimeImmutable('today', new DateTimeZone('Asia/Kuala_Lumpur')))->format('Y-m-d'),
+      'address'       => null,
+      'last_visit'    => null,
+      'clinic_visits' => 0,
+      'clinic_note'   => 'No clinic visit recorded.',
     ];
     $_SESSION['dashboard_client_registered'] = true;
     header('Location: ' . asset_url('dashboard/clients/'), true, 303);

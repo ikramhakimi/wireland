@@ -428,7 +428,6 @@ $editor_tabs = [
 
 ?>
 <section class="min-w-0" aria-labelledby="treatment-title">
-  <?php component('dashboard/header', $page_header); ?>
   <?php if ($treatment_found): ?>
     <form method="dialog" data-treatment-id="<?= e($treatment_id); ?>"
       class="treatment-editor grid min-w-0 gap-4 mt-8">

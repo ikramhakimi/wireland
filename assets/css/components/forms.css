@@ -13,9 +13,9 @@
     @apply w-full text-sm rounded-md border border-tone-300 bg-white color-strong;
   }
 
-  /* Dashboard labels and controls use the dashboard base size (13px). */
-  :where(.dashboard-body) .field .field-label,
-  :where(.dashboard-body) .field .field-control {
+  /* App labels and controls use the app base size (13px). */
+  :where(.app-body) .field .field-label,
+  :where(.app-body) .field .field-control {
     @apply text-base;
   }
 
@@ -88,7 +88,7 @@
     @apply inline-flex items-center gap-3 min-h-6 text-sm font-normal color-default;
   }
 
-  :where(.dashboard-body) .choice-label {
+  :where(.app-body) .choice-label {
     @apply text-base;
   }
 

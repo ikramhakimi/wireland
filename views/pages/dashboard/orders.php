@@ -183,7 +183,7 @@ $id_link_class = 'data-table-reference shrink-0 tabular-nums color-muted hover:u
       <form method="get" action="<?= asset_url('dashboard/orders/'); ?>" aria-label="Filter orders"
         class="data-table-filters flex flex-wrap items-center gap-2 w-full min-w-0 sm:w-auto
           js-component-ui-overview-filters">
-        <?php // The topbar finder owns the search; keep it, the delivery view and product when a filter changes. ?>
+        <?php // The navigation finder owns the search; keep it, the delivery view and product when a filter changes. ?>
         <?php foreach (['q' => $query, 'delivery' => $delivery, 'product' => $product_id] as $name => $value): ?>
           <?php if ($value !== ''): ?>
             <input type="hidden" name="<?= e($name); ?>" value="<?= e($value); ?>">

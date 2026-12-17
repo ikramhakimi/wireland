@@ -330,7 +330,6 @@ $page_header = [
 ];
 
 ?>
-  <?php component('dashboard/header', $page_header); ?>
   <?php if ($product !== null): ?>
     <form method="dialog" data-product-id="<?= e($product['id']); ?>" class="product-editor grid min-w-0 gap-6 mt-10 js-component-products-editor">
       <?php component('card', $edit_cards[0]); ?>

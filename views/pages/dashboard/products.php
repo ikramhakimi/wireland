@@ -179,7 +179,7 @@ $columns    = [
 
       <form method="get" action="<?= asset_url('dashboard/products/'); ?>" aria-label="Filter products"
         class="data-table-filters flex gap-2 w-full min-w-0 sm:w-auto js-component-ui-overview-filters">
-        <?php // The topbar finder owns the search; keep it and the view when a filter changes. ?>
+        <?php // The navigation finder owns the search; keep it and the view when a filter changes. ?>
         <?php foreach (['q' => $query, 'view' => $view] as $name => $value): ?>
           <?php if ($value !== ''): ?>
             <input type="hidden" name="<?= e($name); ?>" value="<?= e($value); ?>">

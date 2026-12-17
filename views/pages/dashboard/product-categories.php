@@ -89,7 +89,6 @@ $page_header = [
 ];
 
 ?>
-  <?php component('dashboard/header', $page_header); ?>
   <div class="section-content min-w-0 mt-10">
     <?php component('card', $list_card); ?>
   </div>

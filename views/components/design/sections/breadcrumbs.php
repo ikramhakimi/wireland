@@ -15,7 +15,8 @@ $design_breadcrumbs = [
     'title'       => 'Breadcrumbs',
     'description' => 'Use breadcrumbs to show where a page sits in a hierarchy. Link to parent pages and mark '
                    . 'the current page without making it a link. Small (default) suits page tops; use medium '
-                   . 'beside a dashboard title, such as in the dashboard topbar.',
+                   . 'beside a dashboard title. Set tone to inverse on a dark '
+                   . 'surface, such as the app header.',
     'sources'     => ['views/components/breadcrumbs.php'],
   ]); ?>
   <div class="section-content grid gap-10 mt-6 text-sm leading-relaxed">
@@ -26,6 +27,12 @@ $design_breadcrumbs = [
     <div class="section-demo p-10 text-base rounded-md border border-tone-200 bg-white">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Medium</h3>
       <?php component('breadcrumbs', ['size' => 'medium'] + $design_breadcrumbs); ?>
+    </div>
+    <div class="section-demo p-10 text-base rounded-md border border-tone-200 bg-white">
+      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Inverse</h3>
+      <div class="breadcrumbs-demo-inverse p-6 rounded-md bg-tone-900">
+        <?php component('breadcrumbs', ['tone' => 'inverse'] + $design_breadcrumbs); ?>
+      </div>
     </div>
   </div>
 </section>

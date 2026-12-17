@@ -8,6 +8,8 @@
  *       Items without href emit dropdown:select with detail.label for application handlers.
  *       modal (optional dialog ID) makes the item open that modal (needs assets/js/modal.js).
  *       trigger_color (optional button color for button and icon triggers; default 'default', 'ghost' for row menus).
+ *       trigger_icon (optional icon for the button trigger; defaults to the chevron for the placement).
+ *       trigger_class (optional extra classes for button and icon triggers, e.g. a focus outline on a dark surface).
  *       Load assets/js/overlays.js once. Requires browser support for the Popover API.
  */
 $id            = $id ?? '';
@@ -16,6 +18,8 @@ $groups        = $groups ?? [];
 $placement     = ($placement ?? 'down') === 'up' ? 'up' : 'down';
 $trigger       = in_array($trigger ?? '', ['button', 'text', 'icon'], true) ? $trigger : 'button';
 $trigger_color = $trigger_color ?? 'default';
+$trigger_icon  = $trigger_icon ?? ($placement === 'up' ? 'arrow-up-s-line' : 'arrow-down-s-line');
+$trigger_class = $trigger_class ?? '';
 $size          = $size ?? 'medium';
 $aria_label    = $aria_label ?? '';
 $align         = ($align ?? 'start') === 'end' ? 'end' : 'start';
@@ -42,10 +46,10 @@ if ($id === '' || $groups === []) {
     'size'          => $size,
     'variant'       => $trigger === 'icon' ? 'icon-only' : '',
     'aria_label'    => $aria_label,
-    'icon'          => $trigger === 'icon' ? 'more-2-fill' : ($placement === 'up' ? 'arrow-up-s-line' : 'arrow-down-s-line'),
+    'icon'          => $trigger === 'icon' ? 'more-2-fill' : $trigger_icon,
     'aria_controls' => $id,
     'js_hook'       => 'js-component-dropdown-trigger',
-  ]); ?>
+  ] + ($trigger_class !== '' ? ['class' => $trigger_class] : [])); ?>
   <?php endif; ?>
   <div id="<?= e($id); ?>" popover="auto" role="menu" aria-label="<?= e($label); ?>"
     class="dropdown-menu fixed inset-auto w-56 max-w-[calc(100vw-2rem)] m-0 p-1 rounded-lg border border-tone-200 bg-white color-default overflow-y-auto overscroll-contain

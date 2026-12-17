@@ -35,7 +35,6 @@ $flow_links = [
 $flow_diagrams = flow_doc_diagrams('flow-assessment.md');
 ?>
 <section class="flow-page" aria-labelledby="<?= e($page_header['title_id']); ?>">
-  <?php component('dashboard/header', $page_header); ?>
 
   <div class="flow-list grid gap-6">
     <?php foreach ($flow_diagrams as $diagram): ?>

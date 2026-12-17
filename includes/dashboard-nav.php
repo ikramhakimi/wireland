@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Dashboard navigation data, shared by the sidebar (links) and the layout (topbar page icon).
+ * Dashboard navigation data: the source of the app layout links (includes/app-nav.php).
  * Returns: overview (link), groups (title, links), settings (link).
  *          Link: label, href, current (page_current values that mark it current), optional icon.
  */
@@ -61,57 +61,6 @@ $nav_groups   = [
         'href'    => asset_url('dashboard/treatments/'),
         'current' => ['treatments'],
         'icon'    => 'capsule-line',
-      ],
-    ],
-  ],
-  [
-    'title' => t('dashboard.nav.system.title'),
-    'links' => [
-      ['label' => t('dashboard.nav.system.ui_overview'), 'href' => asset_url('dashboard/ui-overview/'), 'current' => ['ui-overview']],
-      [
-        'label'   => t('dashboard.nav.system.datatable_base'),
-        'href'    => asset_url('dashboard/datatable-base/'),
-        'current' => ['datatable-base'],
-      ],
-      [
-        'label'   => t('dashboard.nav.system.datatable_thumbnail'),
-        'href'    => asset_url('dashboard/datatable-thumbnail/'),
-        'current' => ['datatable-thumbnail'],
-      ],
-      [
-        'label'   => t('dashboard.nav.system.workflow_list'),
-        'href'    => asset_url('dashboard/workflow-list/'),
-        'current' => ['workflow-list'],
-      ],
-      [
-        'label'   => t('dashboard.nav.system.workflow_list_sidebar'),
-        'href'    => asset_url('dashboard/workflow-list-sidebar/'),
-        'current' => ['workflow-list-sidebar'],
-      ],
-    ],
-  ],
-  [
-    'title' => t('dashboard.nav.flows.title'),
-    'links' => [
-      [
-        'label'   => t('dashboard.nav.flows.assessment'),
-        'href'    => asset_url('dashboard/flow-assessment/'),
-        'current' => ['flow-assessment'],
-      ],
-      [
-        'label'   => t('dashboard.nav.flows.operations'),
-        'href'    => asset_url('dashboard/flow-dashboard-operations/'),
-        'current' => ['flow-dashboard-operations'],
-      ],
-      [
-        'label'   => t('dashboard.nav.flows.follow_ups'),
-        'href'    => asset_url('dashboard/flow-follow-ups/'),
-        'current' => ['flow-follow-ups'],
-      ],
-      [
-        'label'   => t('dashboard.nav.flows.client_journey'),
-        'href'    => asset_url('dashboard/flow-client-journey/'),
-        'current' => ['flow-client-journey'],
       ],
     ],
   ],

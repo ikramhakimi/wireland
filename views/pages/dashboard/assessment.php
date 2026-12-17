@@ -26,7 +26,7 @@
  *            Prototype: ?state= (includes/preview-states.php 'assessment') overlays sample workflow fields on GET
  *            (includes/assessment-preview-data.php); forms still post to the live record. Preview switcher last.
  * Data: includes/assessments-state.php (session demo records, POST actions). ?id=<assessment id>.
- *       Optional ?queue=workflow-list keeps the return link and review forms tied to the alternate queue.
+ *       Optional ?queue keeps the return link and review forms tied to the originating queue.
  *       includes/checkin-data.php (renewal check-in questions).
  *       includes/follow-ups-state.php (self check-ins and refill decisions).
  * Flow and rules: docs/flow-assessment.md.
@@ -39,12 +39,16 @@ $list_queues      = [
   'workflow-list'         => 'dashboard.nav.system.workflow_list',
   'workflow-list-sidebar' => 'dashboard.nav.system.workflow_list_sidebar',
 ];
-$queue_key        = (string) ($_GET['queue'] ?? '');
-$from_list        = isset($list_queues[$queue_key]);
-$page_nav_current = $from_list ? $queue_key : 'assessments';
-$queue_label      = t($list_queues[$queue_key] ?? 'dashboard.nav.clinical.assessments');
+$queue_key        = is_string($_GET['queue'] ?? null) ? $_GET['queue'] : '';
+$from_list        = $queue_key === 'doctor' || isset($list_queues[$queue_key]);
+$page_nav_current = $from_list && $queue_key !== 'doctor' ? $queue_key : 'assessments';
+$queue_label      = $queue_key === 'doctor'
+  ? 'Doctor Dashboard'
+  : t($list_queues[$queue_key] ?? 'dashboard.nav.clinical.assessments');
 
-if ($from_list) {
+if ($queue_key === 'doctor') {
+  $assessment_queue_path = 'doctor/';
+} elseif ($from_list) {
   $assessment_queue_path = 'dashboard/' . $queue_key . '/';
 }
 
@@ -73,8 +77,14 @@ if ($record !== null && $preview_key !== 'live') {
 }
 
 $client      = $record !== null ? ($assessments['clients'][$record['client_id']] ?? []) : [];
+// Purchases and treatment come from the live orders and assessments (includes/dashboard-clients-live.php), not the
+// directory seed, so this panel agrees with the client page and the Clients list.
+if ($record !== null) {
+  $client_live = (static fn (): callable => require __DIR__ . '/../../../includes/dashboard-clients-live.php')();
+  $client      = array_merge($client, $client_live($record['client_id']));
+}
 $client_name = $client['name'] ?? ($record['client_id'] ?? '');
-// Client record link, only for clients in the Clients directory (the demo /account client is not listed).
+// Client record link, only for clients in the Clients directory (the Workflow List demo clients are not listed).
 $client_ids  = array_column(require __DIR__ . '/../../../includes/dashboard-clients-data.php', 'id');
 $client_url  = $record !== null && in_array($record['client_id'], $client_ids, true)
   ? client_url($record['client_id'])
@@ -136,18 +146,8 @@ $headline       = ['title' => '', 'text' => ''];
 $timeline_steps = [];
 $timeline_items = [];
 
-// Answers as one paragraph (dashboard/assessment-story): text around each answer, by quiz question ID.
-// Profile answers have no template; they show in the header.
-$story_templates = [
-  'changes'  => ['before' => '', 'after' => ', first noticed '],
-  'duration' => ['before' => '', 'after' => ' and '],
-  'progress' => ['before' => '', 'after' => '. '],
-  'family'   => ['before' => 'Family history: ', 'after' => '. '],
-  'scalp'    => ['before' => 'Scalp: ', 'after' => '. '],
-  'tried'    => ['before' => 'Tried: ', 'after' => '. '],
-  'health'   => ['before' => 'Health: ', 'after' => '. '],
-  'goal'     => ['before' => 'Goal: ', 'after' => '.'],
-];
+// Answers as one paragraph (dashboard/assessment-story), templates in includes/assessments-data.php.
+$story_templates = $config['story_templates'];
 
 $plan_groups     = [];
 $plan_follow_ups = null;
@@ -303,9 +303,14 @@ if ($record !== null) {
       'href'  => $client_phone !== '' ? 'tel:' . preg_replace('/[^0-9+]/', '', $client_phone) : '',
     ],
     ['label' => 'Email', 'value' => $client_email, 'href' => $client_email !== '' ? 'mailto:' . $client_email : ''],
-    ['label' => 'Last Purchase', 'value' => trim(($client['purchase'] ?? '') . ' · '
-      . assessment_label_date($client['purchase_date'] ?? ''), ' ·')],
-    ['label' => 'Products Purchased', 'value' => (string) ($client['products_purchased'] ?? '')],
+    // purchase_date is already a label (live summary).
+    [
+      'label' => 'Last Purchase',
+      'value' => trim(($client['purchase'] ?? '') . ' · ' . ($client['purchase_date'] ?? ''), ' ·'),
+    ],
+    // Skipped at 0: Last Purchase already reads "No orders yet".
+    ['label' => 'Products Purchased', 'value' => ($client['products_purchased'] ?? 0) > 0
+      ? (string) $client['products_purchased'] : ''],
     ['label' => 'Clinic Visits', 'value' => (string) ($client['clinic_visits'] ?? '')],
     ['label' => 'Last Visit', 'value' => assessment_label_date($client['last_visit'] ?? '')],
     ['label' => 'Treatment', 'value' => $client['treatment'] ?? ''],
@@ -1314,7 +1319,6 @@ if ($record !== null) {
         <?php endif; ?>
       </div>
     <?php endif; ?>
-    <?php component('dashboard/header', $page_header); ?>
 
     <?php if ($record !== null): ?>
       <?php component('dashboard/assessment-release', [

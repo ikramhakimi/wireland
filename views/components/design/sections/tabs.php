@@ -41,6 +41,23 @@ $design_tab_examples = [
   ['variant' => 'pill', 'title' => 'Pill'],
 ];
 
+$design_tabs_href    = asset_url('design') . '#design-tabs';
+$design_tabs_inverse = [
+  'id'               => 'design-tabs-inverse',
+  'label'            => 'Queue views',
+  'mode'             => 'links',
+  'tone'             => 'inverse',
+  'active'           => 'mine',
+  'count_variant'    => 'plain',
+  'split_at_divider' => true,
+  'items'            => [
+    'mine'     => ['label' => 'Mine', 'href' => $design_tabs_href, 'count' => 6],
+    'open'     => ['label' => 'Open', 'href' => $design_tabs_href, 'count' => 8, 'divider_before' => true],
+    'reviewed' => ['label' => 'Reviewed', 'href' => $design_tabs_href, 'count' => 13],
+    'activity' => ['label' => 'Activity', 'href' => $design_tabs_href],
+  ],
+];
+
 $design_tab_controls = [
   'placement' => [
     'label'   => 'Placement',
@@ -114,7 +131,9 @@ $design_tabs_form = [
                    . 'to move between tabs. Set icon_before, icon_after, or count per item in either mode. '
                    . 'Set count_variant to plain for muted counts without a background. In panels mode, '
                    . 'set split_at_divider with one divider_before item to align the second group to the end. '
-                   . 'Set full_width to stretch the row and give every tab the same width.',
+                   . 'Set full_width to stretch the row and give every tab the same width. Set mode to links '
+                   . 'when each tab is its own URL (items need href; the page renders the active view). '
+                   . 'Set tone to inverse for Underline tabs on a dark surface.',
     'sources'     => ['views/components/tabs.php'],
   ]); ?>
   <div class="section-content grid gap-10 mt-6 text-sm leading-relaxed">
@@ -152,6 +171,16 @@ $design_tabs_form = [
         </div>
       </div>
     <?php endforeach; ?>
+    <div class="section-demo p-10 text-base rounded-md border border-tone-200 bg-white">
+      <h3 class="section-demo-title -ml-5 -mt-5 mb-4 text-title-sm font-semibold color-strong">Links, Inverse</h3>
+      <p class="section-demo-description mb-6 text-sm color-muted">
+        Links mode with tone inverse, as in the app header: one URL per view, the current view marked with
+        aria-current. Inverse is Underline only; the dark surface edge replaces the divider.
+      </p>
+      <div class="tabs-demo-inverse px-6 pt-4 rounded-md bg-tone-900">
+        <?php component('tabs', $design_tabs_inverse); ?>
+      </div>
+    </div>
     <div class="section-demo p-10 text-base rounded-md border border-tone-200 bg-white">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-4 text-title-sm font-semibold color-strong">Form Panels</h3>
       <p class="section-demo-description mb-6 text-sm color-muted">
