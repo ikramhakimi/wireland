@@ -3,7 +3,7 @@
 /**
  * Helper: Doctors
  * Purpose: Shared lookups for doctor profiles (includes/doctors-data.php) used by public sections, treatment
- *          pages and the dashboard Doctors pages.
+ *          pages and the dashboard Staff pages.
  * Structure: doctor_profiles() for public rendering; doctor_short_name() for tight dashboard UI;
  *            doctor_clients() and doctor_treatments() for the dashboard profile summary.
  * Data: doctors keyed by doctor ID; clients from includes/dashboard-clients-data.php (doctor = doctor ID);

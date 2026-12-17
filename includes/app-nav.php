@@ -43,7 +43,7 @@ return [
         'label' => 'Clinical',
         'items' => [
           ['label' => 'Client', 'href' => asset_url('dashboard/client-register/')],
-          ['label' => 'Team Member', 'href' => asset_url('dashboard/doctor-edit/')],
+          ['label' => 'Staff', 'href' => asset_url('dashboard/staff-edit/')],
         ],
       ],
       [

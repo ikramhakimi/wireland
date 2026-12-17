@@ -1,19 +1,28 @@
 <?php
 
-require_once __DIR__ . '/../../../includes/doctors.php';
+/**
+ * Page: Dashboard staff
+ * Purpose: Everyone with a dashboard account: their roles, how many areas they can open and account status.
+ * Structure: Data table (status views, sort, search in the topbar finder) with View and Edit Staff actions.
+ * Data: includes/staff-data.php, includes/doctors-data.php (photo for staff with the Doctor role),
+ *       roles and access areas from includes/staff.php. ?q, ?status, ?sort, ?page.
+ */
 
-$page_title        = 'Doctors';
-$page_description  = 'Manage doctor profiles shown on the website and the clients they look after.';
-$page_current      = 'doctors';
-$page_subtitle     = 'Manage doctor profiles and the clients each doctor looks after.';
+require_once __DIR__ . '/../../../includes/staff.php';
+
+$page_title        = 'Staff';
+$page_description  = 'Manage staff accounts, roles and dashboard access.';
+$page_current      = 'staff';
+$page_subtitle     = 'Manage staff accounts, roles and dashboard access.';
 $page_flush        = true;
+$staff             = require __DIR__ . '/../../../includes/staff-data.php';
 $doctors           = require __DIR__ . '/../../../includes/doctors-data.php';
-$clients           = (static fn (): array => require __DIR__
-  . '/../../../includes/dashboard-clients-state.php')()['clients'];
+$area_total        = count(staff_access_areas());
 
 $statuses = [
-  'published' => ['label' => 'Published', 'tone' => 'positive'],
-  'draft'     => ['label' => 'Draft',     'tone' => 'neutral'],
+  'active'   => ['label' => 'Active',   'tone' => 'positive'],
+  'invited'  => ['label' => 'Invited',  'tone' => 'attention'],
+  'disabled' => ['label' => 'Disabled', 'tone' => 'neutral'],
 ];
 
 $params = [];
@@ -34,61 +43,60 @@ $page_url    = static fn (int $page, array $overrides = []): string =>
     static fn ($value): bool => $value !== ''
   ));
 
-// Topbar: the title labels the page section, the finder searches doctors and Add Doctor replaces Register Client.
+// Topbar: the title labels the page section, the finder searches staff and Add Staff replaces Register Client.
 $page_topbar = [
   'title'    => $page_title,
-  'title_id' => 'doctors-title',
+  'title_id' => 'staff-title',
   'search'   => [
-    'action' => asset_url('dashboard/doctors/'),
+    'action' => asset_url('dashboard/staff/'),
     'field'  => [
       'id'          => 'dashboard-menu-search',
       'name'        => 'q',
-      'label'       => 'Search Doctors',
-      'placeholder' => 'Search name, role or MMC number',
+      'label'       => 'Search Staff',
+      'placeholder' => 'Search name, email or role',
       'value'       => $query,
     ],
   ],
   'actions'  => [
-    ['label' => 'Add Doctor', 'href' => asset_url('dashboard/doctor-edit/'), 'color' => 'primary'],
+    ['label' => 'Add Staff', 'href' => asset_url('dashboard/staff-edit/'), 'color' => 'primary'],
   ],
 ];
 
-// Status counts follow the search only, so each view shows how many doctors it would list.
-$matched_doctors = array_filter($doctors, static fn (array $doctor): bool => $query === ''
-  || stripos($doctor['name'], $query) !== false
-  || stripos($doctor['role'], $query) !== false
-  || stripos($doctor['registration'], $query) !== false);
-$status_counts   = ['' => count($matched_doctors)];
-foreach ($matched_doctors as $doctor) {
-  $doctor_status                 = $doctor['status'] ?? 'published';
-  $status_counts[$doctor_status] = ($status_counts[$doctor_status] ?? 0) + 1;
+// Status counts follow the search only, so each view shows how many staff it would list.
+$matched_staff = array_filter($staff, static fn (array $member): bool => $query === ''
+  || stripos($member['name'], $query) !== false
+  || stripos($member['email'], $query) !== false
+  || stripos(implode(' ', staff_role_labels($member['roles'])), $query) !== false);
+$status_counts = ['' => count($matched_staff)];
+foreach ($matched_staff as $member) {
+  $status_counts[$member['status']] = ($status_counts[$member['status']] ?? 0) + 1;
 }
 
-$filtered_doctors = array_filter($matched_doctors, static fn (array $doctor): bool =>
-  $status === '' || ($doctor['status'] ?? 'published') === $status);
+$filtered_staff = array_filter($matched_staff, static fn (array $member): bool =>
+  $status === '' || $member['status'] === $status);
 if ($sort !== '') {
-  uasort($filtered_doctors, static fn (array $left, array $right): int =>
+  uasort($filtered_staff, static fn (array $left, array $right): int =>
     strcasecmp($left['name'], $right['name']) * ($sort === 'asc' ? 1 : -1)
   );
 }
 
 $page_size    = 20;
-$total_rows   = count($filtered_doctors);
+$total_rows   = count($filtered_staff);
 $total_pages  = (int) ceil($total_rows / $page_size);
 $current_page = filter_var($_GET['page'] ?? null, FILTER_VALIDATE_INT) ?: 1;
 $current_page = max(1, min($current_page, $total_pages));
 
 $offset     = ($current_page - 1) * $page_size;
-$page_rows  = array_slice($filtered_doctors, $offset, $page_size, true);
+$page_rows  = array_slice($filtered_staff, $offset, $page_size, true);
 $pagination = [
-  'label'        => 'Doctor pagination',
+  'label'        => 'Staff pagination',
   'size'         => 'small',
   'guide_note'   => $total_rows > 0
     ? sprintf('Showing %d-%d of %d', $offset + 1, $offset + count($page_rows), $total_rows)
     : '',
   'current_page' => $current_page,
   'total_pages'  => $total_pages,
-  'page_url'     => static fn (int $page): string => $page_url($page) . '#doctors-table',
+  'page_url'     => static fn (int $page): string => $page_url($page) . '#staff-table',
 ];
 
 $status_views = [['value' => '', 'label' => 'All']];
@@ -96,7 +104,7 @@ foreach ($statuses as $value => $badge) {
   $status_views[] = ['value' => $value, 'label' => $badge['label']];
 }
 $sort_field  = [
-  'id'           => 'doctors-sort',
+  'id'           => 'staff-sort',
   'type'         => 'select',
   'size'         => 'small',
   'name'         => 'sort',
@@ -117,21 +125,21 @@ $view_states = [
 ];
 
 // Cells pad themselves instead of using a gap, so the column dividers sit centred between columns.
-// Role shows only on wide tables (desktop); narrower tables keep the core columns.
+// Email shows only on wide tables (desktop); narrower tables keep the core columns.
 $cell_class = 'items-center px-3';
 $columns    = [
-  'Doctor'   => 'flex flex-1 min-w-0',
-  'MMC No.'  => 'flex w-32 shrink-0',
-  'Role'     => 'hidden w-48 shrink-0 @5xl:flex',
-  'Clients' => 'flex w-24 shrink-0',
-  'Status'   => 'flex w-32 shrink-0',
-  'Actions'  => 'flex w-24 shrink-0 justify-end text-right',
+  'Staff'   => 'flex flex-1 min-w-0',
+  'Role'    => 'flex w-44 shrink-0',
+  'Email'   => 'hidden w-56 shrink-0 @5xl:flex',
+  'Access'  => 'flex w-28 shrink-0',
+  'Status'  => 'flex w-28 shrink-0',
+  'Actions' => 'flex w-24 shrink-0 justify-end text-right',
 ];
-$doctor_url = asset_url('dashboard/doctor/');
-$edit_url   = asset_url('dashboard/doctor-edit/');
+$member_url = asset_url('dashboard/staff-member/');
+$edit_url   = asset_url('dashboard/staff-edit/');
 ?>
-<section class="@container min-w-0" aria-labelledby="doctors-title">
-  <div id="doctors-table"
+<section class="@container min-w-0" aria-labelledby="staff-title">
+  <div id="staff-table"
     class="data-table @container text-base js-component-ui-overview-table">
     <div class="data-table-toolbar flex flex-wrap items-center justify-between gap-x-4 gap-y-3 mx-4 my-2">
       <nav aria-label="Status views" class="data-table-views min-w-0 max-w-full overflow-x-auto">
@@ -139,7 +147,7 @@ $edit_url   = asset_url('dashboard/doctor-edit/');
           <?php foreach ($status_views as $view): ?>
             <?php
             $is_current = $status === $view['value'];
-            $view_url   = $page_url(1, ['status' => $view['value']]) . '#doctors-table';
+            $view_url   = $page_url(1, ['status' => $view['value']]) . '#staff-table';
             $view_count = $status_counts[$view['value']] ?? 0;
             ?>
             <li>
@@ -153,7 +161,7 @@ $edit_url   = asset_url('dashboard/doctor-edit/');
         </ul>
       </nav>
 
-      <form method="get" action="<?= asset_url('dashboard/doctors/'); ?>" aria-label="Filter doctors"
+      <form method="get" action="<?= asset_url('dashboard/staff/'); ?>" aria-label="Filter staff"
         class="data-table-filters flex gap-2 w-full min-w-0 sm:w-auto js-component-ui-overview-filters">
         <?php // The navigation finder owns the search; keep it and the status view when the sort changes. ?>
         <?php if ($query !== ''): ?>
@@ -181,28 +189,29 @@ $edit_url   = asset_url('dashboard/doctor-edit/');
       </div>
 
       <?php if ($page_rows === []): ?>
-        <p class="data-table-empty px-4 py-4 color-muted md:px-6">No matching doctors. Try a different search or filter.</p>
+        <p class="data-table-empty px-4 py-4 color-muted md:px-6">No matching staff. Try a different search or filter.</p>
       <?php endif; ?>
 
       <ul class="data-table-list px-4 @3xl:px-0 @3xl:divide-y @3xl:divide-tone-200" role="list">
         <?php $index = 0; ?>
-        <?php foreach ($page_rows as $doctor_id => $doctor): ?>
+        <?php foreach ($page_rows as $staff_id => $member): ?>
           <?php
-          $name         = $doctor['name'];
-          $registration = $doctor['registration'] ?? '';
-          $badge        = $statuses[$doctor['status'] ?? 'published'] ?? $statuses['published'];
-          $client_count = count(doctor_clients($clients, $doctor_id));
-          $view_href    = $doctor_url . '?id=' . rawurlencode($doctor_id);
-          $edit_href    = $edit_url . '?id=' . rawurlencode($doctor_id);
+          $name         = $member['name'];
+          $role_label   = implode(' · ', staff_role_labels($member['roles']));
+          $access_count = count(staff_access_labels($member['access']));
+          $access_label = $access_count === $area_total ? 'All areas' : $access_count . ' of ' . $area_total;
+          $badge        = $statuses[$member['status']] ?? $statuses['active'];
+          $view_href    = $member_url . '?id=' . rawurlencode($staff_id);
+          $edit_href    = $edit_url . '?id=' . rawurlencode($staff_id);
           $thumbnail    = [
             'type'  => 'avatar',
             'size'  => '24',
-            'src'   => $doctor['image'] ?? '',
+            'src'   => $doctors[$member['doctor_id'] ?? '']['image'] ?? '',
             'class' => 'shrink-0',
           ];
-          $edit_item     = ['label' => 'Edit Doctor', 'icon' => 'edit-line', 'href' => $edit_href];
+          $edit_item     = ['label' => 'Edit Staff', 'icon' => 'edit-line', 'href' => $edit_href];
           $more_menu     = [
-            'id'            => 'doctors-actions-' . $doctor_id,
+            'id'            => 'staff-actions-' . $staff_id,
             'label'         => 'More Actions',
             'aria_label'    => 'More Actions: ' . $name,
             'trigger'       => 'icon',
@@ -213,9 +222,9 @@ $edit_url   = asset_url('dashboard/doctor-edit/');
           ];
           // Mobile records have no icon buttons, so their menu also carries View.
           $record_menu   = array_replace($more_menu, [
-            'id'     => 'doctors-record-actions-' . $doctor_id,
+            'id'     => 'staff-record-actions-' . $staff_id,
             'groups' => [
-              ['items' => [['label' => 'View Doctor', 'icon' => 'eye-line', 'href' => $view_href], $edit_item]],
+              ['items' => [['label' => 'View Staff', 'icon' => 'eye-line', 'href' => $view_href], $edit_item]],
             ],
           ]);
           ?>
@@ -228,7 +237,7 @@ $edit_url   = asset_url('dashboard/doctor-edit/');
                   <div class="data-table-identity-content min-w-0">
                     <p class="data-table-name font-medium color-strong wrap-anywhere"><?= e($name); ?></p>
                     <p class="data-table-reference mt-0.5 text-base color-muted wrap-anywhere">
-                      <?= e($registration !== '' ? $registration : 'MMC not set'); ?>
+                      <?= e($member['email']); ?>
                     </p>
                   </div>
                 </div>
@@ -237,17 +246,17 @@ $edit_url   = asset_url('dashboard/doctor-edit/');
               <div class="data-table-meta flex flex-wrap items-end gap-2 pt-2">
                 <p class="data-table-reference flex flex-wrap items-center gap-3 min-w-0 text-xs color-muted">
                   <?php component('badge', $badge); ?>
-                  <?= e($doctor['role']); ?>
+                  <?= e($role_label); ?>
                 </p>
                 <p class="data-table-amount ml-auto font-medium tabular-nums color-strong">
-                  <?= e($client_count . ($client_count === 1 ? ' client' : ' clients')); ?>
+                  <?= e($access_label); ?>
                 </p>
               </div>
             </div>
 
             <div class="data-table-columns hidden min-w-0 px-1 hover:bg-tone-50 @3xl:flex">
               <div class="data-table-content hidden flex-1 min-w-0 min-h-10 divide-x divide-tone-200 @3xl:flex">
-                <div class="data-table-cell data-table-cell-doctor gap-3 <?= $cell_class; ?> <?= $columns['Doctor']; ?>">
+                <div class="data-table-cell data-table-cell-staff gap-3 <?= $cell_class; ?> <?= $columns['Staff']; ?>">
                   <?php component('thumbnail', $thumbnail); ?>
                   <h4 class="data-table-name min-w-0 color-strong wrap-anywhere">
                     <a href="<?= e($view_href); ?>"
@@ -256,23 +265,17 @@ $edit_url   = asset_url('dashboard/doctor-edit/');
                     </a>
                   </h4>
                 </div>
-                <div class="data-table-cell data-table-cell-registration <?= $cell_class; ?> <?= $columns['MMC No.']; ?>">
-                  <p class="data-table-label sr-only">MMC No.</p>
-                  <?php if ($registration !== ''): ?>
-                    <p class="data-table-reference tabular-nums color-muted"><?= e($registration); ?></p>
-                  <?php else: ?>
-                    <p class="data-table-value color-muted">
-                      <span aria-hidden="true">&mdash;</span><span class="sr-only">Not set</span>
-                    </p>
-                  <?php endif; ?>
-                </div>
                 <div class="data-table-cell data-table-cell-role <?= $cell_class; ?> <?= $columns['Role']; ?>">
                   <p class="data-table-label sr-only">Role</p>
-                  <p class="data-table-value truncate"><?= e($doctor['role']); ?></p>
+                  <p class="data-table-value truncate"><?= e($role_label); ?></p>
                 </div>
-                <div class="data-table-cell data-table-cell-clients <?= $cell_class; ?> <?= $columns['Clients']; ?>">
-                  <p class="data-table-label sr-only">Clients</p>
-                  <p class="data-table-value tabular-nums"><?= e($client_count); ?></p>
+                <div class="data-table-cell data-table-cell-email <?= $cell_class; ?> <?= $columns['Email']; ?>">
+                  <p class="data-table-label sr-only">Email</p>
+                  <p class="data-table-reference truncate color-muted"><?= e($member['email']); ?></p>
+                </div>
+                <div class="data-table-cell data-table-cell-access <?= $cell_class; ?> <?= $columns['Access']; ?>">
+                  <p class="data-table-label sr-only">Access</p>
+                  <p class="data-table-value tabular-nums"><?= e($access_label); ?></p>
                 </div>
                 <div class="data-table-cell data-table-cell-status <?= $cell_class; ?> <?= $columns['Status']; ?>">
                   <p class="data-table-label sr-only">Status</p>
@@ -280,18 +283,18 @@ $edit_url   = asset_url('dashboard/doctor-edit/');
                 </div>
                 <div class="data-table-cell data-table-cell-actions <?= $cell_class; ?> <?= $columns['Actions']; ?>">
                   <?php component('tooltip', [
-                    'id'              => 'doctors-tooltip-view-' . $doctor_id,
-                    'label'           => 'View Doctor',
-                    'text'            => 'View Doctor',
+                    'id'              => 'staff-tooltip-view-' . $staff_id,
+                    'label'           => 'View Staff',
+                    'text'            => 'View Staff',
                     'trigger_content' => static function () use ($name, $view_href): void {
                       component('button', [
-                        'label'      => 'View Doctor',
+                        'label'      => 'View Staff',
                         'href'       => $view_href,
                         'size'       => 'small',
                         'variant'    => 'icon-only',
                         'icon'       => 'eye-line',
                         'color'      => 'ghost',
-                        'aria_label' => 'View Doctor: ' . $name,
+                        'aria_label' => 'View Staff: ' . $name,
                       ]);
                     },
                   ]); ?>

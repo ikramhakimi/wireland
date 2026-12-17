@@ -136,9 +136,9 @@ $scope_groups = [
         ],
       ],
       [
-        'title'       => 'Doctors',
-        'description' => 'Doctor directory, public profiles and profile editing.',
-        'pages'       => ['/dashboard/doctors', '/dashboard/doctor', '/dashboard/doctor-edit'],
+        'title'       => 'Staff',
+        'description' => 'Staff registration, roles, dashboard access and doctor public profiles.',
+        'pages'       => ['/dashboard/staff', '/dashboard/staff-member', '/dashboard/staff-edit'],
       ],
       [
         'title'       => 'Products & Categories',

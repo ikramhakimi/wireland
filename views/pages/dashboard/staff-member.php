@@ -1,54 +1,67 @@
 <?php
 
 /**
- * Page: Dashboard doctor profile
- * Purpose: One doctor's profile, the clients assigned to them and the website pages that show them.
- * Structure: Flush page; two columns from lg, at least the viewport tall (same layout as the client
- *            record). Left (fixed width, border on its right): header (photo, name, website status, role and MMC
- *            number), Profile (role, MMC registration, qualifications) and Summary (clients, pending review, next
- *            follow-up, treatment pages) as facts rows. Right (content centred at max-w-3xl): compact cards, those
- *            with data first: Clients (assessment badge, last visit, next follow-up, View) and Related Content
- *            (homepage and treatment pages, Edit Treatment). The topbar carries Back, breadcrumbs and Edit Doctor.
- * Data: includes/doctors-data.php (doctor), includes/dashboard-clients-state.php (clients, read only),
- *       includes/dashboard-treatments-data.php. ?id=<doctor id>.
+ * Page: Dashboard staff member
+ * Purpose: One staff member's account, roles and dashboard access; for doctors also their public profile, the
+ *          clients assigned to them and the website pages that show them.
+ * Structure: Flush page; two columns from lg, at least the viewport tall (same layout as the client record).
+ *            Left (fixed width, border on its right): header (photo, account status, roles and email), Account
+ *            (roles, email, phone, added) and, for doctors, Doctor Profile (website title, MMC registration,
+ *            qualifications, website status) and Summary (clients, pending review, next follow-up, treatment
+ *            pages) as facts rows. Right (content centred at max-w-3xl): compact cards, those with data first:
+ *            Access (every area, on or off) and, for doctors, Clients and Related Content. The topbar carries
+ *            Back, breadcrumbs and Edit Staff.
+ * Data: includes/staff-data.php (staff member), includes/doctors-data.php (doctor profile via doctor_id),
+ *       includes/dashboard-clients-state.php (clients, read only), includes/dashboard-treatments-data.php.
+ *       ?id=<staff id>.
  */
 
 require_once __DIR__ . '/../../../includes/doctors.php';
+require_once __DIR__ . '/../../../includes/staff.php';
 
-$page_current    = 'doctors';
+$page_current    = 'staff';
 $page_flush      = true;
+$staff           = require __DIR__ . '/../../../includes/staff-data.php';
 $doctors         = require __DIR__ . '/../../../includes/doctors-data.php';
+$staff_id        = is_string($_GET['id'] ?? null) ? $_GET['id'] : '';
+$member          = $staff[$staff_id] ?? null;
+$doctor_id       = $member['doctor_id'] ?? '';
+$doctor          = in_array('doctor', $member['roles'] ?? [], true) ? ($doctors[$doctor_id] ?? null) : null;
 // Clients with their live assessment status and next follow-up, so the roster agrees with the queues.
-$clients        = (static fn (): array => require __DIR__
-  . '/../../../includes/dashboard-clients-state.php')()['clients'];
-$treatments      = require __DIR__ . '/../../../includes/dashboard-treatments-data.php';
-$doctor_id       = is_string($_GET['id'] ?? null) ? $_GET['id'] : '';
-$doctor          = $doctors[$doctor_id] ?? null;
-$page_title      = $doctor['name'] ?? 'Doctor Not Found';
-$page_heading_id = 'doctor-title';
-$doctors_url     = asset_url('dashboard/doctors/');
-if ($doctor === null) {
+$clients         = $doctor !== null ? (static fn (): array => require __DIR__
+  . '/../../../includes/dashboard-clients-state.php')()['clients'] : [];
+$treatments      = $doctor !== null ? require __DIR__ . '/../../../includes/dashboard-treatments-data.php' : [];
+$page_title      = $member['name'] ?? 'Staff Not Found';
+$page_heading_id = 'staff-title';
+$staff_url       = asset_url('dashboard/staff/');
+if ($member === null) {
   http_response_code(404);
 }
 
-// Back + breadcrumb topbar: (Back) (Page Icon) Doctor > Dr Rujhan. No finder; Edit Doctor as the page action.
+// Back + breadcrumb topbar: (Back) (Page Icon) Staff > Dr Rujhan. No finder; Edit Staff as the page action.
 $page_topbar = [
-  'back'        => ['label' => 'Back to Doctors', 'href' => $doctors_url],
+  'back'        => ['label' => 'Back to Staff', 'href' => $staff_url],
   'search'      => [],
   'breadcrumbs' => [
-    ['label' => 'Doctor', 'href' => $doctors_url],
-    ['label' => $doctor !== null ? doctor_short_name($doctors, $doctor_id) : 'Not Found'],
+    ['label' => 'Staff', 'href' => $staff_url],
+    ['label' => $member['short_name'] ?? 'Not Found'],
   ],
-  'actions'     => $doctor === null ? [] : [
+  'actions'     => $member === null ? [] : [
     [
-      'label' => 'Edit Doctor',
-      'href'  => asset_url('dashboard/doctor-edit/') . '?id=' . rawurlencode($doctor_id),
+      'label' => 'Edit Staff',
+      'href'  => asset_url('dashboard/staff-edit/') . '?id=' . rawurlencode($staff_id),
       'color' => 'default',
     ],
   ],
 ];
 
-$is_published     = ($doctor['status'] ?? 'published') === 'published';
+$staff_statuses   = [
+  'active'   => ['label' => 'Active',   'tone' => 'positive'],
+  'invited'  => ['label' => 'Invited',  'tone' => 'attention'],
+  'disabled' => ['label' => 'Disabled', 'tone' => 'neutral'],
+];
+$role_label       = $member !== null ? implode(' · ', staff_role_labels($member['roles'])) : '';
+$is_published     = ($doctor['status'] ?? 'draft') === 'published';
 $doctor_clients  = $doctor !== null ? doctor_clients($clients, $doctor_id) : [];
 $doctor_pages     = $doctor !== null ? doctor_treatments($treatments, $doctor_id) : [];
 $pending_count    = count(array_filter(
@@ -64,7 +77,24 @@ $next_follow_up   = $follow_up_dates !== [] ? min($follow_up_dates) : null;
 $format_date      = static fn (?string $date): string => $date ? (new DateTimeImmutable($date))->format('j M Y') : '—';
 $assessment_tones = ['Pending Review' => 'attention', 'Reviewed' => 'positive', 'Not Submitted' => 'neutral'];
 
-$clients_card = [
+$access_areas  = staff_access_areas();
+$access_card   = [
+  'size'        => 'compact',
+  'title'       => 'Access',
+  'description' => 'Areas this person can open in the dashboard.',
+  'content'     => static function () use ($member, $access_areas): void {
+    $items = [];
+    foreach ($access_areas as $area_key => $area_label) {
+      $items[] = ['label' => $area_label, 'value' => in_array($area_key, $member['access'], true) ? 'On' : 'Off'];
+    }
+    component('facts', [
+      'layout'      => 'rows',
+      'items'       => $items,
+      'value_align' => 'right',
+    ]);
+  },
+];
+$clients_card  = [
   'size'        => 'compact',
   'title'       => 'Clients',
   // Roster: the client's doctor from the directory. Any doctor can claim an assessment; that reviewing doctor shows
@@ -157,11 +187,18 @@ $content_card  = [
   },
 ];
 
-// Sidebar: profile details and roster summary; the lists live in the cards on the right.
+// Sidebar: account, doctor profile and roster summary; the lists live in the cards on the right.
+$sidebar_account  = $member === null ? [] : [
+  ['label' => 'Role', 'value' => $role_label],
+  ['label' => 'Email', 'value' => $member['email'], 'href' => 'mailto:' . $member['email']],
+  ['label' => 'Phone', 'value' => $member['phone'] ?: 'Not set'],
+  ['label' => 'Added', 'value' => $format_date($member['added'])],
+];
 $sidebar_profile  = $doctor === null ? [] : [
-  ['label' => 'Role', 'value' => $doctor['role']],
+  ['label' => 'Website Title', 'value' => $doctor['role'] ?: 'Not set'],
   ['label' => 'MMC Registration', 'value' => $doctor['registration'] ?: 'Not set'],
   ['label' => 'Qualifications', 'value' => implode(' · ', $doctor['qualifications']) ?: 'Not set'],
+  ['label' => 'Website Status', 'value' => $is_published ? 'Published' : 'Draft'],
 ];
 $sidebar_summary  = $doctor === null ? [] : [
   ['label' => 'Clients', 'value' => (string) count($doctor_clients)],
@@ -170,58 +207,56 @@ $sidebar_summary  = $doctor === null ? [] : [
   ['label' => 'Treatment Pages', 'value' => (string) count($doctor_pages)],
 ];
 $sidebar_sections = [
-  ['id' => 'doctor-profile-title', 'title' => 'Profile', 'items' => $sidebar_profile],
-  ['id' => 'doctor-summary-title', 'title' => 'Summary', 'items' => $sidebar_summary],
+  ['id' => 'staff-account-title', 'title' => 'Account', 'items' => $sidebar_account],
+  ['id' => 'staff-doctor-title', 'title' => 'Doctor Profile', 'items' => $sidebar_profile],
+  ['id' => 'staff-summary-title', 'title' => 'Summary', 'items' => $sidebar_summary],
 ];
-// Website status badge under the name, same labels and tones as the Doctors list.
-$status_badge     = $doctor === null ? null : [
-  'label' => $is_published ? 'Published' : 'Draft',
-  'tone'  => $is_published ? 'positive' : 'neutral',
-];
+// Account status badge under the photo, same labels and tones as the Staff list.
+$status_badge     = $member === null ? null : ($staff_statuses[$member['status']] ?? $staff_statuses['active']);
 $photo            = [
   'type'  => 'avatar',
   'size'  => '64',
   'src'   => $doctor['image'] ?? '',
   'label' => ($doctor['image'] ?? '') !== '' ? ($doctor['image_alt'] ?? '') : 'No photo added',
-  'class' => 'doctor-photo shrink-0 mb-4',
+  'class' => 'staff-photo shrink-0 mb-4',
 ];
 
-// Right column: cards with data first, then empty ones; priority order within each group.
-$activity_cards = [
-  ['card' => $clients_card, 'has_data' => $doctor_clients !== []],
-  ['card' => $content_card, 'has_data' => true],
-];
+// Right column: cards with data first, then empty ones; priority order within each group. Doctor cards only
+// for staff with the Doctor role.
+$activity_cards = [['card' => $access_card, 'has_data' => true]];
+if ($doctor !== null) {
+  $activity_cards[] = ['card' => $clients_card, 'has_data' => $doctor_clients !== []];
+  $activity_cards[] = ['card' => $content_card, 'has_data' => true];
+}
 $activity_cards = array_merge(
   array_filter($activity_cards, static fn (array $item): bool => $item['has_data']),
   array_filter($activity_cards, static fn (array $item): bool => !$item['has_data']),
 );
 
 ?>
-<section class="doctor-page lg:flex"
-  aria-labelledby="doctor-title">
-  <div class="doctor-sidebar min-w-0 lg:w-100 lg:shrink-0 lg:border-r lg:border-tone-200">
-    <div class="doctor-sidebar-header px-4 py-6 md:p-6">
+<section class="staff-page lg:flex"
+  aria-labelledby="staff-title">
+  <div class="staff-sidebar min-w-0 lg:w-100 lg:shrink-0 lg:border-r lg:border-tone-200">
+    <div class="staff-sidebar-header px-4 py-6 md:p-6">
       <header class="section-header">
-        <?php if ($doctor !== null): ?>
+        <?php if ($member !== null): ?>
           <?php component('thumbnail', $photo); ?>
         <?php endif; ?>
         <?php if ($status_badge !== null): ?>
-          <div class="doctor-status mt-2">
+          <div class="staff-status mt-2">
             <?php component('badge', $status_badge); ?>
           </div>
         <?php endif; ?>
         <p class="section-description <?= $status_badge !== null ? 'mt-2' : ''; ?> text-sm color-muted">
-          <?= e($doctor !== null
-            ? trim($doctor['role'] . ($doctor['registration'] !== '' ? ' · ' . $doctor['registration'] : ''))
-            : 'This doctor profile is unavailable.'); ?>
+          <?= e($member !== null ? $role_label . ' · ' . $member['email'] : 'This staff member is unavailable.'); ?>
         </p>
       </header>
     </div>
     <?php foreach ($sidebar_sections as $sidebar_section): ?>
       <?php if ($sidebar_section['items'] !== []): ?>
-        <section class="doctor-sidebar-section px-4 py-6 border-t border-tone-200 md:p-6"
+        <section class="staff-sidebar-section px-4 py-6 border-t border-tone-200 md:p-6"
           aria-labelledby="<?= e($sidebar_section['id']); ?>">
-          <h2 id="<?= e($sidebar_section['id']); ?>" class="doctor-sidebar-title text-sm color-muted">
+          <h2 id="<?= e($sidebar_section['id']); ?>" class="staff-sidebar-title text-sm color-muted">
             <?= e($sidebar_section['title']); ?>
           </h2>
           <?php component('facts', [
@@ -233,9 +268,9 @@ $activity_cards = array_merge(
       <?php endif; ?>
     <?php endforeach; ?>
   </div>
-  <?php if ($doctor !== null): ?>
-    <div class="doctor-main flex-1 min-w-0 px-4 py-6 border-t border-tone-200 md:p-6 lg:border-t-0">
-      <div class="doctor-activity grid gap-4 max-w-3xl mx-auto">
+  <?php if ($member !== null): ?>
+    <div class="staff-main flex-1 min-w-0 px-4 py-6 border-t border-tone-200 md:p-6 lg:border-t-0">
+      <div class="staff-activity grid gap-4 max-w-3xl mx-auto">
         <?php foreach ($activity_cards as $activity_card): ?>
           <?php component('card', $activity_card['card']); ?>
         <?php endforeach; ?>

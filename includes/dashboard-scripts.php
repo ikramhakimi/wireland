@@ -27,9 +27,9 @@ $overview_table_pages = [
   'datatable-base',
   'datatable-thumbnail',
   'clients',
-  'doctors',
   'orders',
   'products',
+  'staff',
   'treatments',
 ];
 $tabs_pages           = ['assessments', 'treatments', 'ui-overview', 'workflow-list'];
@@ -64,6 +64,9 @@ if ($script_page === 'assessments') {
 }
 if ($script_page === 'treatments') {
   $scripts[] = 'repeater';
+}
+if ($script_page === 'staff') {
+  $scripts[] = 'staff-access';
 }
 $scripts = array_unique(array_merge($scripts, ['list-field', 'sales-chart', 'product-spotlight']));
 

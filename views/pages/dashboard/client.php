@@ -44,12 +44,12 @@ if ($selected_client === null) {
 
 // Back to the dashboard page that opened this one (`from`, set by client_url()), or to Clients.
 $back_pages = [
-  'dashboard/clients/'   => 'Back to Clients',
-  'dashboard/orders/'     => 'Back to Orders',
-  'dashboard/order/'      => 'Back to Order',
-  'dashboard/assessment/' => 'Back to Assessment',
-  'dashboard/doctor/'     => 'Back to Doctor',
-  'dashboard/follow-ups/' => 'Back to Follow-ups',
+  'dashboard/clients/'      => 'Back to Clients',
+  'dashboard/orders/'       => 'Back to Orders',
+  'dashboard/order/'        => 'Back to Order',
+  'dashboard/assessment/'   => 'Back to Assessment',
+  'dashboard/staff-member/' => 'Back to Staff',
+  'dashboard/follow-ups/'   => 'Back to Follow-ups',
 ];
 $from        = is_string($_GET['from'] ?? null) ? $_GET['from'] : '';
 $from_path   = rtrim((string) parse_url($from, PHP_URL_PATH), '/');

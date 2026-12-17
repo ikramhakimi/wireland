@@ -20,7 +20,7 @@ return [
       'assessments' => 'Assessments',
       'clients'     => 'Clients',
       'follow_ups'  => 'Follow-ups',
-      'doctors'     => 'Doctors',
+      'staff'       => 'Staff',
     ],
     'commerce'   => [
       'title'                 => 'Commerce',

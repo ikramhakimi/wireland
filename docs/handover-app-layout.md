@@ -74,7 +74,7 @@ identical to the pre-refactor output, ignoring whitespace.
 
 - Type scale: body has `dashboard-body text-base` (13px scale), so shared components match the dashboard.
 - The Create menu label is "Create", following docs/copywriting-dashboard.md. Groups:
-  - Clinical: Client, Team Member (→ doctor-edit)
+  - Clinical: Client, Staff (→ staff-edit)
   - Catalog: Product, Treatment, Category
 - Create trigger uses `secondary` (tone-800), matching the inverse finder. The user asked for something like
   tone-600. A lighter button color would need new CSS in `button.css` and user approval.
@@ -311,9 +311,6 @@ Legend:
 | `clients` | `clients` | title + finder | flush, fit | none | `overlays`, `ui-overview-table` | Header call is commented out |
 | `datatable-base` | `datatable-base` | default | — | header (via ui-overview) | `ui-overview-table`, **`overlays` missing** | |
 | `datatable-thumbnail` | `datatable-thumbnail` | default | — | header (via ui-overview) | `ui-overview-table`, **`overlays` missing** | |
-| `doctor-edit` | `doctors` | default | — | header | — | `ui-overview-table` loaded, not used |
-| `doctor` | `doctors` | back + breadcrumbs + Edit Doctor | flush | own h1 | — | `ui-overview-table` loaded, not used |
-| `doctors` | `doctors` | title + finder + Add Doctor | flush, fit | none | `ui-overview-table`, **`overlays` missing** | |
 | `flow-*` (4 pages) | `flow-*` | default | — | header | `mermaid`, `flow-diagram` | |
 | `follow-ups` | `follow-ups` | default | flush | queue-page | `drawer` | |
 | `order` | `orders` | default | — | header + actions | `modal` when shipped | Uses `$order_delivery_confirmation`. `ui-overview-table` loaded, not used |
@@ -324,6 +321,9 @@ Legend:
 | `product` | `products` | default | — | header + actions + `title_hook` | `products`, `modal` | JS renames the title |
 | `products` | `products` | title + finder + 2 actions | flush, fit | none | `products`, `overlays`, `ui-overview-table` | `modal` loaded, not used |
 | `settings` | `settings` | default | flush | header (nested) | — | The header sits inside the settings sidebar column, not at the top |
+| `staff` | `staff` | title + finder + Add Staff | flush, fit | none | `ui-overview-table`, `staff-access`, **`overlays` missing** | Was `doctors` (renamed 2026-12-17) |
+| `staff-edit` | `staff` | default | — | header | `staff-access` | `ui-overview-table` loaded, not used. Was `doctor-edit` |
+| `staff-member` | `staff` | back + breadcrumbs + Edit Staff | flush | own h1 | — | `ui-overview-table`, `staff-access` loaded, not used. Was `doctor` |
 | `treatment-edit` | `treatments` | default | — | header | `repeater`, `tabs`, `overlays` | |
 | `treatments` | `treatments` | title + finder + Create | flush, fit | none | `overlays`, `ui-overview-table` | `repeater` and `tabs` loaded, not used |
 | `ui-overview` | `ui-overview` | default | — | header | `tabs`, `ui-overview-table`, **`overlays` missing** | |
