@@ -242,12 +242,11 @@ Open listed AS-3001 and AS-3101 for the same client. POST actions, the review pa
 
 - Queue and review: [queue page](../views/pages/dashboard/assessments.php) (data in
   [workflow-list-data](../includes/workflow-list-data.php)),
-  [review page](../views/pages/dashboard/assessment.php),
-  [Workflow List](../views/pages/dashboard/workflow-list.php).
+  [review page](../views/pages/dashboard/assessment.php).
 - State and handlers: [assessments state](../includes/assessments-state.php) (claim, release, decide,
   consultation outcome, stop, client reply, renewal submit, queue groups),
-  [seed and rules](../includes/assessments-data.php), [card data](../includes/assessment-item.php).
-- Components: [queue card](../views/components/dashboard/queue-card.php),
+  [seed and rules](../includes/assessments-data.php), [row data](../includes/assessment-item.php).
+- Components: [queue row](../views/components/dashboard/queue-row.php),
   [decision pad](../views/components/dashboard/assessment-decision.php),
   [story](../views/components/dashboard/assessment-story.php),
   [thread](../views/components/dashboard/assessment-thread.php),

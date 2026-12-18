@@ -1,24 +1,43 @@
 # Dashboard Queue Components
 
-All paths below are relative to `views/components/dashboard/`. Both queue pages use `queue-page` for the
-responsive sidebar, search, navigation, heading and empty state. Each page supplies its own filters and
-result groups, and calls `queue-card` with a formatted `item` and a `layout` of `assessment` or `follow-up`.
+All paths below are relative to `views/components/dashboard/`. Both queue pages,
+[Assessments](../views/pages/dashboard/assessments.php) and [Follow-ups](../views/pages/dashboard/follow-ups.php),
+use the app layout the same way:
+- views as header tabs (`$page_tabs`, `mode => links`, `tone => inverse`, plain counts)
+- search in the nav finder (`$page_topbar['search']`); results replace the views and tabs, with Clear Search in
+  `$page_actions`
+- `$page_panel = false`: rows are white cards on the tone-100 page
 
-Queue-specific classes use the `queue-` prefix, for example `.queue-client-name`, `.queue-thread-reply`
-and `.queue-note-text`.
+Rows render through `queue-list` (flat) or `queue-sections` (headed groups with counts). Each queue has its own
+row component. Follow-ups also has a team filter: the `tabs` component with `variant => segmented`,
+`mode => links` and `size => small`.
+
+Queue-specific classes use the `queue-` prefix, for example `.queue-row-name`, `.queue-group-title`
+and `.queue-age-heat`. None of them has a CSS rule; all styling is Tailwind utilities.
 
 | Component | Direct callers | Where it renders |
 |---|---|---|
-| `queue-page.php` | [Follow-ups](../views/pages/dashboard/follow-ups.php) | Dashboard queue page shell |
-| `queue-card.php` | [Follow-ups](../views/pages/dashboard/follow-ups.php), [Card demo](../views/components/design/sections/card.php) | Follow-ups queue and `/design` |
-| `queue-thread.php` | `queue-card.php` (assessment), Card demo | Question and reply preview in the assessment queue card |
-| `queue-note.php` | `queue-card.php` (follow-up), Card demo | Handover preview in the follow-up queue card |
-| `queue-age.php` | `queue-card.php`, `queue-row.php` | Both queue cards and Workflow List rows |
-| `queue-action.php` | `queue-card.php` (assessment), `queue-row.php` | Claim, Review and View |
-| `queue-row.php` | [Workflow List](../views/pages/dashboard/workflow-list.php), [Workflow List Sidebar](../views/pages/dashboard/workflow-list-sidebar.php) | Assessment list rows |
-| `queue-drawer.php` | Follow-ups, Assessment detail | Follow-up record drawer |
+| `queue-list.php` | `workflow-view.php`, `queue-sections.php`, Follow-ups, Queue Row demo | A flat list of rows (`render_row` callback, optional `header`), or the empty state |
+| `queue-sections.php` | `workflow-view.php`, Follow-ups, Queue Row demo | Headed groups with counts (`noun` for the screen reader count) |
+| `workflow-view.php` | Assessments | One assessment view: builds the `queue-row` list, sections and the All Active workload |
+| `queue-row.php` | `workflow-view.php` | Assessment row (claim, review, release, updates, health flags) |
+| `follow-up-row.php` | Follow-ups, Queue Row demo | Follow-up row (client, product and order, due or outcome, contact and drawer action) |
+| `queue-age.php` | `queue-row.php`, `follow-up-row.php` | Waiting age (assessments) or due timing (follow-ups) with the heat bar |
+| `queue-action.php` | `queue-row.php` | Claim, Review and View |
+| `queue-drawer.php` | Follow-ups, [Assessment detail](../views/pages/dashboard/assessment.php) | Follow-up record drawer |
 | `queue-record.php` | `queue-drawer.php` | Follow-up history and outcome form inside the drawer |
-| `queue-refill-order.php` | `queue-card.php` (follow-up), `queue-drawer.php` | Refill order controls in the card and drawer |
+| `queue-refill-order.php` | `follow-up-row.php`, `queue-drawer.php` | Refill order controls in the row and drawer |
 
-Both assessment queues also call `assessment-release.php` from their cards or rows. [Assessment detail](../views/pages/dashboard/assessment.php)
-uses that same confirmation modal and renders the full conversation, staff notes and check-in history with its assessment components.
+`queue-row.php` and Assessment detail also call `assessment-release.php` (the Release confirmation modal).
+Assessment detail renders the full conversation, staff notes and check-in history with its assessment
+components.
+
+The `/design` Queue Row section (`views/components/design/sections/queue-row.php`) shows the follow-up row
+in `queue-sections` and `queue-list`.
+
+## Adding a queue
+
+1. Write a row component that renders one `<li>` (see `follow-up-row.php`): a white card on tone-100, columns
+   from the `@3xl` container, and the actions in a fixed-width slot so rows align.
+2. In the page, pass `queue-list` or `queue-sections` a `render_row` callback that calls the row component.
+3. Set the page variables listed above, so the header, tabs and finder match the other queues.

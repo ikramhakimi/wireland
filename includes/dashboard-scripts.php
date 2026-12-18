@@ -18,10 +18,8 @@ $overlay_pages        = [
   'clients',
   'products',
   'treatments',
-  'workflow-list',
-  'workflow-list-sidebar',
 ];
-$modal_pages          = ['assessments', 'workflow-list', 'workflow-list-sidebar'];
+$modal_pages          = ['assessments'];
 $overview_table_pages = [
   'ui-overview',
   'datatable-base',
@@ -32,7 +30,7 @@ $overview_table_pages = [
   'staff',
   'treatments',
 ];
-$tabs_pages           = ['assessments', 'treatments', 'ui-overview', 'workflow-list'];
+$tabs_pages           = ['assessments', 'treatments', 'ui-overview'];
 
 $scripts = array_merge(['toggle-collapse', 'file-upload', 'image-field'], $layout_scripts ?? []);
 if ($script_page === 'assessment-workflow') {

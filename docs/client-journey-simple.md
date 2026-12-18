@@ -12,7 +12,7 @@ at `/account/full` (`docs/client-journey.md`). Doctor review before the first or
 - Staff page: `/dashboard/follow-ups` (`views/pages/dashboard/follow-ups.php`)
 - Rules, labels and seed data: `includes/follow-ups-data.php`
 - Session store, rules and lookups: `includes/follow-ups-state.php`
-- Components: `views/components/dashboard/queue-card.php`, `views/components/dashboard/queue-record.php`
+- Components: `views/components/dashboard/follow-up-row.php`, `views/components/dashboard/queue-record.php`
 - When a rule, status or field here changes, update this file in the same commit.
 
 ## Journey on `/account`

@@ -23,8 +23,9 @@ Section files are named after the component they document: `components/badge.php
 | Button | `views/components/design/sections/button.php` (`$button_sizes`, `$button_colors`) |
 | Dashboard Header | `views/components/design/sections/dashboard-header.php` (`component('dashboard/header', ...)`) |
 | Card | `views/components/design/sections/card.php` (`component('card', ...)`). `size`: `default` (24px padding), `medium` (20px, dashboard form sections), `compact` (16px, dense dashboard columns). |
-| Dashboard Queue Card | [Queue component callers](queue-components.md) and the Queue Card demo in `card.php` |
+| Dashboard Queue Row | [Queue components](queue-components.md) and the Queue Row demo in `queue-row.php` (`dashboard/queue-list`, `dashboard/queue-sections`, `dashboard/follow-up-row`) |
 | Form Field | `views/components/design/sections/field.php` (`component('forms/field', ...)`) |
+| Form Section | `views/components/design/sections/form-section.php` (`component('forms/form-section', ...)`). Heading 1/3, fields 2/3 from `lg`; group sections in one card with `form-sections divide-y divide-tone-200`. |
 | Description List | `views/components/design/sections/facts.php` (`component('facts', ...)`). Rows default to `text-sm`; pass `text_size => 'inherit'` to follow the parent. |
 | Headline | `views/components/headline.php` and `views/pages/shop.php` (`component('headline', ...)`) |
 | Product Card / Grid | Demo `card.php` (`component('card-product', ...)`). For the grid, see `shop-grid` in `views/pages/shop.php`. |

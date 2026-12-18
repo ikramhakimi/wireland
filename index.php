@@ -22,16 +22,18 @@ if ($uri === '') {
 
 // Retired routes: redirect with the query string.
 $retired_routes = [
-  'dashboard/workflow-brief'       => 'dashboard/assessments/',
-  'doctor'                         => 'dashboard/assessments/',
-  'dashboard/follow-ups-alt'       => 'dashboard/follow-ups/',
-  'dashboard/patients'             => 'dashboard/clients/',
-  'dashboard/patient'              => 'dashboard/client/',
-  'dashboard/patient-register'     => 'dashboard/client-register/',
-  'dashboard/flow-patient-journey' => 'dashboard/flow-client-journey/',
-  'dashboard/doctors'              => 'dashboard/staff/',
-  'dashboard/doctor'               => 'dashboard/staff-member/',
-  'dashboard/doctor-edit'          => 'dashboard/staff-edit/',
+  'dashboard/workflow-brief'        => 'dashboard/assessments/',
+  'dashboard/workflow-list'         => 'dashboard/assessments/',
+  'dashboard/workflow-list-sidebar' => 'dashboard/assessments/',
+  'doctor'                          => 'dashboard/assessments/',
+  'dashboard/follow-ups-alt'        => 'dashboard/follow-ups/',
+  'dashboard/patients'              => 'dashboard/clients/',
+  'dashboard/patient'               => 'dashboard/client/',
+  'dashboard/patient-register'      => 'dashboard/client-register/',
+  'dashboard/flow-patient-journey'  => 'dashboard/flow-client-journey/',
+  'dashboard/doctors'               => 'dashboard/staff/',
+  'dashboard/doctor'                => 'dashboard/staff-member/',
+  'dashboard/doctor-edit'           => 'dashboard/staff-edit/',
 ];
 $retired_route = $retired_routes[strtolower($uri)] ?? '';
 if ($retired_route !== '') {

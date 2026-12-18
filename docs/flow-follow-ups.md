@@ -37,14 +37,18 @@ flowchart TD
    The first due date is delivery plus the positive product-specific interval or the 23-day clinic
    default. A retry or escalation stays on the same order and product. A delivered refill starts a
    new chain.
-2. **Staff triage the queue.** A sidebar (Browse Queue on mobile) holds search, the views Action
-   Needed (Overdue and Due Today), Upcoming and Completed, team links and Reset Demo, in Kuala Lumpur
-   time. Search matches the client name, follow-up ID, client ID or order ID. An `?order=` link from
-   Orders, the client record or an assessment pins the queue to one order, opens the first view with its
-   follow-ups and shows the full completed history; Show All Follow-ups clears it. Otherwise Completed
-   shows the last 14 days. Each card links its order and, for a prescription item, its assessment. The
-   drawer shows contact history, internal notes and any client summaries. `/dashboard/follow-ups-alt/`
-   redirects here with its query string.
+2. **Staff triage the queue.** The queue works like Assessments, in Kuala Lumpur time. Header tabs hold
+   the views Action Needed (Overdue and Due Today sections), Upcoming and Completed, with counts; the
+   subtitle counts overdue and due-today follow-ups. A segmented team filter (All Teams, Operations,
+   Doctor) sits above the rows. The nav finder searches the client name, follow-up ID, client ID or order
+   ID across every view and team. Results replace the tabs, grouped by timing, with Clear Search in the
+   header; the team filter still narrows them. An `?order=` link from Orders, the client record or an
+   assessment pins the queue to one order, opens the first view with its follow-ups and shows the full
+   completed history; Show All Follow-ups in the header clears it. Otherwise Completed shows the last 14
+   days. Each row links the client, its order and, for a prescription item, its assessment, and shows the
+   due timing or outcome, the contact link and Record, Review Refill or View. That opens the drawer with
+   the contact history, internal notes and any client summaries. `/dashboard/follow-ups-alt/` redirects
+   here with its query string.
 3. **Staff contact the client and save an outcome.** WhatsApp opens a prefilled message. Staff send it
    outside the app and separately save the outcome. Each save closes that record and creates a
    successor when required. An Operations handoff can move out of view while the Operations filter
@@ -164,7 +168,7 @@ operational clarity. These are implementation proposals with acceptance criteria
 | Topic | Decision |
 |---|---|
 | One assessment per client | Agreed 2026-12-02. Check-ins (Progress, Concern, Renewal) reopen the client's one assessment instead of creating new ones. Resolves the renewal deduplication part of the P1 renewal provenance gap. Same decision in [Assessment flow](flow-assessment.md) |
-| Queue layout | Built 2026-12-01. The `follow-ups-alt` layout (views sidebar, team links, search) replaced the old grouped list at `/dashboard/follow-ups/`, with the `?order=` filter kept. `follow-ups-alt` redirects to it. Same decision in [Assessment flow](flow-assessment.md) |
+| Queue layout | Built 2026-12-01. The `follow-ups-alt` layout (views sidebar, team links, search) replaced the old grouped list at `/dashboard/follow-ups/`, with the `?order=` filter kept. `follow-ups-alt` redirects to it. Same decision in [Assessment flow](flow-assessment.md). Replaced 2026-12-18 by the Assessments pattern: header tabs, nav finder, segmented team filter and datatable rows ([Queue components](queue-components.md)) |
 
 ## Verification and source map
 
@@ -183,7 +187,7 @@ should be read alongside the current implementation. [Operations audit](audit-da
 
 - Queue, handlers and drawer: [page](../views/pages/dashboard/follow-ups.php),
   [state](../includes/follow-ups-state.php), [row data](../includes/follow-up-item.php),
-  [queue card](../views/components/dashboard/queue-card.php), [drawer](../views/components/dashboard/queue-drawer.php).
+  [row](../views/components/dashboard/follow-up-row.php), [drawer](../views/components/dashboard/queue-drawer.php).
 - Delivery and demo reset: [orders state](../includes/orders-state.php),
   [shared session](../includes/orders-follow-ups-session.php), [follow-up rules and fixtures](../includes/follow-ups-data.php).
 - Client and clinical handoffs: [Treatment](../views/pages/account.php), [renewal](../views/pages/account/renewal.php),

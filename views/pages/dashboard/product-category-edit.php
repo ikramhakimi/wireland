@@ -33,12 +33,13 @@ $page_header = [
   'description' => $category_found ? $page_description : '',
 ];
 
-$category_card = [
+$category_section = [
+  'id'          => 'category-section-information',
   'title'       => 'Category Information',
   'description' => 'Renaming updates the category on existing products.',
   'content'     => static function () use ($category, $shop_url): void {
     ?>
-    <div class="category-fields grid gap-4">
+    <div class="form-fields grid min-w-0 gap-5 sm:grid-cols-2">
       <?php component('forms/field', [
         'id'          => 'category-name',
         'name'        => 'name',
@@ -56,27 +57,30 @@ $category_card = [
         'placeholder' => 'hair-care',
         'helper'      => 'Use lowercase letters, numbers and hyphens. URL: ' . $shop_url . '<slug>/',
       ]); ?>
-      <?php component('forms/field', [
-        'id'          => 'category-description',
-        'name'        => 'description',
-        'label'       => 'Short Description',
-        'type'        => 'textarea',
-        'rows'        => 2,
-        'value'       => $category['description'] ?? '',
-        'placeholder' => 'Describe what customers find in this category',
-        'helper'      => 'Shown on the category page.',
-      ]); ?>
+      <div class="category-field min-w-0 sm:col-span-2">
+        <?php component('forms/field', [
+          'id'          => 'category-description',
+          'name'        => 'description',
+          'label'       => 'Short Description',
+          'type'        => 'textarea',
+          'rows'        => 2,
+          'value'       => $category['description'] ?? '',
+          'placeholder' => 'Describe what customers find in this category',
+          'helper'      => 'Shown on the category page.',
+        ]); ?>
+      </div>
     </div>
     <?php
   },
 ];
 
-$photo_card = [
+$photo_section = [
+  'id'          => 'category-section-photo',
   'title'       => 'Category Photo',
   'description' => '1 image · JPEG, PNG or WebP · 1 MB. Used on the category page and when the link is shared.',
   'content'     => static function () use ($category): void {
     ?>
-    <div class="category-fields grid gap-4">
+    <div class="form-fields grid min-w-0 gap-5">
       <?php component('forms/field', [
         'id'       => 'category-image',
         'type'     => 'image',
@@ -99,12 +103,13 @@ $photo_card = [
   },
 ];
 
-$seo_card = [
+$seo_section = [
+  'id'          => 'category-section-search',
   'title'       => 'Search Appearance',
   'description' => 'Leave empty to use the category name and short description.',
   'content'     => static function () use ($category, $meta_title_max, $meta_desc_max): void {
     ?>
-    <div class="category-fields grid gap-4">
+    <div class="form-fields grid min-w-0 gap-5">
       <?php component('forms/field', [
         'id'          => 'category-meta-title',
         'name'        => 'meta_title',
@@ -137,7 +142,8 @@ $seo_card = [
   },
 ];
 
-$preview_card = [
+$preview_section = [
+  'id'          => 'category-section-preview',
   'title'       => 'Search Preview',
   'description' => 'An example of how this category may appear in search results.',
   'content'     => static function () use ($shop_url): void {
@@ -153,16 +159,27 @@ $preview_card = [
     <?php
   },
 ];
+$category_card = [
+  'class'        => 'ring-tone-300',
+  'content_wrap' => false,
+  'content'      => static function () use ($category_section, $photo_section, $seo_section, $preview_section): void {
+    ?>
+    <div class="form-sections grid min-w-0 divide-y divide-tone-200">
+      <?php component('forms/form-section', $category_section); ?>
+      <?php component('forms/form-section', $photo_section); ?>
+      <?php component('forms/form-section', $seo_section); ?>
+      <?php component('forms/form-section', $preview_section); ?>
+    </div>
+    <?php
+  },
+];
 
 ?>
 <section class="min-w-0" aria-labelledby="category-title">
   <?php if ($category_found): ?>
     <form method="dialog" data-category-id="<?= e($category_id); ?>"
       class="category-editor grid min-w-0 gap-4 js-component-categories-editor">
-      <?php component('card', $category_card + ['class' => 'ring-tone-300', 'size' => 'medium']); ?>
-      <?php component('card', $photo_card + ['class' => 'ring-tone-300', 'size' => 'medium']); ?>
-      <?php component('card', $seo_card + ['class' => 'ring-tone-300', 'size' => 'medium']); ?>
-      <?php component('card', $preview_card + ['class' => 'ring-tone-300', 'size' => 'medium']); ?>
+      <?php component('card', $category_card); ?>
       <p role="status" class="category-feedback text-base color-negative js-component-categories-feedback"></p>
       <footer class="category-actions flex flex-wrap items-center gap-3 py-4">
         <?php component('button', [

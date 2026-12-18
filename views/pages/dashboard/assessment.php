@@ -26,27 +26,15 @@
  *            Prototype: ?state= (includes/preview-states.php 'assessment') overlays sample workflow fields on GET
  *            (includes/assessment-preview-data.php); forms still post to the live record. Preview switcher last.
  * Data: includes/assessments-state.php (session demo records, POST actions). ?id=<assessment id>.
- *       Optional ?queue keeps the review forms tied to the originating queue.
  *       includes/checkin-data.php (renewal check-in questions).
  *       includes/follow-ups-state.php (self check-ins and refill decisions).
  * Flow and rules: docs/flow-assessment.md.
  */
 
-// $page_current loads the review scripts; $page_nav_current marks the sidebar link.
-$page_current     = 'assessments';
-$page_flush       = true;
-$list_queues      = [
-  'workflow-list'         => 'dashboard.nav.system.workflow_list',
-  'workflow-list-sidebar' => 'dashboard.nav.system.workflow_list_sidebar',
-];
-$queue_key        = is_string($_GET['queue'] ?? null) ? $_GET['queue'] : '';
-$from_list        = isset($list_queues[$queue_key]);
-$page_nav_current = $from_list ? $queue_key : 'assessments';
-$queue_label      = t($list_queues[$queue_key] ?? 'dashboard.nav.clinical.assessments');
-
-if ($from_list) {
-  $assessment_queue_path = 'dashboard/' . $queue_key . '/';
-}
+// $page_current loads the review scripts and marks the Assessments nav link.
+$page_current = 'assessments';
+$page_flush   = true;
+$queue_label  = t('dashboard.nav.clinical.assessments');
 
 $assessments = require __DIR__ . '/../../../includes/assessments-state.php';
 require __DIR__ . '/../../../includes/checkin-data.php';
@@ -157,11 +145,11 @@ $round_label     = '';
 $previous_name   = '';
 
 // Reuse the follow-up decision handler for this client and return to this assessment after saving.
-$follow_ups_state = static function () use ($record, $from_list, $queue_key, $preview_key): array {
+$follow_ups_state = static function () use ($record, $preview_key): array {
   static $state = null;
-  $state ??= (static function () use ($record, $from_list, $queue_key, $preview_key): array {
+  $state ??= (static function () use ($record, $preview_key): array {
     $follow_up_queue_path        = 'dashboard/assessment/';
-    $follow_up_queue_params      = ['id' => $record['id']] + ($from_list ? ['queue' => $queue_key] : []);
+    $follow_up_queue_params      = ['id' => $record['id']];
     $follow_up_refill_client     = $record['client_id'];
     $follow_up_refill_assessment = $record['id'];
     $follow_up_read_only         = $preview_key !== 'live';

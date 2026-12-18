@@ -3,7 +3,7 @@
 /**
  * State: Assessments (session demo)
  * Purpose: Assessment records for the current browser session, the doctor actions and the queue groups for
- *          /dashboard/assessments, /dashboard/workflow-list and /dashboard/assessment.
+ *          /dashboard/assessments and /dashboard/assessment.
  * Structure: helpers (dates, answer labels), session store seeded from includes/assessments-data.php,
  *            POST actions (PRG redirect; back to the review page adds ?tab= for its tab): claim, release (claiming
  *            doctor, before a decision: In Review → New, Awaiting Client stays Awaiting; unclaimed), decide (ask; plan: any of prescription items, recommended
@@ -468,16 +468,8 @@ require __DIR__ . '/assessment-quiz-data.php';
 $today       = (new DateTimeImmutable('today', new DateTimeZone('Asia/Kuala_Lumpur')))->format('Y-m-d');
 $now_time    = (new DateTimeImmutable('now', new DateTimeZone('Asia/Kuala_Lumpur')))->format('H:i');
 $signed_in   = $assessment_config['signed_in'];
-$queue_path  = $assessment_queue_path ?? 'dashboard/assessments/';
-$queue_url   = asset_url($queue_path);
-// Alternate queues carry their origin through review links and forms.
-$queue_keys  = [
-  'dashboard/workflow-list/'         => 'workflow-list',
-  'dashboard/workflow-list-sidebar/' => 'workflow-list-sidebar',
-];
-$queue_query = isset($queue_keys[$queue_path]) ? '&queue=' . $queue_keys[$queue_path] : '';
-$review_url  = static fn (string $id): string => asset_url('dashboard/assessment/')
-  . '?id=' . rawurlencode($id) . $queue_query;
+$queue_url   = asset_url('dashboard/assessments/');
+$review_url  = static fn (string $id): string => asset_url('dashboard/assessment/') . '?id=' . rawurlencode($id);
 $doctors     = require __DIR__ . '/doctors-data.php';
 $clients    = array_merge(
   array_column(require __DIR__ . '/dashboard-clients-data.php', null, 'id'),

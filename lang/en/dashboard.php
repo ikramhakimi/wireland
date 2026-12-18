@@ -29,12 +29,10 @@ return [
       'treatments' => 'Treatments',
     ],
     'system'     => [
-      'title'                 => 'System',
-      'ui_overview'           => 'UI Overview',
-      'datatable_base'        => 'Datatable Base',
-      'datatable_thumbnail'   => 'Datatable Thumbnail',
-      'workflow_list'         => 'Workflow List',
-      'workflow_list_sidebar' => 'Workflow List Sidebar',
+      'title'               => 'System',
+      'ui_overview'         => 'UI Overview',
+      'datatable_base'      => 'Datatable Base',
+      'datatable_thumbnail' => 'Datatable Thumbnail',
     ],
     'flows'      => [
       'title'           => 'Flows',

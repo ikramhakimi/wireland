@@ -73,7 +73,7 @@ $main_padding_class = $page_panel
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Outfit:wght@100..900&family=Stack+Sans+Text:wght@200..700&display=swap" rel="stylesheet">
   <style>
-    .font-sans { font-family: 'Inter','Stack Sans Text';}
+    .font-sans { font-family: 'Rubik','Stack Sans Text';}
   </style>
   <link rel="stylesheet" href="<?= asset_url('assets/build/app.css'); ?>?v=<?= filemtime(__DIR__ . '/assets/build/app.css'); ?>">
   <?php include __DIR__ . '/includes/dashboard-scripts.php'; ?>
@@ -98,7 +98,7 @@ $main_padding_class = $page_panel
             <?php endif; ?>
             <div class="app-heading-text min-w-0">
               <h1 <?php if ($page_heading_id !== ''): ?>id="<?= e($page_heading_id); ?>"<?php endif; ?>
-                class="app-title text-xl font-medium color-strong leading-8 wrap-anywhere
+                class="app-title text-2xl font-semibold color-strong leading-9 wrap-anywhere
                   <?= e($page_heading_hook); ?>"><?= e($page_heading); ?></h1>
               <?php if ($page_subtitle !== ''): ?>
                 <p class="app-subtitle leading-5 color-muted mt-0.5"><?= e($page_subtitle); ?></p>

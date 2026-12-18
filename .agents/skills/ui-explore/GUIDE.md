@@ -34,7 +34,7 @@ their hair problem, so they leave without buying. ask bold x5
 ```
 
 ```
-/ui-explore build review queue at http://localhost/wireland/dashboard/workflow-list/ — doctors must decide
+/ui-explore build review queue at http://localhost/wireland/dashboard/assessments/ — doctors must decide
 which case to act on next and what it needs, without opening each one. free
 ```
 

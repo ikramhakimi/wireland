@@ -1,5 +1,10 @@
 # Handover: Workflow List UI/UX (desktop and mobile)
 
+> Superseded (2026-12-18). `/dashboard/workflow-list/` and `/dashboard/workflow-list-sidebar/` were removed and
+> redirect to `/dashboard/assessments/`, which runs the Workflow List in the app layout. The `?queue=` key on the
+> review page was removed with them. See [handover-app-layout.md](handover-app-layout.md) and
+> [queue-components.md](queue-components.md). The notes below are kept for history.
+
 For the next thread. The task continues the UI/UX review of `/dashboard/workflow-list/`. Rating now: **8.5 / 10**.
 Goal of the next thread: raise it on desktop and mobile without overbuilding.
 

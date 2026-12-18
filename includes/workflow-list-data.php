@@ -8,7 +8,7 @@
  * Returns: summary (headline text, '' when nothing applies), views (key => label, empty, rows, sections),
  *          search (a view like those in views, for $query; null without a query),
  *          workload (All Active cases per doctor), activity_days, activity_empty, active_view (default view key),
- *          queue_list (assessment-queue-list props except empty, view, rows and id_prefix).
+ *          queue_list (row_item, token, action_url for dashboard/workflow-view; pages add id_prefix).
  */
 
 $config = $assessments['config'];

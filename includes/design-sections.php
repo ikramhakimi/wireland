@@ -35,6 +35,7 @@ return [
     ['label' => 'Switch', 'target' => 'design-switch', 'file' => 'switch'],
     ['label' => 'File Upload', 'target' => 'design-file-upload', 'file' => 'file-upload'],
     ['label' => 'Image Choices', 'target' => 'design-image-choices', 'file' => 'image-choices'],
+    ['label' => 'Form Section', 'target' => 'design-form-section', 'file' => 'form-section'],
   ],
   'Content' => [
     ['label' => 'Cards', 'target' => 'design-cards', 'file' => 'card'],
@@ -73,6 +74,7 @@ return [
   'Patterns' => [
     ['label' => 'Forms & Validation', 'target' => null, 'file' => null],
     ['label' => 'Data Tables', 'target' => null, 'file' => null],
+    ['label' => 'Queue Row', 'target' => 'design-queue-row', 'file' => 'queue-row'],
     ['label' => 'Dashboard Summary', 'target' => null, 'file' => null],
   ],
 ];

@@ -11,7 +11,7 @@
  *            labels and ends with age and action.
  *            Text aligns with the avatar and action button on its first line.
  *            Unclaimed rows post a self-claim form.
- * Data: item (row view data from views/pages/dashboard/workflow-list.php: record, client, status, changes,
+ * Data: item (row view data from includes/assessment-item.php: record, client, status, changes,
  *       duration, context (e.g. 'Onset <6m', 'Since last plan better'), flags, age, heat, asked_age, asked_heat, date_label, date_value, date_hint, action ('claim', 'review', 'view'), review_href,
  *       doctor (claiming doctor, 'You' for the signed-in doctor, '' when unclaimed),
  *       consult (badge text for a pending consultation, or ''), renewal (Renewal label, or '')),

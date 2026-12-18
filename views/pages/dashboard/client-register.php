@@ -3,8 +3,8 @@
 /**
  * Page: Dashboard client registration
  * Purpose: Create a client record from the dashboard.
- * Structure: Title, error alert after a failed submit, Client card
- *            (name, date of birth, sex), Contact card (email, phone), Address card (street, city, district,
+ * Structure: Title, error alert after a failed submit, one card with divided sections: Client
+ *            (name, date of birth, sex), Contact (email, phone), Address (street, city, district,
  *            postcode, state; district optional), submit and cancel actions.
  * Data: includes/dashboard-client-registration-state.php (values, errors, token). On success the state
  *       redirects to Clients, which shows "Client registered."
@@ -91,14 +91,16 @@ $render_fields = static function (array $fields) use ($registration): void {
   }
 };
 
-$client_card = [
-  'title'   => 'Client',
-  'content' => static function () use ($client_fields, $sex_options, $registration, $render_fields): void {
+$client_section = [
+  'id'          => 'client-section-client',
+  'title'       => 'Client',
+  'description' => 'Identity details for the client record.',
+  'content'     => static function () use ($client_fields, $sex_options, $registration, $render_fields): void {
     $sex_error = $registration['errors']['sex'] ?? '';
     ?>
-    <div class="client-fields grid min-w-0 gap-5">
+    <div class="form-fields grid min-w-0 gap-5 sm:grid-cols-2">
       <?php $render_fields($client_fields); ?>
-      <fieldset class="client-sex field min-w-0"
+      <fieldset class="client-sex field min-w-0 sm:col-span-2"
         <?php if ($sex_error !== ''): ?>aria-describedby="client-sex-error"<?php endif; ?>>
         <legend class="field-label mb-2">Sex <span class="field-required">Required</span></legend>
         <div class="client-sex-options flex flex-wrap gap-x-5 gap-y-3">
@@ -122,22 +124,40 @@ $client_card = [
     <?php
   },
 ];
-$contact_card = [
-  'title'   => 'Contact',
-  'content' => static function () use ($contact_fields, $render_fields): void {
+$contact_section = [
+  'id'          => 'client-section-contact',
+  'title'       => 'Contact',
+  'description' => 'How the clinic reaches the client.',
+  'content'     => static function () use ($contact_fields, $render_fields): void {
     ?>
-    <div class="client-fields grid min-w-0 gap-5">
+    <div class="form-fields grid min-w-0 gap-5 sm:grid-cols-2">
       <?php $render_fields($contact_fields); ?>
     </div>
     <?php
   },
 ];
-$address_card = [
-  'title'   => 'Address',
-  'content' => static function () use ($address_fields, $render_fields): void {
+$address_section = [
+  'id'          => 'client-section-address',
+  'title'       => 'Address',
+  'description' => 'Where orders are delivered. District is optional.',
+  'content'     => static function () use ($address_fields, $render_fields): void {
     ?>
-    <div class="client-fields grid min-w-0 gap-5 sm:grid-cols-2">
+    <div class="form-fields grid min-w-0 gap-5 sm:grid-cols-2">
       <?php $render_fields($address_fields); ?>
+    </div>
+    <?php
+  },
+];
+$form_sections = [$client_section, $contact_section, $address_section];
+$registration_card = [
+  'class'        => 'ring-tone-300',
+  'content_wrap' => false,
+  'content'      => static function () use ($form_sections): void {
+    ?>
+    <div class="form-sections grid min-w-0 divide-y divide-tone-200">
+      <?php foreach ($form_sections as $form_section): ?>
+        <?php component('forms/form-section', $form_section); ?>
+      <?php endforeach; ?>
     </div>
     <?php
   },
@@ -162,14 +182,12 @@ $cancel_button = [
 ?>
 <section class="min-w-0" aria-labelledby="register-client-title">
   <form action="<?= e(asset_url('dashboard/client-register/')); ?>" method="post"
-    class="client-registration grid min-w-0 max-w-2xl gap-4">
+    class="client-registration grid min-w-0 gap-4">
     <input type="hidden" name="token" value="<?= e($registration['token']); ?>">
     <?php if ($registration['errors'] !== []): ?>
       <?php component('alert', $error_alert); ?>
     <?php endif; ?>
-    <?php component('card', $client_card + ['class' => 'ring-tone-300', 'size' => 'medium']); ?>
-    <?php component('card', $contact_card + ['class' => 'ring-tone-300', 'size' => 'medium']); ?>
-    <?php component('card', $address_card + ['class' => 'ring-tone-300', 'size' => 'medium']); ?>
+    <?php component('card', $registration_card); ?>
     <footer class="client-actions flex flex-wrap items-center gap-3 py-4">
       <?php component('button', $submit_button); ?>
       <?php component('button', $cancel_button); ?>

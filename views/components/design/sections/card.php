@@ -16,65 +16,6 @@ $design_card = [
   },
 ];
 
-$design_queue_cards = [
-  [
-    'layout'      => 'assessment',
-    'client_name' => 'Aina Rahman',
-    'client_sex'  => 'female',
-    'client_href' => asset_url('dashboard/assessments/'),
-    'case_age'    => ['age' => '2d', 'heat_level' => 'warm'],
-    'record_id'   => 'AS-1042',
-    'details'     => static function (): void {
-      component('dashboard/queue-thread', [
-        'question' => 'When did you first notice the shedding?',
-        'replies'  => ['About two months ago.'],
-      ]);
-      ?>
-      <div class="queue-details mt-2 min-w-0">
-        <p class="queue-changes text-sm leading-5 text-pretty color-strong">Increased shedding</p>
-      </div>
-      <?php
-    },
-    'metadata'     => static function (): void {
-      ?> · <span class="sr-only">Doctor: </span>Dr. Tan<?php
-    },
-    'actions'      => static function (): void {
-      ?>
-      <a href="<?= e(asset_url('dashboard/assessments/')); ?>"
-        class="queue-action link text-sm font-medium">Open Assessments</a>
-      <?php
-    },
-  ],
-  [
-    'layout'      => 'follow-up',
-    'client_name' => 'Daniel Lim',
-    'client_sex'  => 'male',
-    'case_age'    => ['age' => '3d', 'heat_level' => 'critical', 'sr_suffix' => ' overdue'],
-    'record_id'   => 'FU-2031',
-    'details'     => static function (): void {
-      ?>
-      <div class="queue-details">
-        <p class="queue-product text-sm color-strong">Minoxidil 5% Solution</p>
-        <p class="queue-order mt-1 text-xs color-muted">Order 2 · Delivered 14 Nov 2026</p>
-      </div>
-      <?php
-      component('dashboard/queue-note', [
-        'label' => 'Operations note',
-        'note'  => 'The client asked about the next refill.',
-      ]);
-    },
-    'metadata'     => static function (): void {
-      ?> · CL-2031<?php
-    },
-    'actions'      => static function (): void {
-      ?>
-      <a href="<?= e(asset_url('dashboard/follow-ups/')); ?>"
-        class="queue-action link text-sm font-medium">Open Follow-ups</a>
-      <?php
-    },
-  ],
-];
-
 $design_testimonials = [
   [
     'quote'  => 'Clear advice, a straightforward plan, and space to ask questions.',
@@ -166,9 +107,6 @@ $design_card_compare = [
                    . 'optional actions.',
     'sources'     => [
       'views/components/card.php',
-      'views/components/dashboard/queue-card.php',
-      'views/components/dashboard/queue-thread.php',
-      'views/components/dashboard/queue-note.php',
       'views/components/card-treatment.php',
       'views/components/card-testimonial.php',
       'views/components/card-cycle.php',
@@ -195,19 +133,6 @@ $design_card_compare = [
         Set <code>size: 'medium'</code> for 20px padding in form sections, such as the dashboard edit pages.
       </p>
       <?php component('card', ['size' => 'medium'] + $design_card); ?>
-    </div>
-    <div class="section-demo p-10 text-base rounded-md border border-tone-200 bg-white">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Queue Card</h3>
-      <p class="section-demo-note -mt-6 mb-8 text-sm leading-relaxed">
-        Assessment and follow-up queues share the client heading, status and footer layout.
-        Each queue supplies its details, metadata and actions. The queue card sets <code>content_wrap: false</code>
-        because it supplies its own body and padding.
-      </p>
-      <ul class="queue-cards grid gap-3" role="list">
-        <?php foreach ($design_queue_cards as $design_queue_card): ?>
-          <?php component('dashboard/queue-card', $design_queue_card); ?>
-        <?php endforeach; ?>
-      </ul>
     </div>
     <div class="section-demo p-10 text-base rounded-md border border-tone-200 bg-white">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Treatment Card</h3>

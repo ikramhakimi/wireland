@@ -4,8 +4,9 @@
  * Page: Dashboard staff registration (prototype)
  * Purpose: Add a staff member or edit one: account details, roles, dashboard access and, for doctors, the
  *          public profile shown on the website.
- * Structure: Form with three cards: Account, Role & Access (role checkboxes, access switches) and Doctor
- *            Profile (shown while the Doctor role is ticked). Footer with Add Staff / Save Changes and Cancel.
+ * Structure: Form with one card of three form sections: Account, Role & Access (role checkboxes, access
+ *            switches) and Doctor Profile (shown while the Doctor role is ticked). Footer with
+ *            Add Staff / Save Changes and Cancel.
  * Data: includes/staff-data.php (staff), includes/doctors-data.php (doctor profile via doctor_id),
  *       role presets from includes/staff.php. ?id=<staff id>; no id adds a new staff member.
  * JS: assets/js/staff-access.js (.js-staff-access form, .js-staff-role checkboxes, .js-staff-area switches,
@@ -55,20 +56,24 @@ $page_header = [
   'description' => $member_found ? $page_description : '',
 ];
 
-$account_card = [
-  'title'   => 'Account',
-  'content' => static function () use ($member, $is_new, $status_options): void {
+$account_section = [
+  'id'          => 'staff-section-account',
+  'title'       => 'Account',
+  'description' => 'Sign-in details and how this person appears in the dashboard.',
+  'content'     => static function () use ($member, $is_new, $status_options): void {
     ?>
-    <div class="staff-fields grid gap-4">
-      <?php component('forms/field', [
-        'id'           => 'staff-name',
-        'name'         => 'name',
-        'label'        => 'Full Name',
-        'value'        => $member['name'] ?? '',
-        'required'     => true,
-        'autocomplete' => 'off',
-        'placeholder'  => 'Nur Aina Sofea',
-      ]); ?>
+    <div class="form-fields grid min-w-0 gap-5 sm:grid-cols-2">
+      <div class="staff-field min-w-0 sm:col-span-2">
+        <?php component('forms/field', [
+          'id'           => 'staff-name',
+          'name'         => 'name',
+          'label'        => 'Full Name',
+          'value'        => $member['name'] ?? '',
+          'required'     => true,
+          'autocomplete' => 'off',
+          'placeholder'  => 'Nur Aina Sofea',
+        ]); ?>
+      </div>
       <?php component('forms/field', [
         'id'          => 'staff-short-name',
         'name'        => 'short_name',
@@ -77,6 +82,14 @@ $account_card = [
         'required'    => true,
         'placeholder' => 'Aina',
         'helper'      => 'Shown in queues, tables and other tight spaces in the dashboard.',
+      ]); ?>
+      <?php component('forms/field', [
+        'id'           => 'staff-phone',
+        'name'         => 'phone',
+        'label'        => 'Phone',
+        'value'        => $member['phone'] ?? '',
+        'autocomplete' => 'off',
+        'placeholder'  => '+60 12-345 6789',
       ]); ?>
       <?php component('forms/field', [
         'id'           => 'staff-email',
@@ -88,14 +101,6 @@ $account_card = [
         'autocomplete' => 'off',
         'placeholder'  => 'name@example.com',
         'helper'       => 'Used to sign in to the dashboard.',
-      ]); ?>
-      <?php component('forms/field', [
-        'id'           => 'staff-phone',
-        'name'         => 'phone',
-        'label'        => 'Phone',
-        'value'        => $member['phone'] ?? '',
-        'autocomplete' => 'off',
-        'placeholder'  => '+60 12-345 6789',
       ]); ?>
       <?php component('forms/field', [
         'id'      => 'staff-status',
@@ -111,11 +116,13 @@ $account_card = [
   },
 ];
 
-$access_card = [
-  'title'   => 'Role & Access',
-  'content' => static function () use ($roles, $access_areas, $member_roles, $member_access): void {
+$access_section = [
+  'id'          => 'staff-section-access',
+  'title'       => 'Role & Access',
+  'description' => 'What this person can do in the dashboard.',
+  'content'     => static function () use ($roles, $access_areas, $member_roles, $member_access): void {
     ?>
-    <div class="staff-fields grid gap-5">
+    <div class="form-fields grid min-w-0 gap-5">
       <fieldset class="staff-roles field min-w-0" aria-describedby="staff-roles-help">
         <legend class="field-label mb-2">Roles</legend>
         <div class="staff-role-options flex flex-wrap gap-x-5 gap-y-3">
@@ -156,35 +163,28 @@ $access_card = [
   },
 ];
 
-$doctor_card = [
+$doctor_section = [
+  'id'          => 'staff-section-doctor',
   'title'       => 'Doctor Profile',
   'description' => 'Shown on the homepage and treatment pages.',
   'content'     => static function () use ($doctor, $website_status): void {
     ?>
-    <div class="staff-fields grid gap-4">
-      <?php component('forms/field', [
-        'id'          => 'staff-doctor-role',
-        'name'        => 'doctor_role',
-        'label'       => 'Website Title',
-        'value'       => $doctor['role'] ?? '',
-        'placeholder' => 'Lead Hair Specialist',
-      ]); ?>
+    <div class="form-fields grid min-w-0 gap-5 sm:grid-cols-2">
+      <div class="staff-field min-w-0 sm:col-span-2">
+        <?php component('forms/field', [
+          'id'          => 'staff-doctor-role',
+          'name'        => 'doctor_role',
+          'label'       => 'Website Title',
+          'value'       => $doctor['role'] ?? '',
+          'placeholder' => 'Lead Hair Specialist',
+        ]); ?>
+      </div>
       <?php component('forms/field', [
         'id'          => 'staff-doctor-registration',
         'name'        => 'registration',
         'label'       => 'MMC Registration',
         'value'       => $doctor['registration'] ?? '',
         'placeholder' => 'MMC No. 00000',
-      ]); ?>
-      <?php component('forms/field', [
-        'id'            => 'staff-doctor-qualifications',
-        'name'          => 'qualifications',
-        'label'         => 'Qualifications',
-        'type'          => 'textarea',
-        'rows'          => 2,
-        'value'         => implode("\n", $doctor['qualifications'] ?? []),
-        'numbered_list' => true,
-        'helper'        => 'One qualification per line, in the order shown.',
       ]); ?>
       <?php component('forms/field', [
         'id'      => 'staff-doctor-status',
@@ -195,24 +195,56 @@ $doctor_card = [
         'options' => $website_status,
         'helper'  => 'Draft profiles are hidden from the website.',
       ]); ?>
-      <?php component('forms/field', [
-        'id'       => 'staff-doctor-image',
-        'type'     => 'image',
-        'name'     => 'doctor_image',
-        'label'    => 'Photo',
-        'value'    => $doctor['image'] ?? '',
-        'accept'   => 'image/jpeg,image/png,image/webp',
-        'max_size' => 1048576,
-        'helper'   => '1 image · JPEG, PNG or WebP · 1 MB.',
-      ]); ?>
-      <?php component('forms/field', [
-        'id'          => 'staff-doctor-image-alt',
-        'name'        => 'image_alt',
-        'label'       => 'Photo Description',
-        'value'       => $doctor['image_alt'] ?? '',
-        'placeholder' => 'Describe what the photo shows',
-        'helper'      => 'Read aloud by screen readers. Required when a photo is added.',
-      ]); ?>
+      <div class="staff-field min-w-0 sm:col-span-2">
+        <?php component('forms/field', [
+          'id'            => 'staff-doctor-qualifications',
+          'name'          => 'qualifications',
+          'label'         => 'Qualifications',
+          'type'          => 'textarea',
+          'rows'          => 2,
+          'value'         => implode("\n", $doctor['qualifications'] ?? []),
+          'numbered_list' => true,
+          'helper'        => 'One qualification per line, in the order shown.',
+        ]); ?>
+      </div>
+      <div class="staff-field min-w-0 sm:col-span-2">
+        <?php component('forms/field', [
+          'id'       => 'staff-doctor-image',
+          'type'     => 'image',
+          'name'     => 'doctor_image',
+          'label'    => 'Photo',
+          'value'    => $doctor['image'] ?? '',
+          'accept'   => 'image/jpeg,image/png,image/webp',
+          'max_size' => 1048576,
+          'helper'   => '1 image · JPEG, PNG or WebP · 1 MB.',
+        ]); ?>
+      </div>
+      <div class="staff-field min-w-0 sm:col-span-2">
+        <?php component('forms/field', [
+          'id'          => 'staff-doctor-image-alt',
+          'name'        => 'image_alt',
+          'label'       => 'Photo Description',
+          'value'       => $doctor['image_alt'] ?? '',
+          'placeholder' => 'Describe what the photo shows',
+          'helper'      => 'Read aloud by screen readers. Required when a photo is added.',
+        ]); ?>
+      </div>
+    </div>
+    <?php
+  },
+];
+// The doctor section sits in #staff-doctor-profile so staff-access.js can hide it with the Doctor role.
+$staff_card = [
+  'class'        => 'ring-tone-300',
+  'content_wrap' => false,
+  'content'      => static function () use ($account_section, $access_section, $doctor_section, $is_doctor): void {
+    ?>
+    <div class="form-sections grid min-w-0 divide-y divide-tone-200">
+      <?php component('forms/form-section', $account_section); ?>
+      <?php component('forms/form-section', $access_section); ?>
+      <div id="staff-doctor-profile" class="staff-doctor-profile min-w-0" <?= $is_doctor ? '' : 'hidden'; ?>>
+        <?php component('forms/form-section', $doctor_section); ?>
+      </div>
     </div>
     <?php
   },
@@ -224,11 +256,7 @@ $doctor_card = [
     <form method="dialog" data-staff-id="<?= e($staff_id); ?>"
       data-role-presets="<?= e(json_encode($role_presets)); ?>"
       class="staff-editor grid min-w-0 gap-4 js-staff-access">
-      <?php component('card', $account_card + ['class' => 'ring-tone-300', 'size' => 'medium']); ?>
-      <?php component('card', $access_card + ['class' => 'ring-tone-300', 'size' => 'medium']); ?>
-      <div id="staff-doctor-profile" class="staff-doctor-profile min-w-0" <?= $is_doctor ? '' : 'hidden'; ?>>
-        <?php component('card', $doctor_card + ['class' => 'ring-tone-300', 'size' => 'medium']); ?>
-      </div>
+      <?php component('card', $staff_card); ?>
       <footer class="staff-actions flex flex-wrap items-center gap-3 py-4">
         <?php component('button', [
           'label'   => $is_new ? 'Add Staff' : 'Save Changes',

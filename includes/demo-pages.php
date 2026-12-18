@@ -95,8 +95,6 @@ return [
       ['path' => 'dashboard/ui-overview',           'label' => 'UI Overview'],
       ['path' => 'dashboard/datatable-base',       'label' => 'Datatable Base'],
       ['path' => 'dashboard/datatable-thumbnail',  'label' => 'Datatable Thumbnail'],
-      ['path' => 'dashboard/workflow-list',         'label' => 'Workflow List'],
-      ['path' => 'dashboard/workflow-list-sidebar', 'label' => 'Workflow List Sidebar'],
       ['path' => 'dashboard/assessments',           'label' => 'Assessments'],
       ['path' => 'dashboard/flow-assessment',       'label' => 'Flow: Assessment'],
       ['path' => 'dashboard/flow-dashboard-operations', 'label' => 'Flow: Operations'],

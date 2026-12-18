@@ -67,6 +67,7 @@ return static function (array $record) use ($follow_ups, $config, $products, $to
     ]),
     'refill'          => $config['refills'][$record['refill']] ?? '',
     'max_attempts'    => $config['rules']['max_attempts'],
+    'delivered_label' => follow_up_label_date($record['delivered']),
     'due_label'       => follow_up_label_date($record['due']),
     'due_hint'        => $days_late > 0 ? $days_late . ($days_late === 1 ? ' day' : ' days') . ' overdue'
       : ($days_late < 0 ? 'In ' . -$days_late . (-$days_late === 1 ? ' day' : ' days') : ''),

@@ -25,11 +25,15 @@ Routing: [index.php](../index.php) sends `dashboard` and `dashboard/*` to `layou
 | `views/components/app/navigation.php` | Nav component: links, then `app-nav-actions` (Create dropdown, finder) |
 | `views/pages/dashboard/assessments.php` | Workflow List in the app layout (moved from `views/pages/doctor.php`). One view per URL (`?view=`) |
 | `includes/workflow-list-data.php` | Shared Workflow List data (summary, views, sections, workload, activity) |
-| `views/components/dashboard/workflow-view.php` | One queue view (flat list, or headed sections + workload) |
+| `views/components/dashboard/workflow-view.php` | One assessment queue view (flat list, or headed sections + workload) |
 | `views/components/dashboard/workflow-activity.php` | Activity view |
+| `views/pages/dashboard/follow-ups.php` | Follow-ups queue in the same pattern: header tabs, nav finder, team filter (segmented `tabs`) |
+| `views/components/dashboard/queue-list.php`, `queue-sections.php` | Shared queue datatable list and headed sections (see [Queue components](queue-components.md)) |
 
-`views/pages/dashboard/workflow-list.php` uses the same data include and components. Its HTML was verified
-identical to the pre-refactor output, ignoring whitespace.
+2026-12-18: `/dashboard/follow-ups/` moved from the `queue-page` sidebar shell to the Assessments pattern
+(`$page_tabs`, `$page_topbar['search']`, `$page_actions`, `$page_panel = false`). The `workflow-list` and
+`workflow-list-sidebar` demo pages were removed; their URLs redirect to `/dashboard/assessments/`
+(`$retired_routes` in `index.php`).
 
 ### Page contract (variables a page sets for `layout-app.php`)
 
@@ -65,14 +69,14 @@ identical to the pre-refactor output, ignoring whitespace.
   - `mode => links`: `<nav>` of `<a aria-current>`, supports dividers and `split_at_divider`.
 - **forms/input-group**: `tone => inverse`, finder only, utilities only (no CSS).
 - **breadcrumbs**: `tone => inverse` for dark surfaces, utilities only.
-- **dashboard/queue-page**: `title_level` (1 or 2). Use 2 when the layout renders the page `<h1>`.
+- **dashboard/queue-page**: `title_level` (1 or 2). Removed on 2026-12-18 with the Follow-ups move.
 - **dropdown**
   - `trigger_icon`: replaces the chevron, e.g. `add-line`.
   - `trigger_class`: extra classes on the trigger. Create uses `focus-visible:outline-white`.
 
 ### Decisions made
 
-- Type scale: body has `dashboard-body text-base` (13px scale), so shared components match the dashboard.
+- Type scale: body has `app-body text-base` (14px base), so shared components match the dashboard.
 - The Create menu label is "Create", following docs/copywriting-dashboard.md. Groups:
   - Clinical: Client, Staff (→ staff-edit)
   - Catalog: Product, Treatment, Category
@@ -279,11 +283,13 @@ These items already existed or were deferred by the user. They were not done her
   - Overview `aria-labelledby="business-title"` has no target.
   - `treatment-edit` has duplicate ids.
   - `overlays.js` is missing on `datatable-*`, `doctors` and `ui-overview` (audit finding 6).
-- `lg:min-h-dvh` sidebars on settings, follow-ups, assessments and workflow-list-sidebar scroll a little past
-  the viewport.
+- `lg:min-h-dvh` sidebars on settings and assessment scroll a little past the viewport.
 - `$page_topbar` and `$page_header` could later become the app variables directly (`$page_heading` and so on).
 
 ### Audit: dashboard pages (Phase 1, task 1)
+
+Snapshot from 2026-12-17. Later changes: `follow-ups` uses the app header and tabs (no `queue-page`), and
+`workflow-list` and `workflow-list-sidebar` were removed (2026-12-18).
 
 Method: every page was fetched with `curl` (cookie jar, `?reset=1`). Scripts were compared against the
 `js-component-*` hooks in the rendered HTML. `php_error.log` was checked after each fetch.

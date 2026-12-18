@@ -77,19 +77,19 @@ $edit_groups = [
     ],
   ],
 ];
-$edit_cards = [];
+$edit_sections = [];
 if ($product !== null) {
   foreach ($edit_groups as $group) {
-    $edit_cards[] = [
+    $edit_sections[] = [
+      'id' => 'product-section-' . trim(preg_replace('/[^a-z0-9]+/', '-', strtolower($group['title'])), '-'),
       'title' => $group['title'],
-      'header_icon' => 'dossier-line',
       'description' => $group['description'],
       'content' => static function () use ($group, $product): void {
         ?>
         <?php if ($group['title'] === 'Inventory'): ?>
           <p role="status" class="product-restock mb-5 text-base color-muted js-component-products-restock-notice">Enter a stock quantity and restock threshold to see stock status.</p>
         <?php endif; ?>
-        <div class="product-fields grid min-w-0 items-start gap-x-5 gap-y-8
+        <div class="form-fields grid min-w-0 items-start gap-x-5 gap-y-8
           md:grid-cols-2">
           <?php foreach ($group['fields'] as $field): ?>
             <?php
@@ -162,7 +162,7 @@ if ($product !== null) {
         </div>
         <?php if ($group['title'] === 'Basic Information'): ?>
           <section id="product-included-products" hidden aria-labelledby="included-products-title"
-            class="product-combo min-w-0 -mx-5 mt-8 p-5 bg-tone-50 js-component-products-combo">
+            class="product-combo min-w-0 mt-8 p-5 rounded-md bg-tone-50 js-component-products-combo">
             <h4 id="included-products-title" class="product-heading mb-1 text-lg font-medium color-strong">Included Products</h4>
             <p id="combo-help" class="product-help mb-5 text-base color-muted">
               Choose at least 2 different products, set quantities, then set the collection price below.
@@ -310,13 +310,29 @@ if ($product !== null) {
 $image_upload = [
   'id' => 'product-images', 'name' => 'product_images[]', 'label' => 'Upload Images',
 ];
-$image_card = [
-  'header_icon' => 'dossier-line',
+$image_section = [
+  'id' => 'product-section-images',
   'title' => 'Product Images',
   'description' => 'Up to 4 images · JPEG, PNG or WebP · 1 MB each. First image is primary.',
   'content' => static function () use ($image_upload): void {
     ?>
     <?php component('forms/file-upload', $image_upload); ?>
+    <?php
+  },
+];
+// One card of form sections: Basic Information, Product Images, then the remaining groups.
+$product_card = [
+  'class'        => 'ring-tone-300',
+  'content_wrap' => false,
+  'content'      => static function () use ($edit_sections, $image_section): void {
+    ?>
+    <div class="form-sections grid min-w-0 divide-y divide-tone-200">
+      <?php component('forms/form-section', $edit_sections[0]); ?>
+      <?php component('forms/form-section', $image_section); ?>
+      <?php foreach (array_slice($edit_sections, 1) as $edit_section): ?>
+        <?php component('forms/form-section', $edit_section); ?>
+      <?php endforeach; ?>
+    </div>
     <?php
   },
 ];
@@ -333,11 +349,7 @@ $page_header = [
 ?>
   <?php if ($product !== null): ?>
     <form method="dialog" data-product-id="<?= e($product['id']); ?>" class="product-editor grid min-w-0 gap-5 js-component-products-editor">
-      <?php component('card', $edit_cards[0] + ['class' => 'ring-tone-300', 'size' => 'medium']); ?>
-      <?php component('card', $image_card + ['class' => 'ring-tone-300', 'size' => 'medium']); ?>
-      <?php foreach (array_slice($edit_cards, 1) as $edit_card): ?>
-        <?php component('card', $edit_card + ['class' => 'ring-tone-300', 'size' => 'medium']); ?>
-      <?php endforeach; ?>
+      <?php component('card', $product_card); ?>
       <p role="status" class="product-feedback text-base color-negative js-component-products-feedback"></p>
       <div class="product-completion grid gap-2" aria-labelledby="product-completion-label">
         <div class="product-completion-header flex flex-wrap items-center justify-between gap-2 text-base">
