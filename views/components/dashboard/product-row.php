@@ -131,7 +131,7 @@ $render_stock = static function () use ($stock_label, $restock, $stock): void {
       </div>
       <div class="data-table-cell data-table-cell-amount <?= $cell_class; ?> <?= $columns['Price']; ?>">
         <p class="data-table-label sr-only">Price</p>
-        <p class="data-table-value font-medium tabular-nums color-strong">
+        <p class="data-table-value tabular-nums color-strong">
           <span class="data-table-currency font-normal color-muted">RM</span>
           <span class="js-component-products-price"><?= e($price); ?></span>
         </p>

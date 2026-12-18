@@ -157,8 +157,9 @@ $account_layout = [
                 </ul>
 
                 <?php component('facts', [
-                  'items' => $prescription_facts($prescription, $is_valid),
-                  'class' => 'account-prescription-meta mt-6 pt-5 border-t border-tone-100',
+                  'items'     => $prescription_facts($prescription, $is_valid),
+                  'text_size' => 'small',
+                  'class'     => 'account-prescription-meta mt-6 pt-5 border-t border-tone-100',
                 ]); ?>
 
                 <div class="account-prescription-actions flex flex-col gap-3 mt-6 sm:flex-row sm:items-center">

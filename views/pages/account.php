@@ -727,9 +727,10 @@ $account_layout = [
                 <?php endif; ?>
 
                 <?php component('facts', [
-                  'items'   => $card['facts'],
-                  'columns' => 3,
-                  'class'   => 'treatment-meta mt-6 pt-5 border-t border-tone-100',
+                  'items'     => $card['facts'],
+                  'columns'   => 3,
+                  'text_size' => 'small',
+                  'class'     => 'treatment-meta mt-6 pt-5 border-t border-tone-100',
                 ]); ?>
 
                 <?php if ($card['offer'] !== null): ?>
@@ -783,9 +784,10 @@ $account_layout = [
           </div>
 
           <?php component('facts', [
-            'items'  => $assessment_offer['facts'],
-            'layout' => 'inline',
-            'class'  => 'account-status-facts pt-4 border-t border-dashed border-tone-300',
+            'items'     => $assessment_offer['facts'],
+            'layout'    => 'inline',
+            'text_size' => 'xs',
+            'class'     => 'account-status-facts pt-4 border-t border-dashed border-tone-300',
           ]); ?>
         </section>
       <?php endif; ?>
@@ -826,9 +828,10 @@ $account_layout = [
                   </p>
                 <?php endif; ?>
                 <?php component('facts', [
-                  'items'   => $row['facts'],
-                  'layout'  => 'inline',
-                  'class'   => 'treatment-meta mt-4 pt-4 border-t border-tone-200',
+                  'items'     => $row['facts'],
+                  'layout'    => 'inline',
+                  'text_size' => 'xs',
+                  'class'     => 'treatment-meta mt-4 pt-4 border-t border-tone-200',
                 ]); ?>
               </article>
             </li>

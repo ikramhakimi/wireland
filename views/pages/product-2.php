@@ -350,6 +350,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
             'layout'      => 'rows',
             'size'        => 'spacious',
             'value_align' => 'right',
+            'text_size'   => 'small',
             'class'       => 'mt-4',
           ]); ?>
           <?php if ($store_error !== ''): ?>

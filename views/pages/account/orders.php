@@ -139,9 +139,10 @@ $account_layout = [
                 </ul>
 
                 <?php component('facts', [
-                  'items'   => $order_facts($order),
-                  'columns' => 3,
-                  'class'   => 'account-order-meta mt-6 pt-5 border-t border-tone-100',
+                  'items'     => $order_facts($order),
+                  'columns'   => 3,
+                  'text_size' => 'small',
+                  'class'     => 'account-order-meta mt-6 pt-5 border-t border-tone-100',
                 ]); ?>
 
                 <?php if ($order['buy_again'] !== '' || $order['has_prescription']): ?>

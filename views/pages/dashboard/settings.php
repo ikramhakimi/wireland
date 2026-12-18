@@ -216,7 +216,7 @@ $render_navigation = static function (string $id_prefix) use ($settings_sections
 
 ?>
 <section aria-labelledby="settings-title" class="section-settings">
-  <div class="settings px-4 py-6 md:p-6 lg:flex lg:gap-8 lg:min-h-dvh lg:py-0">
+  <div class="settings px-4 py-5 md:p-5 lg:flex lg:gap-8 lg:min-h-dvh lg:py-0">
     <aside class="settings-sidebar hidden lg:block lg:w-80 lg:py-6 lg:pr-6 shrink-0 lg:border-r lg:border-tone-200"
       aria-label="Settings sections">
       <div class="settings-sidebar-inner lg:sticky lg:top-6">

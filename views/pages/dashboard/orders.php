@@ -297,7 +297,7 @@ $id_link_class = 'data-table-reference shrink-0 tabular-nums color-muted hover:u
                 </div>
                 <div class="data-table-cell data-table-cell-amount <?= $cell_class; ?> <?= $columns['Total']; ?>">
                   <p class="data-table-label sr-only">Total</p>
-                  <p class="data-table-value font-medium tabular-nums color-strong">
+                  <p class="data-table-value tabular-nums color-strong">
                     <span class="data-table-currency font-normal color-muted">RM</span> <?= e($total); ?>
                   </p>
                 </div>

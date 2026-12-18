@@ -341,8 +341,9 @@ $account_layout = [
           </div>
           <?php component('facts', [
             'items'  => $aside_facts,
-            'layout' => 'rows',
-            'class'  => 'account-aside-facts',
+            'layout'    => 'rows',
+            'text_size' => 'small',
+            'class'     => 'account-aside-facts',
           ]); ?>
 
           <section class="account-privacy grid gap-3 pt-4 border-t border-tone-200" aria-labelledby="profile-privacy-title">

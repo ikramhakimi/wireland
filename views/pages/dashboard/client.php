@@ -544,7 +544,6 @@ $activity_cards = array_merge(
             </div>
             <?php component('facts', [
               'layout'      => 'rows',
-              'text_size'   => 'inherit',
               'label_width' => 'third',
               'size'        => 'compact',
               'dividers'    => false,

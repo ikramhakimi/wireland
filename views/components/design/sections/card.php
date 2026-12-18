@@ -135,6 +135,13 @@ $design_card_compare = [
       <?php component('card', ['size' => 'medium'] + $design_card); ?>
     </div>
     <div class="section-demo p-10 text-base rounded-md border border-tone-200 bg-white">
+      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Small Radius Card</h3>
+      <p class="section-demo-note -mt-6 mb-8 text-sm leading-relaxed">
+        Set <code>radius: 'small'</code> for rounded-md, such as the compact cards in the staff record.
+      </p>
+      <?php component('card', ['size' => 'compact', 'radius' => 'small'] + $design_card); ?>
+    </div>
+    <div class="section-demo p-10 text-base rounded-md border border-tone-200 bg-white">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Treatment Card</h3>
       <p class="section-demo-note -mt-6 mb-8 text-sm leading-relaxed">
         Left aligned (default) and <code>align: 'center'</code>. Hover or focus reveals the Learn more button

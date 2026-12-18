@@ -231,6 +231,7 @@ $block_class = 'body-block py-10 border-t border-tone-300 first:pt-0 first:borde
           'layout'      => 'rows',
           'size'        => 'spacious',
           'value_align' => 'right',
+          'text_size'   => 'small',
           'class'       => 'mt-4',
         ]); ?>
         <div class="summary-actions grid gap-2 mt-6">

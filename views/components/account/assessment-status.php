@@ -192,8 +192,9 @@ $reply_id = $current['id'] ?? '';
   </div>
 
   <?php component('facts', [
-    'items'  => $status_facts,
-    'layout' => 'inline',
-    'class'  => 'account-status-facts pt-4 border-t border-dashed border-tone-300',
+    'items'     => $status_facts,
+    'layout'    => 'inline',
+    'text_size' => 'xs',
+    'class'     => 'account-status-facts pt-4 border-t border-dashed border-tone-300',
   ]); ?>
 </section>

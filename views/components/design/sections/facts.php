@@ -14,6 +14,18 @@ $design_facts_examples = [
     ],
   ],
   [
+    'title' => 'Inline (Small Text)',
+    'note'  => 'Every layout inherits the parent text size. Set text_size to small for text-sm or xs for text-xs.',
+    'data'  => [
+      'layout'    => 'inline',
+      'text_size' => 'small',
+      'items'     => [
+        ['label' => 'Quantity', 'value' => '2'],
+        ['label' => 'Unit Price', 'value' => 'RM 68.00'],
+      ],
+    ],
+  ],
+  [
     'title' => 'Grid (Contact Links)',
     'note'  => 'Pass href to make a value a link, such as mailto: and tel: on a client record.',
     'data'  => [
@@ -68,12 +80,11 @@ $design_facts_examples = [
   [
     'title' => 'Rows (Compact, No Dividers)',
     'note'  => 'Use compact rows and set dividers to false for grouped facts such as the client record sidebar. '
-             . 'Set text_size to inherit to match the parent. Rows default to text-sm.',
+             . 'Rows inherit the parent text size; set text_size to small for text-sm.',
     'data'  => [
       'layout'    => 'rows',
       'size'      => 'compact',
       'dividers'  => false,
-      'text_size' => 'inherit',
       'class'     => 'max-w-sm',
       'items'     => [
         ['label' => 'Phone', 'value' => '+60 12-345 6789', 'href' => 'tel:+60123456789'],

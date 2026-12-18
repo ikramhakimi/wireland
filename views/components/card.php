@@ -9,6 +9,7 @@
  *       actions_flush (bool, default false), actions_border (bool, default true),
  *       size ('default' 24px padding, 'medium' 20px padding for form sections,
  *       'compact' 16px padding for dense dashboard columns),
+ *       radius ('default' rounded-lg | 'small' rounded-md, e.g. cards in the staff record),
  *       class (additional descriptive/utility classes).
  *       Set content_wrap to false when the content callback supplies its own layout wrapper and padding.
  *       Omit actions or pass null when there is no action content; supplied callbacks render their own markup.
@@ -34,9 +35,10 @@ $padding_sizes  = [
   'compact' => ['header' => 'px-4 pt-4', 'body' => 'p-4'],
 ];
 $padding        = $padding_sizes[$size] ?? $padding_sizes['default'];
+$radius_class   = ($radius ?? 'default') === 'small' ? 'rounded-md' : 'rounded-lg';
 
 ?>
-<article class="card <?= e($class); ?> flex flex-col min-w-0 ring-1 ring-tone-200 shadow-md--shadow-tone-800/5 rounded-lg bg-white">
+<article class="card <?= e($class); ?> flex flex-col min-w-0 ring-1 ring-tone-200 shadow-md--shadow-tone-800/5 <?= $radius_class; ?> bg-white">
   <?php if ($title !== ''): ?>
     <header class="card-header flex <?= ($header_number !== '' || $header_icon !== '') ? 'items-center gap-3' : 'flex-col gap-1'; ?> <?= $padding['header']; ?>">
       <?php if ($header_number !== '' || $header_icon !== ''): ?>

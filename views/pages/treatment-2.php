@@ -155,6 +155,7 @@ component('navbar');
         'layout'     => 'grid',
         'columns'    => 3,
         'value_size' => 'large',
+        'text_size'  => 'small',
         'class'      => 'grid-cols-2 lg:grid-cols-5',
       ]); ?>
     </div>

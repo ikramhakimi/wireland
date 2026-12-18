@@ -75,6 +75,7 @@ $assessment_tones = ['Pending Review' => 'attention', 'Reviewed' => 'positive', 
 $access_areas  = staff_access_areas();
 $access_card   = [
   'size'        => 'compact',
+  'radius'      => 'small',
   'title'       => 'Access',
   'description' => 'Areas this person can open in the dashboard.',
   'content'     => static function () use ($member, $access_areas): void {
@@ -91,6 +92,7 @@ $access_card   = [
 ];
 $clients_card  = [
   'size'        => 'compact',
+  'radius'      => 'small',
   'title'       => 'Clients',
   // Roster: the client's doctor from the directory. Any doctor can claim an assessment; that reviewing doctor shows
   // on the assessment and the client page.
@@ -105,7 +107,7 @@ $clients_card  = [
       return;
     }
     ?>
-    <ol class="doctor-clients grid gap-3" role="list">
+    <ol class="doctor-clients grid gap-1" role="list">
       <?php foreach ($doctor_clients as $client): ?>
         <?php
         // Meta in the client page's "a · b · c" style; dates the client doesn't have are left out.
@@ -115,10 +117,10 @@ $clients_card  = [
           $client['next_follow_up'] !== null ? 'Next follow-up ' . $format_date($client['next_follow_up']) : '',
         ]));
         ?>
-        <li class="doctor-client flex flex-wrap items-center justify-between gap-3 p-4 rounded-lg bg-tone-50">
+        <li class="doctor-client flex flex-wrap items-center justify-between gap-3 p-4 rounded-md bg-tone-100">
           <div class="doctor-client-heading min-w-0">
             <p class="doctor-client-name text-base font-medium color-strong"><?= e($client['name']); ?></p>
-            <p class="doctor-client-meta mt-1 text-xs color-muted"><?= e($client_meta); ?></p>
+            <p class="doctor-client-meta mt-1 text-sm color-muted"><?= e($client_meta); ?></p>
           </div>
           <div class="doctor-client-actions flex items-center gap-2">
             <?php component('badge', [
@@ -141,21 +143,22 @@ $clients_card  = [
 ];
 $content_card  = [
   'size'        => 'compact',
+  'radius'      => 'small',
   'title'       => 'Related Content',
   'description' => $is_published ? 'Pages that show this doctor.' : 'Draft profiles are hidden from these pages.',
   'content'     => static function () use ($doctor_pages): void {
     ?>
-    <ol class="doctor-content grid gap-3" role="list">
-      <li class="doctor-content-item p-4 rounded-lg bg-tone-50">
+    <ol class="doctor-content grid gap-1" role="list">
+      <li class="doctor-content-item p-4 rounded-md bg-tone-100">
         <p class="doctor-content-title text-base font-medium color-strong">Homepage</p>
-        <p class="doctor-content-meta mt-1 text-xs color-muted">Our Doctors section, all published doctors</p>
+        <p class="doctor-content-meta mt-1 text-sm color-muted">Our Doctors section, all published doctors</p>
       </li>
       <?php foreach ($doctor_pages as $treatment): ?>
         <?php $treatment_published = $treatment['status'] === 'published'; ?>
-        <li class="doctor-content-item flex flex-wrap items-center justify-between gap-3 p-4 rounded-lg bg-tone-50">
+        <li class="doctor-content-item flex flex-wrap items-center justify-between gap-3 p-4 rounded-md bg-tone-100">
           <div class="doctor-content-heading min-w-0">
             <p class="doctor-content-title text-base font-medium color-strong"><?= e($treatment['name']); ?></p>
-            <p class="doctor-content-meta mt-1 text-xs color-muted">Treatment page</p>
+            <p class="doctor-content-meta mt-1 text-sm color-muted">Treatment page</p>
           </div>
           <div class="doctor-content-actions flex items-center gap-2">
             <?php component('badge', [
@@ -232,7 +235,7 @@ $activity_cards = array_merge(
 <section class="staff-page lg:flex"
   aria-labelledby="staff-title">
   <div class="staff-sidebar min-w-0 lg:w-100 lg:shrink-0 lg:border-r lg:border-tone-200">
-    <div class="staff-sidebar-header px-4 py-6 md:p-6">
+    <div class="staff-sidebar-header px-4 py-5 md:p-5">
       <header class="section-header">
         <?php if ($member !== null): ?>
           <?php component('thumbnail', $photo); ?>
@@ -249,7 +252,7 @@ $activity_cards = array_merge(
     </div>
     <?php foreach ($sidebar_sections as $sidebar_section): ?>
       <?php if ($sidebar_section['items'] !== []): ?>
-        <section class="staff-sidebar-section px-4 py-6 border-t border-tone-200 md:p-6"
+        <section class="staff-sidebar-section px-4 py-5 border-t border-tone-200 md:p-5"
           aria-labelledby="<?= e($sidebar_section['id']); ?>">
           <h2 id="<?= e($sidebar_section['id']); ?>" class="staff-sidebar-title text-sm color-muted">
             <?= e($sidebar_section['title']); ?>
@@ -264,7 +267,7 @@ $activity_cards = array_merge(
     <?php endforeach; ?>
   </div>
   <?php if ($member !== null): ?>
-    <div class="staff-main flex-1 min-w-0 px-4 py-6 border-t border-tone-200 md:p-6 lg:border-t-0">
+    <div class="staff-main flex-1 min-w-0 px-4 py-5 border-t border-tone-200 bg-tone-50 md:p-5 lg:border-t-0">
       <div class="staff-activity grid gap-4 max-w-3xl mx-auto">
         <?php foreach ($activity_cards as $activity_card): ?>
           <?php component('card', $activity_card['card']); ?>

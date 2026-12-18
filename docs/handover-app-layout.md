@@ -191,7 +191,7 @@ Gap today: `layout-dashboard.php` provides these, and `layout-app.php` does not 
    - Surface, decided by the user: a white content panel by default.
      - `$page_panel`, default `true`, wraps the content in `.app-panel` (`bg-white border border-tone-200
        rounded-md overflow-clip`). `overflow-clip` keeps the corners without breaking sticky elements.
-     - The page padding (`px-4 py-6 md:p-6`, dropped when flush) moved into the panel, as in `dashboard-page`.
+     - The page padding (`px-4 py-5 md:p-5`, dropped when flush) moved into the panel, as in `dashboard-page`.
        `<main>` keeps the gutter plus `py-6`.
      - Fit pages flex the panel too.
      - `views/pages/dashboard/assessments.php` sets `$page_panel = false`, because the Workflow List is designed for tone-100.

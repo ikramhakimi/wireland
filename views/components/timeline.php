@@ -6,13 +6,16 @@
  * Structure: <ol> of steps. Default size: mobile vertical rail (dot left, text right, vertical line between dots);
  *            desktop (lg) one column per step, horizontal line between dots. Compact size: vertical rail at
  *            every width, smaller dots and body-size titles, for steps inside content (cards, panels, pages).
+ *            Compact inline: compact on mobile, one column per step from lg with a horizontal line between dots.
  * Data: items (title, text, done (optional bool: filled dot with a check),
+ *       current (optional bool: the step in progress; amber dot, announced as current),
  *       icon (optional svg name shown in the dot instead of the number),
  *       meta (optional short text above the title, e.g. a timeframe; replaces the visible step label),
  *       gap (optional, compact only: short time to the next step, e.g. "+2d", shown on the connector line));
  *       size ('default' | 'compact');
+ *       inline (bool, compact only: steps side by side from lg);
  *       start (first step number, default 1; continues numbering in a shortened list);
- *       alignment ('left' | 'center', default size on desktop only; default 'left');
+ *       alignment ('left' | 'center', desktop only, default size or compact inline; default 'left');
  *       label (screen-reader prefix, default 'Step'); show_label (bool: show "<label> <number>" above the title);
  *       dot ('outline' default | 'muted': soft filled dot, regular-weight label);
  *       inset (bool, default size only: extra padding on the steps from lg; both sides when centred,
@@ -26,6 +29,7 @@ $alignment   = ($alignment ?? 'left') === 'center' ? 'center' : 'left';
 $label       = $label ?? 'Step';
 $show_label  = !empty($show_label);
 $class       = $class ?? '';
+$inline      = !empty($inline) && $size === 'compact';
 $is_muted    = ($dot ?? 'outline') === 'muted';
 $dot_idle    = $is_muted ? 'border-tone-100 bg-tone-100 color-strong' : 'border-tone-500 bg-white color-strong';
 $label_class = $is_muted ? 'font-normal' : 'font-medium';
@@ -61,6 +65,17 @@ $styles      = [
   ],
 ];
 $style = $styles[$size];
+if ($inline) {
+  $style['list'] .= ' lg:gap-6 ' . $cols_class;
+  $style['step'] .= ($alignment === 'center'
+    ? ' lg:flex-col lg:items-center lg:text-center lg:not-last:after:left-1/2
+      lg:not-last:after:-right-[calc(50%+1.5rem)]'
+    : ' lg:block lg:not-last:after:left-8 lg:not-last:after:-right-6')
+    . ' lg:not-last:after:top-4 lg:not-last:after:bottom-auto lg:not-last:after:border-l-0 lg:not-last:after:border-t';
+  $style['body'] .= ' lg:pt-3';
+  $style['text'] .= $alignment === 'center' ? ' lg:mx-auto' : '';
+}
+$gap_class = $inline ? ' lg:left-auto lg:-right-3 lg:top-4 lg:bottom-auto lg:translate-x-1/2 lg:-translate-y-1/2' : '';
 
 if ($items === []) {
   return;
@@ -72,6 +87,7 @@ if ($items === []) {
       <?php
       $number  = $start + $index;
       $is_done = !empty($item['done']);
+      $is_now  = !$is_done && !empty($item['current']);
       $icon    = $item['icon'] ?? '';
       $meta    = $item['meta'] ?? '';
       $gap     = $size === 'compact' && $index < count($items) - 1 ? ($item['gap'] ?? '') : '';
@@ -80,7 +96,8 @@ if ($items === []) {
         not-last:after:absolute not-last:after:border-l not-last:after:border-dashed not-last:after:border-tone-300
         not-last:after:content-['']">
         <span class="timeline-dot relative z-1 flex-center shrink-0 font-medium border <?= $style['dot']; ?>
-          <?= $is_done ? 'border-tone-900 bg-tone-900 text-white' : $dot_idle; ?>"
+          <?= $is_done ? 'border-tone-900 bg-tone-900 text-white'
+            : ($is_now ? 'border-amber-400 bg-amber-50 text-amber-600' : $dot_idle); ?>"
           aria-hidden="true">
           <?php if ($is_done): ?>
             <?php svg('check-line', $size === 'compact' ? 'size-4' : 'size-5'); ?>
@@ -107,6 +124,8 @@ if ($items === []) {
             <?= e($item['title'] ?? ''); ?>
             <?php if ($is_done): ?>
               <span class="sr-only"> (done)</span>
+            <?php elseif ($is_now): ?>
+              <span class="sr-only"> (current)</span>
             <?php endif; ?>
           </h3>
           <?php if (($item['text'] ?? '') !== ''): ?>
@@ -114,8 +133,8 @@ if ($items === []) {
           <?php endif; ?>
         </div>
         <?php if ($gap !== ''): ?>
-          <span class="timeline-gap absolute z-1 left-4 -bottom-2.5 -translate-x-1/2 translate-y-1/2 px-1.5 rounded-full
-            font-mono text-xs/4 tabular-nums whitespace-nowrap bg-white ring-1 ring-tone-200 color-muted">
+          <span class="timeline-gap absolute z-1 left-4 -bottom-2.5 -translate-x-1/2 translate-y-1/2<?= $gap_class; ?>
+            px-1.5 rounded-full font-mono text-xs/4 tabular-nums whitespace-nowrap bg-white ring-1 ring-tone-200 color-muted">
             <span class="sr-only">Next step after </span><?= e($gap); ?>
           </span>
         <?php endif; ?>

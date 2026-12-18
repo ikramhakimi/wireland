@@ -170,6 +170,7 @@ component('navbar');
                 'layout'      => 'rows',
                 'size'        => 'comfortable',
                 'value_align' => 'right',
+                'text_size'   => 'small',
                 'class'       => 'row-facts mt-4',
               ]); ?>
               <?php component('button', [

@@ -104,6 +104,37 @@ $design_timeline_examples = [
     ],
   ],
   [
+    'title' => 'Compact Inline',
+    'note'  => 'Set inline to place compact steps side by side from lg; vertical below lg. Set current on the step '
+      . 'in progress for an amber dot. Example: order delivery.',
+    'data'  => [
+      'size'   => 'compact',
+      'inline' => true,
+      'items'  => [
+        ['title' => 'Placed', 'text' => '21 Nov 2026', 'done' => true],
+        ['title' => 'Packing', 'text' => '21 Nov 2026', 'done' => true],
+        ['title' => 'Shipped', 'text' => '22 Nov 2026', 'icon' => 'time-line', 'current' => true],
+        ['title' => 'Delivered', 'text' => 'Pending'],
+      ],
+    ],
+  ],
+  [
+    'title' => 'Compact Inline Centred',
+    'note'  => 'Set alignment to center with inline to centre each step under its dot from lg. Example: order '
+      . 'delivery timeline.',
+    'data'  => [
+      'size'      => 'compact',
+      'inline'    => true,
+      'alignment' => 'center',
+      'items'     => [
+        ['title' => 'Placed', 'text' => '21 Nov 2026', 'done' => true],
+        ['title' => 'Packing', 'text' => '21 Nov 2026', 'icon' => 'time-line', 'current' => true],
+        ['title' => 'Shipped', 'text' => 'Pending'],
+        ['title' => 'Delivered', 'text' => 'Pending'],
+      ],
+    ],
+  ],
+  [
     'title' => 'Compact With Start',
     'note'  => 'Use start to keep numbering when a list only shows the remaining steps. Example: store setup.',
     'data'  => [
