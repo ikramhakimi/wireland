@@ -8,7 +8,7 @@
  *            The navigation finder searches assessments (?q=): results replace the view and the tabs, grouped by
  *            status, with Clear Search in the header actions.
  * Data: includes/assessments-state.php (session demo records, claim POST handling),
- *       includes/workflow-list-data.php (views, search, workload, Activity, headline summary).
+ *       includes/workflow-list-data.php (views, search, workload, Activity).
  * Flow and rules: docs/flow-assessment.md.
  */
 
@@ -46,9 +46,7 @@ $page_topbar = [
   ],
 ];
 
-$page_subtitle    = $workflow['summary'] !== ''
-  ? $workflow['summary']
-  : 'Claim new client assessments and follow up on cases in review.';
+$page_subtitle    = 'Claim new client assessments and follow up on cases in review.';
 $page_actions     = [
   [
     'label' => 'Reset Demo',
@@ -60,7 +58,6 @@ $page_tabs        = [
   'id'               => 'assessments-queue',
   'label'            => 'Review queue views',
   'mode'             => 'links',
-  'tone'             => 'inverse',
   'active'           => $active_view,
   'count_variant'    => 'plain',
   'split_at_divider' => true,
@@ -82,10 +79,8 @@ $page_tabs['items']['activity'] = [
 
 // Search results stand in for the views: the heading names the search, the tabs give way to Clear Search.
 if ($search_view !== null) {
-  $result_count  = count($search_view['rows']);
-  $page_heading  = $search_view['label'];
-  $page_subtitle = $result_count . ($result_count === 1 ? ' assessment' : ' assessments');
-  $page_tabs     = [];
+  $page_heading = $search_view['label'];
+  $page_tabs    = [];
   array_unshift($page_actions, [
     'label' => 'Clear Search',
     'href'  => $assessments['queue_url'],

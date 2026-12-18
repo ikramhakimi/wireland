@@ -4,7 +4,7 @@
  * Component: Queue age
  * Purpose: Show how long a case has waited (assessments) or how close it is to due (follow-ups).
  * Structure: Age above the decorative urgency bar, or inline with the bar on the left.
- *            A same-day age ("Today" or "Due Today") shows the label only, without the bar.
+ *            A same-day age ("Today") shows the label only, without the bar.
  * Data: age (display label), heat_level (calm, warm, late or critical), inline (optional),
  *       sr_suffix (screen reader text after the label; default ' waiting', '' when the label says it all).
  */
@@ -17,14 +17,14 @@ $heat_styles = [
 ];
 $heat       = $heat_styles[$heat_level ?? ''] ?? null;
 $sr_suffix  = $sr_suffix ?? ' waiting';
-$shows_heat = !in_array($age, ['Today', 'Due Today'], true);
+$shows_heat = $age !== 'Today';
 
 if ($heat === null) {
   return;
 }
 ?>
 <span class="queue-age <?= ($inline ?? false) ? 'flex flex-row-reverse items-center' : 'grid justify-items-end'; ?>
-  gap-2 shrink-0 font-semibold tabular-nums
+  gap-2 shrink-0 font-medium tabular-nums
   <?= $heat['text']; ?>">
   <span><?= e($age); ?><?php if ($sr_suffix !== ''): ?><span class="sr-only"><?= e($sr_suffix); ?></span><?php endif; ?></span>
   <?php if ($shows_heat): ?>

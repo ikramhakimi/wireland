@@ -250,7 +250,7 @@ $id_link_class = 'data-table-reference shrink-0 tabular-nums color-muted hover:u
               </p>
               <div class="data-table-meta flex flex-wrap items-end gap-2 pt-2">
                 <p class="data-table-reference flex flex-wrap items-center gap-3 min-w-0 text-xs color-muted">
-                  <span class="data-table-status font-medium
+                  <span class="data-table-status font-normal
                     <?= $status_texts[$badge['tone'] ?? 'neutral'] ?? $status_texts['neutral']; ?>">
                     <?= e($badge['label']); ?>
                   </span>
@@ -290,7 +290,7 @@ $id_link_class = 'data-table-reference shrink-0 tabular-nums color-muted hover:u
                 </div>
                 <div class="data-table-cell data-table-cell-status <?= $cell_class; ?> <?= $columns['Delivery']; ?>">
                   <p class="data-table-label sr-only">Delivery</p>
-                  <p class="data-table-value font-medium
+                  <p class="data-table-value font-normal
                     <?= $status_texts[$badge['tone'] ?? 'neutral'] ?? $status_texts['neutral']; ?>">
                     <?= e($badge['label']); ?>
                   </p>

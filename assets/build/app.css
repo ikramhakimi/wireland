@@ -4573,6 +4573,11 @@
       margin-top: auto;
     }
   }
+  .md\:ml-auto {
+    @media (width >= 48rem) {
+      margin-left: auto;
+    }
+  }
   .md\:block {
     @media (width >= 48rem) {
       display: block;
@@ -5620,6 +5625,11 @@
       margin-right: calc(var(--spacing) * 0);
     }
   }
+  .\@3xl\:ml-auto {
+    @container (width >= 48rem) {
+      margin-left: auto;
+    }
+  }
   .\@3xl\:block {
     @container (width >= 48rem) {
       display: block;
@@ -5633,6 +5643,11 @@
   .\@3xl\:hidden {
     @container (width >= 48rem) {
       display: none;
+    }
+  }
+  .\@3xl\:w-20 {
+    @container (width >= 48rem) {
+      width: calc(var(--spacing) * 20);
     }
   }
   .\@3xl\:w-28 {
@@ -5749,6 +5764,11 @@
   .\@3xl\:pt-0 {
     @container (width >= 48rem) {
       padding-top: calc(var(--spacing) * 0);
+    }
+  }
+  .\@3xl\:pb-0 {
+    @container (width >= 48rem) {
+      padding-bottom: calc(var(--spacing) * 0);
     }
   }
   .\@3xl\:text-right {
@@ -6316,13 +6336,9 @@
     border-width: 1px;
     border-color: var(--color-tone-300);
     background-color: var(--color-white);
-    font-size: var(--text-sm);
-    line-height: var(--tw-leading, var(--text-sm--line-height));
-    color: var(--color-tone-800);
-  }
-  :where(.app-body) .field .field-label, :where(.app-body) .field .field-control {
     font-size: var(--text-base);
     line-height: var(--tw-leading, var(--text-base--line-height));
+    color: var(--color-tone-800);
   }
   .field .field-input {
     height: calc(var(--spacing) * 10);

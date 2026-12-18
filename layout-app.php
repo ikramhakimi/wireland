@@ -4,14 +4,16 @@
  * Layout: App
  * Purpose: Render the app pages under /dashboard/.
  * Structure: Document head, skip link, header (navigation, page heading with optional avatar and actions,
- *            optional tabs), main content landmark and the demo nav.
+ *            optional tabs row), main content landmark and the demo nav.
  * Data: $page_title, $page_current and the rendered page $content from index.php.
  *       Optional page variables:
  *       - $page_heading (h1 text), $page_heading_id (h1 id for aria-labelledby), $page_heading_hook (JS hook on
  *         the h1), $page_avatar (thumbnail config beside the heading), $page_subtitle (visible text under it).
  *       - $page_description: meta description only.
  *       - $page_actions: button configs, small by default.
- *       - $page_tabs: tabs config; links mode with tone inverse suits the dark header.
+ *       - $page_tabs: tabs config in links mode; default tone, as the heading band is light (tone-200).
+ *       - $page_tabs_aside: tabs config at the end of the tabs row, e.g. a filter that scopes the
+ *         views (wraps below them on narrow screens). It shows even when $page_tabs is empty.
  *       Dashboard configs fill what the page leaves unset, in this order:
  *       - $page_header (dashboard/header): title, title_id, title_hook, avatar, description → subtitle, actions.
  *       - $page_topbar (dashboard topbar): title, title_id, actions, search → the nav finder.
@@ -36,6 +38,7 @@ $page_subtitle     = $page_subtitle ?? ($header['description'] ?? '');
 $page_description  = $page_description ?? '';
 $page_actions      = $page_actions ?? ($header['actions'] ?? ($topbar['actions'] ?? []));
 $page_tabs         = $page_tabs ?? [];
+$page_tabs_aside   = $page_tabs_aside ?? [];
 // A page finder (e.g. a list filtered by q) replaces the navigation finder's target, label and value.
 if (!empty($topbar['search']) && $app_nav['search'] !== []) {
   $app_nav['search'] = [
@@ -114,9 +117,16 @@ $main_padding_class = $page_panel
           </div>
         <?php endif; ?>
       </div>
-      <?php if ($page_tabs !== []): ?>
-        <div class="app-tabs mt-5">
-          <?php component('tabs', $page_tabs); ?>
+      <?php if ($page_tabs !== [] || $page_tabs_aside !== []): ?>
+        <div class="app-tabs flex flex-wrap items-center gap-x-6 gap-y-3 mt-5 border-b border-tone-300">
+          <?php if ($page_tabs !== []): ?>
+            <?php component('tabs', $page_tabs); ?>
+          <?php endif; ?>
+          <?php if ($page_tabs_aside !== []): ?>
+            <div class="app-tabs-aside min-w-0 md:ml-auto">
+              <?php component('tabs', $page_tabs_aside); ?>
+            </div>
+          <?php endif; ?>
         </div>
       <?php endif; ?>
     </div>

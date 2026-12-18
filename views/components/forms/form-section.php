@@ -24,7 +24,7 @@ $title_id    = $id . '-title';
   class="<?= e(trim('form-section ' . $class)); ?> grid min-w-0 gap-5 p-5
     lg:grid-cols-3">
   <header class="form-section-header flex flex-col gap-1 min-w-0">
-    <h3 id="<?= e($title_id); ?>" class="form-section-title text-lg font-semibold color-strong"><?= e($title); ?></h3>
+    <h3 id="<?= e($title_id); ?>" class="form-section-title text-lg font-medium color-strong"><?= e($title); ?></h3>
     <?php if ($description !== ''): ?>
       <p class="form-section-description text-sm text-pretty color-muted"><?= e($description); ?></p>
     <?php endif; ?>

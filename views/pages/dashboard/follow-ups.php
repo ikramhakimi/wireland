@@ -4,11 +4,12 @@
  * Page: Dashboard follow-ups
  * Purpose: Queue of clients to contact after delivery, for operations and doctors, browsed by timing and team.
  * Structure: Header tabs (layout) link to one view per URL (?view=): Action Needed (Overdue and Due Today
- *            sections), Upcoming and Completed. The page renders the flash notice, the team filter (segmented
- *            tabs), the follow-up rows (dashboard/follow-up-row in dashboard/queue-list), then one drawer per
- *            listed follow-up with its history and the record form.
- *            The navigation finder searches follow-ups (?q=): results replace the views and the tabs, grouped by
- *            timing, with Clear Search in the header actions.
+ *            sections), Upcoming and Completed. The team filter (underline tabs with counts for the active view)
+ *            sits at the end of the same row ($page_tabs_aside). The page renders the flash notice, the
+ *            follow-up rows (dashboard/follow-up-row in dashboard/queue-list), then one drawer per listed
+ *            follow-up with its history and the record form.
+ *            The navigation finder searches follow-ups (?q=): results replace the views and the view tabs,
+ *            grouped by timing, with Clear Search in the header actions. The team filter stays, without counts.
  * Data: includes/follow-ups-state.php (session demo records, rules, POST handling), includes/follow-up-item.php.
  *       ?view=<action|upcoming|completed>, ?team=<ops|doctor>, ?q=<name, follow-up, client or order ID>,
  *       ?order=<OD-#####> (from Orders, the client record and assessments; completed history is not limited to
@@ -40,7 +41,7 @@ $views  = [
   ],
 ];
 $groups = ['overdue' => 'Overdue', 'due' => 'Due Today', 'upcoming' => 'Upcoming', 'completed' => 'Completed'];
-$teams  = ['' => 'All Teams', 'ops' => 'Operations', 'doctor' => 'Doctor'];
+$teams  = ['' => 'All Teams', 'ops' => 'Operations', 'doctor' => 'Doctors'];
 
 $view_query = (string) filter_input(INPUT_GET, 'view');
 $view_query = isset($views[$view_query]) ? $view_query : '';
@@ -91,10 +92,9 @@ foreach ($is_search ? array_keys($groups) : $active_view['groups'] as $group_key
     }
   }
 }
-$items     = array_merge([], ...array_values($items_by_group));
-$row_count = count($items);
+$items    = array_merge([], ...array_values($items_by_group));
 // Action Needed and search results are headed by timing; Upcoming and Completed hold one group each.
-$sections  = $is_search || $view_key === 'action' ? $items_by_group : [];
+$sections = $is_search || $view_key === 'action' ? $items_by_group : [];
 
 $empty_label = $active_view['empty'];
 if ($order_filter !== '') {
@@ -119,16 +119,7 @@ $page_topbar = [
   ],
 ];
 
-$summary = [];
-if (count($queue['overdue']) > 0) {
-  $summary[] = count($queue['overdue']) . ' overdue';
-}
-if (count($queue['due']) > 0) {
-  $summary[] = count($queue['due']) . ' due today';
-}
-$page_subtitle = $summary !== []
-  ? ucfirst(implode(' · ', $summary)) . '.'
-  : 'Contact clients after delivery and record each follow-up.';
+$page_subtitle = 'Contact clients after delivery and record each follow-up.';
 $page_actions  = [
   [
     'label' => 'Reset Demo',
@@ -149,7 +140,6 @@ $page_tabs = [
   'id'            => 'follow-ups-queue',
   'label'         => 'Follow-up queue views',
   'mode'          => 'links',
-  'tone'          => 'inverse',
   'active'        => $view_key,
   'count_variant' => 'plain',
   'items'         => [],
@@ -164,9 +154,8 @@ foreach ($views as $key => $view) {
 
 // Search results stand in for the views: the heading names the search, the tabs give way to Clear Search.
 if ($is_search) {
-  $page_heading  = 'Results for “' . $query . '”';
-  $page_subtitle = $row_count . ($row_count === 1 ? ' follow-up' : ' follow-ups');
-  $page_tabs     = [];
+  $page_heading = 'Results for “' . $query . '”';
+  $page_tabs    = [];
   array_unshift($page_actions, [
     'label' => 'Clear Search',
     'href'  => $queue_href($view_key, $active_team, '', $order_filter),
@@ -174,20 +163,27 @@ if ($is_search) {
   ]);
 }
 
-$team_tabs = [
-  'id'      => 'follow-ups-team',
-  'label'   => 'Team',
-  'mode'    => 'links',
-  'variant' => 'segmented',
-  'size'    => 'small',
-  'active'  => $active_team,
-  'items'   => [],
+// Team filter at the end of the header tabs row; counts follow the active view (none for search results).
+$page_tabs_aside = [
+  'id'            => 'follow-ups-team',
+  'label'         => 'Team',
+  'mode'          => 'links',
+  'active'        => $active_team,
+  'count_variant' => 'plain',
+  'items'         => [],
 ];
 foreach ($teams as $key => $label) {
-  $team_tabs['items'][$key] = [
+  $page_tabs_aside['items'][$key] = [
     'label' => $label,
     'href'  => $queue_href($view_key, $key, $query, $order_filter),
   ];
+  if (!$is_search) {
+    $team_group_counts                       = $follow_ups['team_counts'][$key];
+    $page_tabs_aside['items'][$key]['count'] = array_sum(array_intersect_key(
+      $team_group_counts,
+      array_flip($active_view['groups']),
+    ));
+  }
 }
 
 $queue_list = [
@@ -205,9 +201,6 @@ $queue_list = [
   ] + $follow_ups['flash']); ?>
 <?php endif; ?>
 <div class="follow-ups @container">
-  <div class="follow-ups-toolbar flex mb-4">
-    <?php component('tabs', $team_tabs); ?>
-  </div>
   <?php if ($sections !== []): ?>
     <?php component('dashboard/queue-sections', [
       'sections' => $sections,

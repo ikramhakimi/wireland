@@ -16,7 +16,7 @@
  *        prescription is stopped, expired or used up, Needs Renewal closes the request instead (note required;
  *        the client summary defaults to the renewal text). Stopping a prescription closes its open requests.
  * Data: returns config, products, today, records (id => record), queue (team and order filters, groups, completed),
- *       token, flash, treatment_flash, chains (client id => current record per order and product, by parent
+ *       team_counts (team key, '' for all => group => size, order filter only), token, flash, treatment_flash, chains (client id => current record per order and product, by parent
  *       link (follow_up_chain_latest), newest delivery first),
  *       prescription_of (callable: client ID, product ID, optional prescription ID => prescription view data).
  *       refill_order_status (callable: record and product => eligibility and existing refill order for the chain).
@@ -978,22 +978,28 @@ if (!$read_only) {
 // History of a chain, oldest first: every record of the same order and product.
 $history = static fn (array $record): array => $chain_of($records, $record);
 
-$queue = ['overdue' => [], 'due' => [], 'upcoming' => [], 'completed' => []];
+$queue       = ['overdue' => [], 'due' => [], 'upcoming' => [], 'completed' => []];
+// Group sizes per team ('' = all teams), ignoring the team filter so the team filter can show its counts.
+$team_counts = array_fill_keys(['', 'ops', 'doctor'], array_fill_keys(array_keys($queue), 0));
 foreach ($records as $record) {
-  $is_open = $record['outcome'] === '';
-
-  if (($team !== '' && $record['team'] !== $team)
-    || ($order_filter !== '' && $record['order_id'] !== $order_filter)) {
+  if ($order_filter !== '' && $record['order_id'] !== $order_filter) {
     continue;
   }
-  if (!$is_open) {
-    if ($order_filter !== '' || follow_up_days_between($record['done_on'], $today) <= 14) {
-      $queue['completed'][] = $record;
+
+  $group = 'completed';
+  if ($record['outcome'] !== '') {
+    if ($order_filter === '' && follow_up_days_between($record['done_on'], $today) > 14) {
+      continue;
     }
-    continue;
+  } else {
+    $group = $record['due'] < $today ? 'overdue' : ($record['due'] === $today ? 'due' : 'upcoming');
   }
 
-  $queue[$record['due'] < $today ? 'overdue' : ($record['due'] === $today ? 'due' : 'upcoming')][] = $record;
+  $team_counts[''][$group]++;
+  $team_counts[$record['team']][$group]++;
+  if ($team === '' || $record['team'] === $team) {
+    $queue[$group][] = $record;
+  }
 }
 
 foreach (['overdue', 'due', 'upcoming'] as $group) {
@@ -1031,6 +1037,7 @@ return [
   'team'                => $team,
   'order_filter'        => $order_filter,
   'queue'               => $queue,
+  'team_counts'         => $team_counts,
   'queue_url'           => $queue_url,
   'token'               => $_SESSION['follow_ups_token'],
   'flash'               => $flash,

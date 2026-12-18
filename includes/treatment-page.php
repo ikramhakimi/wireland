@@ -5,7 +5,8 @@
  * Purpose: Turn a treatment's dashboard content (`page` in includes/dashboard-treatments-data.php) into the
  *          $treatment shape the treatment-lab sections render.
  * Structure: treatment_page_view() returns intro, summary, blocks, results and more. Blocks without content are
- *            left out so their sections stay hidden; blank list rows are dropped.
+ *            left out so their sections stay hidden; blank list rows are dropped. An empty page title, subtitle
+ *            or starting price falls back to the treatment name, summary or "From <first tier price>".
  * Data: treatment (one data row), treatments (all rows, for related), doctors (includes/doctors-data.php),
  *       copy (template headings and actions: blocks.<key>, summary.actions, more.title/subtitle).
  */
@@ -26,9 +27,18 @@ const TREATMENT_PAGE_BLOCKS = [
 
 function treatment_page_view(array $treatment, array $treatments, array $doctors, array $copy): array
 {
-  $page = $treatment['page'] ?? [];
-  $page['doctors']['items'] = doctor_profiles($doctors, $page['doctors']['ids'] ?? []);
+  $page   = $treatment['page'] ?? [];
+  $intro  = $page['intro'] ?? [];
+  $tiers  = treatment_page_rows($page['pricing']['tiers'] ?? []);
+  $price  = trim($page['summary']['price'] ?? '');
   $blocks = [];
+  $page['doctors']['items'] = doctor_profiles($doctors, $page['doctors']['ids'] ?? []);
+
+  $intro['title']    = treatment_page_fallback($intro['title'] ?? '', $treatment['name'] ?? '');
+  $intro['subtitle'] = treatment_page_fallback($intro['subtitle'] ?? '', $treatment['summary'] ?? '');
+  if ($price === '' && trim($tiers[0]['price'] ?? '') !== '') {
+    $price = 'From ' . trim($tiers[0]['price']);
+  }
 
   foreach (TREATMENT_PAGE_BLOCKS as $key => $content_keys) {
     $block = treatment_page_block($page[$key] ?? [], $content_keys);
@@ -39,9 +49,9 @@ function treatment_page_view(array $treatment, array $treatments, array $doctors
   }
 
   return [
-    'intro'   => $page['intro'] ?? [],
+    'intro'   => $intro,
     'summary' => [
-      'price'   => $page['summary']['price'] ?? '',
+      'price'   => $price,
       'facts'   => treatment_page_rows($page['summary']['facts'] ?? []),
       'actions' => $copy['summary']['actions'] ?? [],
       'note'    => $page['summary']['note'] ?? '',
@@ -56,6 +66,12 @@ function treatment_page_view(array $treatment, array $treatments, array $doctors
       'items'    => treatment_page_related($page['related'] ?? [], $treatments),
     ],
   ];
+}
+
+// Returns the value, or the fallback when the value is blank.
+function treatment_page_fallback(string $value, string $fallback): string
+{
+  return trim($value) !== '' ? $value : $fallback;
 }
 
 // Returns the block with blank rows removed, or [] when none of its content keys has rows.

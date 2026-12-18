@@ -10,13 +10,7 @@
   }
 
   .field .field-control {
-    @apply w-full text-sm rounded-md border border-tone-300 bg-white color-strong;
-  }
-
-  /* App labels and controls use the app base size (13px). */
-  :where(.app-body) .field .field-label,
-  :where(.app-body) .field .field-control {
-    @apply text-base;
+    @apply w-full text-base rounded-md border border-tone-300 bg-white color-strong;
   }
 
   .field .field-input {

@@ -39,8 +39,8 @@ flowchart TD
    new chain.
 2. **Staff triage the queue.** The queue works like Assessments, in Kuala Lumpur time. Header tabs hold
    the views Action Needed (Overdue and Due Today sections), Upcoming and Completed, with counts; the
-   subtitle counts overdue and due-today follow-ups. A segmented team filter (All Teams, Operations,
-   Doctor) sits above the rows. The nav finder searches the client name, follow-up ID, client ID or order
+   subtitle counts overdue and due-today follow-ups. A team filter (underline tabs: All Teams, Operations,
+   Doctors) sits at the end of the tabs row, with each team's count for the active view. The nav finder searches the client name, follow-up ID, client ID or order
    ID across every view and team. Results replace the tabs, grouped by timing, with Clear Search in the
    header; the team filter still narrows them. An `?order=` link from Orders, the client record or an
    assessment pins the queue to one order, opens the first view with its follow-ups and shows the full

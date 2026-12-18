@@ -71,7 +71,7 @@ if ($item['approval'] !== []) {
       <div class="queue-row-product-details min-w-0">
         <p class="queue-row-product-name leading-5 color-default">
           <?= e($item['product']['name']); ?><?php if ($item['is_prescription']): ?><sup
-            class="queue-row-rx ml-0.5 text-sm font-normal color-primary"><span aria-hidden="true">Rx</span><span
+            class="queue-row-rx ml-0.5 text-xs font-normal color-primary"><span aria-hidden="true">Rx</span><span
             class="sr-only"> (prescription)</span></sup><?php endif; ?>
         </p>
         <p class="queue-row-order mt-1 text-sm color-muted">
@@ -109,7 +109,8 @@ if ($item['approval'] !== []) {
     </div>
     <div class="queue-row-actions flex flex-wrap items-center gap-x-4 gap-y-2 mt-1 pt-2 border-t border-tone-200
       @3xl:flex-nowrap @3xl:items-start @3xl:w-60 @3xl:shrink-0 @3xl:mt-0 @3xl:pt-0 @3xl:border-t-0">
-      <div class="queue-row-status mr-auto">
+      <?php // From @3xl open rows hold the age in a fixed right-aligned column, so ages line up across rows. ?>
+      <div class="queue-row-status mr-auto<?= $is_open ? ' @3xl:flex @3xl:justify-end @3xl:w-20 @3xl:mr-0' : ''; ?>">
         <?php if ($is_open): ?>
           <?php component('dashboard/queue-age', [
             'age'        => $item['due_age'],
@@ -122,7 +123,7 @@ if ($item['approval'] !== []) {
         <?php endif; ?>
       </div>
       <?php // One action line: the contact link, a divider, then the drawer action, right-aligned. ?>
-      <div class="queue-row-action-slot flex items-center gap-3 shrink-0">
+      <div class="queue-row-action-slot flex items-center gap-3 shrink-0 @3xl:ml-auto">
         <?php if ($contact_href !== ''): ?>
           <a href="<?= e($contact_href); ?>" aria-label="<?= e($contact_label . ' for ' . $name); ?>"
             class="queue-row-contact link"><?= e($contact_label); ?></a>

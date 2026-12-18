@@ -28,7 +28,7 @@ $search = $search ?? [];
         <a href="<?= e($link['href']); ?>" <?= in_array($page_current, $link['current'], true) ? 'aria-current="page"' : ''; ?>
           class="nav-link flex items-center leading-4 text-base whitespace-nowrap rounded-md color-invert-muted
              hover:text-white focus-visible:outline-2 focus-visible:outline-white
-            aria-[current=page]:text-white aria-[current=page]:font-medium">
+            aria-[current=page]:text-white">
           <?= e($link['label']); ?>
         </a>
       </li>

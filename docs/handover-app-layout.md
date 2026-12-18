@@ -27,7 +27,7 @@ Routing: [index.php](../index.php) sends `dashboard` and `dashboard/*` to `layou
 | `includes/workflow-list-data.php` | Shared Workflow List data (summary, views, sections, workload, activity) |
 | `views/components/dashboard/workflow-view.php` | One assessment queue view (flat list, or headed sections + workload) |
 | `views/components/dashboard/workflow-activity.php` | Activity view |
-| `views/pages/dashboard/follow-ups.php` | Follow-ups queue in the same pattern: header tabs, nav finder, team filter (segmented `tabs`) |
+| `views/pages/dashboard/follow-ups.php` | Follow-ups queue in the same pattern: header tabs, nav finder, team filter (underline `tabs` in `$page_tabs_aside`) |
 | `views/components/dashboard/queue-list.php`, `queue-sections.php` | Shared queue datatable list and headed sections (see [Queue components](queue-components.md)) |
 
 2026-12-18: `/dashboard/follow-ups/` moved from the `queue-page` sidebar shell to the Assessments pattern
@@ -48,7 +48,10 @@ Routing: [index.php](../index.php) sends `dashboard` and `dashboard/*` to `layou
 - `$page_description`: `<meta name="description">` only, as in the dashboard layout.
 - `$page_actions`: button configs, `small` by default. Defaults to `actions` from the header, then from the
   topbar.
-- `$page_tabs`: tabs config. Use `mode => links` and `tone => inverse` in the dark header.
+- `$page_tabs`: tabs config. Use `mode => links` with the default tone: the heading band is light (`bg-tone-200`);
+  `tone => inverse` is only for the dark navigation bar.
+- `$page_tabs_aside`: tabs config at the end of the tabs row (from `md`; wraps below the tabs on narrow
+  screens), e.g. a filter that scopes the views. It shows even when `$page_tabs` is empty.
 - The layout renders the page `<h1>`. Pages do not render their own. View titles inside a page use `<h2>`.
 - `$page_header` (the `dashboard/header` config) fills the heading variables above when the page leaves them
   unset.

@@ -1,40 +1,17 @@
 <?php
 
 /**
- * Workflow List data: queue views, Activity and the headline summary for the doctor review queue.
+ * Workflow List data: queue views and Activity for the doctor review queue.
  * Used by the dashboard Workflow List page and the app doctor page.
  * Requires $assessments (includes/assessments-state.php) in scope; call it inside a function to keep scope clean.
  * Optional $query in scope: search text (client name, assessment ID or client ID).
- * Returns: summary (headline text, '' when nothing applies), views (key => label, empty, rows, sections),
+ * Returns: views (key => label, empty, rows, sections),
  *          search (a view like those in views, for $query; null without a query),
  *          workload (All Active cases per doctor), activity_days, activity_empty, active_view (default view key),
  *          queue_list (row_item, token, action_url for dashboard/workflow-view; pages add id_prefix).
  */
 
 $config = $assessments['config'];
-
-// Headline: client replies to the doctor, then Open and its oldest New case.
-$queue_summary   = [];
-$summary_replies = count(array_filter(
-  $assessments['queue']['mine'],
-  static fn (array $record): bool => $record['replied'],
-));
-$summary_open    = count($assessments['queue']['unclaimed']);
-$summary_waits   = array_map(
-  static fn (array $record): int => assessment_days_between($record['submitted'], $assessments['today']),
-  array_filter($assessments['queue']['unclaimed'], static fn (array $record): bool => $record['status'] === 'new'),
-);
-
-if ($summary_replies > 0) {
-  $queue_summary[] = $summary_replies . ($summary_replies === 1 ? ' client replied' : ' clients replied');
-}
-if ($summary_open > 0) {
-  $oldest_wait     = $summary_waits === [] ? null : max($summary_waits);
-  $queue_summary[] = $summary_open . ' open'
-    . ($oldest_wait === null ? '' : ($oldest_wait <= 0
-      ? ', the oldest submitted today'
-      : ', the oldest waiting ' . $oldest_wait . ($oldest_wait === 1 ? ' day' : ' days')));
-}
 
 $views = [
   'mine'     => ['label' => 'Mine', 'empty' => 'No assessments in review. Claim one from Open.'],
@@ -227,7 +204,6 @@ if ($assessments['queue']['mine'] === [] && $view_rows['open'] !== []) {
 }
 
 return [
-  'summary'        => $queue_summary === [] ? '' : implode(' · ', $queue_summary) . '.',
   'views'          => $views,
   'search'         => $search_view,
   'workload'       => $workload,

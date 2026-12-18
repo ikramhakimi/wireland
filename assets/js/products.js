@@ -17,7 +17,7 @@
   const catalogue = new Map(config.products.map((product) => [product.id, product]));
   Object.entries(changes).forEach(([id, product]) => catalogue.set(id, product));
   // Category IDs and previous names preserve assignments across category renames.
-  // Hooks: .js-component-categories-{list,count,editor,title,feedback,slug,total,search-*,visible,hidden}.
+  // Hooks: .js-component-categories-{list,count,name,edit,editor,title,feedback,slug,total,search-*,visible,hidden}.
   const categoryStorageKey = 'wireland-product-categories-v1';
   let categoryChanges = {};
   try {
@@ -52,19 +52,25 @@
     categoryList.replaceChildren();
     categories.forEach((category) => {
       const row = template.cloneNode(true);
-      const cell = (key) => row.querySelector(`.js-component-categories-${key}`);
+      // Each row renders a mobile record and desktop columns, so every hook can appear more than once.
+      const cells = (key) => row.querySelectorAll(`.js-component-categories-${key}`);
       const searchReady = Boolean(category.slug && (category.meta_description || category.description));
-      row.querySelector('th').textContent = category.name;
-      cell('slug').textContent = category.slug || '';
-      cell('total').textContent = [...catalogue.values()]
-        .filter((product) => product.category_id === category.id).length;
-      cell('search-ready').hidden = !searchReady;
-      cell('search-missing').hidden = searchReady;
-      cell('visible').hidden = Boolean(category.noindex);
-      cell('hidden').hidden = !category.noindex;
-      const link = row.querySelector('a');
-      link.href = `${config.category_edit_url}?id=${encodeURIComponent(category.id)}`;
-      link.setAttribute('aria-label', `Edit Category: ${category.name}`);
+      const editHref = `${config.category_edit_url}?id=${encodeURIComponent(category.id)}`;
+      const total = [...catalogue.values()].filter((product) => product.category_id === category.id).length;
+      cells('name').forEach((element) => {
+        element.textContent = category.name;
+        if (element.tagName === 'A') element.href = editHref;
+      });
+      cells('slug').forEach((element) => { element.textContent = category.slug || ''; });
+      cells('total').forEach((element) => { element.textContent = total; });
+      cells('search-ready').forEach((element) => { element.hidden = !searchReady; });
+      cells('search-missing').forEach((element) => { element.hidden = searchReady; });
+      cells('visible').forEach((element) => { element.hidden = Boolean(category.noindex); });
+      cells('hidden').forEach((element) => { element.hidden = !category.noindex; });
+      cells('edit').forEach((link) => {
+        link.href = editHref;
+        link.setAttribute('aria-label', `Edit Category: ${category.name}`);
+      });
       categoryList.append(row);
     });
     document.querySelector('.js-component-categories-count').textContent = `${categories.size} categories`;
@@ -252,7 +258,6 @@
       });
       all('name').forEach((element) => {
         element.classList.toggle('color-negative', needsRestock(product));
-        element.classList.toggle('font-normal', needsRestock(product));
       });
       all('restock').forEach((element) => {
         element.textContent = restockLabel(product);

@@ -9,8 +9,8 @@ use the app layout the same way:
 - `$page_panel = false`: rows are white cards on the tone-100 page
 
 Rows render through `queue-list` (flat) or `queue-sections` (headed groups with counts). Each queue has its own
-row component. Follow-ups also has a team filter: the `tabs` component with `variant => segmented`,
-`mode => links` and `size => small`.
+row component. Follow-ups also has a team filter: the `tabs` component (underline, `mode => links`)
+in the layout's `$page_tabs_aside`, at the end of the header tabs row.
 
 Queue-specific classes use the `queue-` prefix, for example `.queue-row-name`, `.queue-group-title`
 and `.queue-age-heat`. None of them has a CSS rule; all styling is Tailwind utilities.

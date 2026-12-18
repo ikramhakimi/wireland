@@ -258,7 +258,7 @@ $edit_url   = asset_url('dashboard/staff-edit/');
               <div class="data-table-content hidden flex-1 min-w-0 min-h-10 divide-x divide-tone-200 @3xl:flex">
                 <div class="data-table-cell data-table-cell-staff gap-3 <?= $cell_class; ?> <?= $columns['Staff']; ?>">
                   <?php component('thumbnail', $thumbnail); ?>
-                  <h4 class="data-table-name min-w-0 color-strong wrap-anywhere">
+                  <h4 class="data-table-name min-w-0 font-medium color-strong wrap-anywhere">
                     <a href="<?= e($view_href); ?>"
                       class="data-table-link hover:underline focus-visible:outline-2 focus-visible:outline-blue-800">
                       <?= e($name); ?>

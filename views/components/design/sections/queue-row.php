@@ -51,7 +51,7 @@ $design_follow_up_rows = [
     'approval'        => ['label' => 'Needs Approval', 'tone' => 'attention'],
     'handover_label'  => 'Client check-in:',
     'handover_note'   => 'Less shedding since last month. No side effects. Would like the next refill.',
-    'due_age'         => 'Due Today',
+    'due_age'         => 'Today',
     'due_heat'        => 'warm',
     'due_age_sr'      => '',
   ]),
