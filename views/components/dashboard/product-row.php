@@ -62,7 +62,7 @@ $render_status = static function () use ($statuses, $item): void {
   }
 };
 $render_rx = static function () use ($is_rx): void {
-  ?><sup <?= $is_rx ? '' : 'hidden'; ?> class="product-rx ml-0.5 text-xs font-normal color-primary js-component-products-rx"><span
+  ?><sup <?= $is_rx ? '' : 'hidden'; ?> class="product-rx ml-0.5 text-sm font-normal color-primary js-component-products-rx"><span
     aria-hidden="true">Rx</span><span class="sr-only"> (prescription)</span></sup><?php
 };
 // Low stock turns the count red; the restock label stays for screen readers so color is not the only cue.
@@ -98,7 +98,7 @@ $render_stock = static function () use ($stock_label, $restock, $stock): void {
       <?php component('dropdown', $record_menu); ?>
     </div>
     <div class="data-table-meta flex flex-wrap items-end gap-2 pt-2">
-      <p class="data-table-reference flex flex-wrap items-center gap-3 min-w-0 text-xs color-muted">
+      <p class="data-table-reference flex flex-wrap items-center gap-3 min-w-0 text-sm color-muted">
         <?php $render_status(); ?>
         <?php $render_stock(); ?>
       </p>

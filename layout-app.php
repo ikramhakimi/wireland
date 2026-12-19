@@ -50,7 +50,7 @@ if (!empty($topbar['search']) && $app_nav['search'] !== []) {
   ];
 }
 // The Create menu in the navigation is a dropdown on every page.
-$layout_scripts = ['overlays'];
+$layout_scripts = ['overlays', 'scroll-tabs'];
 // Every page shares one centred width (max-w-6xl) for the header and <main>, with a gutter below xl.
 // Layout flags set by pages:
 // - $page_flush drops the content padding; the page pads its own inner elements.
@@ -86,9 +86,182 @@ $main_padding_class = $page_panel
   <?php include __DIR__ . '/includes/dashboard-scripts.php'; ?>
 </head>
 <?php // app-body applies the app type scale (13px base; assets/css/foundations.css). ?>
-<body class="app-body min-h-dvh font-sans tracking-tight bg-tone-200 text-base color-default">
-  <a href="#app-content" class="app-skip sr-only
-    focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:w-auto focus:h-auto focus:p-3 focus:bg-white focus:color-strong focus:not-sr-only">Skip to content</a>
+<body class="app-body h-dvh w-full overflow-hidden font-sans tracking-tight bg-tone-100 text-base color-default">
+  <div class="app-core flex h-full w-full">
+    <div class="app-side w-55">
+      Sidebar
+    </div>
+    <div class="app-main border border-tone-200 flex-1 flex flex-col rounded-lg overflow-hidden m-2 ml-0">
+      <div class="app-toolbar bg-white border-b border-tone-200 grid grid-cols-3 items-center py-2 px-6">
+        <div class="[&_.breadcrumbs-link]:color-strong [&_.breadcrumbs-current]:font-normal">
+          <?php component('breadcrumbs', [
+            'size'  => 'medium',
+            'items' => [
+              ['label' => 'Client', 'href' => asset_url('dashboard/clients/')],
+              ['label' => 'CL-1001'],
+            ],
+          ]); ?>
+        </div>
+        <form method="get" action="<?= e($app_nav['search']['action']); ?>" role="search" class="mx-10">
+          <?php component('forms/input-group', [
+            'id'           => 'app-toolbar-finder',
+            'variant'      => 'finder',
+            'size'         => 'small',
+            'name'         => 'q',
+            'label'        => 'Search',
+            'label_hidden' => true,
+            'placeholder'  => 'Search',
+          ]); ?>
+        </form>
+        <div class="flex justify-end">
+          <?php component('dropdown', [
+            'id'            => 'app-toolbar-create-menu',
+            'align'         => 'end',
+            'size'          => 'small',
+            'trigger_color' => 'default',
+            'trigger_class' => '',
+          ] + $app_nav['create']); ?>
+        </div>
+      </div>
+      <div class="app-subtoolbar bg-white border-b border-tone-200 px-6 flex items-end h-11
+        [&_.tabs-list]:shadow-none [&_.tabs-trigger]:font-normal">
+        <div class="-mb-px min-w-0">
+          <?php component('tabs', [
+            'id'      => 'app-subtoolbar-tabs',
+            'label'   => 'Client views',
+            'mode'    => 'links',
+            'active'  => 'overview',
+            'items'   => [
+              'overview'  => ['label' => 'Overview', 'href' => '#'],
+              'records'   => ['label' => 'Records', 'href' => '#'],
+              'orders'    => ['label' => 'Orders', 'href' => '#'],
+              'follow-up' => ['label' => 'Follow-ups', 'href' => '#'],
+            ],
+          ]); ?>
+        </div>
+      </div>
+      <div class="app-content flex-1 flex bg-white min-h-0">
+        <div class="content-side w-100 border-r border-tone-200 divide-y divide-tone-200">
+          <section class="p-5 grid gap-5">
+            <div class="bg-tone-200 size-12 rounded-md"></div>
+            <div>
+              <h1 class="text-lg font-semibold color-strong">Ikram Hakimi bin Mohd Zaki</h1>
+              <div class="text-sm color-muted">31 years old, born 14 Dec 1995 · Since Oct 2026</div>
+            </div>
+            <div class="flex items-center gap-1">
+              <?php component('button', [
+                'label'         => 'WhatsApp',
+                'href'          => 'https://wa.me/60128800101',
+                'size'          => 'small',
+                'color'         => 'default',
+                'class'         => '[&_.button-icon]:color-muted',
+                'icon'          => 'whatsapp-line',
+                'icon_position' => 'start',
+              ]); ?>
+              <?php component('button', [
+                'label'         => 'Call',
+                'href'          => 'tel:01288000101',
+                'size'          => 'small',
+                'color'         => 'default',
+                'class'         => '[&_.button-icon]:color-muted',
+                'icon'          => 'phone-line',
+                'icon_position' => 'start',
+              ]); ?>
+              <?php component('button', [
+                'label'         => 'Edit Client',
+                'href'          => '#',
+                'size'          => 'small',
+                'color'         => 'default',
+                'class'         => '[&_.button-icon]:color-muted',
+                'icon'          => 'edit-line',
+                'icon_position' => 'start',
+              ]); ?>
+            </div>
+          </section>
+          <section class="p-5 grid gap-5">
+            <dl class="facts facts-rows grid">
+              <div class="facts-item grid grid-cols-3 items-baseline gap-4 py-1">
+              <dt class="facts-label color-muted">Phone</dt>
+              <dd class="facts-value text-pretty col-span-2">
+                          <a href="tel:01288000101" class="facts-link underline decoration-tone-300 underline-offset-4 wrap-anywhere hover:decoration-current
+                      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800">012-8800-0101</a>
+                      </dd>
+            </div>
+              <div class="facts-item grid grid-cols-3 items-baseline gap-4 py-1">
+              <dt class="facts-label color-muted">Email</dt>
+              <dd class="facts-value text-pretty col-span-2">
+                          <a href="mailto:ikramzaki@example.com" class="facts-link underline decoration-tone-300 underline-offset-4 wrap-anywhere hover:decoration-current
+                      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800">ikramzaki@example.com</a>
+                      </dd>
+            </div>
+              <div class="facts-item grid grid-cols-3 items-baseline gap-4 py-1">
+              <dt class="facts-label color-muted">Address</dt>
+              <dd class="facts-value text-pretty col-span-2">
+                          8, Jalan Midah 8, Taman Midah, Kuala Lumpur              </dd>
+            </div>
+              <div class="facts-item grid grid-cols-3 items-baseline gap-4 py-1">
+              <dt class="facts-label color-muted">Postcode</dt>
+              <dd class="facts-value text-pretty col-span-2">
+                          56000              </dd>
+            </div>
+              <div class="facts-item grid grid-cols-3 items-baseline gap-4 py-1">
+              <dt class="facts-label color-muted">District</dt>
+              <dd class="facts-value text-pretty col-span-2">
+                          Kuala Lumpur              </dd>
+            </div>
+              <div class="facts-item grid grid-cols-3 items-baseline gap-4 py-1">
+              <dt class="facts-label color-muted">State</dt>
+              <dd class="facts-value text-pretty col-span-2">
+                          W.P. Kuala Lumpur              </dd>
+            </div>
+          </dl>
+          </section>
+        </div>
+        <div class="content-main-wrap flex-1 flex flex-col min-w-0 js-component-scroll-tabs">
+          <div class="content-tabs px-5 border-b border-tone-200 flex items-end h-11
+            [&_.tabs-list]:shadow-none [&_.tabs-trigger]:font-normal">
+            <div class="-mb-px min-w-0">
+              <?php // Tabs jump to the cards below (anchors on the wrappers in .content-main). ?>
+              <?php $content_tab_items = [];
+              foreach ($activity_cards ?? [] as $activity_card) {
+                $content_tab_items[$activity_card['id']] = [
+                  'label' => $activity_card['label'],
+                  'href'  => '#client-card-' . $activity_card['id'],
+                ];
+              } ?>
+              <?php if ($content_tab_items !== []): ?>
+                <?php component('tabs', [
+                  'id'     => 'app-content-tabs',
+                  'label'  => 'Client details',
+                  'mode'   => 'links',
+                  'active' => array_key_first($content_tab_items),
+                  'items'  => $content_tab_items,
+                ]); ?>
+              <?php endif; ?>
+            </div>
+          </div>
+          <div class="content-main flex-1 min-h-0 overflow-auto p-5 bg-tone-50 bg-[radial-gradient(circle,var(--color-tone-200)_1px,transparent_1px)] bg-size-[12px_12px] js-component-scroll-tabs-body">
+            <div class="max-w-2xl mx-auto grid gap-4">
+              <?php // Cards from the client page ($activity_cards in views/pages/dashboard/client.php): Clinic first. ?>
+              <?php foreach ($activity_cards ?? [] as $activity_card): ?>
+                <div id="client-card-<?= e($activity_card['id']); ?>" class="scroll-mt-5">
+                  <?php component('card', $activity_card['card']); ?>
+                </div>
+              <?php endforeach; ?>
+              <?php if (!empty($activity_cards)): ?>
+                <?php // End space so the last cards can scroll up to the top and their tabs can become active. ?>
+                <div class="h-130" aria-hidden="true"></div>
+              <?php endif; ?>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+
+  <?php // Old layout below the new shell: hidden so the document is not taller than the viewport (anchor links would scroll the whole page). ?>
+  <div class="app-legacy hidden">
   <header class="app-top bg-tone-900">
     <div class="max-w-6xl mx-auto px-4 xl:px-0">
       <?php component('app/navigation', $app_nav); ?>
@@ -148,6 +321,7 @@ $main_padding_class = $page_panel
       <?= $content ?? ''; ?>
     <?php endif; ?>
   </main>
+  </div>
   <?php component('components/demo-nav', ['uri' => $uri ?? '']); ?>
   <script src="<?= asset_url('assets/js/demo-nav.js'); ?>?v=<?= filemtime(__DIR__ . '/assets/js/demo-nav.js'); ?>" defer></script>
 </body>

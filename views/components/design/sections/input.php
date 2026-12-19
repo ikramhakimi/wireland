@@ -97,6 +97,13 @@ $design_fields = [
           <h4 class="form-example-title mb-3 text-sm font-medium color-default">Password Error</h4>
           <?php component('forms/field', $design_fields['state-password-error']); ?>
         </div>
+        <div class="form-example">
+          <h4 class="form-example-title mb-3 text-sm font-medium color-default">Small (32px)</h4>
+          <?php component('forms/field', array_merge($design_fields['state-filled'], [
+            'id'   => 'state-filled-small',
+            'size' => 'small',
+          ])); ?>
+        </div>
       </div>
     </div>
   </div>

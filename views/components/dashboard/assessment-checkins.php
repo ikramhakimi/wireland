@@ -31,7 +31,7 @@ $checkins = $checkins ?? [];
         <div class="assessment-checkin-header flex flex-wrap items-start justify-between gap-2">
           <div class="assessment-checkin-heading min-w-0">
             <h4 class="assessment-checkin-product text-base font-medium color-strong"><?= e($checkin['product']); ?></h4>
-            <p class="assessment-checkin-meta mt-1 text-xs color-muted">
+            <p class="assessment-checkin-meta mt-1 text-sm color-muted">
               <?= e($checkin['order']); ?> · <?= e($checkin['date']); ?>
             </p>
           </div>
@@ -50,14 +50,14 @@ $checkins = $checkins ?? [];
           ]); ?>
         <?php endif; ?>
         <?php if (($checkin['photos'] ?? []) !== []): ?>
-          <p class="assessment-photo-set-label mt-4 mb-2 text-xs font-medium color-default">Photos</p>
+          <p class="assessment-photo-set-label mt-4 mb-2 text-sm font-medium color-default">Photos</p>
           <ul class="assessment-photos grid grid-cols-3 gap-3" role="list">
             <?php foreach ($checkin['photos'] as $view): ?>
               <li class="assessment-photo grid gap-2">
                 <div class="assessment-photo-frame flex-center aspect-square rounded-lg bg-tone-200 color-muted">
                   <?php svg('image-line', 'size-6'); ?>
                 </div>
-                <p class="assessment-photo-label text-xs color-muted"><?= e($view); ?></p>
+                <p class="assessment-photo-label text-sm color-muted"><?= e($view); ?></p>
               </li>
             <?php endforeach; ?>
           </ul>
@@ -69,7 +69,7 @@ $checkins = $checkins ?? [];
               <div class="assessment-checkin-decision-details flex flex-wrap items-center gap-2 min-w-0">
                 <?php component('badge', $decision['badge']); ?>
                 <?php if ($decision['text'] !== ''): ?>
-                  <p class="assessment-checkin-decision-text text-xs color-muted"><?= e($decision['text']); ?></p>
+                  <p class="assessment-checkin-decision-text text-sm color-muted"><?= e($decision['text']); ?></p>
                 <?php endif; ?>
               </div>
             <?php endif; ?>

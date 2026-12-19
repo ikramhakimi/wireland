@@ -8,7 +8,7 @@
  *       image (URL) renders the existing image-card radio variant; controls and js_hook
  *       preserve existing behavior hooks. IDs must be unique per page.
  *       Standard choices use a 24px minimum row; group layout and spacing belong to the parent.
- *       Vertical: flex flex-col items-start gap-2. Horizontal: flex flex-wrap gap-x-6 gap-y-3.
+ *       Vertical: flex flex-col items-start gap-1. Horizontal: flex flex-wrap gap-x-6 gap-y-3.
  *       form (optional): ID of a form elsewhere on the page the control belongs to.
  *       label_hidden (bool): label stays for screen readers only, e.g. a checkbox at the end of a table row.
  *       size ('default' | 'large'): large keeps the same box but gives the control a 40px hit area, for a

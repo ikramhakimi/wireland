@@ -18,7 +18,7 @@ component('card', [
   'content'     => static function () use ($source): void {
     ?>
     <div class="flow-diagram-scroll overflow-x-auto">
-      <pre class="flow-diagram-source mermaid w-max mx-auto text-xs color-muted js-component-flow-diagram"><?= e($source); ?></pre>
+      <pre class="flow-diagram-source mermaid w-max mx-auto text-sm color-muted js-component-flow-diagram"><?= e($source); ?></pre>
     </div>
     <?php
   },

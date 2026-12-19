@@ -34,7 +34,7 @@ $note_field = [
     <ul class="assessment-notes-list grid gap-3" role="list">
       <?php foreach ($notes as $note): ?>
         <li class="assessment-note p-3 rounded-lg bg-tone-50">
-          <p class="assessment-note-meta text-xs color-muted">
+          <p class="assessment-note-meta text-sm color-muted">
             <?= e(assessment_label_date($note['on'])); ?> · <?= e($doctors[$note['by'] ?? '']['name'] ?? 'Staff'); ?>
           </p>
           <p class="assessment-note-text mt-1 text-base text-pretty whitespace-pre-line color-default"><?= e($note['text']); ?></p>

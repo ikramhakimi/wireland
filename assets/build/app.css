@@ -576,6 +576,9 @@
   .mx-5 {
     margin-inline: calc(var(--spacing) * 5);
   }
+  .mx-10 {
+    margin-inline: calc(var(--spacing) * 10);
+  }
   .mx-auto {
     margin-inline: auto;
   }
@@ -690,6 +693,9 @@
   .-mb-4 {
     margin-bottom: calc(var(--spacing) * -4);
   }
+  .-mb-px {
+    margin-bottom: -1px;
+  }
   .mb-0 {
     margin-bottom: calc(var(--spacing) * 0);
   }
@@ -734,6 +740,9 @@
   }
   .-ml-7 {
     margin-left: calc(var(--spacing) * -7);
+  }
+  .ml-0 {
+    margin-left: calc(var(--spacing) * 0);
   }
   .ml-0\.5 {
     margin-left: calc(var(--spacing) * 0.5);
@@ -947,6 +956,9 @@
   .h-6 {
     height: calc(var(--spacing) * 6);
   }
+  .h-7 {
+    height: calc(var(--spacing) * 7);
+  }
   .h-7\.5 {
     height: calc(var(--spacing) * 7.5);
   }
@@ -1088,6 +1100,9 @@
   .min-h-\[29\.25rem\] {
     min-height: 29.25rem;
   }
+  .min-h-\[calc\(var\(--field-rows\)\*1lh\+var\(--spacing\)\*3\+2px\)\] {
+    min-height: calc(var(--field-rows) * 1lh + var(--spacing) * 3 + 2px);
+  }
   .min-h-\[calc\(var\(--field-rows\)\*1lh\+var\(--spacing\)\*6\+2px\)\] {
     min-height: calc(var(--field-rows) * 1lh + var(--spacing) * 6 + 2px);
   }
@@ -1177,6 +1192,9 @@
   }
   .w-48 {
     width: calc(var(--spacing) * 48);
+  }
+  .w-55 {
+    width: calc(var(--spacing) * 55);
   }
   .w-56 {
     width: calc(var(--spacing) * 56);
@@ -1749,6 +1767,9 @@
     text-overflow: ellipsis;
     white-space: nowrap;
   }
+  .overflow-auto {
+    overflow: auto;
+  }
   .overflow-clip {
     overflow: clip;
   }
@@ -2151,11 +2172,20 @@
       background-color: color-mix(in oklab, var(--color-white) 10%, transparent);
     }
   }
+  .bg-\[radial-gradient\(circle\,var\(--color-tone-100\)_1px\,transparent_1px\)\] {
+    background-image: radial-gradient(circle,var(--color-tone-100) 1px,transparent 1px);
+  }
+  .bg-\[radial-gradient\(circle\,var\(--color-tone-200\)_1px\,transparent_1px\)\] {
+    background-image: radial-gradient(circle,var(--color-tone-200) 1px,transparent 1px);
+  }
   .bg-\[url\(\'\.\.\/images\/chat-wallpaper\.svg\'\)\] {
     background-image: url('../images/chat-wallpaper.svg');
   }
   .bg-auto {
     background-size: auto;
+  }
+  .bg-size-\[12px_12px\] {
+    background-size: 12px 12px;
   }
   .fill-tone-500 {
     fill: var(--color-tone-500);
@@ -4129,6 +4159,11 @@
       grid-row-start: 2;
     }
   }
+  .sm\:mt-7\.5 {
+    @media (width >= 40rem) {
+      margin-top: calc(var(--spacing) * 7.5);
+    }
+  }
   .sm\:mt-8 {
     @media (width >= 40rem) {
       margin-top: calc(var(--spacing) * 8);
@@ -4183,6 +4218,12 @@
     @media (width >= 40rem) {
       width: calc(var(--spacing) * 10);
       height: calc(var(--spacing) * 10);
+    }
+  }
+  .sm\:size-12 {
+    @media (width >= 40rem) {
+      width: calc(var(--spacing) * 12);
+      height: calc(var(--spacing) * 12);
     }
   }
   .sm\:size-16 {
@@ -4708,11 +4749,6 @@
   .md\:p-5 {
     @media (width >= 48rem) {
       padding: calc(var(--spacing) * 5);
-    }
-  }
-  .md\:p-6 {
-    @media (width >= 48rem) {
-      padding: calc(var(--spacing) * 6);
     }
   }
   .md\:p-8 {
@@ -5904,6 +5940,22 @@
       }
     }
   }
+  .\[\&_\.breadcrumbs-current\]\:font-normal {
+    & .breadcrumbs-current {
+      --tw-font-weight: var(--font-weight-normal);
+      font-weight: var(--font-weight-normal);
+    }
+  }
+  .\[\&_\.breadcrumbs-link\]\:color-strong {
+    & .breadcrumbs-link {
+      color: var(--color-tone-800);
+    }
+  }
+  .\[\&_\.button-icon\]\:color-muted {
+    & .button-icon {
+      color: var(--color-tone-500);
+    }
+  }
   .\[\&_\.comparison\]\:flex-col {
     & .comparison {
       flex-direction: column;
@@ -5922,6 +5974,18 @@
   .\[\&_\.tabs-list\]\:mx-auto {
     & .tabs-list {
       margin-inline: auto;
+    }
+  }
+  .\[\&_\.tabs-list\]\:shadow-none {
+    & .tabs-list {
+      --tw-shadow: 0 0 #0000;
+      box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    }
+  }
+  .\[\&_\.tabs-trigger\]\:font-normal {
+    & .tabs-trigger {
+      --tw-font-weight: var(--font-weight-normal);
+      font-weight: var(--font-weight-normal);
     }
   }
   .\[\&\:\:-webkit-details-marker\]\:hidden {
@@ -6064,13 +6128,28 @@
     padding-inline: var(--button-padding);
     gap: var(--button-gap);
   }
-  .button-small {
-    height: calc(var(--spacing) * 8);
+  .button-xs {
+    height: calc(var(--spacing) * 7);
     font-size: var(--text-sm);
     line-height: var(--tw-leading, var(--text-sm--line-height));
     --tw-leading: calc(var(--spacing) * 5);
     line-height: calc(var(--spacing) * 5);
-    --button-padding: 16px;
+    --button-padding: 12px;
+    --button-gap: 4px;
+    --button-icon-size: 16px;
+    --button-icon-offset: -2px;
+    --button-circle-size: 20px;
+    --button-circle-offset: -8px;
+    --button-arrow-size: 16px;
+    --button-cta-gap: 6px;
+  }
+  .button-small {
+    height: calc(var(--spacing) * 8);
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+    --tw-leading: calc(var(--spacing) * 8);
+    line-height: calc(var(--spacing) * 8);
+    --button-padding: 12px;
     --button-gap: 6px;
     --button-icon-size: 16px;
     --button-icon-offset: -4px;
@@ -6093,6 +6172,10 @@
     --button-circle-offset: -14px;
     --button-arrow-size: 16px;
     --button-cta-gap: 12px;
+  }
+  :where(.app-body) .button {
+    --tw-font-weight: var(--font-weight-normal);
+    font-weight: var(--font-weight-normal);
   }
   :where(.app-body) .button-small, :where(.app-body) .button-medium {
     font-size: var(--text-base);
@@ -6299,11 +6382,17 @@
     opacity: 40%;
   }
   .button .button-icon {
+    display: inline-flex;
     flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
   }
   .button .button-icon, .button .button-glyph, .button .button-spinner {
     width: var(--button-icon-size);
     height: var(--button-icon-size);
+  }
+  .button:not(.button-pill):not(.button-icon-only) > .button-icon {
+    margin-block-start: -1px;
   }
   .button:not(.button-pill):not(.button-icon-only) > .button-icon:has(+ .button-label) {
     margin-inline-start: var(--button-icon-offset);
@@ -6535,6 +6624,10 @@
     font-weight: var(--font-weight-normal);
     color: var(--color-tone-500);
   }
+  :where(.app-body) .field .field-help {
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+  }
   .field .field-error {
     color: var(--color-red-700);
   }
@@ -6542,9 +6635,11 @@
     display: inline-flex;
     min-height: calc(var(--spacing) * 6);
     align-items: center;
-    gap: calc(var(--spacing) * 3);
+    gap: calc(var(--spacing) * 2);
     font-size: var(--text-sm);
     line-height: var(--tw-leading, var(--text-sm--line-height));
+    --tw-leading: calc(var(--spacing) * 5);
+    line-height: calc(var(--spacing) * 5);
     --tw-font-weight: var(--font-weight-normal);
     font-weight: var(--font-weight-normal);
     color: var(--color-tone-600);

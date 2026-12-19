@@ -42,10 +42,16 @@ $design_image_field_existing = [
       <?php component('forms/file-upload', $design_upload_documents); ?>
     </div>
     <div class="upload-example rounded-lg bg-white p-5">
-      <p class="upload-description mb-4 text-sm color-muted">Single image · empty and existing photo.</p>
+      <p class="upload-description mb-4 text-sm color-muted">Single image · empty, existing and small photo.</p>
       <div class="upload-image-fields grid gap-6">
         <?php component('forms/field', $design_image_field_empty); ?>
         <?php component('forms/field', $design_image_field_existing); ?>
+        <?php component('forms/field', array_replace($design_image_field_existing, [
+          'id'    => 'design-image-field-small',
+          'name'  => 'demo_image_small',
+          'label' => 'Photo (Small)',
+          'size'  => 'small',
+        ])); ?>
       </div>
     </div>
     <div class="upload-documentation text-sm color-default">

@@ -42,17 +42,17 @@ if ($steps === []) {
         <span class="assessment-timeline-dot absolute top-0 left-0 size-3 rounded-full border-2
           <?= $is_open ? $tone['dot'] : 'border-tone-900 bg-tone-900'; ?>" aria-hidden="true"></span>
         <span class="assessment-timeline-label block text-base font-medium color-strong"><?= e($step['label']); ?></span>
-        <span class="assessment-timeline-date block font-mono text-xs tabular-nums color-muted">
+        <span class="assessment-timeline-date block font-mono text-sm tabular-nums color-muted">
           <?= e($step['date']); ?>
         </span>
         <?php if (($step['meta'] ?? '') !== ''): ?>
-          <span class="assessment-timeline-meta block text-xs <?= $is_open ? $tone['meta'] : 'color-default'; ?>">
+          <span class="assessment-timeline-meta block text-sm <?= $is_open ? $tone['meta'] : 'color-default'; ?>">
             <?= e($step['meta']); ?>
           </span>
         <?php endif; ?>
         <?php // After the step's text in reading order; drawn above the line leading to the next step. ?>
         <?php if (!$is_last && ($step['gap'] ?? '') !== ''): ?>
-          <span class="assessment-timeline-gap absolute -top-4 left-1/2 font-mono text-xs tabular-nums
+          <span class="assessment-timeline-gap absolute -top-4 left-1/2 font-mono text-sm tabular-nums
             color-muted"><span class="sr-only">Next step after </span><?= e($step['gap']); ?></span>
         <?php endif; ?>
       </li>

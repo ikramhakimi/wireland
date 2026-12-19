@@ -8,9 +8,21 @@
   }
 
   /* Sizes define control height, icon geometry, and horizontal spacing. */
+  .button-xs {
+    @apply h-7 text-sm leading-5;
+    --button-padding: 12px;
+    --button-gap: 4px;
+    --button-icon-size: 16px;
+    --button-icon-offset: -2px;
+    --button-circle-size: 20px;
+    --button-circle-offset: -8px;
+    --button-arrow-size: 16px;
+    --button-cta-gap: 6px;
+  }
+
   .button-small {
-    @apply h-8 text-sm leading-5;
-    --button-padding: 16px;
+    @apply h-8 text-sm leading-8;
+    --button-padding: 12px;
     --button-gap: 6px;
     --button-icon-size: 16px;
     --button-icon-offset: -4px;
@@ -30,6 +42,11 @@
     --button-circle-offset: -14px;
     --button-arrow-size: 16px;
     --button-cta-gap: 12px;
+  }
+
+  /* App buttons use normal weight; same specificity as .button, so this rule must stay after it. */
+  :where(.app-body) .button {
+    @apply font-normal;
   }
 
   /* App controls use the app base size (13px); zero-specificity scope keeps overrides intact. */
@@ -165,7 +182,7 @@
 
   /* Icon offsets keep text and glyphs optically aligned. */
   .button .button-icon {
-    @apply shrink-0;
+    @apply inline-flex shrink-0 items-center justify-center;
   }
 
   .button .button-icon,
@@ -173,6 +190,11 @@
   .button .button-spinner {
     width: var(--button-icon-size);
     height: var(--button-icon-size);
+  }
+
+  /* The 1px top margin lifts the centred icon 0.5px so it matches the label's optical centre. */
+  .button:not(.button-pill):not(.button-icon-only) > .button-icon {
+    margin-block-start: -1px;
   }
 
   .button:not(.button-pill):not(.button-icon-only) > .button-icon:has(+ .button-label) {

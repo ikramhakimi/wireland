@@ -7,7 +7,7 @@
  * Data: id, label, name, value, placeholder, before, after, helper, error, inputmode,
  *       disabled, readonly, required, button_label, select (id, label, name, value, options).
  *       label_hidden keeps the label available to screen readers.
- *       variant (finder) uses a search input and a left submit icon. Finder size is default (40px) or small (32px).
+ *       variant (finder) uses a search input and a left submit icon. Size is default (40px) or small (32px); small groups use xs (28px) submit buttons.
  *       tone (default, inverse) — inverse is finder-only, for a dark surface (e.g. tone-900).
  *       Affix IDs are {id}-before and {id}-after.
  *       button_label defaults to Search for Finder and plain groups. Other groups omit it by default.
@@ -29,7 +29,8 @@ $readonly     = $readonly ?? false;
 $required     = $required ?? false;
 $select       = $select ?? null;
 $finder       = ($variant ?? '') === 'finder';
-$finder_small = $finder && ($size ?? '') === 'small';
+$small        = ($size ?? '') === 'small';
+$finder_small = $finder && $small;
 $inverse      = $finder && ($tone ?? '') === 'inverse';
 $text_muted   = $inverse ? 'color-invert-muted' : 'color-muted';
 $control_tone = $inverse
@@ -42,14 +43,17 @@ $outline_tone = $inverse
       data-[disabled=true]:border-tone-200 data-[disabled=true]:bg-tone-100 data-[readonly=true]:bg-tone-100';
 $button_label = $button_label ?? ($finder || ($before === '' && $after === '' && $select === null) ? 'Search' : '');
 $input_type   = $finder ? 'search' : 'text';
-$outline_size = $finder ? ($finder_small ? 'h-8 px-2' : 'h-10 px-4')
-  : 'h-10 ' . ($button_label !== '' ? 'p-0.75' : 'px-4 py-px');
-$control_size = $finder ? ($finder_small ? 'h-8' : 'h-10') : ($button_label !== '' ? 'h-8 px-3' : 'h-9');
+$has_button   = $button_label !== '';
+$outline_size = $finder ? ($small ? 'h-8 px-2' : 'h-10 px-4')
+  : ($small ? 'h-8 ' . ($has_button ? 'p-px' : 'px-3 py-px') : 'h-10 ' . ($has_button ? 'p-0.75' : 'px-4 py-px'));
+$control_size = $finder ? ($small ? 'h-8' : 'h-10')
+  : ($small ? 'h-7' . ($has_button ? ' px-2' : '') : ($has_button ? 'h-8 px-3' : 'h-9'));
+$select_size  = $finder_small ? 'h-8' : ($small ? 'h-7' : (!$finder && $has_button ? 'h-8' : 'h-9'));
 $button       = [
   'label'    => $button_label,
   'element'  => 'button',
   'type'     => 'submit',
-  'size'     => 'small',
+  'size'     => $small ? 'xs' : 'small',
   'disabled' => $disabled || $readonly,
 ];
 $described_by = trim(
@@ -99,7 +103,7 @@ if ($id === '' || $label === '') {
         <label for="<?= e($select['id']); ?>" class="input-group-label sr-only"><?= e($select['label']); ?></label>
         <select id="<?= e($select['id']); ?>" name="<?= e($select['name']); ?>"
           <?php if ($disabled || $readonly): ?>disabled<?php endif; ?>
-          class="input-group-select-control <?= $finder_small || (!$finder && $button_label !== '') ? 'h-8' : 'h-9'; ?> max-w-32 pe-6 text-right text-sm border-0 bg-transparent <?= $control_tone; ?> appearance-none
+          class="input-group-select-control <?= $select_size; ?> max-w-32 pe-6 text-right text-sm border-0 bg-transparent <?= $control_tone; ?> appearance-none
             focus:outline-none disabled:cursor-not-allowed">
           <?php foreach ($select['options'] as $option): ?>
             <option value="<?= e($option['value']); ?>" <?= (string) ($select['value'] ?? '') === (string) $option['value'] ? 'selected' : ''; ?>>

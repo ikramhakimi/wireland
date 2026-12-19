@@ -61,11 +61,11 @@ $card_config = [
       <?php if ($latest_day !== null): ?>
         <div class="sales-readout flex items-center justify-between gap-4 mb-5">
           <div class="sales-reading min-w-0" aria-live="polite" aria-atomic="true">
-            <p class="sales-date text-xs color-muted js-component-sales-date"><?= e($latest_day['label']); ?></p>
+            <p class="sales-date text-sm color-muted js-component-sales-date"><?= e($latest_day['label']); ?></p>
             <p class="sales-value mt-1 text-2xl font-medium leading-tight tabular-nums color-strong js-component-sales-value">
               RM <?= number_format($latest_day['value'], 2); ?>
             </p>
-            <p class="sales-change min-h-4 mt-2 text-xs color-muted js-component-sales-change">
+            <p class="sales-change min-h-4 mt-2 text-sm color-muted js-component-sales-change">
               <?php if ($latest_change === null): ?>
                 First day of this reporting period
               <?php elseif ($latest_change === 0): ?>
@@ -93,7 +93,7 @@ $card_config = [
             </button>
           </div>
         </div>
-        <div class="sales-meta flex items-center justify-between gap-3 mb-3 text-xs color-muted">
+        <div class="sales-meta flex items-center justify-between gap-3 mb-3 text-sm color-muted">
           <span class="sales-unit">Sales in RM</span>
           <span class="sales-period">
             <?= e($report_start->format('j M')); ?>–<?= e($report_end->format('j M Y')); ?>
@@ -148,7 +148,7 @@ $card_config = [
         <header class="report-header flex items-start justify-between gap-4">
           <div class="report-heading">
             <h2 id="sales-report-title" class="report-title text-xl font-medium color-strong">Daily sales report</h2>
-            <p class="report-period mt-1 text-xs color-muted">
+            <p class="report-period mt-1 text-sm color-muted">
               <?= e($report_start->format('j M')); ?>–<?= e($report_end->format('j M Y')); ?>
             </p>
           </div>
@@ -160,7 +160,7 @@ $card_config = [
             </button>
           </form>
         </header>
-        <table class="table w-full mt-6 text-left text-xs">
+        <table class="table w-full mt-6 text-left text-sm">
           <caption class="table-caption sr-only">Daily sales in RM before refunds</caption>
           <thead class="table-header">
             <tr class="table-row border-b border-tone-100">

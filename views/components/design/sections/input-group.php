@@ -30,9 +30,9 @@ $design_finder_sizes = [
   <header class="section-header">
     <h2 id="design-input-group-title" class="section-title text-title-md font-semibold color-strong">Input Group</h2>
     <p class="section-description mt-3 text-sm leading-relaxed">
-      A text input and action button inside one field outline. The action uses the shared small button (32px).
+      A text input and action button inside one field outline. The action uses the shared small button (32px); small groups use the xs button (28px).
       Use <code>'variant' => 'finder'</code> for a search input with a submit icon on the left.
-      Choose <code>'size' => 'small'</code> (32 px) for compact toolbars or <code>'size' => 'default'</code> (40 px)
+      Choose <code>'size' => 'small'</code> (32 px, any group) for compact toolbars or <code>'size' => 'default'</code> (40 px)
       for standard forms. Set <code>'tone' => 'inverse'</code> on a finder that sits on a dark surface.
       Place the component inside a form to submit its value.
     </p>
@@ -50,6 +50,15 @@ $design_finder_sizes = [
           Demo submitted: <?= e($input_group_query); ?>
         </p>
       <?php endif; ?>
+    </div>
+    <div class="section-demo mt-6 p-5 rounded-md border border-tone-200 bg-tone-100">
+      <h3 class="section-demo-title mb-4 text-title-sm font-semibold color-strong">Small (32 px)</h3>
+      <form action="<?= asset_url('design'); ?>#design-input-group" method="get" class="input-group-demo max-w-xl">
+        <?php component('forms/input-group', array_replace($design_input_group, [
+          'id'   => 'design-search-group-small',
+          'size' => 'small',
+        ])); ?>
+      </form>
     </div>
     <div class="section-demo grid gap-6 mt-6 p-5 rounded-md border border-tone-200 bg-tone-100">
       <h3 class="section-demo-title text-title-sm font-semibold color-strong">Finder</h3>

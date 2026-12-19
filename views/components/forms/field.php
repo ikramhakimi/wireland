@@ -6,14 +6,15 @@
  * Structure: Label, native input/textarea/select, helper text, and error message.
  * Data: id, label; type (text/email/password/number/textarea/select), name, value, placeholder,
  *       helper, error, required, disabled, readonly, autocomplete, minlength, maxlength, rows; min, max, step (number inputs only);
- *       options (ordered value/label pairs) and size ('default' 40px or 'small' 32px) for selects.
+ *       options (ordered value/label pairs) for selects.
+ *       size ('default' 40px or 'small' 32px) applies to inputs and selects; small textareas use tighter padding.
  *       Readonly applies to inputs/textarea.
  *       label_hidden (bool): label stays for screen readers only, e.g. filter bars with placeholders.
  *       layout ('stacked' default | 'inline': label beside the control); width ('full' default | 'xs': 6rem control).
  *       IDs must be unique per page.
  *       Textareas autogrow using native field sizing; rows sets the minimum visible line count.
  *       numbered_list enhances optional editable textareas into square-bullet lists; storage remains plain text.
- *       type image: single image picker (button only). accept, max_size (bytes); value is an existing image URL.
+ *       type image: single image picker (button only); size small uses 28px buttons and a smaller preview. accept, max_size (bytes); value is an existing image URL.
  *       Removing an existing image sets hidden <name>_remove to 1. Requires assets/js/image-field.js.
  */
 $id            = $id ?? '';
@@ -39,7 +40,7 @@ $min           = $min ?? null;
 $max           = $max ?? null;
 $step          = $step ?? null;
 $options       = $options ?? [];
-$small_select  = $type === 'select' && ($size ?? '') === 'small';
+$small         = ($size ?? '') === 'small';
 $accept        = $accept ?? 'image/jpeg,image/png,image/webp';
 $max_size      = max(1, (int) ($max_size ?? 1048576));
 $is_inline     = ($layout ?? 'stacked') === 'inline';
@@ -67,13 +68,13 @@ $described_by  = trim(($helper !== '' ? $id . '-help' : '') . ' ' . ($error !== 
       <?php if ($readonly): ?>readonly<?php endif; ?>
       <?php if ($described_by !== ''): ?>aria-describedby="<?= e($described_by); ?>"<?php endif; ?>
       <?php if ($error !== ''): ?>aria-invalid="true"<?php endif; ?>
-      class="field-control field-textarea min-h-[calc(var(--field-rows)*1lh+var(--spacing)*6+2px)] field-sizing-content<?= $numbered_list ? ' js-component-list-field-source' : ''; ?>"><?= e($value); ?></textarea>
+      class="field-control field-textarea <?= $small ? 'min-h-[calc(var(--field-rows)*1lh+var(--spacing)*3+2px)] px-3 py-1.5' : 'min-h-[calc(var(--field-rows)*1lh+var(--spacing)*6+2px)]'; ?> field-sizing-content<?= $numbered_list ? ' js-component-list-field-source' : ''; ?>"><?= e($value); ?></textarea>
     <?php if ($numbered_list): ?>
       <div id="<?= e($id); ?>-editor" hidden contenteditable="true" role="textbox" aria-multiline="true"
         aria-labelledby="<?= e($id); ?>-label"
         <?php if ($described_by !== ''): ?>aria-describedby="<?= e($described_by); ?>"<?php endif; ?>
         <?php if ($error !== ''): ?>aria-invalid="true"<?php endif; ?>
-        class="field-control field-textarea break-words js-component-list-field-editor"></div>
+        class="field-control field-textarea<?= $small ? ' px-3 py-1.5' : ''; ?> break-words js-component-list-field-editor"></div>
     <?php endif; ?>
   <?php elseif ($type === 'select'): ?>
     <div class="field-select-wrapper<?= $width_class; ?>">
@@ -83,14 +84,14 @@ $described_by  = trim(($helper !== '' ? $id . '-help' : '') . ' ' . ($error !== 
         <?php if ($disabled): ?>disabled<?php endif; ?>
         <?php if ($described_by !== ''): ?>aria-describedby="<?= e($described_by); ?>"<?php endif; ?>
         <?php if ($error !== ''): ?>aria-invalid="true"<?php endif; ?>
-        class="field-control field-select<?= $small_select ? ' h-8 pl-3' : ''; ?>">
+        class="field-control field-select<?= $small ? ' h-8 pl-3' : ''; ?>">
         <?php foreach ($options as $option): ?>
           <option value="<?= e($option['value']); ?>" <?= (string) $value === (string) $option['value'] ? 'selected' : ''; ?>>
             <?= e($option['label']); ?>
           </option>
         <?php endforeach; ?>
       </select>
-      <span aria-hidden="true" class="field-select-icon<?= $small_select ? ' right-3' : ''; ?>">
+      <span aria-hidden="true" class="field-select-icon<?= $small ? ' right-3' : ''; ?>">
         <?php svg('arrow-down-s-line', 'field-icon'); ?>
       </span>
     </div>
@@ -107,7 +108,7 @@ $described_by  = trim(($helper !== '' ? $id . '-help' : '') . ' ' . ($error !== 
       <?php if ($value !== '' && $name !== ''): ?>
         <input type="hidden" name="<?= e($name); ?>_remove" value="0" class="js-component-image-field-remove-flag">
       <?php endif; ?>
-      <div class="field-image-preview flex shrink-0 items-center justify-center size-28 sm:size-16 rounded-md border-overlay
+      <div class="field-image-preview flex shrink-0 items-center justify-center <?= $small ? 'size-20 sm:size-12' : 'size-28 sm:size-16'; ?> rounded-md border-overlay
         bg-tone-50 color-muted overflow-hidden">
         <img alt="" <?php if ($value !== ''): ?>src="<?= e($value); ?>"<?php else: ?>hidden<?php endif; ?>
           class="field-image-thumb size-full object-cover js-component-image-field-thumb">
@@ -129,7 +130,7 @@ $described_by  = trim(($helper !== '' ? $id . '-help' : '') . ' ' . ($error !== 
           'label'         => $value !== '' ? 'Replace' : 'Choose Photo',
           'element'       => 'button',
           'type'          => 'button',
-          'size'          => 'small',
+          'size'          => $small ? 'xs' : 'small',
           'color'         => 'default',
           'disabled'      => $disabled,
           'aria_controls' => $id,
@@ -139,7 +140,7 @@ $described_by  = trim(($helper !== '' ? $id . '-help' : '') . ' ' . ($error !== 
           'label'    => 'Remove',
           'element'  => 'button',
           'type'     => 'button',
-          'size'     => 'small',
+          'size'     => $small ? 'xs' : 'small',
           'color'    => 'default',
           'disabled' => $disabled || $value === '',
           'js_hook'  => 'js-component-image-field-clear',
@@ -163,7 +164,7 @@ $described_by  = trim(($helper !== '' ? $id . '-help' : '') . ' ' . ($error !== 
       <?php if ($readonly): ?>readonly<?php endif; ?>
       <?php if ($described_by !== ''): ?>aria-describedby="<?= e($described_by); ?>"<?php endif; ?>
       <?php if ($error !== ''): ?>aria-invalid="true"<?php endif; ?>
-      class="field-control field-input<?= $width_class; ?>">
+      class="field-control field-input<?= $small ? ' h-8 px-3' : ''; ?><?= $width_class; ?>">
   <?php endif; ?>
   <?php if ($helper !== ''): ?>
     <p id="<?= e($id); ?>-help" class="field-help">

@@ -72,7 +72,7 @@ $review_toggle = [
   </div>
   <div id="<?= e($reference); ?>-review-content" hidden class="review-content grid gap-5 pt-3 pb-5">
     <p class="review-question text-base leading-relaxed text-pretty"><?= e($question); ?></p>
-    <p id="<?= e($reference); ?>-notice" class="review-notice text-xs leading-relaxed color-muted">
+    <p id="<?= e($reference); ?>-notice" class="review-notice text-sm leading-relaxed color-muted">
       Preview your response here before it reaches the client.
     </p>
     <noscript class="review-notice text-base">Enable JavaScript to preview your response.</noscript>
@@ -91,7 +91,7 @@ $review_toggle = [
       <section hidden aria-label="Response preview"
         class="review-preview min-w-0 js-component-workflow-preview">
         <h4 class="review-title text-lg font-medium color-strong">Response Preview</h4>
-        <p class="review-meta mt-2 text-xs color-muted js-component-workflow-meta"></p>
+        <p class="review-meta mt-2 text-sm color-muted js-component-workflow-meta"></p>
         <p class="review-response mt-3 text-base leading-relaxed whitespace-pre-wrap wrap-anywhere js-component-workflow-response"></p>
         <p hidden class="review-value mt-3 text-base whitespace-pre-wrap wrap-anywhere js-component-workflow-value"></p>
       </section>

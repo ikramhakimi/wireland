@@ -1,6 +1,7 @@
 <?php
 
 $button_sizes = [
+  'xs'     => 'Size : Extra Small (28px)',
   'small'  => 'Size : Small (32px)',
   'medium' => 'Size : Medium (40px) - Default',
   'large'  => 'Size : Large (48px)',

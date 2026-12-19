@@ -94,13 +94,13 @@ $action = [
               title="<?= e($name); ?>">
               <a href="<?= e($open_href); ?>" class="queue-row-name-link link link-subtle"><?= e($name); ?></a>
             </h3>
-            <div class="queue-row-reference text-xs color-muted mt-2 hidden">
+            <div class="queue-row-reference text-sm color-muted mt-2 hidden">
               <span><?= e($record['id']); ?> · <?= e($record['client_id']); ?></span>
             </div>
           </div>
           <?php if (isset($updates['replied'])): ?>
             <?php // Phones: Replied beside the name; desktop uses the update icon slot. ?>
-            <span class="queue-row-replied shrink-0 ml-auto text-xs leading-5 color-muted @3xl:hidden">
+            <span class="queue-row-replied shrink-0 ml-auto text-sm leading-5 color-muted @3xl:hidden">
               <?= e($updates['replied']['label']); ?>
             </span>
           <?php endif; ?>
@@ -140,13 +140,13 @@ $action = [
       <div class="queue-row-review grid gap-x-4 gap-y-2 min-w-0 @3xl:flex @3xl:items-start @3xl:flex-1">
     <?php else: ?>
       <div class="queue-row-client min-w-0 @3xl:flex-1">
-        <div class="queue-row-reference text-xs color-muted">
+        <div class="queue-row-reference text-sm color-muted">
           <span><?= e($record['id']); ?> · <?= e($record['client_id']); ?></span>
         </div>
         <h3 class="queue-row-name mt-1 font-medium color-strong wrap-anywhere"><?= e($name); ?></h3>
         <?php $photo_count = $record['photos']; ?>
         <?php $photo_label = $photo_count . ($photo_count === 1 ? ' photo' : ' photos'); ?>
-        <p class="queue-row-photos mt-1 text-xs color-muted"><?= e($photo_label); ?></p>
+        <p class="queue-row-photos mt-1 text-sm color-muted"><?= e($photo_label); ?></p>
       </div>
     <?php endif; ?>
     <div class="queue-row-concern min-w-0<?= ($datatable ?? false) ? ' @3xl:mt-1.5' : ''; ?> @3xl:flex-1">
@@ -169,7 +169,7 @@ $action = [
                   class="queue-row-chevron-wrap inline-flex-center gap-0.5 h-5 ml-1
                   pl-0.5 pr-1.5 align-top rounded-full hover:bg-tone-200 color-muted js-component-tooltip-anchor">
                   <?php svg('arrow-right-s-line', 'queue-row-chevron size-4 group-aria-[expanded=true]:rotate-90'); ?>
-                  <span class="queue-row-flags-count text-xs tabular-nums">+<?= $flags_count; ?></span>
+                  <span class="queue-row-flags-count text-sm tabular-nums">+<?= $flags_count; ?></span>
                 </span>
               </button>
               <?php
@@ -193,18 +193,18 @@ $action = [
         <?php endif; ?>
         <?php if ($consult_label !== '' && $item['doctor'] !== ''): ?>
           <?php // Phones: who reviewed the plan, above the consultation footer. ?>
-          <p class="queue-row-reviewer mt-2 text-xs color-muted truncate @3xl:hidden">
+          <p class="queue-row-reviewer mt-2 text-sm color-muted truncate @3xl:hidden">
             Reviewed by <?= e($item['doctor']); ?>
           </p>
         <?php elseif ($shows_doctor && $item['doctor'] !== ''): ?>
           <?php // Phones: claiming doctor under the concern; desktop uses the doctor slot before the action. ?>
-          <p class="queue-row-doctor-line mt-0.5 text-xs color-muted truncate @3xl:hidden">
+          <p class="queue-row-doctor-line mt-0.5 text-sm color-muted truncate @3xl:hidden">
             <span class="sr-only">Doctor: </span><?= e($item['doctor']); ?>
           </p>
         <?php endif; ?>
       <?php else: ?>
         <p class="queue-row-changes font-medium text-pretty color-strong"><?= e($item['changes']); ?></p>
-        <p class="queue-row-duration mt-0.5 text-xs color-muted"><?= e($item['duration']); ?></p>
+        <p class="queue-row-duration mt-0.5 text-sm color-muted"><?= e($item['duration']); ?></p>
         <?php if ($item['flags'] !== []): ?>
           <div class="queue-row-flags flex flex-wrap gap-1 mt-2">
             <?php foreach ($item['flags'] as $flag): ?>
@@ -228,12 +228,12 @@ $action = [
             <?php component('badge', ['label' => $item['consult'], 'tone' => 'attention']); ?>
           <?php endif; ?>
         </div>
-        <p class="queue-row-label mt-2 text-xs color-muted"><?= e($item['date_label']); ?></p>
-        <p class="queue-row-date mt-1 text-xs font-medium tabular-nums color-strong">
+        <p class="queue-row-label mt-2 text-sm color-muted"><?= e($item['date_label']); ?></p>
+        <p class="queue-row-date mt-1 text-sm font-medium tabular-nums color-strong">
           <?= e($item['date_value']); ?>
         </p>
         <?php if ($item['date_hint'] !== ''): ?>
-          <p class="queue-row-hint mt-1 text-xs color-muted"><?= e($item['date_hint']); ?></p>
+          <p class="queue-row-hint mt-1 text-sm color-muted"><?= e($item['date_hint']); ?></p>
         <?php endif; ?>
       </div>
     <?php endif; ?>
@@ -257,7 +257,7 @@ $action = [
       <?php endif; ?>
       <?php // Unclaimed rows skip the doctor slot, so the age sits beside Claim. ?>
       <?php if ($shows_doctor && $item['doctor'] !== ''): ?>
-        <span class="queue-row-doctor hidden justify-end w-28 shrink-0 text-xs color-muted @3xl:flex"
+        <span class="queue-row-doctor hidden justify-end w-28 shrink-0 text-sm color-muted @3xl:flex"
           title="<?= e($item['doctor']); ?>">
           <span class="queue-row-doctor-name truncate"><span class="sr-only">Doctor: </span><?= e($item['doctor']); ?></span>
         </span>

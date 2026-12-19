@@ -30,7 +30,7 @@ if ($thread === []) {
   <?php foreach ($thread as $index => $entry): ?>
     <li class="assessment-thread-message assessment-thread-message-doctor flex justify-end">
       <div class="assessment-thread-content flex flex-col items-end min-w-0 max-w-lg">
-        <p class="assessment-thread-meta text-xs color-muted">
+        <p class="assessment-thread-meta text-sm color-muted">
           <span class="font-medium color-strong"><?= e($doctor_name !== '' ? $doctor_name : 'Doctor'); ?></span>
           · <?= e(assessment_label_date($entry['asked_on'])); ?>
         </p>
@@ -55,7 +55,7 @@ if ($thread === []) {
           <p class="assessment-thread-bubble mt-1 px-4 py-3 rounded-2xl rounded-tr-sm bg-tone-800 text-base
             text-pretty whitespace-pre-line color-invert-strong"><?= e($item['text']); ?></p>
           <?php if (!empty($item['photo'])): ?>
-            <p class="assessment-thread-photo flex items-center gap-1 mt-1 text-xs color-muted">
+            <p class="assessment-thread-photo flex items-center gap-1 mt-1 text-sm color-muted">
               <?php svg('image-line', 'size-3.5'); ?>
               Photo requested
             </p>
@@ -67,21 +67,21 @@ if ($thread === []) {
       <?php component('thumbnail', ['type' => 'avatar', 'size' => '32', 'class' => 'assessment-thread-avatar shrink-0']); ?>
       <div class="assessment-thread-content flex flex-col items-start min-w-0 max-w-lg">
         <?php if ($entry['reply'] !== ''): ?>
-          <p class="assessment-thread-meta text-xs color-muted">
+          <p class="assessment-thread-meta text-sm color-muted">
             <span class="font-medium color-strong"><?= e($client_name); ?></span>
             · <?= e(assessment_label_date($entry['replied_on'])); ?>
           </p>
           <p class="assessment-thread-bubble mt-1 px-4 py-3 rounded-2xl rounded-tl-sm bg-tone-100 text-base
             text-pretty whitespace-pre-line color-strong"><?= e($entry['reply']); ?></p>
           <?php if (($entry['reply_photos'] ?? 0) > 0): ?>
-            <p class="assessment-thread-photos flex items-center gap-1 mt-1 text-xs color-muted">
+            <p class="assessment-thread-photos flex items-center gap-1 mt-1 text-sm color-muted">
               <?php svg('image-line', 'size-3.5'); ?>
               <?= e($entry['reply_photos'] . ($entry['reply_photos'] === 1 ? ' photo' : ' photos')); ?> attached
               (not stored in the demo)
             </p>
           <?php endif; ?>
         <?php else: ?>
-          <p class="assessment-thread-meta text-xs color-muted">
+          <p class="assessment-thread-meta text-sm color-muted">
             <span class="font-medium color-strong"><?= e($client_name); ?></span>
           </p>
           <p class="assessment-thread-pending mt-1 px-4 py-3 rounded-2xl rounded-tl-sm border border-dashed

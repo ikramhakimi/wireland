@@ -73,13 +73,18 @@
     @apply mt-2 text-xs font-normal leading-5 color-muted;
   }
 
+  /* App helper text uses text-sm; same specificity as the base rule, so it must stay after it. */
+  :where(.app-body) .field .field-help {
+    @apply text-sm;
+  }
+
   .field .field-error {
     @apply color-negative;
   }
 
   /* Native controls drive checkbox, radio, and switch visual states. */
   .choice-label {
-    @apply inline-flex items-center gap-3 min-h-6 text-sm font-normal color-default;
+    @apply inline-flex items-center gap-2 min-h-6 text-sm leading-5 font-normal color-default;
   }
 
   :where(.app-body) .choice-label {

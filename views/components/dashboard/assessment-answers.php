@@ -35,7 +35,7 @@ if ($items === []) {
   <?php foreach ($groups as $group_key => $group_label): ?>
     <?php if (empty($grouped[$group_key])) { continue; } ?>
     <section class="assessment-answers-group" aria-labelledby="assessment-answers-<?= e($group_key); ?>">
-      <h4 id="assessment-answers-<?= e($group_key); ?>" class="assessment-answers-heading text-xs font-medium
+      <h4 id="assessment-answers-<?= e($group_key); ?>" class="assessment-answers-heading text-sm font-medium
         color-muted"><?= e($group_label); ?></h4>
       <dl class="assessment-answers-list grid mt-2 text-base divide-y divide-dashed divide-tone-300">
         <?php foreach ($grouped[$group_key] as $question_id => $options): ?>
@@ -98,7 +98,7 @@ if ($items === []) {
                           'trigger_content' => static function () use ($round): void {
                             ?>
                             <span tabindex="0" class="assessment-answer-asked tooltip-trigger inline-flex items-center
-                              px-2 py-0.5 font-mono text-xs rounded-md border border-tone-200 bg-tone-50 color-default
+                              px-2 py-0.5 font-mono text-sm rounded-md border border-tone-200 bg-tone-50 color-default
                               cursor-help
                               focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800
                               js-component-tooltip-trigger">Q<?= e($round); ?></span>

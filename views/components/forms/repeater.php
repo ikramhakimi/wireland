@@ -9,6 +9,7 @@
  *       item_label_plural (defaults to item_label + "s"), add_label (defaults to "Add {item_label}"),
  *       fields (ordered key, label; optional type text/textarea/image, placeholder, rows, maxlength, required, wide;
  *       image fields take accept and max_size, and submit an existing URL as name[index][key_current]),
+ *       size (default or small): small uses small fields, 28px buttons and tighter row spacing.
  *       items (existing rows keyed by field key), min (default 0), max (default 0 = no limit).
  *       Two or more fields sit in two columns from md; wide fields span both columns.
  *       Rows render server-side. Adding, removing and moving rows requires assets/js/repeater.js;
@@ -26,6 +27,7 @@ $fields            = $fields ?? [];
 $items             = array_values($items ?? []);
 $min               = max(0, (int) ($min ?? 0));
 $max               = max(0, (int) ($max ?? 0));
+$small             = ($size ?? '') === 'small';
 
 if ($id === '' || $name === '' || $legend === '' || $fields === []) {
   return;
@@ -44,7 +46,7 @@ $count_text = $max > 0
   : $count . ' ' . $sentence($count === 1 ? $item_label : $item_label_plural);
 
 // Index is a number for rendered rows and "__index__" in the template; repeater.js renumbers both.
-$render_row = static function (string $index, array $item) use ($id, $name, $item_label, $fields, $is_grid): void {
+$render_row = static function (string $index, array $item) use ($id, $name, $item_label, $fields, $is_grid, $small): void {
   $position  = is_numeric($index) ? (int) $index + 1 : 1;
   $row_id    = $id . '-' . $index;
   $row_label = $item_label . ' ' . $position;
@@ -54,14 +56,14 @@ $render_row = static function (string $index, array $item) use ($id, $name, $ite
     'remove' => ['label' => 'Remove', 'icon' => 'close-line'],
   ];
   ?>
-  <li class="repeater-item min-w-0 py-4 first:pt-0 last:pb-0 js-component-repeater-item">
+  <li class="repeater-item min-w-0 <?= $small ? 'py-3' : 'py-4'; ?> first:pt-0 last:pb-0 js-component-repeater-item">
     <div role="group" aria-labelledby="<?= e($row_id); ?>-item-title"
       class="repeater-row flex flex-col min-w-0 gap-3
         sm:flex-row sm:items-start sm:gap-4">
       <span id="<?= e($row_id); ?>-item-title" class="repeater-item-title sr-only js-component-repeater-item-title">
         <?= e($row_label); ?>
       </span>
-      <div class="repeater-fields grid flex-1 min-w-0 items-start gap-4<?= $is_grid ? ' md:grid-cols-2' : ''; ?>">
+      <div class="repeater-fields grid flex-1 min-w-0 items-start <?= $small ? 'gap-3' : 'gap-4'; ?><?= $is_grid ? ' md:grid-cols-2' : ''; ?>">
         <?php foreach ($fields as $field): ?>
           <?php
 
@@ -83,6 +85,7 @@ $render_row = static function (string $index, array $item) use ($id, $name, $ite
               'required'    => $field['required'] ?? false,
               'accept'      => $field['accept'] ?? null,
               'max_size'    => $field['max_size'] ?? null,
+              'size'        => $small ? 'small' : 'default',
             ]); ?>
             <?php if ($field_type === 'image' && $field_value !== ''): ?>
               <input type="hidden" name="<?= e($name . '[' . $index . '][' . $field['key'] . '_current]'); ?>"
@@ -91,13 +94,13 @@ $render_row = static function (string $index, array $item) use ($id, $name, $ite
           </div>
         <?php endforeach; ?>
       </div>
-      <div class="repeater-actions flex shrink-0 gap-1 sm:mt-8">
+      <div class="repeater-actions flex shrink-0 gap-1 <?= $small ? 'sm:mt-7.5' : 'sm:mt-8'; ?>">
         <?php foreach ($buttons as $action => $button): ?>
           <?php component('tooltip', [
             'id'              => $row_id . '-' . $action . '-tooltip',
             'label'           => $button['label'],
             'text'            => $button['label'],
-            'trigger_content' => static function () use ($button, $action, $row_label): void {
+            'trigger_content' => static function () use ($button, $action, $row_label, $small): void {
               component('button', [
                 'label'      => $button['label'],
                 'aria_label' => $button['label'] . ' ' . $row_label,
@@ -106,7 +109,7 @@ $render_row = static function (string $index, array $item) use ($id, $name, $ite
                 'variant'    => 'icon-only',
                 'icon'       => $button['icon'],
                 'color'      => 'default',
-                'size'       => 'small',
+                'size'       => $small ? 'xs' : 'small',
                 'js_hook'    => 'js-component-tooltip-trigger js-component-repeater-' . $action,
               ]);
             },
@@ -146,7 +149,7 @@ $render_row = static function (string $index, array $item) use ($id, $name, $ite
       'icon'          => 'add-line',
       'icon_position' => 'start',
       'color'         => 'secondary',
-      'size'          => 'small',
+      'size'          => $small ? 'xs' : 'small',
       'disabled'      => $max > 0 && $count >= $max,
       'js_hook'       => 'js-component-repeater-add',
     ]); ?>

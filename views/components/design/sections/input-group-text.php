@@ -41,7 +41,27 @@ $input_group_text_examples = [
       <p class="section-demo-note text-xs color-muted">
         Set <code>before</code> for a prefix, <code>after</code> for a suffix, or both for combined.
         Only the input value is submitted; text stays visible while typing. Use short affixes.
+        Add <code>'size' => 'small'</code> for a 32px group.
       </p>
+    </div>
+    <div class="section-demo grid min-w-0 gap-8 p-5 rounded-md border border-tone-200 bg-tone-100
+      sm:p-10">
+      <h3 class="section-demo-title text-title-sm font-semibold color-strong">Small (32 px)</h3>
+      <?php foreach ($input_group_text_examples as $example): ?>
+        <?php
+
+        $example['id']   .= '-small';
+        $example['size']  = 'small';
+
+        if (isset($example['select'])) {
+          $example['select']['id'] .= '-small';
+        }
+
+        ?>
+        <div class="input-group-example min-w-0 max-w-xl">
+          <?php component('forms/input-group', $example); ?>
+        </div>
+      <?php endforeach; ?>
     </div>
   </div>
 </section>

@@ -71,7 +71,7 @@ if ($item['approval'] !== []) {
       <div class="queue-row-product-details min-w-0">
         <p class="queue-row-product-name leading-5 color-default">
           <?= e($item['product']['name']); ?><?php if ($item['is_prescription']): ?><sup
-            class="queue-row-rx ml-0.5 text-xs font-normal color-primary"><span aria-hidden="true">Rx</span><span
+            class="queue-row-rx ml-0.5 text-sm font-normal color-primary"><span aria-hidden="true">Rx</span><span
             class="sr-only"> (prescription)</span></sup><?php endif; ?>
         </p>
         <p class="queue-row-order mt-1 text-sm color-muted">

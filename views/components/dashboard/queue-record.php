@@ -135,7 +135,7 @@ $summary_field = [
                 <span class="font-medium color-strong">
                   <?= e($prescription['products'][$rx_item['product_id']]['name'] ?? $rx_item['product_id']); ?>
                 </span>
-                <span class="block mt-0.5 text-xs text-pretty color-muted">
+                <span class="block mt-0.5 text-sm text-pretty color-muted">
                   <?= e($rx_item['dosage'] . ' ' . $rx_item['supply_days'] . ' days per order.'); ?>
                 </span>
               </li>
@@ -178,7 +178,7 @@ $summary_field = [
       <ol class="queue-record-history-list grid gap-3 mt-3" role="list">
         <?php foreach ($past as $entry): ?>
           <li class="queue-record-history-item p-3 rounded-lg bg-tone-50">
-            <p class="queue-record-history-meta flex flex-wrap items-center gap-2 text-xs color-muted">
+            <p class="queue-record-history-meta flex flex-wrap items-center gap-2 text-sm color-muted">
               <?php component('badge', $history_badge($entry)); ?>
               <span><?= e(follow_up_label_date($entry['done_on'])); ?> · <?= e($entry['done_by']); ?></span>
             </p>
@@ -191,7 +191,7 @@ $summary_field = [
               </p>
             <?php endif; ?>
             <?php if ($entry['refill'] !== ''): ?>
-              <p class="queue-record-history-refill mt-2 text-xs color-muted">
+              <p class="queue-record-history-refill mt-2 text-sm color-muted">
                 Refill: <?= e($config['refills'][$entry['refill']]); ?>
               </p>
             <?php endif; ?>
@@ -208,7 +208,7 @@ $summary_field = [
 
       <fieldset class="queue-record-fieldset">
         <legend class="field-label mb-2"><?= $is_request ? 'Decision' : 'Outcome'; ?></legend>
-        <div class="queue-record-choices flex flex-col items-start gap-2">
+        <div class="queue-record-choices flex flex-col items-start gap-1">
           <?php foreach ($outcome_labels as $value => $label): ?>
             <?php component('forms/choice', [
               'id'       => $field_id('outcome-' . $value),
@@ -225,7 +225,7 @@ $summary_field = [
       <?php if (!$is_request): ?>
         <fieldset class="queue-record-fieldset" aria-describedby="<?= e($field_id('refill-helper')); ?>">
           <legend class="field-label mb-2">Refill</legend>
-          <div class="queue-record-choices flex flex-col items-start gap-2">
+          <div class="queue-record-choices flex flex-col items-start gap-1">
             <?php foreach ($config['refills'] as $value => $label): ?>
               <?php component('forms/choice', [
                 'id'    => $field_id('refill-' . $value),
@@ -236,7 +236,7 @@ $summary_field = [
               ]); ?>
             <?php endforeach; ?>
           </div>
-          <p id="<?= e($field_id('refill-helper')); ?>" class="queue-record-helper mt-2 text-xs text-pretty color-muted">
+          <p id="<?= e($field_id('refill-helper')); ?>" class="queue-record-helper mt-2 text-sm text-pretty color-muted">
             Only for Going Well.
             <?= $item['is_prescription'] ? 'Prescription refills need a check-in and doctor approval.' : ''; ?>
           </p>

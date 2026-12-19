@@ -2,10 +2,10 @@
 
 /**
  * Component: Button
- * Purpose: Shared navigation links and action buttons in three sizes.
+ * Purpose: Shared navigation links and action buttons in four sizes.
  * Structure: Static anchor or button, label and optional leading/trailing decorative icon.
  * Data: label, href, class, element (a/button), type (button/submit/reset), static;
- *       size (small/medium/large), variant (optional pill/icon-only; icon-only requires icon and label), icon (name or empty),
+ *       size (xs/small/medium/large), variant (optional pill/icon-only; icon-only requires icon and label), icon (name or empty),
  *       icon_position (start/end), color (default/primary/secondary, or their gradient-* counterparts; ghost for
  *       quiet row actions without border or fill),
  *       disabled and loading (native buttons only). Color falls back to secondary.
@@ -26,7 +26,7 @@ $type          = $type ?? 'button';
 $type          = in_array($type, ['button', 'submit', 'reset'], true) ? $type : 'button';
 $static        = $static ?? false;
 $size          = $size ?? 'medium';
-$size          = in_array($size, ['small', 'medium', 'large'], true) ? $size : 'medium';
+$size          = in_array($size, ['xs', 'small', 'medium', 'large'], true) ? $size : 'medium';
 $variant       = in_array($variant ?? '', ['pill', 'icon-only'], true) ? $variant : '';
 $icon          = $icon ?? ($variant === 'pill' ? 'arrow-right-up-line' : '');
 $icon_position = ($icon_position ?? 'end') === 'start' ? 'start' : 'end';

@@ -237,14 +237,21 @@ $client_orders        = $client_activity['orders'];
 $client_follow_ups    = $client_activity['follow_ups'];
 $client_checkins      = $client_activity['checkins'];
 
+// Empty state shared by the cards: what is missing (title) and when it appears (description).
+$render_empty = static function (string $class, string $title, string $description): void {
+  ?>
+  <div class="<?= e($class); ?> py-10 text-center rounded-md border border-dashed border-tone-300">
+    <p class="<?= e($class); ?>-title text-base color-default"><?= e($title); ?></p>
+    <p class="<?= e($class); ?>-description mt-1 text-sm text-pretty color-muted"><?= e($description); ?></p>
+  </div>
+  <?php
+};
 $orders_card = [
   'size'    => 'compact',
   'title'   => 'Orders',
-  'content' => static function () use ($client_orders): void {
+  'content' => static function () use ($client_orders, $render_empty): void {
     if ($client_orders === []) {
-      ?>
-      <p class="client-orders-empty text-base text-pretty color-muted">No orders yet.</p>
-      <?php
+      $render_empty('client-orders-empty', 'No orders yet.', 'They show here once the client places an order.');
       return;
     }
     ?>
@@ -253,7 +260,7 @@ $orders_card = [
         <li class="client-order flex flex-wrap items-center justify-between gap-3 p-4 rounded-lg bg-tone-50">
           <div class="client-order-heading min-w-0">
             <p class="client-order-id text-base font-medium tabular-nums color-strong"><?= e($item['id']); ?></p>
-            <p class="client-order-meta mt-1 text-xs color-muted"><?= e($item['meta']); ?></p>
+            <p class="client-order-meta mt-1 text-sm color-muted"><?= e($item['meta']); ?></p>
           </div>
           <div class="client-order-actions flex items-center gap-2">
             <?php component('badge', $item['badge']); ?>
@@ -274,13 +281,9 @@ $orders_card = [
 $follow_ups_card = [
   'size'    => 'compact',
   'title'   => 'Follow-ups',
-  'content' => static function () use ($client_follow_ups): void {
+  'content' => static function () use ($client_follow_ups, $render_empty): void {
     if ($client_follow_ups === []) {
-      ?>
-      <p class="client-follow-ups-empty text-base text-pretty color-muted">
-        No follow-ups yet. They open after an order is delivered.
-      </p>
-      <?php
+      $render_empty('client-follow-ups-empty', 'No follow-ups yet.', 'They open after an order is delivered.');
       return;
     }
     ?>
@@ -310,7 +313,16 @@ $follow_ups_card = [
 $checkins_card = [
   'size'    => 'compact',
   'title'   => 'Check-ins',
-  'content' => static function () use ($client_checkins): void {
+  'content' => static function () use ($client_checkins, $render_empty): void {
+    if ($client_checkins === []) {
+      $render_empty(
+        'client-checkins-empty',
+        'No check-ins yet.',
+        'They show here after the client checks in from their account.',
+      );
+      return;
+    }
+
     component('dashboard/assessment-checkins', ['checkins' => $client_checkins]);
   },
 ];
@@ -327,11 +339,13 @@ $assessments_card = [
         . $client_assessment['id'],
     ]);
   },
-  'content' => static function () use ($client_rounds, $client_story): void {
+  'content' => static function () use ($client_rounds, $client_story, $render_empty): void {
     if ($client_rounds === []) {
-      ?>
-      <p class="client-assessments-empty text-base text-pretty color-muted">No assessment submitted.</p>
-      <?php
+      $render_empty(
+        'client-assessments-empty',
+        'No assessment submitted.',
+        'It shows here once the client completes the assessment.',
+      );
       return;
     }
 
@@ -344,7 +358,7 @@ $assessments_card = [
         <li class="client-assessment flex flex-wrap items-center justify-between gap-3 p-4 rounded-lg bg-tone-50">
           <div class="client-assessment-heading min-w-0">
             <p class="client-assessment-id text-base font-medium color-strong"><?= e($item['title']); ?></p>
-            <p class="client-assessment-meta mt-1 text-xs color-muted"><?= e($item['meta']); ?></p>
+            <p class="client-assessment-meta mt-1 text-sm color-muted"><?= e($item['meta']); ?></p>
           </div>
           <div class="client-assessment-actions flex items-center gap-2">
             <?php if ($item['current']): ?>
@@ -361,13 +375,13 @@ $assessments_card = [
 $prescriptions_card = [
   'size'    => 'compact',
   'title'   => 'Prescriptions',
-  'content' => static function () use ($client_prescriptions): void {
+  'content' => static function () use ($client_prescriptions, $render_empty): void {
     if ($client_prescriptions === []) {
-      ?>
-      <p class="client-prescriptions-empty text-base text-pretty color-muted">
-        No prescriptions. They’re issued with a Prescription care plan on an assessment.
-      </p>
-      <?php
+      $render_empty(
+        'client-prescriptions-empty',
+        'No prescriptions yet.',
+        'They’re issued with a Prescription care plan on an assessment.',
+      );
       return;
     }
     ?>
@@ -462,11 +476,13 @@ $clinic_facts     = [
 $clinic_card      = [
   'size'    => 'compact',
   'title'   => 'Clinic',
-  'content' => static function () use ($clinic_visits, $clinic_facts): void {
+  'content' => static function () use ($clinic_visits, $clinic_facts, $render_empty): void {
     if ($clinic_visits === 0) {
-      ?>
-      <p class="client-clinic-empty text-base text-pretty color-muted">No clinic visits yet.</p>
-      <?php
+      $render_empty(
+        'client-clinic-empty',
+        'No clinic visits yet.',
+        'They show here once the client is seen at the clinic.',
+      );
       return;
     }
 
@@ -488,14 +504,15 @@ $photo            = client_avatar($selected_client['sex'] ?? '', '48', 'client-p
 
 // Right column: Clinic always first, then cards with data, then empty ones; priority order within each group.
 $activity_cards = [
-  ['card' => $assessments_card, 'has_data' => $client_rounds !== []],
-  ['card' => $follow_ups_card, 'has_data' => $client_follow_ups !== []],
-  ['card' => $checkins_card, 'has_data' => $client_checkins !== []],
-  ['card' => $prescriptions_card, 'has_data' => $client_prescriptions !== []],
-  ['card' => $orders_card, 'has_data' => $client_orders !== []],
+  ['id' => 'assessment', 'label' => 'Assessment', 'card' => $assessments_card, 'has_data' => $client_rounds !== []],
+  ['id' => 'follow-ups', 'label' => 'Follow-ups', 'card' => $follow_ups_card, 'has_data' => $client_follow_ups !== []],
+  ['id' => 'check-ins', 'label' => 'Check-ins', 'card' => $checkins_card, 'has_data' => $client_checkins !== []],
+  ['id' => 'prescriptions', 'label' => 'Prescriptions', 'card' => $prescriptions_card,
+    'has_data' => $client_prescriptions !== []],
+  ['id' => 'orders', 'label' => 'Orders', 'card' => $orders_card, 'has_data' => $client_orders !== []],
 ];
 $activity_cards = array_merge(
-  [['card' => $clinic_card]],
+  [['id' => 'clinic', 'label' => 'Clinic', 'card' => $clinic_card]],
   array_filter($activity_cards, static fn (array $item): bool => $item['has_data']),
   array_filter($activity_cards, static fn (array $item): bool => !$item['has_data']),
 );

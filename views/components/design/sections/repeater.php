@@ -38,6 +38,24 @@ $design_repeaters = [
       ],
     ],
   ],
+  'facts-small' => [
+    'title'  => 'Small',
+    'config' => [
+      'id'         => 'design-repeater-facts-small',
+      'name'       => 'facts_small',
+      'legend'     => 'Key Facts',
+      'item_label' => 'Fact',
+      'size'       => 'small',
+      'fields'     => [
+        ['key' => 'label', 'label' => 'Label', 'placeholder' => 'Procedure'],
+        ['key' => 'value', 'label' => 'Value', 'placeholder' => '6–8 hours'],
+      ],
+      'items'      => [
+        ['label' => 'Procedure', 'value' => '6–8 hours'],
+        ['label' => 'Anaesthesia', 'value' => 'Local'],
+      ],
+    ],
+  ],
   'faqs'  => [
     'title'  => 'Wide Field and Empty State',
     'config' => [

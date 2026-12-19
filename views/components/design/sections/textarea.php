@@ -64,6 +64,13 @@ $design_fields = [
             Press Enter to add an item. Square bullets are muted and wrapped text aligns with the item text.
           </p>
         </div>
+        <div class="form-example">
+          <h4 class="form-example-title mb-3 text-sm font-medium color-default">Small</h4>
+          <?php component('forms/field', array_merge($design_fields['state-notes'], [
+            'id'   => 'state-notes-small',
+            'size' => 'small',
+          ])); ?>
+        </div>
       </div>
     </div>
   </div>

@@ -18,5 +18,5 @@ $js_hook  = $js_hook ?? '';
     <?php svg($icon, 'directory-empty-icon size-8 mx-auto mb-4 color-muted'); ?>
   <?php endif; ?>
   <h3 class="directory-empty-title <?= $bordered ? 'text-lg' : 'text-base'; ?> font-medium color-strong"><?= e($title); ?></h3>
-  <p class="directory-empty-description mt-2 <?= $bordered ? 'text-base' : 'text-xs'; ?> color-muted"><?= e($description); ?></p>
+  <p class="directory-empty-description mt-2 <?= $bordered ? 'text-base' : 'text-sm'; ?> color-muted"><?= e($description); ?></p>
 </div>

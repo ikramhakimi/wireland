@@ -132,7 +132,7 @@ $section_switch = static function (string $id, string $name, string $label, stri
     <label for="<?= e($id); ?>" class="assessment-plan-part-text grid flex-1 min-w-0 cursor-pointer"
       aria-hidden="true">
       <span class="assessment-plan-part-label text-base font-semibold color-strong"><?= e($label); ?></span>
-      <span class="assessment-plan-part-meta text-xs color-muted"><?= e($meta); ?></span>
+      <span class="assessment-plan-part-meta text-sm color-muted"><?= e($meta); ?></span>
     </label>
     <?php component('forms/choice', [
       'id'           => $id,
@@ -157,13 +157,13 @@ $plan_preview = static function () use ($doctor_name): void {
   <div class="assessment-preview grid gap-2 p-4 rounded-lg border border-dashed border-tone-300 bg-tone-50
     js-assessment-preview" aria-live="polite" hidden>
     <?php if ($doctor_name !== ''): ?>
-      <p class="assessment-preview-from text-xs color-muted">From <?= e($doctor_name); ?></p>
+      <p class="assessment-preview-from text-sm color-muted">From <?= e($doctor_name); ?></p>
     <?php endif; ?>
     <p class="assessment-preview-message text-base text-pretty whitespace-pre-line color-strong
       js-assessment-preview-message" data-empty="Your message shows here."></p>
     <ul class="assessment-preview-items grid divide-y divide-tone-200 text-base js-assessment-preview-items"
       role="list" hidden></ul>
-    <span class="assessment-preview-cta flex items-center justify-center min-h-9 rounded-lg bg-tone-900 text-xs
+    <span class="assessment-preview-cta flex items-center justify-center min-h-9 rounded-lg bg-tone-900 text-sm
       font-medium color-invert-strong js-assessment-preview-cta" hidden></span>
   </div>
   <?php
@@ -213,7 +213,7 @@ $plan_form = static function () use ($form, $action, $hidden_fields, $plan_outco
                       'label'   => $product['name'],
                       'checked' => in_array($product_id, $old_list('rx_items'), true),
                     ]); ?>
-                    <span class="assessment-plan-item-meta text-xs color-muted"><?= e($product['size']); ?></span>
+                    <span class="assessment-plan-item-meta text-sm color-muted"><?= e($product['size']); ?></span>
                   </div>
                   <div class="assessment-plan-item-fields hidden grid-cols-[minmax(0,1fr)_8rem] items-end gap-2 pb-3 pl-8
                     group-has-[:checked]/item:grid">
@@ -240,13 +240,13 @@ $plan_form = static function () use ($form, $action, $hidden_fields, $plan_outco
               <?php component('forms/field', $refills_field); ?>
               <?php component('forms/field', $months_field); ?>
             </div>
-            <p class="assessment-decision-helper text-xs text-pretty color-muted">
+            <p class="assessment-decision-helper text-sm text-pretty color-muted">
               Includes the first order. Each refill needs a check-in and approval.
             </p>
           </div>
         </div>
       <?php elseif ($has_rx): ?>
-        <p class="assessment-plan-section px-4 py-4 text-xs text-pretty color-muted">
+        <p class="assessment-plan-section px-4 py-4 text-sm text-pretty color-muted">
           Prescription <?= e($record['prescription']['id']); ?> is already issued with this plan.
         </p>
       <?php endif; ?>
@@ -269,7 +269,7 @@ $plan_form = static function () use ($form, $action, $hidden_fields, $plan_outco
                   'label'   => $product['name'],
                   'checked' => in_array($product_id, $old_list('products'), true),
                 ]); ?>
-                <span class="assessment-plan-product-price shrink-0 text-xs tabular-nums color-muted">
+                <span class="assessment-plan-product-price shrink-0 text-sm tabular-nums color-muted">
                   <?= e($money((float) $product['price'])); ?>
                 </span>
               </li>
@@ -278,7 +278,7 @@ $plan_form = static function () use ($form, $action, $hidden_fields, $plan_outco
           <p class="assessment-plan-products-empty text-base color-default js-assessment-product-empty" hidden>
             No product matches. Try another word.
           </p>
-          <p class="assessment-decision-helper text-xs text-pretty color-muted">
+          <p class="assessment-decision-helper text-sm text-pretty color-muted">
             The client can buy these any time. No dosage or refills.
           </p>
         </div>
@@ -291,7 +291,7 @@ $plan_form = static function () use ($form, $action, $hidden_fields, $plan_outco
           <div class="assessment-plan-consultation hidden gap-3 px-4 pb-4
             group-has-[#assessment-plan-consultation:checked]/plan:grid">
             <?php component('forms/field', $consult_field); ?>
-            <p class="assessment-decision-helper text-xs text-pretty color-muted">
+            <p class="assessment-decision-helper text-sm text-pretty color-muted">
               Record the outcome here afterwards.
             </p>
           </div>
@@ -300,7 +300,7 @@ $plan_form = static function () use ($form, $action, $hidden_fields, $plan_outco
     </div>
     <?php component('forms/field', $plan_message_field); ?>
     <div class="assessment-decision-footer grid gap-3 pt-4 border-t border-tone-200">
-      <p class="assessment-decision-summary text-xs text-pretty color-strong js-assessment-plan-summary"
+      <p class="assessment-decision-summary text-sm text-pretty color-strong js-assessment-plan-summary"
         aria-live="polite" hidden></p>
       <div class="assessment-decision-actions flex gap-2">
         <?php component('button', [
@@ -320,7 +320,7 @@ $plan_form = static function () use ($form, $action, $hidden_fields, $plan_outco
         ]); ?>
       </div>
       <?php if ($form === 'decide' && $close_helper !== ''): ?>
-        <p class="assessment-decision-helper text-xs text-pretty color-muted"><?= e($close_helper); ?></p>
+        <p class="assessment-decision-helper text-sm text-pretty color-muted"><?= e($close_helper); ?></p>
       <?php endif; ?>
     </div>
     <?php component('modal', [
@@ -360,7 +360,7 @@ $tab_items = [
             ]); ?>
           </div>
           <?php if ($close_helper !== ''): ?>
-            <p class="assessment-decision-helper text-xs text-pretty color-muted"><?= e($close_helper); ?></p>
+            <p class="assessment-decision-helper text-sm text-pretty color-muted"><?= e($close_helper); ?></p>
           <?php endif; ?>
         </div>
       </form>

@@ -46,15 +46,15 @@ $card_config = [
     <section class="product-view js-component-products-view" aria-label="Product sales ranking">
       <div class="ranking-toolbar flex flex-wrap items-center justify-between gap-3 px-5 pt-5">
         <?php component('dashboard/product-sort'); ?>
-        <span class="ranking-period text-xs color-muted"><?= e($report_start->format('j M')); ?>–<?= e($report_end->format('j M')); ?></span>
+        <span class="ranking-period text-sm color-muted"><?= e($report_start->format('j M')); ?>–<?= e($report_end->format('j M')); ?></span>
       </div>
-      <p role="status" class="ranking-summary min-h-9 mx-5 mt-3 pb-4 text-xs leading-relaxed color-muted js-component-products-summary">
+      <p role="status" class="ranking-summary min-h-9 mx-5 mt-3 pb-4 text-sm leading-relaxed color-muted js-component-products-summary">
         <?= number_format($total_units); ?> units · RM <?= number_format($total_revenue); ?> sales · Ranked by sales
       </p>
       <div class="ranking-content min-h-85">
         <?php if ($spotlight_products !== []): ?>
           <div class="ranking-table overflow-x-auto">
-            <table class="report-table w-full mt-4 text-xs border-collapse">
+            <table class="report-table w-full mt-4 text-sm border-collapse">
               <caption class="report-caption sr-only">Product performance for the selected reporting period</caption>
               <thead class="report-table-head">
                 <tr class="report-row">
@@ -71,7 +71,7 @@ $card_config = [
                       <div class="product-summary flex items-center gap-2 min-h-11 text-left">
                         <img src="<?= e($product['image']); ?>" alt="" width="36" height="36" class="ranking-image shrink-0 w-9 h-9 p-1 rounded-md bg-tone-100 object-contain outline outline-black/6 -outline-offset-1
                             max-[480px]:w-7 max-[480px]:h-8">
-                        <span class="ranking-name flex-1 min-w-0 text-xs font-normal color-default"><?= e($product['name']); ?></span>
+                        <span class="ranking-name flex-1 min-w-0 text-sm font-normal color-default"><?= e($product['name']); ?></span>
                       </div>
                     </th>
                     <td class="report-cell ranking-number px-3 py-3.5 text-right tabular-nums font-normal border-b border-tone-100 whitespace-nowrap"><?= number_format($product['units']); ?></td>

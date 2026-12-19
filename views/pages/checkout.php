@@ -214,7 +214,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
             <?php endforeach; ?>
             <fieldset class="checkout-payment grid gap-4">
               <legend class="checkout-legend block w-full text-base bg-tone-100 px-5 leading-12 mb-5 rounded-lg font-medium color-strong">Payment</legend>
-              <div class="checkout-payment-options flex flex-col items-start gap-2">
+              <div class="checkout-payment-options flex flex-col items-start gap-1">
                 <?php foreach ($payment_methods as $method => $method_label): ?>
                   <?php component('forms/choice', [
                     'id'      => 'checkout-payment-' . $method,

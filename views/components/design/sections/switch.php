@@ -83,7 +83,7 @@ $choice_layouts = [
       <div class="choice-layouts grid min-w-0 gap-8">
         <fieldset class="choice-group min-w-0">
           <legend class="choice-title mb-3 text-sm font-medium color-strong">Vertical</legend>
-          <div class="choice-options flex flex-col items-start gap-2">
+          <div class="choice-options flex flex-col items-start gap-1">
             <?php foreach ($choice_layouts['switch'] as $index => $option): ?>
               <?php component('forms/choice', [
                 'id' => 'layout-switch-vertical-' . $index,
@@ -107,12 +107,12 @@ $choice_layouts = [
         </fieldset>
       </div>
       <p class="section-demo-note mt-6 text-xs color-muted">
-        Rows have a 24px minimum height and grow with wrapped labels. Vertical groups use an 8px gap.
+        Rows have a 24px minimum height and grow with wrapped labels. Vertical groups use a 4px gap.
         Horizontal groups use a 24px column gap and a 12px row gap, wrapping onto the next line.
         These examples demonstrate selection only; they do not change account settings.
       </p>
       <p class="section-demo-source mt-3 text-xs color-muted">
-        Vertical: <code>flex flex-col items-start gap-2</code><br>
+        Vertical: <code>flex flex-col items-start gap-1</code><br>
         Horizontal: <code>flex flex-wrap items-start gap-x-6 gap-y-3</code><br>
         Group label: <code>mb-3</code>. Between groups: <code>gap-8</code>.
         See <code>docs/forms.md</code> for usage and keyboard guidance.
