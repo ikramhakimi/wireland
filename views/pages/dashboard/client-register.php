@@ -18,9 +18,8 @@ $registration     = require __DIR__ . '/../../../includes/dashboard-client-regis
 $malaysia_states  = require __DIR__ . '/../../../includes/malaysia-states.php';
 $clients_url      = asset_url('dashboard/clients/');
 
-// No finder, and no Register Client action on its own page.
+// No Register Client action on its own page. The finder searches every type (layout default).
 $page_topbar = [
-  'search'  => [],
   'actions' => [],
 ];
 
@@ -150,7 +149,7 @@ $address_section = [
 ];
 $form_sections = [$client_section, $contact_section, $address_section];
 $registration_card = [
-  'class'        => 'ring-tone-300',
+  'class'        => 'ring-tone-200',
   'content_wrap' => false,
   'content'      => static function () use ($form_sections): void {
     ?>

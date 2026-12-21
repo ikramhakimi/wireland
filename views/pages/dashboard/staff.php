@@ -8,6 +8,7 @@
  *       roles and access areas from includes/staff.php. ?q, ?status, ?sort, ?page.
  */
 
+require_once __DIR__ . '/../../../includes/finder.php';
 require_once __DIR__ . '/../../../includes/staff.php';
 
 $page_title        = 'Staff';
@@ -43,30 +44,20 @@ $page_url    = static fn (int $page, array $overrides = []): string =>
     static fn ($value): bool => $value !== ''
   ));
 
-// Topbar: the title labels the page section, the finder searches staff and Add Staff replaces Register Client.
+// Topbar: the title labels the page section, the finder filters staff (its suggestions cover every type) and Add
+// Staff replaces Register Client.
 $page_topbar = [
   'title'    => $page_title,
   'title_id' => 'staff-title',
-  'search'   => [
-    'action' => asset_url('dashboard/staff/'),
-    'field'  => [
-      'id'          => 'dashboard-menu-search',
-      'name'        => 'q',
-      'label'       => 'Search Staff',
-      'placeholder' => 'Search name, email or role',
-      'value'       => $query,
-    ],
-  ],
   'actions'  => [
     ['label' => 'Add Staff', 'href' => asset_url('dashboard/staff-edit/'), 'color' => 'primary'],
   ],
 ];
+$page_finder = ['scope' => 'staff', 'value' => $query];
 
 // Status counts follow the search only, so each view shows how many staff it would list.
-$matched_staff = array_filter($staff, static fn (array $member): bool => $query === ''
-  || stripos($member['name'], $query) !== false
-  || stripos($member['email'], $query) !== false
-  || stripos(implode(' ', staff_role_labels($member['roles'])), $query) !== false);
+$matched_staff = array_filter($staff, static fn (array $member): bool =>
+  finder_matches(finder_text_staff($member), $query));
 $status_counts = ['' => count($matched_staff)];
 foreach ($matched_staff as $member) {
   $status_counts[$member['status']] = ($status_counts[$member['status']] ?? 0) + 1;

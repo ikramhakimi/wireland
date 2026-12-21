@@ -22,7 +22,7 @@ $design_form_sections = [
   ],
 ];
 $design_form_card = [
-  'class'        => 'ring-tone-300',
+  'class'        => 'ring-tone-200',
   'content_wrap' => false,
   'content'      => static function () use ($design_form_sections): void {
     ?>

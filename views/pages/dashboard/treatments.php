@@ -5,6 +5,7 @@ $page_description  = 'Manage treatments shown on the website.';
 $page_current      = 'treatments';
 $page_flush        = true;
 $page_full_width   = true;
+require_once __DIR__ . '/../../../includes/finder.php';
 $treatments        = require __DIR__ . '/../../../includes/dashboard-treatments-data.php';
 
 $params = [];
@@ -30,30 +31,20 @@ $page_url    = static fn (int $page, array $overrides = []): string =>
     static fn ($value): bool => $value !== ''
   ));
 
-// Topbar: the title labels the page section, the finder searches treatments and Create Treatment sits right.
+// Topbar: the title labels the page section, the finder filters treatments (its suggestions cover every type) and
+// Create Treatment sits right.
 $page_topbar = [
   'title'    => $page_title,
   'title_id' => 'treatments-title',
-  'search'   => [
-    'action' => asset_url('dashboard/treatments/'),
-    'field'  => [
-      'id'          => 'dashboard-menu-search',
-      'name'        => 'q',
-      'label'       => 'Search Treatments',
-      'placeholder' => 'Search name or URL slug',
-      'value'       => $query,
-    ],
-  ],
   'actions'  => [
     ['label' => 'Create Treatment', 'href' => asset_url('dashboard/treatment-edit/'), 'color' => 'primary'],
   ],
 ];
+$page_finder = ['scope' => 'treatments', 'value' => $query];
 
 // Status counts follow the search and type filter, so each view shows how many treatments it would list.
 $matched_treatments = array_values(array_filter($treatments, static fn (array $treatment): bool =>
-  ($query === ''
-    || stripos($treatment['name'], $query) !== false
-    || stripos($treatment['slug'], $query) !== false)
+  finder_matches(finder_text_treatment($treatment), $query)
   && ($type === '' || $treatment['type'] === $type)));
 $status_counts      = ['' => count($matched_treatments)];
 foreach ($matched_treatments as $treatment) {

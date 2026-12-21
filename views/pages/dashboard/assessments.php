@@ -34,18 +34,8 @@ if ($search_view !== null) {
   $active_list = $search_view;
 }
 
-// The navigation finder searches this queue and keeps the current search.
-$page_topbar = [
-  'search' => [
-    'action' => $assessments['queue_url'],
-    'field'  => [
-      'name'        => 'q',
-      'label'       => 'Search Assessments',
-      'placeholder' => 'Search name or ID',
-      'value'       => $query,
-    ],
-  ],
-];
+// The finder searches this queue and keeps the current search; its suggestions cover every type.
+$page_finder = ['scope' => 'assessments', 'value' => $query];
 
 $page_actions = [
   [

@@ -11,6 +11,8 @@ if (session_status() === PHP_SESSION_NONE) {
   session_start();
 }
 
+require_once __DIR__ . '/finder.php';
+
 $clients = array_merge(
   array_values($_SESSION['dashboard_clients'] ?? []),
   require __DIR__ . '/dashboard-clients-data.php',
@@ -36,8 +38,7 @@ foreach ($clients as &$client) {
 unset($client);
 
 $matches = static function (array $client, string $assessment) use ($query): bool {
-  $searchable = implode(' ', [$client['id'], $client['name'], $client['email'], $client['phone']]);
-  return ($query === '' || stripos($searchable, $query) !== false)
+  return finder_matches(finder_text_client($client), $query)
     && ($assessment === '' || $client['assessment'] === $assessment);
 };
 $matched = array_values(array_filter(

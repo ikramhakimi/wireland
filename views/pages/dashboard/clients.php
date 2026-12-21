@@ -9,22 +9,13 @@ $directory         = require __DIR__ . '/../../../includes/dashboard-clients-sta
 $registered        = $_SESSION['dashboard_client_registered'] ?? false;
 unset($_SESSION['dashboard_client_registered']);
 
-// Default topbar (title, finder, Register Client); the title labels the page section and the finder keeps the
-// current search, since it is the only client search on this page.
+// Topbar: the title labels the page section. The finder filters this directory and keeps the current search,
+// since it is the only client search on this page; its suggestions cover every type.
 $page_topbar = [
   'title'    => $page_title,
   'title_id' => 'clients-title',
-  'search'   => [
-    'action' => asset_url('dashboard/clients/'),
-    'field'  => [
-      'id'          => 'dashboard-menu-search',
-      'name'        => 'q',
-      'label'       => 'Search Clients',
-      'placeholder' => 'Search name, ID, email or phone',
-      'value'       => $directory['query'],
-    ],
-  ],
 ];
+$page_finder = ['scope' => 'clients', 'value' => $directory['query']];
 $page_header = [
   'title'    => $page_title,
   'title_id' => 'clients-title',

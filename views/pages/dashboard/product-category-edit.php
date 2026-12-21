@@ -159,7 +159,7 @@ $preview_section = [
   },
 ];
 $category_card = [
-  'class'        => 'ring-tone-300',
+  'class'        => 'ring-tone-200',
   'content_wrap' => false,
   'content'      => static function () use ($category_section, $photo_section, $seo_section, $preview_section): void {
     ?>

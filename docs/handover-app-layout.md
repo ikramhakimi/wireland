@@ -26,7 +26,11 @@ Routing: [index.php](../index.php) sends `dashboard` and `dashboard/*` to `layou
 | `layout-app.php` | Layout. Reads page vars, renders header + `<main id="app-content">` |
 | `includes/dashboard-scripts.php` | Head scripts: shared ones plus per-page ones keyed by `$page_current` |
 | `includes/dashboard-nav.php` | Nav links (source of truth). `includes/app-nav.php` flattens and adapts them |
-| `includes/app-nav.php` | Nav data: links, Create menu, finder. Layout adds `page_current` |
+| `includes/app-nav.php` | Nav data: links, Create menu, finder (every type). Layout adds `page_current` |
+| `includes/finder.php` | Finder types, searchable text per type (shared with the list pages), result rows, search, counts, exact ID |
+| `views/components/app/finder*.php` | `finder` (toolbar form + suggestions listbox), `finder-results` (page and listbox modes), `finder-elsewhere` (other matches row) |
+| `views/pages/dashboard/search.php` | Search page (`/dashboard/search/`) and the finder's `?format=suggest` suggestions |
+| `assets/js/app-finder.js` | Live suggestions: combobox on the finder input |
 | `views/pages/dashboard/assessments.php` | Workflow List in the app layout (moved from `views/pages/doctor.php`). One view per URL (`?view=`) |
 | `includes/workflow-list-data.php` | Shared Workflow List data (summary, views, sections, workload, activity) |
 | `views/components/dashboard/workflow-view.php` | One assessment queue view (flat list, or headed sections + workload) |
@@ -42,6 +46,23 @@ on the right) renders `component('app/record', ...)` and passes data and slots (
 Shell classes are `app-record-*` and `app-content-tabs-*` only: no page-prefixed copies (`client-side`,
 `assessment-tabs`, `staff-sidebar`...). Page-prefixed classes are for content unique to that page (e.g.
 `assessment-pad`). A spacing or style change to the frame goes into the component, never into one page.
+
+**Rule (2026-12-21): one finder on every app page.** The toolbar finder (`app/finder`) is on every page,
+including record pages. It searches clients, assessments, follow-ups, staff, orders, products and treatments
+(`includes/finder.php`).
+- No scope (default): Enter opens the Search page (`/dashboard/search/?q=`). An exact record ID (e.g.
+  `OD-10531`) opens the record; a search that starts with an ID prefix (`CL-`, `AS-`, `FU-`, `OD-`, `PR-`,
+  `TRT-`) opens on that type's tab. Tabs: All (5 rows per type, View all) and one per type (every row, Open in
+  the list page).
+- List pages set `$page_finder = ['scope' => <type>, 'value' => $query]`: Enter filters that list (so `q`
+  still combines with the page filters), and a row under the toolbars (`app/finder-elsewhere`) links to the
+  other types that also match.
+- Suggestions (from 2 characters, every type, up to 3 rows each, the scope first) come from
+  `/dashboard/search/?format=suggest`, rendered by `app/finder-results` in listbox mode. Arrow keys move,
+  Enter opens, Escape closes. Without JS the form submits as before.
+- A list page's search must match on the same `finder_text_*()` as the finder, so both return the same
+  records. Follow-ups have no page per record: a result opens the queue searched for its ID.
+- Every staff role sees every type (decision 2026-12-21).
 
 2026-12-18: `/dashboard/follow-ups/` moved from the `queue-page` sidebar shell to the Assessments pattern
 (`$page_tabs`, `$page_topbar['search']`, `$page_actions`, `$page_panel = false`). The `workflow-list` and
@@ -67,9 +88,10 @@ Shell classes are `app-record-*` and `app-content-tabs-*` only: no page-prefixed
 - The layout renders the page `<h1>`. Pages do not render their own. View titles inside a page use `<h2>`.
 - `$page_header` (the `dashboard/header` config) fills the heading variables above when the page leaves them
   unset.
+- `$page_finder` (2026-12-21): `scope` (finder type key) makes the finder filter that type's list page;
+  `value` keeps the current search. Without it the finder searches every type. `$page_topbar['search']` was
+  removed.
 - `$page_topbar` (dashboard config) fills the variables above when the page leaves them unset.
-  - `search` replaces the nav finder's action, label, placeholder and value. The nav field id and
-    are kept.
   - The topbar default (Clients title, clients finder, Register Client) is not carried over.
   - `$page_breadcrumbs` (2026-12-19): optional breadcrumbs items at the start of the toolbar (`size => medium`).
     None by default. `$page_back` stays removed.
@@ -329,8 +351,8 @@ Legend:
 | `dashboard.php` (Overview) | `dashboard` | default | — | header | — | Uses the global `sales-chart` and `product-spotlight` |
 | `assessment-workflow` | `assessment-workflow` | default | — | own h1 | `workflow-review` | |
 | `assessment` | `assessments` (+ `$page_nav_current`) | default | flush | header + avatar | `assessment-ask`, `assessment-preview`, `tabs`, `modal`, `overlays` | Ask/preview/tabs/modal hooks depend on state |
-| `client-register` | `clients` | back + breadcrumbs, no finder or actions | — | own h1 | — | `overlays` and `ui-overview-table` loaded, not used |
-| `client` | `clients` | back + breadcrumbs, no finder or actions | flush | own h1 | — | Same unused scripts as client-register |
+| `client-register` | `clients` | back + breadcrumbs, finder (every type, 2026-12-21), no actions | — | own h1 | — | `overlays` and `ui-overview-table` loaded, not used |
+| `client` | `clients` | back + breadcrumbs, finder (every type, 2026-12-21), no actions | flush | own h1 | — | Same unused scripts as client-register |
 | `clients` | `clients` | title + finder | flush, fit | none | `overlays`, `ui-overview-table` | Header call is commented out |
 | `datatable-base` | `datatable-base` | default | — | header (via ui-overview) | `ui-overview-table`, **`overlays` missing** | |
 | `datatable-thumbnail` | `datatable-thumbnail` | default | — | header (via ui-overview) | `ui-overview-table`, **`overlays` missing** | |

@@ -59,19 +59,14 @@ foreach ($views as $view_key => $view) {
 $search_query = trim($query ?? '');
 $search_view  = null;
 if ($search_query !== '') {
-  $decided_rows = array_filter(
-    $assessments['records'],
-    static fn (array $record): bool => in_array($record['status'], ['reviewed', 'not_suitable'], true),
-  );
-  usort($decided_rows, static fn (array $a, array $b): int => strcmp($b['decided_on'], $a['decided_on']));
-  $search_pool  = array_column(array_merge($assessments['queue']['all'], $decided_rows), null, 'id');
-  $search_rows  = array_values(array_filter($search_pool, static function (array $record) use (
+  require_once __DIR__ . '/finder.php';
+  $search_rows = array_values(array_filter(finder_assessment_pool($assessments), static function (array $record) use (
     $assessments,
     $search_query
   ): bool {
     $name = $assessments['clients'][$record['client_id']]['name'] ?? '';
 
-    return stripos(implode(' ', [$name, $record['id'], $record['client_id']]), $search_query) !== false;
+    return finder_matches(finder_text_assessment($record, $name), $search_query);
   }));
 
   $search_by_status = [];

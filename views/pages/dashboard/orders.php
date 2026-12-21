@@ -4,6 +4,7 @@ $page_title        = 'Orders';
 $page_current      = 'orders';
 $page_flush        = true;
 $page_full_width   = true;
+require_once __DIR__ . '/../../../includes/finder.php';
 $order_state       = (static fn (): array => require __DIR__ . '/../../../includes/orders-state.php')();
 
 $params = [];
@@ -31,22 +32,14 @@ $page_url    = static fn (int $page, array $overrides = []): string =>
 $clear_product = $page_url(1, ['product' => '']) . '#orders-table';
 $product_label = $order_state['products'][$product_id]['name'] ?? $product_id;
 
-// Topbar: the title labels the page section and the finder searches orders; Orders has no create action.
+// Topbar: the title labels the page section and the finder filters orders (its suggestions cover every type);
+// Orders has no create action.
 $page_topbar = [
   'title'    => $page_title,
   'title_id' => 'orders-title',
-  'search'   => [
-    'action' => asset_url('dashboard/orders/'),
-    'field'  => [
-      'id'          => 'dashboard-menu-search',
-      'name'        => 'q',
-      'label'       => 'Search Orders',
-      'placeholder' => 'Search order ID or client',
-      'value'       => $query,
-    ],
-  ],
   'actions'  => [],
 ];
+$page_finder = ['scope' => 'orders', 'value' => $query];
 
 // Delivery counts follow the search, product and Rx filters, so each view shows how many orders it would list.
 $matched_orders = array_values(array_filter($orders, static function (array $order) use (
@@ -55,7 +48,7 @@ $matched_orders = array_values(array_filter($orders, static function (array $ord
   $rx_only
 ): bool {
   $client = $order_state['clients'][$order['client_id']];
-  return ($query === '' || stripos($order['id'], $query) !== false || stripos($client['name'], $query) !== false)
+  return finder_matches(finder_text_order($order, $client['name']), $query)
     && (!$rx_only || array_filter(array_column($order['items'], 'prescription_id')) !== []);
 }));
 $delivery_counts = ['' => count($matched_orders)];

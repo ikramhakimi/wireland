@@ -4,8 +4,9 @@ All paths below are relative to `views/components/dashboard/`. Both queue pages,
 [Assessments](../views/pages/dashboard/assessments.php) and [Follow-ups](../views/pages/dashboard/follow-ups.php),
 use the app layout the same way:
 - views as header tabs (`$page_tabs`, `mode => links`, `tone => inverse`, plain counts)
-- search in the nav finder (`$page_topbar['search']`); results replace the views and tabs, with Clear Search in
-  `$page_actions`
+- search in the toolbar finder (`$page_finder` with the queue's `scope`); results replace the views and tabs,
+  with Clear Search in `$page_actions`. The finder's suggestions and the row under the toolbars cover the other
+  types (see the finder rule in [handover-app-layout.md](handover-app-layout.md))
 - `$page_panel = false`: rows are white cards on the tone-100 page
 
 Rows render through `queue-list` (flat) or `queue-sections` (headed groups with counts). Each queue has its own

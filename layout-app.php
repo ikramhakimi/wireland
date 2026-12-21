@@ -22,7 +22,11 @@
  *         (forms/field configs, small selects). Selects submit on change (assets/js/ui-overview-table.js).
  *       Dashboard configs fill what the page leaves unset, in this order:
  *       - $page_header (dashboard/header): title, title_id, title_hook, actions.
- *       - $page_topbar (dashboard topbar): title, title_id, actions, search → the toolbar finder.
+ *       - $page_topbar (dashboard topbar): title, title_id, actions.
+ *       - $page_finder: the toolbar finder (views/components/app/finder.php). scope (finder type key from
+ *         includes/finder.php) makes the finder filter that type's list page; value keeps the current search.
+ *         Without a scope the finder searches every type on the Search page. With a scope and a search, a row
+ *         under the toolbars links to the other types that also match (app/finder-elsewhere).
  *       The layout renders the page h1 in the toolbar, so pages do not render their own (unless $page_app_title
  *       is false).
  *       Layout flags: $page_flush (no content padding); $page_panel (default true): white content area, false
@@ -33,11 +37,13 @@
  *       Navigation comes from includes/app-nav.php. Scripts come from includes/dashboard-scripts.php.
  */
 
+require_once __DIR__ . '/includes/finder.php';
+
 // $page_nav_current marks a nav link when it differs from $page_current.
 $app_nav           = (require __DIR__ . '/includes/app-nav.php')
   + ['page_current' => $page_nav_current ?? $page_current ?? ''];
 // The topbar default (Clients title, clients finder, Register Client) is not carried over: the toolbar
-// finder and the Create menu cover it.
+// finder (every type) and the Create menu cover it.
 $header            = $page_header ?? [];
 $topbar            = $page_topbar ?? [];
 $page_breadcrumbs  = $page_breadcrumbs ?? [];
@@ -49,17 +55,33 @@ $page_actions      = $page_actions ?? ($header['actions'] ?? ($topbar['actions']
 $page_tabs         = $page_tabs ?? [];
 $page_tabs_aside   = $page_tabs_aside ?? [];
 $page_filters      = $page_filters ?? [];
-// A page finder (e.g. a list filtered by q) replaces the toolbar finder's target, label and value.
-if (!empty($topbar['search']) && $app_nav['search'] !== []) {
-  $app_nav['search'] = [
-    'action' => $topbar['search']['action'] ?? $app_nav['search']['action'],
-    'field'  => ['id' => $app_nav['search']['field']['id']]
-      + ($topbar['search']['field'] ?? [])
-      + $app_nav['search']['field'],
-  ];
+// Toolbar finder: every type by default; a page scope (a list filtered by q) targets that list instead, while the
+// suggestions still cover every type.
+$finder_types = finder_types();
+$page_finder  = $page_finder ?? [];
+$finder_scope = isset($finder_types[$page_finder['scope'] ?? '']) ? $page_finder['scope'] : '';
+$finder_value = (string) ($page_finder['value'] ?? '');
+$finder       = $app_nav['search'] + ['value' => $finder_value, 'scope' => $finder_scope, 'class' => 'mx-10'];
+if ($finder_scope !== '') {
+  $finder = array_merge($finder, [
+    'action'      => finder_list_url($finder_scope),
+    'label'       => 'Search ' . $finder_types[$finder_scope]['label'],
+    'placeholder' => $finder_types[$finder_scope]['placeholder'],
+  ]);
 }
-// The Create menu is a dropdown on every page; scroll-tabs links in-page tabs to a scrolling region.
-$layout_scripts = ['overlays', 'scroll-tabs'];
+// Other types that also match a scoped search, as links to the Search page on that type.
+$finder_elsewhere = [];
+if ($finder_scope !== '' && $finder_value !== '') {
+  foreach (finder_counts($finder_value, $finder_scope) as $type_key => $count) {
+    $finder_elsewhere[] = [
+      'label' => finder_count_label($type_key, $count),
+      'href'  => finder_search_url($finder_value, $type_key),
+    ];
+  }
+}
+// The Create menu is a dropdown on every page; scroll-tabs links in-page tabs to a scrolling region; app-finder
+// gives the toolbar finder its live suggestions.
+$layout_scripts = ['overlays', 'scroll-tabs', 'app-finder'];
 // Layout flags set by pages:
 // - $page_flush drops the content padding; the page pads its own inner elements.
 // - $page_panel (default true) gives a white content area. Pages designed for a toned background (e.g. the
@@ -145,15 +167,7 @@ $content_class      = $page_fit
           <?php endif; ?>
         </div>
         <div class="app-toolbar-center min-w-0">
-          <?php if ($app_nav['search'] !== []): ?>
-            <form method="get" action="<?= e($app_nav['search']['action']); ?>" role="search" class="app-finder mx-10">
-              <?php component('forms/input-group', [
-                'variant'      => 'finder',
-                'size'         => 'small',
-                'label_hidden' => true,
-              ] + $app_nav['search']['field']); ?>
-            </form>
-          <?php endif; ?>
+          <?php component('app/finder', $finder); ?>
         </div>
         <div class="app-toolbar-end flex items-center justify-end gap-2">
           <?php foreach ($page_actions as $action): ?>
@@ -192,6 +206,11 @@ $content_class      = $page_fit
           <?php endif; ?>
         </div>
       <?php endif; ?>
+      <?php component('app/finder-elsewhere', [
+        'query'    => $finder_value,
+        'items'    => $finder_elsewhere,
+        'all_href' => finder_search_url($finder_value, 'all'),
+      ]); ?>
       <main id="app-content" tabindex="-1" class="app-content relative flex-1 min-h-0 <?= $content_class; ?>">
         <?php if ($page_fit): ?>
           <?= $content ?? ''; ?>

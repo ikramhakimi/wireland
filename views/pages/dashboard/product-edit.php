@@ -326,7 +326,7 @@ $image_section = [
 ];
 // One card of form sections: Basic Information, Product Images, then the remaining groups.
 $product_card = [
-  'class'        => 'ring-tone-300',
+  'class'        => 'ring-tone-200',
   'content_wrap' => false,
   'content'      => static function () use ($edit_sections, $image_section): void {
     ?>

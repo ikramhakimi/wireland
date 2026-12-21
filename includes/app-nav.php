@@ -3,8 +3,8 @@
 /**
  * App navigation data for layout-app.php, on every app page.
  * Returns: nav_label, brand, sections (title, links: label, href, current: page_current values, icon),
- *          create (dropdown config), search (action, field: forms/input-group config); the layout adds
- *          page_current.
+ *          create (dropdown config), search (app/finder config for every type: action, label, placeholder,
+ *          suggest_url; a page's $page_finder scope narrows it in the layout); the layout adds page_current.
  * Sections come from includes/dashboard-nav.php (Work, Records, Admin), with the app's own targets
  * applied by dashboard href.
  */
@@ -60,12 +60,10 @@ return [
     ],
   ],
   'search'    => [
-    'action' => asset_url('dashboard/clients/'),
-    'field'  => [
-      'id'          => 'app-finder',
-      'name'        => 'q',
-      'label'       => 'Search Clients',
-      'placeholder' => 'Search clients',
-    ],
+    'id'          => 'app-finder',
+    'action'      => asset_url('dashboard/search/'),
+    'label'       => 'Search',
+    'placeholder' => 'Search clients, orders, products and more',
+    'suggest_url' => asset_url('dashboard/search/'),
   ],
 ];

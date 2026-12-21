@@ -6,6 +6,7 @@ $page_current      = 'products';
 $page_flush        = true;
 $page_full_width   = true;
 require __DIR__ . '/../../../includes/dashboard-products-state.php';
+require_once __DIR__ . '/../../../includes/finder.php';
 
 // Filters live in the URL. This first render applies them to the seed catalogue; assets/js/products.js then
 // re-applies them over browser-saved changes and browser-created products, and redraws counts and pagination.
@@ -35,25 +36,17 @@ $page_url    = static fn (int $page, array $overrides = []): string =>
     static fn ($value): bool => $value !== ''
   ));
 
-// Topbar: the title labels the page section, the finder searches products, and the catalogue actions sit right.
+// Topbar: the title labels the page section, the finder filters products (its suggestions cover every type), and
+// the catalogue actions sit right.
 $page_topbar = [
   'title'    => $page_title,
   'title_id' => 'products-title',
-  'search'   => [
-    'action' => asset_url('dashboard/products/'),
-    'field'  => [
-      'id'          => 'dashboard-menu-search',
-      'name'        => 'q',
-      'label'       => 'Search Products',
-      'placeholder' => 'Search name or SKU',
-      'value'       => $query,
-    ],
-  ],
   'actions'  => [
     ['label' => 'Categories', 'href' => asset_url('dashboard/product-categories/'), 'color' => 'default'],
     ['label' => 'Create Product', 'href' => asset_url('dashboard/product-edit/'), 'color' => 'primary'],
   ],
 ];
+$page_finder = ['scope' => 'products', 'value' => $query];
 
 // Same view rule as products.js: Draft and Archived first, then stock at or under its restock threshold.
 $product_view = static function (array $item): string {
@@ -71,7 +64,7 @@ $product_view = static function (array $item): string {
 $matched_ids = [];
 $view_counts = ['' => 0];
 foreach ($products as $item) {
-  $matches = ($query === '' || stripos($item['name'] . ' ' . $item['sku'], $query) !== false)
+  $matches = finder_matches(finder_text_product($item), $query)
     && ($category === '' || $item['category'] === $category)
     && (!$rx_only || $item['requirement'] === 'Prescription Required');
 

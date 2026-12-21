@@ -234,7 +234,7 @@ $doctor_section = [
 ];
 // The doctor section sits in #staff-doctor-profile so staff-access.js can hide it with the Doctor role.
 $staff_card = [
-  'class'        => 'ring-tone-300',
+  'class'        => 'ring-tone-200',
   'content_wrap' => false,
   'content'      => static function () use ($account_section, $access_section, $doctor_section, $is_doctor): void {
     ?>

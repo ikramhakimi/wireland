@@ -51,6 +51,7 @@ $query      = trim((string) filter_input(INPUT_GET, 'q'));
 $follow_up_order_filter  = true;
 $follow_up_refill_orders = true;
 $follow_up_queue_params  = array_filter(['view' => $view_query === 'action' ? '' : $view_query, 'q' => $query], 'strlen');
+require_once __DIR__ . '/../../../includes/finder.php';
 $follow_ups              = require __DIR__ . '/../../../includes/follow-ups-state.php';
 $row_item                = require __DIR__ . '/../../../includes/follow-up-item.php';
 $queue_path              = asset_url('dashboard/follow-ups/');
@@ -87,8 +88,7 @@ $items_by_group = [];
 foreach ($is_search ? array_keys($groups) : $active_view['groups'] as $group_key) {
   foreach ($queue[$group_key] as $record) {
     $client      = $follow_ups['config']['clients'][$record['client_id']];
-    $search_text = implode(' ', [$client['name'], $record['id'], $record['client_id'], $record['order_id']]);
-    if (!$is_search || stripos($search_text, $query) !== false) {
+    if (!$is_search || finder_matches(finder_text_follow_up($record, $client['name']), $query)) {
       $items_by_group[$groups[$group_key]][] = $row_item($record);
     }
   }
@@ -107,18 +107,8 @@ if ($is_search) {
   $empty_label = 'No follow-ups match “' . $query . '”. Try another name or ID.';
 }
 
-// The navigation finder searches this queue and keeps the current search.
-$page_topbar = [
-  'search' => [
-    'action' => $queue_path,
-    'field'  => [
-      'name'        => 'q',
-      'label'       => 'Search Follow-ups',
-      'placeholder' => 'Search name or ID',
-      'value'       => $query,
-    ],
-  ],
-];
+// The finder searches this queue and keeps the current search; its suggestions cover every type.
+$page_finder = ['scope' => 'follow_ups', 'value' => $query];
 
 $page_actions = [
   [

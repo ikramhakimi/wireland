@@ -1028,6 +1028,9 @@
   .max-h-\[calc\(100dvh-3rem\)\] {
     max-height: calc(100dvh - 3rem);
   }
+  .max-h-\[calc\(100dvh-6rem\)\] {
+    max-height: calc(100dvh - 6rem);
+  }
   .max-h-none {
     max-height: none;
   }
@@ -3912,6 +3915,11 @@
   .aria-disabled\:opacity-45 {
     &[aria-disabled="true"] {
       opacity: 45%;
+    }
+  }
+  .aria-selected\:bg-tone-100 {
+    &[aria-selected="true"] {
+      background-color: var(--color-tone-100);
     }
   }
   .aria-\[current\=page\]\:border-tone-800 {

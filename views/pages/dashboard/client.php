@@ -51,9 +51,8 @@ $page_breadcrumbs = [
   ['label' => $selected_client['id'] ?? 'Not Found'],
 ];
 
-// Topbar: no finder, no Register Client.
+// Topbar: no Register Client. The finder searches every type (layout default).
 $page_topbar = [
-  'search'  => [],
   'actions' => [],
 ];
 

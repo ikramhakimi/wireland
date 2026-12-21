@@ -45,9 +45,8 @@ $page_breadcrumbs = [
   ['label' => $member['name'] ?? 'Not Found'],
 ];
 
-// Topbar: no finder; Edit Staff as the page action.
+// Topbar: Edit Staff as the page action. The finder searches every type (layout default).
 $page_topbar = [
-  'search'  => [],
   'actions' => $member === null ? [] : [
     [
       'label' => 'Edit Staff',
