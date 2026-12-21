@@ -60,7 +60,7 @@
 }
 
 @utility color-muted {
-  color: var(--color-tone-500);
+  color: var(--color-tone-400);
 }
 
 @utility color-invert-strong {
@@ -110,14 +110,7 @@
   @apply py-15 sm:py-20;
 }
 
-/* Shared heading and display typography. */
-.navbar-logo,
-h1,
-h2 {
-  font-family: "Poppins", "Google Sans Flex", "Inter", ui-sans-serif, system-ui, sans-serif;
-  letter-spacing: -3%;
-}
-
+/* Display typography. */
 .font-display {
   font-family: "Poppins", "Google Sans Flex", "Inter", ui-sans-serif, system-ui, sans-serif;
 }

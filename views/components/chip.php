@@ -7,24 +7,35 @@
  * Structure: Static chips render a <span>. Removable chips render one native button (label and × in a zinc-200
  *            circle); pressing it removes the selection, so the whole chip is the hit area (32px tall, like
  *            button-small).
- * Data: label (required), removable (bool, default false), remove_label (accessible name of the remove button;
+ * Data: label (required), size (xs/sm/default: text-xs/text-sm/text-base, default 'default'),
+ *       removable (bool, default false), remove_label (accessible name of the remove button;
  *       defaults to "Remove <label>"), value (button value, optional), js_hook (behavior hook on the button),
  *       class (extra classes on the root).
  *       Removing is the caller's behavior: listen for clicks on the js_hook and update the related control.
  *       Render inside a list (<li>) when there are several chips.
  */
 $label        = $label ?? '';
+$size         = $size ?? 'default';
+$size         = in_array($size, ['xs', 'sm', 'default'], true) ? $size : 'default';
 $removable    = $removable ?? false;
 $remove_label = $remove_label ?? ('Remove ' . $label);
 $value        = $value ?? '';
 $js_hook      = $js_hook ?? '';
 $class        = $class ?? '';
 
+$size_classes = [
+  'xs'      => 'text-xs',
+  'sm'      => 'text-sm',
+  'default' => 'text-base',
+];
+
 $chip_class = implode(' ', array_filter([
   'chip',
   $removable ? 'chip-removable' : '',
   $class,
-  'inline-flex items-center gap-2 min-h-8 max-w-full text-xs font-medium text-left rounded-full',
+  'inline-flex items-center gap-2 min-h-8 max-w-full',
+  $size_classes[$size],
+  'font-medium text-left rounded-full',
   // Removable: the × circle (20px) sits 6px from the edge, like the top and bottom inset in a 32px chip.
   $removable ? 'pl-3 pr-1.5' : 'px-3',
   'border border-tone-300 bg-white color-strong',

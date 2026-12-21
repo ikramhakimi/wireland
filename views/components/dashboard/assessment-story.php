@@ -39,7 +39,7 @@ if ($questions === []) {
 }
 ?>
 <div class="assessment-story grid gap-4">
-  <p class="assessment-story-text text-lg/7 text-pretty color-strong max-w-2xl">
+  <p class="assessment-story-text text-lg/7 text-pretty color-default max-w-2xl">
     <?php if ($profile !== ''): ?>
       <span class="assessment-story-profile"><?= e($profile); ?>.</span>
     <?php endif; ?>
@@ -55,7 +55,7 @@ if ($questions === []) {
         $flag  = $option['flag'] !== ''
           ? ' underline decoration-wavy decoration-amber-600 decoration-1 underline-offset-[6px]' : '';
         ?><?php if ($ask_form !== ''): ?><label
-          class="assessment-story-phrase relative inline px-1 py-0.5 bg-tone-50 border-b border-dashed
+          class="assessment-story-phrase relative inline px-1 py-0.5 color-strong bg-tone-50 border-b border-dashed
             border-tone-300 cursor-pointer transition-colors duration-150 ease-out<?= $flag; ?>
             hover:bg-tone-100
             has-checked:border-solid has-checked:border-blue-600 has-checked:bg-blue-50 has-checked:text-blue-700
@@ -64,7 +64,7 @@ if ($questions === []) {
             type="checkbox" class="peer sr-only js-assessment-ask-about" form="<?= e($ask_form); ?>"
             value="<?= e($option['id']); ?>" <?= !empty($option['selected']) ? 'checked' : ''; ?>><span
             class="hidden font-semibold peer-checked:inline" aria-hidden="true">✓ </span><?= e($text); ?></label><?php
-        else: ?><span class="assessment-story-phrase<?= $flag; ?>"
+        else: ?><span class="assessment-story-phrase color-strong<?= $flag; ?>"
           title="<?= e($option['short'] . ': ' . $option['label']); ?>"><?= e($text); ?></span><?php
         endif; ?><?php endforeach; ?><?= e($template['after']); ?>
     <?php endforeach; ?>

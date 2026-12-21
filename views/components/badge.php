@@ -9,7 +9,7 @@
  *            Icon only: the label moves to visually hidden text, so screen readers still announce it.
  * Data: label, tone ('neutral' | 'info' | 'attention' | 'positive' | 'negative'; default 'neutral'),
  *       variant ('outline' | 'solid'; default 'outline'),
- *       size ('sm' = text-xs | 'md' = text-sm | 'lg' = text-base; default 'sm'),
+ *       size ('sm' = text-sm | 'md' = text-sm | 'lg' = text-base; default 'sm'),
  *       radius ('full' | 'md'; default 'full'), icon (registered SVG name, optional),
  *       icon_position ('leading' | 'trailing'; default 'leading'), icon_only (bool; needs icon; default false),
  *       count (int|string, optional; shown after the label in regular weight, for filter counts; muted on
@@ -48,7 +48,7 @@ $tones         = [
 $sizes         = [
   'sm' => [
     'box'       => 'px-2.5 py-1',
-    'text'      => 'text-xs leading-4',
+    'text'      => 'text-sm leading-4',
     'icon'      => 'size-4',
     'icon_only' => 'p-1',
     'only_icon' => 'size-4',

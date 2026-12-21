@@ -51,9 +51,8 @@ $cancel_href    = $is_new
   : asset_url('dashboard/staff-member/') . '?id=' . rawurlencode($staff_id);
 
 $page_header = [
-  'title'       => $member_found ? $page_title : 'Staff Not Found',
-  'title_id'    => 'staff-title',
-  'description' => $member_found ? $page_description : '',
+  'title'    => $member_found ? $page_title : 'Staff Not Found',
+  'title_id' => 'staff-title',
 ];
 
 $account_section = [

@@ -8,11 +8,19 @@
  */
 
 // Single-item delivered orders: ID, client, product, unit price, delivery offset, and optional cycle and Rx.
+// Every Rx order links the prescription it was placed on (includes/assessments-data.php and
+// includes/workflow-assessments-demo.php); the prescription's used count is the number of its orders.
 $delivered_orders = [
-  ['OD-09980', 'CL-2001', 'PR-006', 128, -83, 1, 'RX-2948'],
-  ['OD-10240', 'CL-2001', 'PR-006', 128, -53, 2, 'RX-2948'],
+  ['OD-08410', 'CL-1101', 'PR-006', 128, -245, 1, 'RX-3100'],
+  ['OD-08720', 'CL-1101', 'PR-006', 128, -215, 2, 'RX-3100'],
+  ['OD-09870', 'CL-1006', 'PR-006', 128, -95, 1, 'RX-2992'],
+  ['OD-10120', 'CL-1006', 'PR-006', 128, -65, 2, 'RX-2992'],
+  ['OD-10420', 'CL-1006', 'PR-006', 128, -35, 3, 'RX-2992'],
+  ['OD-10180', 'CL-1004', 'PR-008', 108, -54, 1, 'RX-3002'],
+  ['OD-09980', 'CL-2001', 'PR-006', 128, -83, 1, 'RX-2950'],
+  ['OD-10240', 'CL-2001', 'PR-006', 128, -53, 2, 'RX-2950'],
   ['OD-10477', 'CL-1003', 'PR-007', 148, -32, 1, 'RX-2946'],
-  ['OD-10490', 'CL-1004', 'PR-008', 108, -24, 2, 'RX-2947'],
+  ['OD-10490', 'CL-1004', 'PR-008', 108, -24, 2, 'RX-3002'],
   ['OD-10388', 'CL-1005', 'PR-006', 128, -28, 1, 'RX-2990'],
   ['OD-10512', 'CL-1005', 'PR-004', 98, -19],
   ['OD-10601', 'CL-1006', 'PR-001', 68, -35],
@@ -46,10 +54,10 @@ $delivered_orders = [
   ['OD-10632', 'CL-1009', 'PR-010', 85, -7],
 ];
 
-// Open shop orders: ID, client, items [product, unit price, qty], placed offset, delivery status, and for
-// shipped orders the courier and tracking number.
+// Open shop orders: ID, client, items [product, unit price, qty, optional cycle], placed offset, delivery status,
+// and for shipped orders the courier and tracking number.
 $open_orders = [
-  ['OD-10633', 'CL-1013', [['PR-002', 78, 1], ['PR-011', 65, 1]], -5, 'shipped', 'J&T Express', 'JT6012310633'],
+  ['OD-10633', 'CL-1013', [['PR-002', 78, 1], ['PR-011', 65, 1, 2]], -5, 'shipped', 'J&T Express', 'JT6012310633'],
   ['OD-10634', 'CL-1005', [['PR-009', 88, 2]], -5, 'shipped', 'Pos Laju', 'PL608771634MY'],
   ['OD-10635', 'CL-1001', [['PR-012', 92, 1]], -4, 'shipped', 'J&T Express', 'JT6012310635'],
   ['OD-10636', 'CL-1015', [['PR-001', 68, 1], ['PR-003', 72, 1]], -4, 'shipped', 'Pos Laju', 'PL608771636MY'],
@@ -98,7 +106,10 @@ foreach ($open_orders as $row) {
   $orders[] = [
     'id'        => $id,
     'client_id' => $client_id,
-    'items'     => array_map(static fn (array $line): array => $item($line[0], $line[1], $line[2]), $items),
+    'items'     => array_map(
+      static fn (array $line): array => $item($line[0], $line[1], $line[2], $line[3] ?? 1),
+      $items,
+    ),
     'placed'    => $placed,
     'packing'   => $placed,
     'shipped'   => $shipped ? $placed + 1 : '',
@@ -115,7 +126,7 @@ return array_merge($orders, [
   [
     'id'        => 'OD-10531',
     'client_id' => 'CL-2001',
-    'items'     => [$item('PR-006', 128, 1, 3, 'RX-2948'), $item('PR-002', 78)],
+    'items'     => [$item('PR-006', 128, 1, 3, 'RX-2950'), $item('PR-002', 78)],
     'placed'    => -27,
     'packing'   => -27,
     'shipped'   => -26,

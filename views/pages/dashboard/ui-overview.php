@@ -6,11 +6,8 @@ $page_description  = $page_description ?? 'Bird\'s-eye view of the UI for quick 
 $page_current      = $page_current ?? 'ui-overview';
 
 $page_header = [
-  'title'       => $page_title,
-  'title_id'    => $page_current . '-title',
-  'description' => $datatable_variant === null
-    ? $page_description . ' Full documentation lives in UI Components.'
-    : $page_description,
+  'title'    => $page_title,
+  'title_id' => $page_current . '-title',
 ];
 
 // Wide tables share column widths. Narrow tables show expandable record summaries.

@@ -15,7 +15,7 @@
       <p class="color-sample mt-4 color-default">Body text and primary descriptions</p>
       <code class="color-code block mt-1 text-xs color-muted">color-default / tone-600</code>
       <p class="color-sample mt-4 text-sm color-muted">Metadata, helper text, and disclaimers</p>
-      <code class="color-code block mt-1 text-xs color-muted">color-muted / tone-500</code>
+      <code class="color-code block mt-1 text-xs color-muted">color-muted / tone-400</code>
     </div>
     <div class="section-demo p-10 text-base rounded-md border border-tone-200 bg-white">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Dark Surface</h3>

@@ -27,10 +27,9 @@ $meta_title_max = 60;
 $meta_desc_max  = 160;
 
 $page_header = [
-  'title'       => $category_found ? $page_title : 'Category Not Found',
-  'title_id'    => 'category-title',
-  'title_hook'  => 'js-component-categories-title',
-  'description' => $category_found ? $page_description : '',
+  'title'      => $category_found ? $page_title : 'Category Not Found',
+  'title_id'   => 'category-title',
+  'title_hook' => 'js-component-categories-title',
 ];
 
 $category_section = [

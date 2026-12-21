@@ -4,13 +4,12 @@
  * Page: Dashboard staff member
  * Purpose: One staff member's account, roles and dashboard access; for doctors also their public profile, the
  *          clients assigned to them and the website pages that show them.
- * Structure: Flush page; two columns from lg, at least the viewport tall (same layout as the client record).
- *            Left (fixed width, border on its right): header (photo, account status, roles and email), Account
- *            (roles, email, phone, added) and, for doctors, Doctor Profile (website title, MMC registration,
- *            qualifications, website status) and Summary (clients, pending review, next follow-up, treatment
- *            pages) as facts rows. Right (content centred at max-w-3xl): compact cards, those with data first:
- *            Access (every area, on or off) and, for doctors, Clients and Related Content. The topbar carries
- *            Edit Staff.
+ * Structure: Fit page ($page_fit) in the app/record frame, as Client Details. Left: app/record-header (48px
+ *            photo, h1 name, roles and email, account status), then Account (roles, email, phone, added) and, for
+ *            doctors, Doctor Profile (website title, MMC registration, qualifications, website status) and Summary
+ *            (clients, pending review, next follow-up, treatment pages) as titled facts sections. Right:
+ *            app/content-tabs with compact cards, those with data first: Access (every area, on or off) and, for
+ *            doctors, Clients and Related Content. The toolbar carries the breadcrumbs and Edit Staff.
  * Data: includes/staff-data.php (staff member), includes/doctors-data.php (doctor profile via doctor_id),
  *       includes/dashboard-clients-state.php (clients, read only), includes/dashboard-treatments-data.php.
  *       ?id=<staff id>.
@@ -20,7 +19,10 @@ require_once __DIR__ . '/../../../includes/doctors.php';
 require_once __DIR__ . '/../../../includes/staff.php';
 
 $page_current    = 'staff';
-$page_flush      = true;
+// The page fills the content area: the side column and the cards scroll on their own; it renders its own h1
+// (side header) and the toolbar shows the breadcrumbs.
+$page_fit        = true;
+$page_app_title  = false;
 $staff           = require __DIR__ . '/../../../includes/staff-data.php';
 $doctors         = require __DIR__ . '/../../../includes/doctors-data.php';
 $staff_id        = is_string($_GET['id'] ?? null) ? $_GET['id'] : '';
@@ -32,11 +34,16 @@ $clients         = $doctor !== null ? (static fn (): array => require __DIR__
   . '/../../../includes/dashboard-clients-state.php')()['clients'] : [];
 $treatments      = $doctor !== null ? require __DIR__ . '/../../../includes/dashboard-treatments-data.php' : [];
 $page_title      = $member['name'] ?? 'Staff Not Found';
-$page_heading_id = 'staff-title';
 $staff_url       = asset_url('dashboard/staff/');
 if ($member === null) {
   http_response_code(404);
 }
+
+// Toolbar breadcrumbs: back to Staff, then this member's name.
+$page_breadcrumbs = [
+  ['label' => 'Staff', 'href' => $staff_url],
+  ['label' => $member['name'] ?? 'Not Found'],
+];
 
 // Topbar: no finder; Edit Staff as the page action.
 $page_topbar = [
@@ -213,66 +220,44 @@ $sidebar_sections = [
 $status_badge     = $member === null ? null : ($staff_statuses[$member['status']] ?? $staff_statuses['active']);
 $photo            = [
   'type'  => 'avatar',
-  'size'  => '64',
+  'size'  => '48',
   'src'   => $doctor['image'] ?? '',
   'label' => ($doctor['image'] ?? '') !== '' ? ($doctor['image_alt'] ?? '') : 'No photo added',
-  'class' => 'staff-photo shrink-0 mb-4',
 ];
 
 // Right column: cards with data first, then empty ones; priority order within each group. Doctor cards only
 // for staff with the Doctor role.
-$activity_cards = [['card' => $access_card, 'has_data' => true]];
+$activity_cards = [['id' => 'access', 'label' => 'Access', 'card' => $access_card, 'has_data' => true]];
 if ($doctor !== null) {
-  $activity_cards[] = ['card' => $clients_card, 'has_data' => $doctor_clients !== []];
-  $activity_cards[] = ['card' => $content_card, 'has_data' => true];
+  $activity_cards[] = [
+    'id'       => 'clients',
+    'label'    => 'Clients',
+    'card'     => $clients_card,
+    'has_data' => $doctor_clients !== [],
+  ];
+  $activity_cards[] = ['id' => 'content', 'label' => 'Related Content', 'card' => $content_card, 'has_data' => true];
 }
 $activity_cards = array_merge(
   array_filter($activity_cards, static fn (array $item): bool => $item['has_data']),
   array_filter($activity_cards, static fn (array $item): bool => !$item['has_data']),
 );
 
+// Record frame: header and the facts sections on the left, the cards behind scroll tabs on the right.
+$record_view = [
+  'header'   => [
+    'title'    => $member['name'] ?? 'Staff Not Found',
+    'title_id' => 'staff-title',
+    'photo'    => $member !== null ? $photo : [],
+    'meta'     => $member !== null ? [['text' => $role_label . ' · ' . $member['email']]] : [],
+    'badges'   => $status_badge !== null ? [$status_badge] : [],
+    'missing'  => $member === null ? 'This staff member is unavailable.' : '',
+  ],
+  'sections' => $sidebar_sections,
+  'tabs'     => $member === null ? [] : [
+    'id'       => 'staff-card',
+    'label'    => 'Staff details',
+    'sections' => $activity_cards,
+  ],
+];
 ?>
-<section class="staff-page lg:flex"
-  aria-labelledby="staff-title">
-  <div class="staff-sidebar min-w-0 lg:w-100 lg:shrink-0 lg:border-r lg:border-tone-200">
-    <div class="staff-sidebar-header px-4 py-5 md:p-5">
-      <header class="section-header">
-        <?php if ($member !== null): ?>
-          <?php component('thumbnail', $photo); ?>
-        <?php endif; ?>
-        <?php if ($status_badge !== null): ?>
-          <div class="staff-status mt-2">
-            <?php component('badge', $status_badge); ?>
-          </div>
-        <?php endif; ?>
-        <p class="section-description <?= $status_badge !== null ? 'mt-2' : ''; ?> text-sm color-muted">
-          <?= e($member !== null ? $role_label . ' · ' . $member['email'] : 'This staff member is unavailable.'); ?>
-        </p>
-      </header>
-    </div>
-    <?php foreach ($sidebar_sections as $sidebar_section): ?>
-      <?php if ($sidebar_section['items'] !== []): ?>
-        <section class="staff-sidebar-section px-4 py-5 border-t border-tone-200 md:p-5"
-          aria-labelledby="<?= e($sidebar_section['id']); ?>">
-          <h2 id="<?= e($sidebar_section['id']); ?>" class="staff-sidebar-title text-sm color-muted">
-            <?= e($sidebar_section['title']); ?>
-          </h2>
-          <?php component('facts', [
-            'layout' => 'rows',
-            'items'  => $sidebar_section['items'],
-            'class'  => 'mt-3',
-          ]); ?>
-        </section>
-      <?php endif; ?>
-    <?php endforeach; ?>
-  </div>
-  <?php if ($member !== null): ?>
-    <div class="staff-main flex-1 min-w-0 px-4 py-5 border-t border-tone-200 bg-tone-50 md:p-5 lg:border-t-0">
-      <div class="staff-activity grid gap-4 max-w-3xl mx-auto">
-        <?php foreach ($activity_cards as $activity_card): ?>
-          <?php component('card', $activity_card['card']); ?>
-        <?php endforeach; ?>
-      </div>
-    </div>
-  <?php endif; ?>
-</section>
+<?php component('app/record', $record_view); ?>

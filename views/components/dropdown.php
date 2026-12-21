@@ -58,23 +58,22 @@ if ($id === '' || $groups === []) {
       <div role="group" <?= !empty($group['label']) ? 'aria-label="' . e($group['label']) . '"' : ''; ?>
         class="dropdown-group <?= $group_index > 0 ? '-mx-1 mt-1 px-1 pt-1 border-t border-tone-200' : ''; ?>">
         <?php if (!empty($group['label'])): ?>
-          <p aria-hidden="true" class="dropdown-heading px-3 py-2 text-xs color-muted"><?= e($group['label']); ?></p>
+          <p aria-hidden="true" class="dropdown-heading px-3 py-2 text-sm color-muted"><?= e($group['label']); ?></p>
         <?php endif; ?>
         <?php foreach ($group['items'] as $item): ?>
-          <?php $item_class = 'dropdown-item flex items-center gap-3 w-full min-h-11 px-3 py-2 text-left text-sm rounded-sm cursor-pointer '
+          <?php $item_class = 'dropdown-item flex items-center gap-3 w-full min-h-7 px-3 py-1 text-left rounded-sm cursor-pointer '
             . (!empty($item['destructive']) ? 'color-negative ' : 'color-strong ')
             . 'hover:bg-tone-100 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-800 '
-            . 'disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent '
-            . 'md:pointer-fine:min-h-9 md:pointer-fine:py-1.5'; ?>
+            . 'disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent'; ?>
           <?php if (($item['type'] ?? '') === 'checkbox'): ?>
-            <div class="dropdown-option flex items-center justify-between gap-3 min-h-11 px-3 py-2 rounded-sm
+            <div class="dropdown-option flex items-center justify-between gap-3 min-h-7 px-3 py-1 rounded-sm
               hover:bg-tone-100 js-component-dropdown-option">
               <?php component('forms/choice', [
                 'id' => $id . '-option-' . md5($item['value']),
                 'name' => $item['name'], 'value' => $item['value'], 'label' => $item['label'],
                 'type' => 'checkbox',
               ]); ?>
-              <span class="dropdown-count text-xs tabular-nums color-muted"><?= e($item['count'] ?? 0); ?></span>
+              <span class="dropdown-count text-sm tabular-nums color-muted"><?= e($item['count'] ?? 0); ?></span>
             </div>
           <?php elseif (!empty($item['href']) && empty($item['disabled'])): ?>
             <a role="menuitem" tabindex="-1" href="<?= e($item['href']); ?>" class="<?= e($item_class); ?>">

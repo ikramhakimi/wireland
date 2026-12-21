@@ -3,6 +3,16 @@
 // Chip demos: short selections inside a form. Badges stay for read-only status.
 $design_chip_examples = [
   [
+    'title' => 'Sizes',
+    'note'  => 'size sets the label text: xs (text-xs), sm (text-sm) or default (text-base). Every size keeps '
+      . 'the 32px height.',
+    'items' => [
+      ['label' => 'Hair Care', 'size' => 'xs', 'removable' => true],
+      ['label' => 'Hair Care', 'size' => 'sm', 'removable' => true],
+      ['label' => 'Hair Care', 'removable' => true],
+    ],
+  ],
+  [
     'title' => 'Removable',
     'note'  => 'One button per chip: the whole chip removes the selection and is as tall as a small button (32px). '
       . 'Name the action for screen readers with remove_label. The caller updates the related control, for '

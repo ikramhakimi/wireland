@@ -4,6 +4,7 @@ $page_title        = 'Clients';
 $page_description  = 'Client directory and follow-up overview.';
 $page_current      = 'clients';
 $page_flush        = true;
+$page_full_width   = true;
 $directory         = require __DIR__ . '/../../../includes/dashboard-clients-state.php';
 $registered        = $_SESSION['dashboard_client_registered'] ?? false;
 unset($_SESSION['dashboard_client_registered']);
@@ -25,10 +26,9 @@ $page_topbar = [
   ],
 ];
 $page_header = [
-  'title'       => $page_title,
-  'title_id'    => 'clients-title',
-  'description' => 'Find client records and keep track of follow-ups.',
-  'actions'     => [
+  'title'    => $page_title,
+  'title_id' => 'clients-title',
+  'actions'  => [
     ['label' => 'Register Client', 'href' => asset_url('dashboard/client-register/'), 'color' => 'primary'],
   ],
 ];
@@ -39,44 +39,39 @@ $assessment_views = [
   ['value' => 'Reviewed',       'label' => 'Reviewed'],
   ['value' => 'Not Submitted',  'label' => 'Not Submitted'],
 ];
-$follow_up_field  = [
-  'id'           => 'clients-follow-up',
-  'type'         => 'select',
-  'size'         => 'small',
-  'name'         => 'follow_up',
-  'label'        => 'Follow-up',
-  'label_hidden' => true,
-  'value'        => $directory['follow_up'],
-  'options'      => [
-    ['value' => '',              'label' => 'All Follow-ups'],
-    ['value' => 'Due',           'label' => 'Due Today'],
-    ['value' => 'Overdue',       'label' => 'Overdue'],
-    ['value' => 'Upcoming',      'label' => 'Upcoming'],
-    ['value' => 'Not Scheduled', 'label' => 'Not Scheduled'],
-  ],
+// Assessment views sit in the layout subtoolbar, which stays put while the table scrolls.
+$page_tabs        = [
+  'id'            => 'clients-views',
+  'label'         => 'Assessment views',
+  'mode'          => 'links',
+  'active'        => 'all',
+  'count_variant' => 'plain',
+  'items'         => [],
 ];
-$view_class       = 'data-table-view flex items-center gap-1 min-h-8 leading-8 px-2.5 text-base whitespace-nowrap rounded-md '
-  . 'focus-visible:outline-2 focus-visible:outline-blue-800';
-$view_states      = [
-  'current' => 'bg-tone-100 color-strong ring-1 ring-inset ring-tone-300',
-  'default' => 'color-default hover:bg-tone-100 hover:color-strong',
-];
+foreach ($assessment_views as $view) {
+  $view_key = $view['value'] === '' ? 'all' : strtolower(str_replace(' ', '-', $view['value']));
+
+  $page_tabs['items'][$view_key] = [
+    'label' => $view['label'],
+    'href'  => $directory['page_url'](1, ['assessment' => $view['value']]),
+    'count' => $directory['counts']['assessment'][$view['value']] ?? 0,
+  ];
+  if ($directory['assessment'] === $view['value']) {
+    $page_tabs['active'] = $view_key;
+  }
+}
 
 // Gender shows as a small coloured icon beside the name; the sr-only label carries it for screen readers.
 $sex_icons        = [
   'male'   => ['icon' => 'men-line',   'class' => 'text-blue-600', 'label' => 'Male'],
   'female' => ['icon' => 'women-line', 'class' => 'text-pink-500', 'label' => 'Female'],
 ];
-$assessment_tones = [
-  'Pending Review' => 'attention',
-  'Reviewed'       => 'positive',
-  'Not Submitted'  => 'neutral',
-];
-// Desktop rows show the assessment as coloured text instead of a badge (Not Submitted shows a muted dash);
-// mobile records keep the badge.
+// Assessment as coloured text, not a badge. Desktop shows Not Submitted as a muted dash; mobile records name it
+// in muted text.
 $status_colors    = [
   'Pending Review' => 'color-warning',
   'Reviewed'       => 'color-positive',
+  'Not Submitted'  => 'color-muted',
 ];
 // Cells pad themselves instead of using a gap, so the column dividers sit centred between columns.
 // Doctor and Treatment show only on wide tables (desktop); narrower tables keep the core three columns.
@@ -111,46 +106,10 @@ $doctors          = require __DIR__ . '/../../../includes/doctors-data.php';
   <?php endif; ?>
 
   <div id="clients-table"
-    class="data-table @container text-base js-component-ui-overview-table">
-    <div class="data-table-toolbar flex flex-wrap items-center justify-between gap-x-4 gap-y-3 mx-5 my-2">
-      <nav aria-label="Assessment views" class="data-table-views min-w-0 max-w-full overflow-x-auto">
-        <ul class="data-table-view-list flex gap-1" role="list">
-          <?php foreach ($assessment_views as $view): ?>
-            <?php
-            $is_current = $directory['assessment'] === $view['value'];
-            $view_url   = $directory['page_url'](1, ['assessment' => $view['value']]) . '#clients-table';
-            $view_count = $directory['counts']['assessment'][$view['value']] ?? 0;
-            ?>
-            <li>
-              <a href="<?= e($view_url); ?>" <?= $is_current ? 'aria-current="page"' : ''; ?>
-                class="<?= e($view_class . ' ' . $view_states[$is_current ? 'current' : 'default']); ?>">
-                <?= e($view['label']); ?>
-                <span class="data-table-view-count font-normal tabular-nums color-muted"><?= e($view_count); ?></span>
-              </a>
-            </li>
-          <?php endforeach; ?>
-        </ul>
-      </nav>
-
-      <form method="get" action="<?= asset_url('dashboard/clients/'); ?>" aria-label="Filter clients"
-        class="data-table-filters flex gap-2 w-full min-w-0 sm:w-auto js-component-ui-overview-filters">
-        <?php // The navigation finder owns the search; keep it and the assessment view when the follow-up filter changes. ?>
-        <?php if ($directory['query'] !== ''): ?>
-          <input type="hidden" name="q" value="<?= e($directory['query']); ?>">
-        <?php endif; ?>
-        <input type="hidden" name="per_page" value="<?= e($directory['per_page']); ?>">
-        <?php if ($directory['assessment'] !== ''): ?>
-          <input type="hidden" name="assessment" value="<?= e($directory['assessment']); ?>">
-        <?php endif; ?>
-        <div class="data-table-filter shrink-0">
-          <?php component('forms/field', $follow_up_field); ?>
-        </div>
-      </form>
-    </div>
-
+    class="data-table @container text-base">
     <?php // The page scrolls in the window; the column header sticks to the top of the viewport from lg. ?>
     <div class="data-table-scroll">
-      <div class="data-table-header hidden @3xl:flex lg:sticky lg:top-0 lg:z-1 bg-tone-50 border-y border-tone-200">
+      <div class="data-table-header hidden @3xl:flex lg:sticky lg:top-0 lg:z-1 bg-tone-50 border-b border-tone-200">
         <div class="data-table-header-row flex items-center w-full px-2 text-sm font-medium color-muted">
           <div aria-hidden="true" class="data-table-headings hidden flex-1 min-w-0 divide-x divide-tone-200 @3xl:flex">
             <?php foreach ($columns as $label => $class): ?>
@@ -169,7 +128,6 @@ $doctors          = require __DIR__ . '/../../../includes/doctors-data.php';
           <?php
           $name            = $client['name'];
           $view_href       = $client_url . '?id=' . rawurlencode($client['id']);
-          $badge           = ['label' => $client['assessment'], 'tone' => $assessment_tones[$client['assessment']] ?? 'neutral'];
           $status_color    = $status_colors[$client['assessment']] ?? 'color-default';
           $follow_up_date  = $client['next_follow_up'] !== null
             ? (new DateTimeImmutable($client['next_follow_up']))->format('M j')
@@ -214,11 +172,13 @@ $doctors          = require __DIR__ . '/../../../includes/doctors-data.php';
                 <?php component('dropdown', $record_menu); ?>
               </div>
               <div class="data-table-meta flex flex-wrap items-end gap-2 pt-2">
-                <p class="data-table-reference flex flex-wrap items-center gap-3 min-w-0 text-xs color-muted">
-                  <?php component('badge', $badge); ?>
-                  <span class="data-table-follow-up">
-                    Follow-up <time class="font-medium tabular-nums <?= e($follow_up_color); ?>"><?= e($follow_up_date); ?></time>
-                  </span>
+                <p class="data-table-reference flex flex-wrap items-center gap-3 min-w-0 text-sm color-muted">
+                  <span class="data-table-status <?= e($status_color); ?>"><?= e($client['assessment']); ?></span>
+                  <?php if ($client['next_follow_up'] !== null): ?>
+                    <span class="data-table-follow-up">
+                      Follow-up <time class="tabular-nums <?= e($follow_up_color); ?>"><?= e($follow_up_date); ?></time>
+                    </span>
+                  <?php endif; ?>
                 </p>
               </div>
             </div>

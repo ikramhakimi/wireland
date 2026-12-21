@@ -24,7 +24,6 @@ $overview_table_pages = [
   'ui-overview',
   'datatable-base',
   'datatable-thumbnail',
-  'clients',
   'orders',
   'products',
   'staff',

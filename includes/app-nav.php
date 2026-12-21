@@ -1,43 +1,46 @@
 <?php
 
 /**
- * App navigation data for layout-app.php (passed to views/components/app/navigation.php), on every app page.
- * Returns: nav_label, brand, links (label, href, current: page_current values), create (dropdown config),
- *          search; the layout adds page_current.
- * Links come from includes/dashboard-nav.php (Overview, group links, Settings), flattened in order, with the
- * app's own targets applied by dashboard href.
+ * App navigation data for layout-app.php, on every app page.
+ * Returns: nav_label, brand, sections (title, links: label, href, current: page_current values, icon),
+ *          create (dropdown config), search (action, field: forms/input-group config); the layout adds
+ *          page_current.
+ * Sections come from includes/dashboard-nav.php (Work, Records, Admin), with the app's own targets
+ * applied by dashboard href.
  */
 $dashboard_nav = require __DIR__ . '/dashboard-nav.php';
 $link_changes  = [
   asset_url('dashboard/follow-ups/') => ['href' => asset_url('dashboard/follow-ups/') . '?team=doctor'],
 ];
-$nav_links     = array_merge([$dashboard_nav['overview']], ...array_column($dashboard_nav['groups'], 'links'));
-$nav_links[]   = $dashboard_nav['settings'];
-$app_links     = array_map(static function (array $link) use ($link_changes): array {
-  $change = $link_changes[$link['href']] ?? [];
+$nav_sections  = $dashboard_nav['groups'];
+$app_sections  = array_map(static function (array $section) use ($link_changes): array {
+  $section['links'] = array_map(static function (array $link) use ($link_changes): array {
+    $change = $link_changes[$link['href']] ?? [];
 
-  return [
-    'label'   => $link['label'],
-    'href'    => $change['href'] ?? $link['href'],
-    'current' => array_merge($change['current'] ?? [], $link['current']),
-  ];
-}, $nav_links);
+    return [
+      'label'   => $link['label'],
+      'href'    => $change['href'] ?? $link['href'],
+      'current' => array_merge($change['current'] ?? [], $link['current']),
+      'icon'    => $link['icon'] ?? '',
+    ];
+  }, $section['links']);
+
+  return $section;
+}, $nav_sections);
 
 return [
-  'nav_label'  => t('dashboard.nav.label'),
-  'brand'      => [
+  'nav_label' => t('dashboard.nav.label'),
+  'brand'     => [
     'href'  => asset_url('dashboard/'),
     'label' => t('dashboard.brand.home_label'),
     'mark'  => t('dashboard.brand.mark'),
   ],
-  'links'      => $app_links,
-  'create'     => [
+  'sections'  => $app_sections,
+  'create'    => [
     'id'            => 'app-create-menu',
     'label'         => 'Create',
     'trigger_icon'  => 'add-line',
-    // Secondary (tone-800) matches the inverse finder; the default outline (tone-800) disappears on tone-900.
-    'trigger_color' => 'secondary',
-    'trigger_class' => 'focus-visible:outline-white',
+    'trigger_color' => 'default',
     'groups'        => [
       [
         'label' => 'Clinical',
@@ -56,11 +59,10 @@ return [
       ],
     ],
   ],
-  'search'     => [
+  'search'    => [
     'action' => asset_url('dashboard/clients/'),
     'field'  => [
-      'tone'        => 'inverse',
-      'id'          => 'doctor-nav-search',
+      'id'          => 'app-finder',
       'name'        => 'q',
       'label'       => 'Search Clients',
       'placeholder' => 'Search clients',

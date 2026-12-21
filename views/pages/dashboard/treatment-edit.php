@@ -35,10 +35,11 @@ $related_options = array_values(array_filter(
   static fn (array $item): bool => $item['id'] !== $treatment_id,
 ));
 
-$page_header = [
-  'title'       => $treatment_found ? $page_title : 'Treatment Not Found',
-  'title_id'    => 'treatment-title',
-  'description' => $treatment_found ? $page_description : '',
+// Toolbar breadcrumbs: back to Treatments, then this treatment's ID. The page renders its own h1.
+$page_app_title   = false;
+$page_breadcrumbs = [
+  ['label' => 'Treatments', 'href' => asset_url('dashboard/treatments/')],
+  ['label' => $is_new ? 'New' : ($treatment['id'] ?? 'Not Found')],
 ];
 
 // Field helpers. Each field is [component, config]; repeaters submit page[section][list][index][key].
@@ -398,9 +399,15 @@ $cancel_action  = [
 
 ?>
 <section class="min-w-0" aria-labelledby="treatment-title">
+  <h1 id="treatment-title" class="treatment-title text-lg font-semibold color-strong wrap-anywhere">
+    <?= e($treatment_found ? $page_title : 'Treatment Not Found'); ?>
+  </h1>
+  <?php if (!$treatment_found): ?>
+    <p class="treatment-missing mt-1 color-muted">Return to Treatments and select another treatment.</p>
+  <?php endif; ?>
   <?php if ($treatment_found): ?>
     <form method="dialog" data-treatment-id="<?= e($treatment_id); ?>"
-      class="treatment-editor grid min-w-0 gap-4">
+      class="treatment-editor grid min-w-0 gap-4 mt-5">
       <?php foreach ($editor_cards as $editor_card_config): ?>
         <?php component('card', $editor_card_config); ?>
       <?php endforeach; ?>

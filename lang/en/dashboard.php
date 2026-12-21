@@ -15,15 +15,18 @@ return [
   'nav'     => [
     'label'      => 'Dashboard navigation',
     'overview'   => 'Overview',
+    'groups'     => [
+      'work'    => 'Work',
+      'records' => 'Records',
+      'admin'   => 'Admin',
+    ],
     'clinical'   => [
-      'title'                 => 'Clinical',
       'assessments' => 'Assessments',
       'clients'     => 'Clients',
       'follow_ups'  => 'Follow-ups',
       'staff'       => 'Staff',
     ],
     'commerce'   => [
-      'title'                 => 'Commerce',
       'orders'     => 'Orders',
       'products'   => 'Products',
       'treatments' => 'Treatments',

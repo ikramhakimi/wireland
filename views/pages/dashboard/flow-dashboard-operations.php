@@ -7,9 +7,8 @@ $page_description = 'Diagram from docs/flow-dashboard-operations.md. Select a bl
 $page_current     = 'flow-dashboard-operations';
 
 $page_header = [
-  'title'       => $page_title,
-  'title_id'    => $page_current . '-title',
-  'description' => $page_description,
+  'title'    => $page_title,
+  'title_id' => $page_current . '-title',
 ];
 
 // Diagram node id => demo screen. Nodes missing from the diagram are skipped.

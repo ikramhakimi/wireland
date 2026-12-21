@@ -229,7 +229,8 @@
       return `?${values}#products-table`;
     };
     const viewFor = (product) => product.status !== 'Active' ? 'inactive' : needsRestock(product) ? 'restock' : 'active';
-    const categorySelect = filters.querySelector('select[name="category"]');
+    // The filter form sits in the layout subtoolbar, outside the table.
+    const categorySelect = document.querySelector('.js-component-ui-overview-filters select[name="category"]');
     if (categorySelect) categorySelect.value = category;
 
     // Clones carry the template product's ID in ids and ARIA references; swap it for the new product's.
@@ -256,8 +257,15 @@
         element.textContent = stockNumber(product.stock) === null ? 'Not Set' : `${product.stock} units`;
         element.classList.toggle('color-negative', needsRestock(product));
       });
+      // Same rule as product-row.php: Draft and Archived names take the status color at normal weight,
+      // otherwise low stock marks the name red.
+      const nameClasses = { draft: 'text-amber-600', archived: 'color-muted' };
       all('name').forEach((element) => {
-        element.classList.toggle('color-negative', needsRestock(product));
+        element.classList.toggle('color-negative', !nameClasses[status] && needsRestock(product));
+        element.classList.toggle('font-normal', Boolean(nameClasses[status]));
+        Object.entries(nameClasses).forEach(([name, className]) => {
+          element.classList.toggle(className, status === name);
+        });
       });
       all('restock').forEach((element) => {
         element.textContent = restockLabel(product);
@@ -295,10 +303,11 @@
       `${product.name} ${product.sku}`.toLowerCase().includes(query.toLowerCase()) &&
       (!category || product.category === category) &&
       (!prescription || product.requirement === 'Prescription Required'));
-    const counts = { '': matched.length };
+    // The view tabs sit in the layout subtoolbar, outside the table; the All tab's value is "all".
+    const counts = { all: matched.length };
     matched.forEach((product) => { counts[viewFor(product)] = (counts[viewFor(product)] || 0) + 1; });
-    filters.querySelectorAll('.js-component-products-filter-view').forEach((link) => {
-      link.querySelector('.js-component-products-filter-view-count').textContent = counts[link.dataset.view] || 0;
+    document.querySelectorAll('.js-component-products-filter-view').forEach((link) => {
+      link.querySelector('.js-component-products-filter-view-count').textContent = counts[link.dataset.value] || 0;
     });
 
     const listed = matched.filter((product) => !view || viewFor(product) === view);

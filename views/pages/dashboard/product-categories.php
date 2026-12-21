@@ -4,6 +4,7 @@ $page_title       = 'Product Categories';
 $page_description = 'Manage categories used in the product catalogue.';
 $page_current     = 'products';
 $page_flush       = true;
+$page_full_width  = true;
 require __DIR__ . '/../../../includes/dashboard-products-state.php';
 
 $category_totals = array_count_values(array_column($products, 'category'));
@@ -12,10 +13,9 @@ $is_search_ready = static fn (array $category): bool => ($category['slug'] ?? ''
   && (($category['meta_description'] ?? '') !== '' || ($category['description'] ?? '') !== '');
 
 $page_header = [
-  'title'       => $page_title,
-  'title_id'    => 'categories-title',
-  'description' => $page_description,
-  'actions'     => [
+  'title'    => $page_title,
+  'title_id' => 'categories-title',
+  'actions'  => [
     ['label' => 'Create Category', 'href' => asset_url('dashboard/product-category-edit/'), 'color' => 'primary'],
   ],
 ];

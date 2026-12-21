@@ -12,10 +12,11 @@
  * Flow and rules: docs/flow-assessment.md.
  */
 
-$page_title   = t('dashboard.nav.clinical.assessments');
-$page_current = 'assessments';
-// Designed for the tone-100 page: rows are white cards, so no content panel.
-$page_panel   = false;
+$page_title      = t('dashboard.nav.clinical.assessments');
+$page_current    = 'assessments';
+// Designed for a toned background: rows are white cards, so no content panel. Full width, like the tabs.
+$page_panel      = false;
+$page_full_width = true;
 
 $assessments = require __DIR__ . '/../../../includes/assessments-state.php';
 $query       = trim((string) filter_input(INPUT_GET, 'q'));
@@ -46,15 +47,14 @@ $page_topbar = [
   ],
 ];
 
-$page_subtitle    = 'Claim new client assessments and follow up on cases in review.';
-$page_actions     = [
+$page_actions = [
   [
     'label' => 'Reset Demo',
     'href'  => $assessments['queue_url'] . '?reset=1',
     'color' => 'default',
   ],
 ];
-$page_tabs        = [
+$page_tabs    = [
   'id'               => 'assessments-queue',
   'label'            => 'Review queue views',
   'mode'             => 'links',

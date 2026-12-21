@@ -94,6 +94,21 @@ $design_facts_examples = [
     ],
   ],
   [
+    'title' => 'Rows (Default Value Tone)',
+    'note'  => 'Values use color-strong by default. Set value_tone to default for quieter values in dense records, '
+             . 'such as the client record.',
+    'data'  => [
+      'layout'     => 'rows',
+      'value_tone' => 'default',
+      'class'      => 'max-w-sm',
+      'items'      => [
+        ['label' => 'Plan', 'value' => 'v2'],
+        ['label' => 'Issued', 'value' => '20 Nov 2026'],
+        ['label' => 'Doctor', 'value' => 'Dr. Rujhan'],
+      ],
+    ],
+  ],
+  [
     'title' => 'Rows (Label Third)',
     'note'  => 'Set label_width to third when values run longer than labels, such as emails and addresses. '
              . 'The value takes two of three columns.',

@@ -119,7 +119,7 @@ $detail_facts = static function (array $fields) use ($product, $detail_value, $n
           || (($product['follow_up'] ?? '') !== 'Product-specific Interval'
           && in_array($key, ['interval', 'reminder'], true)) ? 'hidden' : ''; ?>
         class="product-fact flex min-w-0 items-baseline justify-between gap-4">
-        <dt class="product-label text-xs color-muted"><?= e($key === 'base_price'
+        <dt class="product-label text-sm color-muted"><?= e($key === 'base_price'
           && ($product['product_type'] ?? 'single') === 'combo' ? 'Combined Price' : $label); ?></dt>
         <dd data-field="<?= e($key); ?>"
           class="product-value max-w-3/5 text-right text-base font-medium color-strong wrap-anywhere
@@ -155,7 +155,7 @@ if ($product !== null) {
           'class' => 'product-avatar shrink-0',
         ]); ?>
         <div class="product-author-info min-w-0">
-          <p class="product-label text-xs color-muted">Updated By</p>
+          <p class="product-label text-sm color-muted">Updated By</p>
           <p data-field="updated_by" class="product-author-name mt-1 text-base font-medium color-strong js-component-products-value">
             <?php $detail_value('updated_by'); ?>
           </p>
@@ -218,25 +218,30 @@ $detail_image_modal = [
   },
 ];
 
-$page_header = [
-  'title'       => $product['name'] ?? 'Product Not Found',
-  'title_id'    => 'product-title',
-  'title_hook'  => 'js-component-products-name',
-  'description' => $product === null
-    ? 'Return to Products and select another product.'
-    : $page_description,
-  'actions'     => $product === null ? [] : [
-    [
-      'label' => 'Edit Product',
-      'href'  => asset_url('dashboard/product-edit/') . '?id=' . rawurlencode($product['id']),
-      'color' => 'primary',
-    ],
+// Toolbar breadcrumbs: back to Products, then this product's ID. The page renders its own h1 (product name).
+$page_app_title   = false;
+$page_breadcrumbs = [
+  ['label' => 'Products', 'href' => asset_url('dashboard/products/')],
+  ['label' => $product['id'] ?? 'Not Found'],
+];
+$page_actions     = $product === null ? [] : [
+  [
+    'label' => 'Edit Product',
+    'href'  => asset_url('dashboard/product-edit/') . '?id=' . rawurlencode($product['id']),
+    'color' => 'primary',
   ],
 ];
 
 ?>
+<section class="product-page" aria-labelledby="product-title">
+  <h1 id="product-title" class="product-title text-lg font-semibold color-strong wrap-anywhere">
+    <?= e($product['name'] ?? 'Product Not Found'); ?>
+  </h1>
+  <?php if ($product === null): ?>
+    <p class="product-missing mt-1 color-muted">Return to Products and select another product.</p>
+  <?php endif; ?>
   <?php if ($product !== null): ?>
-    <div class="section-content grid min-w-0 gap-6 mt-10">
+    <div class="section-content grid min-w-0 gap-6 mt-5">
       <div aria-label="Product Images" class="product-gallery grid grid-cols-4 gap-3 js-component-products-gallery">
         <?php for ($index = 0; $index < 4; $index++): ?>
           <button type="button" aria-label="View Product Image <?= $index + 1; ?>"
@@ -295,7 +300,7 @@ $page_header = [
               <?php foreach ($detail_combo_fields as $key => $label): ?>
                 <div data-product-field="<?= e($key); ?>" <?= ($product['product_type'] ?? 'single') !== 'combo' ? 'hidden' : ''; ?>
                   class="product-fact min-w-0 mt-6">
-                  <dt class="product-label text-xs color-muted"><?= e($label); ?></dt>
+                  <dt class="product-label text-sm color-muted"><?= e($label); ?></dt>
                   <dd data-field="<?= e($key); ?>" class="product-value mt-1 text-base color-strong whitespace-pre-line wrap-anywhere
                       js-component-products-value"><?php $detail_value($key); ?></dd>
                 </div>

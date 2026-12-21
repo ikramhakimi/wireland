@@ -22,6 +22,7 @@ $page_description = 'Clients to contact after delivery.';
 $page_current     = 'follow-ups';
 // Designed for the tone-100 page, like Assessments: rows are white cards, so no content panel.
 $page_panel       = false;
+$page_full_width  = true;
 
 $views  = [
   'action'    => [
@@ -119,8 +120,7 @@ $page_topbar = [
   ],
 ];
 
-$page_subtitle = 'Contact clients after delivery and record each follow-up.';
-$page_actions  = [
+$page_actions = [
   [
     'label' => 'Reset Demo',
     'href'  => $queue_path . '?reset=1',
@@ -128,7 +128,6 @@ $page_actions  = [
   ],
 ];
 if ($order_filter !== '') {
-  $page_subtitle = 'Showing order ' . $order_filter . '.';
   array_unshift($page_actions, [
     'label' => 'Show All Follow-ups',
     'href'  => $queue_href($view_key, $active_team, $query),

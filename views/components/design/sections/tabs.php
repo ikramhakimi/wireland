@@ -129,6 +129,7 @@ $design_tabs_form = [
                    . '(fully rounded) are optional variants. Choose default (14px, 40px tall) or small (12px, '
                    . '32px tall). Tabs stay on one horizontally scrolling row. Use arrow keys, Home, and End '
                    . 'to move between tabs. Set icon_before, icon_after, or count per item in either mode. '
+                   . 'Set marker to a background utility for a status square that doubles as a table legend. '
                    . 'Set count_variant to plain for muted counts without a background. In panels mode, '
                    . 'set split_at_divider with one divider_before item to align the second group to the end. '
                    . 'Set full_width to stretch the row and give every tab the same width. Set mode to links '

@@ -150,27 +150,28 @@ return [
   // Demo only: stands in for the client's answer until /account replies reach the dashboard.
   'demo_reply'      => 'Thanks, doctor. Here is the extra information you asked for.',
   'records'         => [
-    // The /account client: one assessment, two rounds. Round 1's prescription has expired (matches the expired
-    // sample in includes/account-data.php); round 2 is her new quiz. Claim it, ask a question, reply from /account.
+    // The /account client: one assessment, two rounds. Round 1's prescription is used up by its three orders
+    // (OD-09980, OD-10240, OD-10531 in includes/orders-data.php); round 2 is her new quiz. Claim it, ask a
+    // question, reply from /account.
     [
       'id'           => 'AS-2950',
       'client_id'   => 'CL-2001',
       'rounds'       => [
         [
-          'submitted'    => -268,
+          'submitted'    => -90,
           'status'       => 'reviewed',
           'doctor'       => 'safwan',
-          'claimed_on'   => -268,
-          'decided_on'   => -266,
+          'claimed_on'   => -90,
+          'decided_on'   => -88,
           'decision'     => 'prescription',
           'message'      => 'Apply 1 ml to a dry scalp twice a day. Shedding in the first weeks is normal.',
           'prescription' => [
             'items'        => [
-              ['product_id' => 'PR-008', 'dosage' => '1 ml on a dry scalp, twice a day.', 'supply_days' => 30],
+              ['product_id' => 'PR-006', 'dosage' => '1 ml on a dry scalp, twice a day.', 'supply_days' => 30],
             ],
-            'refills'      => 6,
+            'refills'      => 3,
             'valid_months' => 6,
-            'used'         => 6,
+            'used'         => 3,
           ],
           'answers'      => [
             'sex'      => 'female',
@@ -223,12 +224,47 @@ return [
       ],
       'photos'     => 3,
     ],
+    // Siti Farah: round 1 prescribed Minoxidil 2% (orders OD-10180 and OD-10490); a follow-up on the second order
+    // flagged a reaction, and round 2 is her new quiz.
     [
-      'id'        => 'AS-3002',
-      'client_id' => 'CL-1004',
-      'submitted' => -1,
-      'status'    => 'new',
-      'answers'   => [
+      'id'           => 'AS-3002',
+      'client_id'    => 'CL-1004',
+      'rounds'       => [
+        [
+          'submitted'    => -60,
+          'status'       => 'reviewed',
+          'doctor'       => 'safwan',
+          'claimed_on'   => -60,
+          'decided_on'   => -58,
+          'decision'     => 'prescription',
+          'message'      => 'Apply 1 ml to a dry scalp twice a day. Tell us if your scalp gets red or itchy.',
+          'prescription' => [
+            'items'        => [
+              ['product_id' => 'PR-008', 'dosage' => '1 ml on a dry scalp, twice a day.', 'supply_days' => 30],
+            ],
+            'refills'      => 6,
+            'valid_months' => 6,
+            'used'         => 2,
+          ],
+          'answers'      => [
+            'sex'      => 'female',
+            'age'      => '35-44',
+            'changes'  => ['overall'],
+            'duration' => '1-3y',
+            'progress' => 'slow',
+            'family'   => ['mother'],
+            'scalp'    => ['dry'],
+            'tried'    => ['supplements'],
+            'health'   => ['thyroid'],
+            'goal'     => 'regrow',
+          ],
+          'photos'       => 3,
+        ],
+      ],
+      'round_reason' => 'returning',
+      'submitted'    => -1,
+      'status'       => 'new',
+      'answers'      => [
         'sex'      => 'female',
         'age'      => '35-44',
         'changes'  => ['overall', 'part'],
@@ -318,12 +354,13 @@ return [
       ],
       'photos'     => 3,
     ],
+    // Held by the client's own doctor (CL-1014: safwan in includes/dashboard-clients-data.php).
     [
       'id'         => 'AS-2995',
       'client_id'  => 'CL-1014',
       'submitted'  => -4,
       'status'     => 'awaiting',
-      'doctor'     => 'rujhan',
+      'doctor'     => 'safwan',
       'claimed_on' => -3,
       'asked_on'   => -1,
       'answers'    => [
@@ -363,20 +400,21 @@ return [
       'client_id'   => 'CL-1006',
       'rounds'       => [
         [
-          'submitted'    => -214,
+          'submitted'    => -100,
           'status'       => 'reviewed',
           'doctor'       => 'safwan',
-          'claimed_on'   => -213,
-          'decided_on'   => -212,
+          'claimed_on'   => -99,
+          'decided_on'   => -98,
           'decision'     => 'prescription',
           'message'      => 'Apply the solution to a dry scalp twice a day. We’ll check in after 4 weeks.',
           'prescription' => [
             'items'        => [
               ['product_id' => 'PR-006', 'dosage' => '1 ml on a dry scalp, twice a day.', 'supply_days' => 30],
             ],
-            'refills'      => 6,
+            // Used up by OD-09870, OD-10120 and OD-10420 (includes/orders-data.php), so round 2 renews it.
+            'refills'      => 3,
             'valid_months' => 12,
-            'used'         => 6,
+            'used'         => 3,
           ],
           'photos'       => 3,
         ],
@@ -409,6 +447,39 @@ return [
         'tried'    => ['supplements'],
         'health'   => ['thyroid'],
         'goal'     => 'regrow',
+      ],
+      'photos'       => 3,
+    ],
+    // Daniel: Finasteride on a prescription (order OD-10477); his follow-up has had no reply.
+    [
+      'id'           => 'AS-2946',
+      'client_id'    => 'CL-1003',
+      'submitted'    => -38,
+      'status'       => 'reviewed',
+      'doctor'       => 'safwan',
+      'claimed_on'   => -38,
+      'decided_on'   => -36,
+      'decision'     => 'prescription',
+      'message'      => 'Take one tablet a day. Results take 3 to 6 months, so keep going even if you see no change.',
+      'prescription' => [
+        'items'        => [
+          ['product_id' => 'PR-007', 'dosage' => 'One tablet a day, with or without food.', 'supply_days' => 30],
+        ],
+        'refills'      => 6,
+        'valid_months' => 12,
+        'used'         => 1,
+      ],
+      'answers'      => [
+        'sex'      => 'male',
+        'age'      => '35-44',
+        'changes'  => ['crown', 'hairline'],
+        'duration' => '1-3y',
+        'progress' => 'slow',
+        'family'   => ['father'],
+        'scalp'    => ['normal'],
+        'tried'    => ['shampoo'],
+        'health'   => ['none'],
+        'goal'     => 'slow',
       ],
       'photos'       => 3,
     ],

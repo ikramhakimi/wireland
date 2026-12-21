@@ -8,7 +8,12 @@ Date: 2026-12-17. Status: **complete, uncommitted.**
 
 ## What exists now
 
-The app layout has a dark header (`bg-tone-900`) with navigation, a page heading, actions, and optional tabs.
+2026-12-19: the app shell is `.app-core` only; the old dark-header layout (`.app-legacy`) and `views/components/app/navigation.php`
+were removed. The shell has a sidebar (grouped links from `includes/app-nav.php`) and a main frame: toolbar (optional
+breadcrumbs and the page h1, finder, page actions and Create menu), an optional subtoolbar (tabs row), then
+`<main id="app-content">`, which scrolls on its own. The heading band (`app-header`) with subtitle and avatar was
+removed on 2026-12-19: `$page_subtitle`, `$page_avatar` and the `description`/`avatar` keys of `$page_header` are
+gone; `$page_app_header` is now `$page_app_title`; list pages set `$page_full_width`. History below describes the earlier dark-header layout.
 Content renders below it, on a white panel by default, on `bg-tone-100`. `/dashboard/assessments/` runs the full Workflow List
 without a panel.
 
@@ -22,13 +27,21 @@ Routing: [index.php](../index.php) sends `dashboard` and `dashboard/*` to `layou
 | `includes/dashboard-scripts.php` | Head scripts: shared ones plus per-page ones keyed by `$page_current` |
 | `includes/dashboard-nav.php` | Nav links (source of truth). `includes/app-nav.php` flattens and adapts them |
 | `includes/app-nav.php` | Nav data: links, Create menu, finder. Layout adds `page_current` |
-| `views/components/app/navigation.php` | Nav component: links, then `app-nav-actions` (Create dropdown, finder) |
 | `views/pages/dashboard/assessments.php` | Workflow List in the app layout (moved from `views/pages/doctor.php`). One view per URL (`?view=`) |
 | `includes/workflow-list-data.php` | Shared Workflow List data (summary, views, sections, workload, activity) |
 | `views/components/dashboard/workflow-view.php` | One assessment queue view (flat list, or headed sections + workload) |
 | `views/components/dashboard/workflow-activity.php` | Activity view |
 | `views/pages/dashboard/follow-ups.php` | Follow-ups queue in the same pattern: header tabs, nav finder, team filter (underline `tabs` in `$page_tabs_aside`) |
 | `views/components/dashboard/queue-list.php`, `queue-sections.php` | Shared queue datatable list and headed sections (see [Queue components](queue-components.md)) |
+| `views/components/app/record.php` | Record page frame (`$page_fit`): side column + `app/content-tabs`. Client, Assessment review, Staff member |
+| `views/components/app/record-header.php` | Side column header: photo, h1, meta, badges, note, actions, extra slot |
+| `views/components/app/content-tabs.php` | Scroll tabs band + dotted card panel (`assets/js/scroll-tabs.js`) |
+
+**Rule (2026-12-21): record pages use `app/record`.** A page about one record (a side column about it, its cards
+on the right) renders `component('app/record', ...)` and passes data and slots (`side`, `header.extra`, `after`).
+Shell classes are `app-record-*` and `app-content-tabs-*` only: no page-prefixed copies (`client-side`,
+`assessment-tabs`, `staff-sidebar`...). Page-prefixed classes are for content unique to that page (e.g.
+`assessment-pad`). A spacing or style change to the frame goes into the component, never into one page.
 
 2026-12-18: `/dashboard/follow-ups/` moved from the `queue-page` sidebar shell to the Assessments pattern
 (`$page_tabs`, `$page_topbar['search']`, `$page_actions`, `$page_panel = false`). The `workflow-list` and
@@ -48,8 +61,7 @@ Routing: [index.php](../index.php) sends `dashboard` and `dashboard/*` to `layou
 - `$page_description`: `<meta name="description">` only, as in the dashboard layout.
 - `$page_actions`: button configs, `small` by default. Defaults to `actions` from the header, then from the
   topbar.
-- `$page_tabs`: tabs config. Use `mode => links` with the default tone: the heading band is light (`bg-tone-200`);
-  `tone => inverse` is only for the dark navigation bar.
+- `$page_tabs`: tabs config in `mode => links`, default tone, at the bottom of the heading band (white).
 - `$page_tabs_aside`: tabs config at the end of the tabs row (from `md`; wraps below the tabs on narrow
   screens), e.g. a filter that scopes the views. It shows even when `$page_tabs` is empty.
 - The layout renders the page `<h1>`. Pages do not render their own. View titles inside a page use `<h2>`.
@@ -57,12 +69,14 @@ Routing: [index.php](../index.php) sends `dashboard` and `dashboard/*` to `layou
   unset.
 - `$page_topbar` (dashboard config) fills the variables above when the page leaves them unset.
   - `search` replaces the nav finder's action, label, placeholder and value. The nav field id and
-    `tone => inverse` are kept.
+    are kept.
   - The topbar default (Clients title, clients finder, Register Client) is not carried over.
-  - Dashboard pages have no back link or breadcrumbs above the `<h1>`; `$page_back` and `$page_breadcrumbs`
-    were removed on 2026-12-18. The `breadcrumbs` component stays for public pages.
-- Layout flags: `$page_flush`, `$page_panel`. Every page uses the same centred width (`max-w-6xl`);
-  `$page_full_width` was removed on 2026-12-17. Pages scroll in the window; `$page_fit_viewport` was removed
+  - `$page_breadcrumbs` (2026-12-19): optional breadcrumbs items at the start of the toolbar (`size => medium`).
+    None by default. `$page_back` stays removed.
+- Layout flags: `$page_flush`, `$page_panel` (white content area; false = `bg-tone-50`), `$page_app_header`,
+  `$page_fit` (2026-12-19: the page fills the content area and scrolls its own regions, e.g. Client Details).
+  Other pages use the same centred width (`max-w-6xl`);
+  `$page_full_width` was removed on 2026-12-17. Pages scroll inside `<main>` (2026-12-19; before that, in the window). `$page_fit_viewport` was removed
   on 2026-12-17 (no page locks to the viewport or scrolls an inner region).
 
 ### Component extensions added (all documented in their doc blocks and demos)

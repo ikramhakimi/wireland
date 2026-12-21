@@ -11,6 +11,8 @@
  *       columns (2 | 3, grid only; default 2), class (extra classes). Items with an empty value are skipped.
  *       text_size ('inherit' | 'small' | 'xs'; default 'inherit': the list follows its parent; 'small' sets
  *       text-sm, 'xs' sets text-xs).
+ *       value_tone ('strong' | 'default'; default 'strong': color-strong on the value, 'default' sets
+ *       color-default for quieter values).
  *       Grid only: value_size ('default' | 'large'; 'large' sets text-lg on the value).
  *       Rows only: size ('compact' | 'default' | 'comfortable' | 'spacious'), dividers (bool; default true),
  *       value_align ('left' | 'right'),
@@ -30,6 +32,7 @@ $value_align = ($value_align ?? 'left') === 'right' ? ' text-right' : '';
 $text_sizes  = ['inherit' => '', 'small' => ' text-sm', 'xs' => ' text-xs'];
 $list_text   = $text_sizes[$text_size ?? 'inherit'] ?? '';
 $grid_value_size = ($value_size ?? 'default') === 'large' ? ' text-lg' : '';
+$value_color     = ($value_tone ?? 'strong') === 'default' ? 'color-default' : 'color-strong';
 $label_third     = ($label_width ?? 'half') === 'third';
 $rows_columns    = $label_third ? 'grid-cols-3' : 'grid-cols-2';
 $rows_value_span = $label_third ? ' col-span-2' : '';
@@ -38,19 +41,19 @@ $styles  = [
     'list'  => 'flex flex-wrap gap-x-6 gap-y-1' . $list_text,
     'item'  => 'flex gap-1',
     'label' => 'color-muted',
-    'value' => 'font-medium color-strong',
+    'value' => 'font-medium ' . $value_color,
   ],
   'grid'   => [
     'list'  => 'grid gap-4 ' . $columns . $list_text,
     'item'  => 'min-w-0',
     'label' => 'color-muted',
-    'value' => 'mt-1' . $grid_value_size . ' font-medium text-pretty color-strong',
+    'value' => 'mt-1' . $grid_value_size . ' font-medium text-pretty ' . $value_color,
   ],
   'rows'   => [
     'list'  => 'grid' . $list_text . $row_dividers,
     'item'  => 'grid ' . $rows_columns . ' items-baseline gap-4 ' . $row_pad,
     'label' => 'color-muted',
-    'value' => 'text-pretty color-strong' . $rows_value_span . $value_align,
+    'value' => 'text-pretty ' . $value_color . $rows_value_span . $value_align,
   ],
 ];
 $style = $styles[$layout];

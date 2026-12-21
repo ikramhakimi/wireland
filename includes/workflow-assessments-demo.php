@@ -2,10 +2,10 @@
 
 /**
  * Additional demo assessments for the workflow queue, including two active cases claimed by another doctor.
- * Dates are relative to the seed date. One assessment per client: each case has its own demo client (CL-1101
- * onwards, fictional, not in the Clients directory). AS-3100 has two rounds: an expired prescription, then a
- * renewal waiting in Open.
- * Returns clients (by ID, same fields as includes/assessments-data.php clients) and records.
+ * Dates are relative to the seed date. One assessment per client: each case has its own demo client (CL-1101 to
+ * CL-1132, fictional, listed in includes/dashboard-clients-data.php). AS-3100 has two rounds: a used-up
+ * prescription (orders OD-08410 and OD-08720), then a renewal waiting in Open.
+ * Returns clients (directory records by ID) and records.
  */
 
 $claimed = ['doctor' => 'rujhan', 'claimed_on' => -4];
@@ -56,54 +56,13 @@ $answer_sets = [
   ['changes' => ['crown'], 'duration' => '1-3y', 'health' => ['none']],
   ['changes' => ['patches'], 'duration' => '6-12m', 'health' => ['thyroid']],
 ];
-// Demo clients in case order: name and sex (the sex answer follows the client, so the card avatar matches).
-$people = [
-  ['Haziq Iskandar bin Roslan', 'male'],
-  ['Kelvin Ong Wei Jie', 'male'],
-  ['Nurul Huda binti Kamarudin', 'female'],
-  ['Suresh Nair Gopal', 'male'],
-  ['Tan Mei Xuan', 'female'],
-  ['Faris Aiman bin Zulkifli', 'male'],
-  ['Priya Devi Subramaniam', 'female'],
-  ['Lim Jia Hao', 'male'],
-  ['Syafiqah binti Mohd Nor', 'female'],
-  ['Hafizuddin bin Ismail', 'male'],
-  ['Grace Chong Hui Min', 'female'],
-  ['Arif Hakimi bin Yusof', 'male'],
-  ['Kavitha Ramasamy', 'female'],
-  ['Marcus Teoh Kah Seng', 'male'],
-  ['Aina Batrisyia binti Azlan', 'female'],
-  ['Zulhilmi bin Abdul Aziz', 'male'],
-  ['Joanne Yap Siew Ling', 'female'],
-  ['Vikram Pillai Menon', 'male'],
-  ['Hidayah binti Salleh', 'female'],
-  ['Ng Chee Keong', 'male'],
-  ['Irdina Sofea binti Rahim', 'female'],
-  ['Shahrul Nizam bin Othman', 'male'],
-  ['Rachel Goh Pei Shan', 'female'],
-  ['Ganesh Murugan', 'male'],
-  ['Balqis binti Mohd Shukri', 'female'],
-  ['Wong Kar Lok', 'male'],
-  ['Farhana binti Abdullah', 'female'],
-  ['Adrian Chew Zhi Yang', 'male'],
-  ['Deepa Lakshmi Naidu', 'female'],
-  ['Khairul Anuar bin Hassan', 'male'],
-  ['Elaine Koh Shu Fen', 'female'],
-  ['Danial Haikal bin Fauzi', 'male'],
-];
-$clients = [];
-foreach ($people as $index => [$name, $sex]) {
-  $id           = 'CL-' . (1101 + $index);
-  $clients[$id] = [
-    'id'            => $id,
-    'name'          => $name,
-    'sex'           => $sex,
-    'email'         => '',
-    'phone'         => '',
-    'last_visit'    => '',
-    'clinic_visits' => 0,
-  ];
-}
+// Demo clients in case order: CL-1101 onwards, from the Clients directory (the sex answer follows the client, so
+// the card avatar matches).
+$clients = array_filter(
+  array_column(require __DIR__ . '/dashboard-clients-data.php', null, 'id'),
+  static fn (string $id): bool => $id >= 'CL-1101' && $id <= 'CL-1132',
+  ARRAY_FILTER_USE_KEY,
+);
 $client_ids = array_keys($clients);
 $records    = [];
 foreach ($scenarios as $scenario) {
@@ -128,8 +87,8 @@ foreach ($scenarios as $scenario) {
   }
 }
 
-// AS-3100: round 1 prescribed in the past (all orders used); round 2 is a renewal in Open, outside the Reviewed
-// queue's history window.
+// AS-3100: round 1 prescribed in the past, both orders used (OD-08410, OD-08720 in includes/orders-data.php);
+// round 2 is a renewal in Open, outside the Reviewed queue's history window.
 $records[0] = [
   'id'           => 'AS-3100',
   'rounds'       => [
@@ -145,9 +104,9 @@ $records[0] = [
         'items'        => [
           ['product_id' => 'PR-006', 'dosage' => '1 ml on a dry scalp, twice a day.', 'supply_days' => 30],
         ],
-        'refills'      => 5,
+        'refills'      => 2,
         'valid_months' => 6,
-        'used'         => 5,
+        'used'         => 2,
       ],
     ],
   ],

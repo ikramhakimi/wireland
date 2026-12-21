@@ -22,15 +22,18 @@ $edit_href   = asset_url('dashboard/product-edit/') . '?id=' . rawurlencode($ite
 $stock_label = is_int($stock) ? $stock . ' units' : 'Not Set';
 // Amount only; the RM prefix renders as a muted span beside it, like the Orders table.
 $price       = number_format((float) $item['price'], 2);
-// Low or zero stock also marks the product name red.
-$name_class  = $restock ? ' color-negative' : '';
 $thumbnail   = ['size' => '24', 'src' => $item['image'] ?? '', 'class' => 'shrink-0'];
 // Status shows as colored text, in the badge's text shade for the same tone.
 $statuses    = [
   'Active'   => 'text-emerald-600',
   'Draft'    => 'text-amber-600',
-  'Archived' => 'color-default',
+  'Archived' => 'color-muted',
 ];
+// Draft and Archived names take the status color at normal weight; otherwise low or zero stock marks the name red.
+// Mirrored in assets/js/products.js (nameClasses).
+$name_class  = $item['status'] !== 'Active'
+  ? ' font-normal ' . ($statuses[$item['status']] ?? '')
+  : ($restock ? ' color-negative' : '');
 $edit_item   = ['label' => 'Edit Product', 'icon' => 'edit-line', 'href' => $edit_href];
 $stock_item  = ['label' => 'Update Stock', 'href' => $edit_href . '#product-stock'];
 $more_menu   = [

@@ -5,8 +5,8 @@
  * Purpose: The claiming doctor's final decision on an assessment in review, or the consultation outcome after a
  *          plan with a clinic visit or video call. Asking the client is not a decision; pass ask to offer it
  *          beside the decisions (dashboard/assessment-ask), or render it with the questions.
- * Structure: form 'decide': tabs (Care Plan, Ask Client when ask is set, Not Suitable), one POST form per tab
- *            with only its own fields and submit button. form 'outcome': the Care Plan form without Consultation
+ * Structure: form 'decide': underline tabs (Care Plan, Ask Client when ask is set, Not Suitable), one POST form
+ *            per tab with only its own fields and submit button. form 'outcome': the Care Plan form without Consultation
  *            (action consult_outcome).
  *            Care Plan: one bordered group of switched parts, each a row with its title, a short meta line and
  *            a switch on the right; a part shows its fields only while its switch is on (CSS :has, no JS):
@@ -21,6 +21,7 @@
  *            The plan type is derived from the parts.
  *            Not Suitable: message for the client. Without ask, each decide submit points to Questions.
  *            After a rejected submit, the form (and tab) that was sent opens with its input. Load assets/js/tabs.js.
+ *            Sized for the review pad's left column: small tabs, fields, input groups and buttons.
  * Data: record, config (includes/assessments-data.php), products (catalog by ID), old (last rejected input),
  *       token, action (form URL), form ('decide' | 'outcome'; default 'decide'),
  *       ask (callable rendering the ask form, decide only; optional), doctor_name (Client Sees sender; optional).
@@ -68,6 +69,7 @@ $refills_field   = [
   'name'  => 'refills',
   'label' => 'Orders Allowed',
   'type'  => 'number',
+  'size'  => 'small',
   'min'   => 1,
   'max'   => $rx_rules['refills_max'],
   'value' => $old_or('refills', (string) $rx_rules['refills_default']),
@@ -77,6 +79,7 @@ $months_field    = [
   'name'    => 'valid_months',
   'label'   => 'Valid For',
   'type'    => 'select',
+  'size'    => 'small',
   'value'   => $old_or('valid_months', (string) $rx_rules['months_default']),
   'options' => array_map(
     static fn (int $months): array => ['value' => (string) $months, 'label' => $months . ' months'],
@@ -86,6 +89,7 @@ $months_field    = [
 $product_filter_field = [
   'id'           => 'assessment-product-filter',
   'label'        => 'Find a Product',
+  'size'         => 'small',
   'placeholder'  => 'Shampoo, serum, duo…',
   'autocomplete' => 'off',
 ];
@@ -94,6 +98,7 @@ $plan_message_field       = [
   'name'      => 'message',
   'label'     => 'Message for Client',
   'type'      => 'textarea',
+  'size'      => 'small',
   'rows'      => 3,
   'maxlength' => $text_max,
   'value'     => $old_for($plan_outcome, 'message'),
@@ -106,6 +111,7 @@ $unsuitable_message_field = [
   'name'      => 'message',
   'label'     => 'Message for Client',
   'type'      => 'textarea',
+  'size'      => 'small',
   'rows'      => 4,
   'maxlength' => $text_max,
   'value'     => $old_for('not_suitable', 'message'),
@@ -179,6 +185,7 @@ $plan_form = static function () use ($form, $action, $hidden_fields, $plan_outco
     'name'    => 'consult_mode',
     'label'   => 'Consultation Type',
     'type'    => 'select',
+    'size'    => 'small',
     'value'   => $old_for($plan_outcome, 'consult_mode'),
     'options' => array_merge(
       [['value' => '', 'label' => 'Choose a consultation']],
@@ -221,6 +228,7 @@ $plan_form = static function () use ($form, $action, $hidden_fields, $plan_outco
                       'id'        => 'assessment-rx-dosage-' . $product_id,
                       'name'      => 'rx_dosage[' . $product_id . ']',
                       'label'     => 'Dosage',
+                      'size'      => 'small',
                       'maxlength' => $rx_rules['dosage_max'],
                       'value'     => $rx_dosage,
                     ]); ?>
@@ -228,6 +236,7 @@ $plan_form = static function () use ($form, $action, $hidden_fields, $plan_outco
                       'id'        => 'assessment-rx-supply-' . $product_id,
                       'name'      => 'rx_supply[' . $product_id . ']',
                       'label'     => 'Days per Order',
+                      'size'      => 'small',
                       'value'     => $rx_supply,
                       'after'     => 'days',
                       'inputmode' => 'numeric',
@@ -307,6 +316,7 @@ $plan_form = static function () use ($form, $action, $hidden_fields, $plan_outco
           'label'         => 'Preview',
           'element'       => 'button',
           'type'          => 'button',
+          'size'          => 'small',
           'color'         => 'default',
           'aria_controls' => $preview_modal_id,
           'js_hook'       => 'js-component-modal-open',
@@ -315,6 +325,7 @@ $plan_form = static function () use ($form, $action, $hidden_fields, $plan_outco
           'label'   => $form === 'outcome' ? 'Save Outcome' : 'Save Care Plan',
           'element' => 'button',
           'type'    => 'submit',
+          'size'    => 'small',
           'color'   => 'primary',
           'class'   => 'flex-1',
         ]); ?>
@@ -355,6 +366,7 @@ $tab_items = [
               'label'   => 'Mark as Not Suitable',
               'element' => 'button',
               'type'    => 'submit',
+              'size'    => 'small',
               'color'   => 'primary',
               'class'   => 'w-full',
             ]); ?>
@@ -377,12 +389,11 @@ if ($ask === null) {
     <?php $plan_form(); ?>
   <?php else: ?>
     <?php component('tabs', [
-      'id'         => 'assessment-decision',
-      'label'      => 'Decision',
-      'variant'    => 'segmented',
-      'full_width' => true,
-      'items'      => $tab_items,
-      'active'     => $active,
+      'id'     => 'assessment-decision',
+      'label'  => 'Decision',
+      'size'   => 'small',
+      'items'  => $tab_items,
+      'active' => $active,
     ]); ?>
   <?php endif; ?>
 </div>

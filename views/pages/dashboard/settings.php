@@ -141,11 +141,10 @@ $team_members = [
   ['name' => 'Farid Hassan', 'email' => 'farid@wireland.my', 'role' => 'Operations'],
 ];
 
-$page_title    = $settings_sections[$section_key]['label'] . ' Settings';
+$page_title   = $settings_sections[$section_key]['label'] . ' Settings';
 // App layout heading: "Store Settings" reads clearer above the page than the section label alone.
-$page_heading  = $page_title;
-$page_subtitle = 'Manage store, payment, shipping and team settings.';
-$page_header   = [
+$page_heading = $page_title;
+$page_header  = [
   'title'    => $settings_sections[$section_key]['label'],
   'title_id' => 'settings-title',
 ];

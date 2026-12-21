@@ -12,8 +12,7 @@
 <?php foreach ($sections as $section_label => $section_rows): ?>
   <section class="queue-group mt-5 pt-5 border-t border-dashed border-tone-300
     first:border-0 first:mt-0 first:pt-0" aria-label="<?= e($section_label); ?>">
-    <h2 class="queue-group-title flex items-baseline gap-2 pb-2
-      font-semibold color-strong leading-tight">
+    <h2 class="queue-group-title flex items-baseline gap-2 pb-2 color-strong leading-tight">
       <?= e($section_label); ?>
       <span class="queue-group-count font-normal tabular-nums color-muted">
         <?php $group_count = count($section_rows); ?>

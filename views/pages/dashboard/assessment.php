@@ -3,24 +3,29 @@
 /**
  * Page: Dashboard assessment review
  * Purpose: One assessment: what the client answered, their photos and history, and the doctor's decision.
- * Structure: Header (IDs), status badges, flash. Below, two columns from lg:
- *            Main: Renewal (renewals only), Check-ins (each card ends with the doctor record it opened: Review
- *            Refill or Review Check-in opens the queue drawer where $follow_ups['can_decide'] allows, else Review on
- *            AS-… or Open in Follow-ups; a decided refill links to Follow-ups, as does the flash after it), then one
- *            card: Conversation (only when asked), a dashed divider, and Case Details (dashboard/assessment-story:
- *            the answers as one paragraph,
- *            each phrase ticks into Ask the Client; flags as alerts; then Photos: the previous round's on a
- *            renewal or concern, whose own photos sit in its Check-in). Then Client History (View Client Record; collapsed), Internal Notes (Add Note
- *            for the claiming doctor; collapsed) and All Answers (every question in full; collapsed).
- *            Pad (right sidebar from lg, top to bottom of the screen with a left border, no card; on mobile between
- *            that card and Client History): the one task the case allows now:
+ * Structure: Fit page ($page_fit) in the app/record frame, as Client Details. From lg two columns that scroll; below
+ *            lg they stack. Left (fixed width, border on its right, content area background): the client header as on
+ *            Client Details (48px avatar, h1 name, "30 years old, born <date> · Client since <month year>", the
+ *            assessment badges, who claimed or decided it, WhatsApp, Call and Profile (the client record), flash), then the pad. Right (fills the
+ *            rest): app/content-tabs, tabs that jump to the cards, then compact cards on a dotted tone-50 panel,
+ *            centred at max-w-2xl, by priority; cards that do not apply are left out:
+ *            Conversation (only when asked), Renewal (renewals only), Check-ins (each card ends with the doctor
+ *            record it opened: Review Refill or Review Check-in opens the queue drawer where
+ *            $follow_ups['can_decide'] allows, else Review on AS-… or Open in Follow-ups; a decided refill links to
+ *            Follow-ups, as does the flash after it), Case Details (dashboard/assessment-story: the answers as one
+ *            paragraph, each phrase ticks into Ask the Client; flags as alerts; then Photos: the previous round's on
+ *            a renewal or concern, whose own photos sit in its Check-in), Activity (a headline saying what the case
+ *            needs now, and a compact timeline: done steps checked; date and meta; days between steps on the line;
+ *            the open step last), Earlier Rounds, Internal Notes (when there
+ *            are notes or the case is the signed-in doctor's; Add Note for the claiming doctor), Contact (phone, email, address;
+ *            rows without a value skipped), Client History
+ *            and All Answers (every question in full).
+ *            Pad: the one task the case allows now:
  *            unclaimed (Claim; New, or Awaiting Client after a release, with "Released by" until claimed),
  *            claimed by another doctor (read only), awaiting client (the question and Add Demo Reply), in review
  *            by the signed-in doctor (Care Plan / Ask Client / Not Suitable; Client Sees opens from Preview in
  *            the plan footer), decided (summary, then Consultation Outcome while it is pending). Release sits in
  *            the pad's actions for the claiming doctor's undecided case (confirm modal, dashboard/assessment-release).
- *            Case summary at the bottom of the pad: a headline saying what the case needs now, and a compact
- *            timeline (done steps checked; date and meta; days between steps on the line; the open step last).
  *            Summary: a ready or active prescription has Stop Prescription (modal with a reason, any doctor);
  *            a stopped one shows the date, doctor and reason.
  *            Prototype: ?state= (includes/preview-states.php 'assessment') overlays sample workflow fields on GET
@@ -33,7 +38,8 @@
 
 // $page_current loads the review scripts and marks the Assessments nav link.
 $page_current = 'assessments';
-$page_flush   = true;
+// The page fills the content area: the pad and the case column scroll on their own.
+$page_fit     = true;
 $queue_label  = t('dashboard.nav.clinical.assessments');
 
 $assessments = require __DIR__ . '/../../../includes/assessments-state.php';
@@ -68,11 +74,18 @@ if ($record !== null) {
   $client      = array_merge($client, $client_live($record['client_id']));
 }
 $client_name = $client['name'] ?? ($record['client_id'] ?? '');
-// Client record link, only for clients in the Clients directory (the Workflow List demo clients are not listed).
-$client_ids  = array_column(require __DIR__ . '/../../../includes/dashboard-clients-data.php', 'id');
+// Client record link, only for clients in the Clients directory (a session registration may not be listed).
+$directory   = require __DIR__ . '/../../../includes/dashboard-clients-data.php';
+$client_ids  = array_column($directory, 'id');
 $client_url  = $record !== null && in_array($record['client_id'], $client_ids, true)
   ? client_url($record['client_id'])
   : '';
+// Who the client is (date of birth, address, client since) comes from the directory when they are listed there.
+if ($record !== null) {
+  $listed = array_search($record['client_id'], $client_ids, true);
+  $client = array_filter($client, static fn ($value): bool => $value !== '' && $value !== null)
+    + ($listed === false ? [] : $directory[$listed]);
+}
 $doctor_name  = $record !== null ? ($assessments['doctors'][$record['doctor'] ?? '']['name'] ?? '') : '';
 $is_mine      = $record !== null && $record['doctor'] === $assessments['signed_in'];
 $is_done      = $record !== null && in_array($record['status'], ['reviewed', 'not_suitable'], true);
@@ -90,16 +103,12 @@ $action_url   = $record !== null ? ($assessments['review_url'])($record['id']) :
 $page_title       = $record !== null ? $client_name . ' · Assessment' : 'Assessment Not Found';
 $page_description = 'Assessment review.';
 
-$page_header = [
-  'title'       => $record !== null ? $client_name : 'Assessment Not Found',
-  'title_id'    => 'assessment-title',
-  'description' => $record !== null
-    ? $record['id'] . ' · ' . $record['client_id'] . ' · Submitted ' . assessment_label_date($record['submitted'])
-    : 'This assessment is unavailable. Go back to ' . $queue_label . ' and choose another.',
+// Toolbar breadcrumbs: back to the queue, then this assessment's ID. The page renders its own h1 (client name).
+$page_app_title   = false;
+$page_breadcrumbs = [
+  ['label' => $queue_label, 'href' => $assessments['queue_url']],
+  ['label' => $record['id'] ?? 'Not Found'],
 ];
-if ($record !== null) {
-  $page_header['avatar'] = assessment_avatar($record, '64');
-}
 
 // Hidden fields shared by the small action forms (claim, demo reply).
 $action_form = static function (string $action, array $button) use ($record, $token, $action_url): void {
@@ -109,7 +118,7 @@ $action_form = static function (string $action, array $button) use ($record, $to
     <input type="hidden" name="action" value="<?= e($action); ?>">
     <input type="hidden" name="return" value="review">
     <input type="hidden" name="assessment_id" value="<?= e($record['id']); ?>">
-    <?php component('button', $button + ['element' => 'button', 'type' => 'submit']); ?>
+    <?php component('button', $button + ['element' => 'button', 'type' => 'submit', 'size' => 'small']); ?>
   </form>
   <?php
 };
@@ -126,6 +135,9 @@ $ask_note       = '';
 $can_ask        = false;
 $notes_card     = [];
 $stop_modal     = null;
+$client_photo    = [];
+$client_meta     = [];
+$contact_actions = [];
 $headline       = ['title' => '', 'text' => ''];
 $timeline_steps = [];
 $timeline_items = [];
@@ -278,15 +290,7 @@ if ($record !== null) {
 
   // Chip labels for Ask the Client: "Short · option".
   $chip_labels  = array_map(static fn (array $item): string => $item['short'] . ' · ' . $item['value'], $answer_items);
-  $client_phone = $client['phone'] ?? '';
-  $client_email = $client['email'] ?? '';
   $history_items = [
-    [
-      'label' => 'Phone',
-      'value' => $client_phone,
-      'href'  => $client_phone !== '' ? 'tel:' . preg_replace('/[^0-9+]/', '', $client_phone) : '',
-    ],
-    ['label' => 'Email', 'value' => $client_email, 'href' => $client_email !== '' ? 'mailto:' . $client_email : ''],
     // purchase_date is already a label (live summary).
     [
       'label' => 'Last Purchase',
@@ -609,7 +613,7 @@ if ($record !== null) {
       'answers'  => $chip_labels,
     ]);
   };
-  // Pad: the one task this state allows. The title names it.
+  // Pad: the one task this state allows. The title names it for assistive tech (the pad's aria-label).
   $pad_title = 'Decision';
   if ($is_open) {
     $pad_title = 'Next Step';
@@ -805,36 +809,20 @@ if ($record !== null) {
       ]);
     },
   ];
-  // Internal notes, collapsed by default; open again when a rejected note comes back for fixing.
-  $notes_open  = ($assessments['old']['action'] ?? '') === 'note';
-  $notes_count = count($record['notes']);
-  $notes_card  = [
-    'content_flush' => true,
-    'content'       => static function () use (
-      $record, $config, $assessments, $is_mine, $token, $action_url, $notes_open, $notes_count
-    ): void {
-      ?>
-      <h3 class="assessment-notes-heading text-lg color-strong">
-        <?php component('toggle-collapse', [
-          'label'       => 'Internal Notes',
-          'controls'    => 'assessment-notes-panel',
-          'expanded'    => $notes_open,
-          'count_label' => $notes_count > 0 ? $notes_count . ($notes_count === 1 ? ' note' : ' notes') : '',
-        ]); ?>
-      </h3>
-      <div id="assessment-notes-panel"<?= $notes_open ? '' : ' hidden'; ?> class="assessment-notes-panel pt-3">
-        <?php component('dashboard/assessment-notes', [
-          'notes'    => $record['notes'],
-          'doctors'  => $assessments['doctors'],
-          'can_add'  => $is_mine,
-          'record'   => $record,
-          'token'    => $token,
-          'action'   => $action_url,
-          'old'      => $assessments['old'],
-          'text_max' => $config['rules']['text_max'],
-        ]); ?>
-      </div>
-      <?php
+  // Internal notes: the doctors' notes on this case, and Add Note for the claiming doctor.
+  $notes_card = [
+    'title'   => 'Internal Notes',
+    'content' => static function () use ($record, $config, $assessments, $is_mine, $token, $action_url): void {
+      component('dashboard/assessment-notes', [
+        'notes'    => $record['notes'],
+        'doctors'  => $assessments['doctors'],
+        'can_add'  => $is_mine,
+        'record'   => $record,
+        'token'    => $token,
+        'action'   => $action_url,
+        'old'      => $assessments['old'],
+        'text_max' => $config['rules']['text_max'],
+      ]);
     },
   ];
   // Photo placeholders: one tile per view, labelled. Used by the check-in and Case Details.
@@ -923,27 +911,16 @@ if ($record !== null) {
       <?php
     },
   ];
-  // Every answer with its full question, collapsed by default (the story above covers the review).
+  // Every answer with its full question, for reference (Case Details covers the review).
   // Ticking happens in the story, so no checkboxes here.
   $answers_card = [
-    'content_flush' => true,
-    'content'       => static function () use ($answer_items, $config): void {
-      ?>
-      <h3 class="assessment-all-answers-heading text-lg color-strong">
-        <?php component('toggle-collapse', [
-          'label'    => 'All Answers',
-          'controls' => 'assessment-all-answers',
-          'expanded' => false,
-        ]); ?>
-      </h3>
-      <div id="assessment-all-answers" hidden class="assessment-all-answers-panel pt-3">
-        <?php component('dashboard/assessment-answers', [
-          'groups'   => $config['answer_groups'],
-          'items'    => array_values($answer_items),
-          'ask_form' => '',
-        ]); ?>
-      </div>
-      <?php
+    'title'   => 'All Answers',
+    'content' => static function () use ($answer_items, $config): void {
+      component('dashboard/assessment-answers', [
+        'groups'   => $config['answer_groups'],
+        'items'    => array_values($answer_items),
+        'ask_form' => '',
+      ]);
     },
   ];
   // Profile answers (sex, age), which the story leaves out; the story opens with them.
@@ -951,32 +928,24 @@ if ($record !== null) {
     $answer_items,
     static fn (array $item): bool => $item['group'] === 'profile',
   ), 'value'));
-  // Questions and Answers in one card: the conversation first (only when there is one), then the answers as one
-  // paragraph with the photos below. The hint says how to ask, or why asking isn't available.
+  // The questions asked and the client's replies; only once the doctor has asked.
+  $conversation_card = $record['thread'] === [] ? [] : [
+    'title'   => 'Conversation',
+    'content' => static function () use ($record, $doctor_name, $client_name, $about_labels): void {
+      component('dashboard/assessment-thread', [
+        'thread'      => $record['thread'],
+        'doctor_name' => $doctor_name,
+        'client_name' => $client_name,
+        'answers'     => $about_labels,
+      ]);
+    },
+  ];
+  // The answers as one paragraph with the photos below. The hint says how to ask, or why asking isn't available.
   $story_card = [
+    'title'   => 'Case Details',
     'content' => static function () use (
-      $answer_items, $story_templates, $can_ask, $ask_note, $photo_sets, $record, $doctor_name, $about_labels,
-      $client_name, $profile_label, $render_photos
+      $answer_items, $story_templates, $can_ask, $ask_note, $photo_sets, $profile_label, $render_photos
     ): void {
-      if ($record['thread'] !== []) {
-        ?>
-        <section class="assessment-questions mb-5 p-5 bg-tone-50 rounded-md"
-          aria-labelledby="assessment-questions-title">
-          <h3 id="assessment-questions-title" class="hidden assessment-section-title mb-4 text-lg font-medium color-strong">
-            Conversation
-          </h3>
-          <?php component('dashboard/assessment-thread', [
-            'thread'      => $record['thread'],
-            'doctor_name' => $doctor_name,
-            'client_name' => $client_name,
-            'answers'     => $about_labels,
-          ]); ?>
-        </section>
-        <?php
-      }
-      ?>
-      <h3 class="assessment-section-title mb-4 text-lg font-semibold color-strong">Case Details</h3>
-      <?php
       component('dashboard/assessment-story', [
         'items'     => array_values($answer_items),
         'templates' => $story_templates,
@@ -1003,71 +972,41 @@ if ($record !== null) {
       <?php
     },
   ];
-  // Client history, collapsed by default; the record link sits inside the panel.
+  // Client history: purchases and treatment. The client record link is Profile in the left header.
   $history_card = [
-    'content_flush' => true,
-    'content'       => static function () use ($history_items, $client_url): void {
-      ?>
-      <h3 class="assessment-history-heading text-lg color-strong">
-        <?php component('toggle-collapse', [
-          'label'    => 'Client History',
-          'controls' => 'assessment-history-panel',
-          'expanded' => false,
-        ]); ?>
-      </h3>
-      <div id="assessment-history-panel" hidden class="assessment-history-panel pt-3">
-        <?php component('facts', ['layout' => 'grid', 'items' => $history_items]); ?>
-        <?php if ($client_url !== ''): ?>
-          <div class="assessment-section-actions flex flex-wrap items-center gap-2 mt-4">
-            <?php component('button', [
-              'label' => 'View Client Record',
-              'href'  => $client_url,
-              'size'  => 'small',
-              'color' => 'default',
-            ]); ?>
-          </div>
-        <?php endif; ?>
-      </div>
-      <?php
+    'title'   => 'Client History',
+    'content' => static function () use ($history_items): void {
+      component('facts', ['layout' => 'grid', 'items' => $history_items]);
     },
   ];
-  // Earlier rounds of this assessment, collapsed by default.
+  // Earlier rounds of this assessment, newest first.
   $rounds_card = $round_items === [] ? [] : [
-    'content_flush' => true,
-    'content'       => static function () use ($round_items): void {
+    'title'   => 'Earlier Rounds (' . count($round_items) . ')',
+    'content' => static function () use ($round_items): void {
       ?>
-      <h3 class="assessment-rounds-heading text-lg font-semibold color-strong">
-        <?php component('toggle-collapse', [
-          'label'    => 'Earlier Rounds (' . count($round_items) . ')',
-          'controls' => 'assessment-rounds-panel',
-          'expanded' => false,
-        ]); ?>
-      </h3>
-      <div id="assessment-rounds-panel" hidden class="assessment-rounds-panel pt-3">
-        <ol class="assessment-rounds grid gap-3" role="list">
-          <?php foreach ($round_items as $round): ?>
-            <li class="assessment-round grid gap-1 p-4 rounded-lg bg-tone-50">
-              <div class="assessment-round-header flex flex-wrap items-center gap-2">
-                <p class="assessment-round-title text-base font-medium color-strong"><?= e($round['title']); ?></p>
-                <?php if ($round['current']): ?>
-                  <?php component('badge', ['label' => 'Current Plan', 'tone' => 'positive']); ?>
-                <?php endif; ?>
+      <ol class="assessment-rounds grid gap-3" role="list">
+        <?php foreach ($round_items as $round): ?>
+          <li class="assessment-round grid gap-1 p-4 rounded-lg bg-tone-50">
+            <div class="assessment-round-header flex flex-wrap items-center gap-2">
+              <p class="assessment-round-title text-base font-medium color-strong"><?= e($round['title']); ?></p>
+              <?php if ($round['current']): ?>
+                <?php component('badge', ['label' => 'Current Plan', 'tone' => 'positive']); ?>
+              <?php endif; ?>
+            </div>
+            <p class="assessment-round-meta text-xs color-muted"><?= e($round['meta']); ?></p>
+            <p class="assessment-round-plan mt-1 text-base color-default"><?= e($round['plan']); ?></p>
+            <?php if ($round['rx'] !== null): ?>
+              <div class="assessment-round-rx flex flex-wrap items-center gap-2 text-xs tabular-nums color-muted">
+                <?= e($round['rx']['id']); ?>
+                <?php component('badge', $round['rx']['status']); ?>
               </div>
-              <p class="assessment-round-meta text-xs color-muted"><?= e($round['meta']); ?></p>
-              <p class="assessment-round-plan mt-1 text-base color-default"><?= e($round['plan']); ?></p>
-              <?php if ($round['rx'] !== null): ?>
-                <div class="assessment-round-rx flex flex-wrap items-center gap-2 text-xs tabular-nums color-muted">
-                  <?= e($round['rx']['id']); ?>
-                  <?php component('badge', $round['rx']['status']); ?>
-                </div>
-              <?php endif; ?>
-              <?php if ($round['message'] !== ''): ?>
-                <p class="assessment-round-message mt-1 text-xs text-pretty color-muted"><?= e($round['message']); ?></p>
-              <?php endif; ?>
-            </li>
-          <?php endforeach; ?>
-        </ol>
-      </div>
+            <?php endif; ?>
+            <?php if ($round['message'] !== ''): ?>
+              <p class="assessment-round-message mt-1 text-xs text-pretty color-muted"><?= e($round['message']); ?></p>
+            <?php endif; ?>
+          </li>
+        <?php endforeach; ?>
+      </ol>
       <?php
     },
   ];
@@ -1087,29 +1026,6 @@ if ($record !== null) {
     },
   ];
 
-  // Content blocks render as plain sections (no card chrome), split by a top divider. Takes the same keys as the
-  // card arrays above: title, content, actions, content_flush (the block draws its own toggle heading).
-  $render_section = static function (array $section): void {
-    $title   = $section['title'] ?? '';
-    $flush   = $section['content_flush'] ?? false;
-    $actions = $section['actions'] ?? null;
-    ?>
-    <section class="assessment-section <?= $flush ? 'py-4 first:pt-0' : 'py-5 first:pt-0'; ?> border-t border-tone-200 first:border-0">
-      <?php if ($title !== ''): ?>
-        <h3 class="assessment-section-title mb-4 text-lg font-semibold color-warning"><?= e($title); ?></h3>
-      <?php endif; ?>
-      <?php $section['content'](); ?>
-      <?php if (is_callable($actions)): ?>
-        <div class="assessment-section-actions flex flex-wrap items-center gap-2 mt-4"><?php $actions(); ?></div>
-      <?php endif; ?>
-    </section>
-    <?php
-  };
-
-  $show_notes = $record['notes'] !== [] || $is_mine;
-
-  // Header: the assessment and client IDs.
-  $page_header['description'] = $record['id'] . ' · ' . $record['client_id'];
 
   // Case summary. Days count from the session's today; the clinic's waiting days tone the open step.
   $today      = $assessments['today'];
@@ -1271,107 +1187,167 @@ if ($record !== null) {
       'done'  => empty($step['open']),
     ];
   }
-}
-?>
-<section class="assessment assessment-review px-4 py-5 md:p-5 lg:grid lg:grid-cols-[minmax(0,1fr)_26rem]
-  lg:grid-rows-[repeat(3,auto)_1fr] lg:min-h-dvh lg:py-0 lg:px-0" aria-labelledby="assessment-title">
-  <?php // Content column surface: white, runs to the sidebar edge, border on the pad side. ?>
-  <div class="assessment-content-surface hidden lg:block lg:col-start-1 lg:row-start-1 lg:row-span-4
-    border-r border-tone-200" aria-hidden="true"></div>
-  <div class="assessment-top lg:col-start-1 lg:row-start-1 lg:px-5 lg:pt-5">
-    <?php if ($record !== null): ?>
-      <div class="assessment-badges flex flex-wrap items-center gap-2 mb-3">
-        <?php component('badge', $config['statuses'][$record['status']]); ?>
-        <?php if ($round_label !== ''): ?>
-          <?php component('badge', ['label' => $round_label, 'tone' => 'info']); ?>
-        <?php endif; ?>
-        <?php if ($record['replied']): ?>
-          <?php component('badge', ['label' => 'Client Replied', 'tone' => 'info', 'variant' => 'solid']); ?>
-        <?php endif; ?>
-        <?php if ($doctor_name !== ''): ?>
-          <span class="assessment-owner text-xs color-muted">
-            <?= e(($is_done ? 'Decided by ' : ($is_mine ? 'Claimed by you · ' : 'Claimed by ')) . $doctor_name); ?>
-          </span>
-        <?php elseif ($previous_name !== ''): ?>
-          <span class="assessment-previous text-xs color-muted">Last reviewed by <?= e($previous_name); ?></span>
-        <?php endif; ?>
-      </div>
-    <?php endif; ?>
 
-    <?php if ($record !== null): ?>
-      <?php component('dashboard/assessment-release', [
+  // Client header: gender avatar, "30 years old, born 14 Dec 1995 · Client since Oct 2026" (parts not recorded are
+  // left out), and WhatsApp and Call (Malaysian number, leading 0 → 60), as on the client page.
+  $client_photo    = client_avatar($client['sex'] ?? '', '48');
+  $date_of_birth   = (string) ($client['date_of_birth'] ?? '');
+  $registered_on   = (string) ($client['registered_on'] ?? '');
+  $client_meta     = array_filter([
+    'age'   => $date_of_birth !== '' ? [
+      'text'       => (new DateTimeImmutable($date_of_birth))->diff(new DateTimeImmutable('today'))->y
+        . ' years old, born ',
+      'date'       => $date_of_birth,
+      'date_label' => (new DateTimeImmutable($date_of_birth))->format('j M Y'),
+    ] : null,
+    'since' => $registered_on !== '' ? [
+      'text'       => 'Client since ',
+      'date'       => $registered_on,
+      'date_label' => (new DateTimeImmutable($registered_on))->format('M Y'),
+    ] : null,
+  ]);
+  $client_dial     = preg_replace('/[^0-9+]/', '', (string) ($client['phone'] ?? ''));
+  $contact_actions = array_merge(
+    $client_dial === '' ? [] : [
+      ['label' => 'WhatsApp', 'href' => 'https://wa.me/' . preg_replace('/^0/', '60', ltrim($client_dial, '+')),
+        'icon' => 'whatsapp-line'],
+      ['label' => 'Call', 'href' => 'tel:' . $client_dial, 'icon' => 'phone-line'],
+    ],
+    // A client outside the Clients directory has no record to open: the button stays, disabled.
+    $record === null ? [] : [$client_url !== ''
+      ? ['label' => 'Profile', 'href' => $client_url, 'icon' => 'user-line']
+      : ['label' => 'Profile', 'element' => 'button', 'disabled' => true, 'icon' => 'user-line']],
+  );
+
+  // Contact: phone, email and address as the client page shows them; rows without a value are skipped.
+  $malaysia_states = require __DIR__ . '/../../../includes/malaysia-states.php';
+  $address         = $client['address'] ?? null;
+  $contact_items   = [
+    [
+      'label' => 'Phone',
+      'value' => $client['phone'] ?? '',
+      'href'  => ($client['phone'] ?? '') !== '' ? 'tel:' . preg_replace('/[^0-9+]/', '', $client['phone']) : '',
+    ],
+    [
+      'label' => 'Email',
+      'value' => $client['email'] ?? '',
+      'href'  => ($client['email'] ?? '') !== '' ? 'mailto:' . $client['email'] : '',
+    ],
+    ...($address === null ? [] : [
+      ['label' => 'Address', 'value' => $address['street'] . ', ' . $address['city']],
+      ['label' => 'Postcode', 'value' => $address['postcode']],
+      ['label' => 'District', 'value' => $address['district'] ?? ''],
+      ['label' => 'State', 'value' => $malaysia_states[$address['state']] ?? ''],
+    ]),
+  ];
+  $contact_card    = [
+    'title'   => 'Contact',
+    'content' => static function () use ($contact_items): void {
+      component('facts', ['layout' => 'grid', 'columns' => 2, 'value_tone' => 'default', 'items' => $contact_items]);
+    },
+  ];
+  // Activity: what the case needs now, then the steps so far (the open step last).
+  $activity_card   = [
+    'title'   => 'Activity',
+    'content' => static function () use ($headline, $timeline_items): void {
+      ?>
+      <p class="assessment-headline text-base font-medium text-balance color-strong"><?= e($headline['title']); ?></p>
+      <p class="assessment-headline-text mt-1 text-sm text-pretty color-muted"><?= e($headline['text']); ?></p>
+      <?php component('timeline', [
+        'items' => $timeline_items,
+        'size'  => 'compact',
+        'class' => 'assessment-timeline mt-4',
+      ]); ?>
+      <?php
+    },
+  ];
+
+  // Cards on the right, by what the doctor needs first: the live exchange, why this round exists, the case itself,
+  // then this case's history and notes, the client's wider history, and every answer for reference.
+  // Cards that do not apply to this case are left out.
+  $show_notes   = $record['notes'] !== [] || $is_mine;
+  $review_cards = array_values(array_filter([
+    ['id' => 'conversation', 'label' => 'Conversation', 'card' => $conversation_card],
+    ['id' => 'renewal', 'label' => 'Renewal', 'card' => $renewal_card],
+    ['id' => 'check-ins', 'label' => 'Check-ins', 'card' => $checkins_card],
+    ['id' => 'case', 'label' => 'Case Details', 'card' => $story_card],
+    ['id' => 'activity', 'label' => 'Activity', 'card' => $activity_card],
+    ['id' => 'rounds', 'label' => 'Earlier Rounds', 'card' => $rounds_card],
+    ['id' => 'notes', 'label' => 'Notes', 'card' => $show_notes ? $notes_card : []],
+    ['id' => 'contact', 'label' => 'Contact', 'card' => $contact_card],
+    ['id' => 'history', 'label' => 'Client History', 'card' => $history_card],
+    ['id' => 'answers', 'label' => 'All Answers', 'card' => $answers_card],
+  ], static fn (array $item): bool => $item['card'] !== []));
+}
+// Record frame: client header, pad, then the cards behind scroll tabs; drawers and the stop modal after.
+$owner_note  = '';
+if ($record !== null && $doctor_name !== '') {
+  $owner_note = ($is_done ? 'Decided by ' : ($is_mine ? 'Claimed by you · ' : 'Claimed by ')) . $doctor_name;
+} elseif ($record !== null && $previous_name !== '') {
+  $owner_note = 'Last reviewed by ' . $previous_name;
+}
+$record_view = [
+  'header' => [
+    'title'    => $record !== null ? $client_name : 'Assessment Not Found',
+    'title_id' => 'assessment-title',
+    'photo'    => $client_photo,
+    'meta'     => $client_meta,
+    'badges'   => $record === null ? [] : array_values(array_filter([
+      $config['statuses'][$record['status']],
+      $round_label !== '' ? ['label' => $round_label, 'tone' => 'info'] : null,
+      $record['replied'] ? ['label' => 'Client Replied', 'tone' => 'info', 'variant' => 'solid'] : null,
+    ])),
+    'note'     => $owner_note,
+    'missing'  => $record === null ? 'This assessment is unavailable.' : '',
+    'actions'  => $contact_actions,
+    // The release modal is a dialog (no space in the column); the flash is the only visible notice.
+    'extra'    => $record === null ? null : static function () use ($release_item, $token, $action_url,
+      $assessments): void {
+      component('dashboard/assessment-release', [
         'id'         => 'assessment-release',
         'item'       => $release_item,
         'token'      => $token,
         'action_url' => $action_url,
         'return'     => 'review',
-      ]); ?>
-
-      <?php if ($assessments['flash'] !== null): ?>
-        <?php component('alert', [
+      ]);
+      if ($assessments['flash'] !== null) {
+        component('alert', [
           'tone'  => $assessments['flash']['tone'],
           'title' => $assessments['flash']['title'],
           'role'  => $assessments['flash']['tone'] === 'negative' ? 'alert' : 'status',
-          'class' => 'assessment-notice mt-5',
-        ]); ?>
-      <?php endif; ?>
-    <?php endif; ?>
-  </div>
-
-  <?php if ($record !== null): ?>
-    <div class="assessment-main lg:col-start-1 lg:row-start-2 lg:px-5">
-      <?php if ($renewal_card !== []): ?>
-        <?php $render_section($renewal_card); ?>
-      <?php endif; ?>
-      <?php if ($checkins_card !== []): ?>
-        <?php $render_section($checkins_card); ?>
-      <?php endif; ?>
-      <?php $render_section($story_card); ?>
-    </div>
-
-    <aside class="assessment-pad -mx-4 px-4 py-5 border-y border-tone-200 bg-tone-50 md:-mx-5 md:px-5 lg:col-start-2
-      lg:row-start-1 lg:row-span-4 lg:mx-0 lg:border-y-0" aria-labelledby="assessment-pad-title">
-      <h2 id="assessment-pad-title" class="assessment-pad-title text-lg font-medium color-strong">
-        <?= e($decision_pad['title']); ?>
-      </h2>
-      <div class="assessment-pad-content mt-5"><?php $decision_pad['content'](); ?></div>
+          'class' => 'assessment-notice',
+        ]);
+      }
+    },
+  ],
+  'side'   => $record === null ? null : static function () use ($decision_pad): void {
+    ?>
+    <aside class="app-record-section assessment-pad p-5" aria-label="<?= e($decision_pad['title']); ?>">
+      <div class="assessment-pad-content"><?php $decision_pad['content'](); ?></div>
       <?php if (is_callable($decision_pad['actions'])): ?>
         <div class="assessment-pad-actions flex flex-wrap items-center gap-2 mt-5 pt-5 border-t border-tone-200">
           <?php $decision_pad['actions'](); ?>
         </div>
       <?php endif; ?>
-
-      <div class="assessment-summary mt-8 pt-5 border-t border-tone-200">
-        <p class="assessment-headline text-lg font-medium text-balance color-strong"><?= e($headline['title']); ?></p>
-        <p class="assessment-headline-text mt-1 text-base text-pretty color-default"><?= e($headline['text']); ?></p>
-        <?php component('timeline', [
-          'items' => $timeline_items,
-          'size'  => 'compact',
-          'class' => 'assessment-timeline mt-5',
-        ]); ?>
-      </div>
     </aside>
-
-    <div class="assessment-details mt-5 lg:col-start-1 lg:row-start-3 lg:mt-0 lg:px-5 lg:pb-5">
-      <?php if ($rounds_card !== []): ?>
-        <?php $render_section($rounds_card); ?>
-      <?php endif; ?>
-      <?php $render_section($history_card); ?>
-      <?php if ($show_notes): ?>
-        <?php $render_section($notes_card); ?>
-      <?php endif; ?>
-      <?php $render_section($answers_card); ?>
-    </div>
-
-    <?php foreach ($checkin_reviews as $item): ?>
-      <?php component('dashboard/queue-drawer', ['item' => $item, 'follow_ups' => $follow_ups]); ?>
-    <?php endforeach; ?>
-
-    <?php if ($stop_modal !== null): ?>
-      <?php component('modal', $stop_modal); ?>
-    <?php endif; ?>
-  <?php endif; ?>
-</section>
+    <?php
+  },
+  'tabs'   => $record === null ? [] : [
+    'id'       => 'assessment-card',
+    'label'    => 'Assessment details',
+    'sections' => $review_cards,
+  ],
+  'after'  => $record === null ? null : static function () use ($checkin_reviews, $follow_ups, $stop_modal): void {
+    foreach ($checkin_reviews as $item) {
+      component('dashboard/queue-drawer', ['item' => $item, 'follow_ups' => $follow_ups]);
+    }
+    if ($stop_modal !== null) {
+      component('modal', $stop_modal);
+    }
+  },
+];
+?>
+<?php component('app/record', $record_view); ?>
 
 <?php if ($record !== null): ?>
   <?php component('preview-switcher', ['group' => 'assessment']); ?>

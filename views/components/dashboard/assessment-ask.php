@@ -10,6 +10,7 @@
  *            its answer) and updates the hint. Without JS, chips from a rejected submit still post.
  * Data: record, token, action (form URL), old (last rejected input), text_max, form_id,
  *       answers (question ID => "Short · answer" chip label).
+ *       Sized for the review pad's left column: small question field and Send Question button.
  */
 $record   = $record ?? [];
 $token    = $token ?? '';
@@ -36,6 +37,7 @@ $render_chip = static function (string $about, string $label): void {
     <input type="hidden" name="about[]" value="<?= e($about); ?>">
     <?php component('chip', [
       'label'        => $label,
+      'size'         => 'xs',
       'removable'    => true,
       'remove_label' => 'Remove ' . $label,
       'value'        => $about,
@@ -50,6 +52,7 @@ $question_field = [
   'name'        => 'question',
   'label'       => 'Question for Client',
   'type'        => 'textarea',
+  'size'        => 'small',
   'rows'        => 3,
   'maxlength'   => $text_max,
   'placeholder' => 'Type a question',
@@ -68,6 +71,7 @@ $send_button    = [
   'label'   => 'Send Question',
   'element' => 'button',
   'type'    => 'submit',
+  'size'    => 'small',
   'color'   => 'primary',
 ];
 ?>

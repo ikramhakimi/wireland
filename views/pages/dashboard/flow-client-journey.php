@@ -7,9 +7,8 @@ $page_description = 'Diagrams from the client journey docs. Select a blue step t
 $page_current     = 'flow-client-journey';
 
 $page_header = [
-  'title'       => $page_title,
-  'title_id'    => $page_current . '-title',
-  'description' => $page_description,
+  'title'    => $page_title,
+  'title_id' => $page_current . '-title',
 ];
 
 // Each doc with its diagram node id => demo screen. Nodes missing from a diagram are skipped.

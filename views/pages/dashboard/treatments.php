@@ -3,8 +3,8 @@
 $page_title        = 'Treatments';
 $page_description  = 'Manage treatments shown on the website.';
 $page_current      = 'treatments';
-$page_subtitle     = 'Manage treatment pages shown on the website.';
 $page_flush        = true;
+$page_full_width   = true;
 $treatments        = require __DIR__ . '/../../../includes/dashboard-treatments-data.php';
 
 $params = [];
@@ -98,11 +98,40 @@ $type_field  = [
     array_map(static fn (string $name): array => ['value' => $name, 'label' => $name], $types)
   ),
 ];
-$view_class  = 'data-table-view flex items-center gap-1 min-h-8 leading-8 px-2.5 text-base whitespace-nowrap rounded-md '
-  . 'focus-visible:outline-2 focus-visible:outline-blue-800';
-$view_states = [
-  'current' => 'bg-tone-100 color-strong ring-1 ring-inset ring-tone-300',
-  'default' => 'color-default hover:bg-tone-100 hover:color-strong',
+// Views sit in the layout subtoolbar, which stays put while the table scrolls.
+$page_tabs   = [
+  'id'            => 'treatments-views',
+  'label'         => 'Status views',
+  'mode'          => 'links',
+  'active'        => 'all',
+  'count_variant' => 'plain',
+  'items'         => [],
+];
+foreach ($status_views as $view) {
+  $view_key = $view['value'] === '' ? 'all' : $view['value'];
+
+  $page_tabs['items'][$view_key] = [
+    'label' => $view['label'],
+    'href'  => $page_url(1, ['status' => $view['value']]),
+    'count' => $status_counts[$view['value']] ?? 0,
+  ];
+  if ($status === $view['value']) {
+    $page_tabs['active'] = $view_key;
+  }
+}
+
+// Filters sit at the end of the subtoolbar; the navigation finder owns the search, so keep it and the view
+// when a filter changes.
+$page_filters = [
+  'action' => asset_url('dashboard/treatments/'),
+  'label'  => 'Filter treatments',
+  'hidden' => [
+    'q'      => $query,
+    'status' => $status,
+  ],
+  'fields' => [
+    $type_field,
+  ],
 ];
 
 // Cells pad themselves instead of using a gap, so the column dividers sit centred between columns.
@@ -120,43 +149,9 @@ $edit_url   = asset_url('dashboard/treatment-edit/');
 <section class="@container min-w-0" aria-labelledby="treatments-title">
   <div id="treatments-table"
     class="data-table @container text-base js-component-ui-overview-table">
-    <div class="data-table-toolbar flex flex-wrap items-center justify-between gap-x-4 gap-y-3 mx-5 my-2">
-      <nav aria-label="Status views" class="data-table-views min-w-0 max-w-full overflow-x-auto">
-        <ul class="data-table-view-list flex gap-1" role="list">
-          <?php foreach ($status_views as $view): ?>
-            <?php
-            $is_current = $status === $view['value'];
-            $view_url   = $page_url(1, ['status' => $view['value']]) . '#treatments-table';
-            $view_count = $status_counts[$view['value']] ?? 0;
-            ?>
-            <li>
-              <a href="<?= e($view_url); ?>" <?= $is_current ? 'aria-current="page"' : ''; ?>
-                class="<?= e($view_class . ' ' . $view_states[$is_current ? 'current' : 'default']); ?>">
-                <?= e($view['label']); ?>
-                <span class="data-table-view-count font-normal tabular-nums color-muted"><?= e($view_count); ?></span>
-              </a>
-            </li>
-          <?php endforeach; ?>
-        </ul>
-      </nav>
-
-      <form method="get" action="<?= asset_url('dashboard/treatments/'); ?>" aria-label="Filter treatments"
-        class="data-table-filters flex gap-2 w-full min-w-0 sm:w-auto js-component-ui-overview-filters">
-        <?php // The navigation finder owns the search; keep it and the status view when the type filter changes. ?>
-        <?php foreach (['q' => $query, 'status' => $status] as $name => $value): ?>
-          <?php if ($value !== ''): ?>
-            <input type="hidden" name="<?= e($name); ?>" value="<?= e($value); ?>">
-          <?php endif; ?>
-        <?php endforeach; ?>
-        <div class="data-table-filter shrink-0">
-          <?php component('forms/field', $type_field); ?>
-        </div>
-      </form>
-    </div>
-
     <?php // The page scrolls in the window; the column header sticks to the top of the viewport from lg. ?>
     <div class="data-table-scroll">
-      <div class="data-table-header hidden @3xl:flex lg:sticky lg:top-0 lg:z-1 bg-tone-50 border-y border-tone-200">
+      <div class="data-table-header hidden @3xl:flex lg:sticky lg:top-0 lg:z-1 bg-tone-50 border-b border-tone-200">
         <div class="data-table-header-row flex items-center w-full px-2 text-sm font-medium color-muted">
           <div aria-hidden="true" class="data-table-headings hidden flex-1 min-w-0 divide-x divide-tone-200 @3xl:flex">
             <?php foreach ($columns as $label => $class): ?>

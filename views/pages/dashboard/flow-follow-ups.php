@@ -7,9 +7,8 @@ $page_description = 'Diagrams from docs/flow-follow-ups.md. Select a blue step t
 $page_current     = 'flow-follow-ups';
 
 $page_header = [
-  'title'       => $page_title,
-  'title_id'    => $page_current . '-title',
-  'description' => $page_description,
+  'title'    => $page_title,
+  'title_id' => $page_current . '-title',
 ];
 
 // Diagram node id => demo screen. Nodes missing from the diagram are skipped.

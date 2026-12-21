@@ -3,11 +3,13 @@
 /**
  * Page: Dashboard client record
  * Purpose: One client across the operations loop: record, orders, follow-ups, assessments and prescriptions.
- * Structure: Flush page; two columns from lg, at least the viewport tall. Left (fixed width, border on its
- *            right; content sticky from lg): the client header (48px avatar, name, "30 years old,
- *            born <date> · Client since <month year>" without the parts not recorded, assessment badge, ID), Contact
+ * Structure: Fit page ($page_fit) in the app/record frame: two columns that scroll on their own; the toolbar
+ *            breadcrumbs lead back to Clients. Left (fixed width, border on its right): the client header (48px
+ *            avatar, h1 name, "30 years old, born <date> · Client since <month year>" without the parts not
+ *            recorded, assessment badge, WhatsApp and Call), Contact
  *            (phone, email as links, address, postcode, district, state) as facts rows, rows without a value skipped;
- *            everything else lives in the cards. Right (fills the rest, content centred at max-w-3xl): compact cards,
+ *            everything else lives in the cards. Right (fills the rest): app/content-tabs, tabs that jump to the cards,
+ *            then the cards on a dotted tone-50 panel, centred at max-w-2xl: compact cards,
  *            Clinic always first, then those with data first, then empty ones; priority order within each: Assessment
  *            (the client's one assessment: a case overview, the newest round's answers as one plain paragraph via
  *            dashboard/assessment-story, then its rounds, current first, with reason, date, plan version, doctor and
@@ -25,7 +27,9 @@
 $page_title       = 'Client Details';
 $page_description = 'Read-only client record.';
 $page_current     = 'clients';
-$page_flush       = true;
+// The page fills the content area: the client column and the cards scroll on their own; it renders its own h1.
+$page_fit         = true;
+$page_app_title   = false;
 $directory        = require __DIR__ . '/../../../includes/dashboard-clients-state.php';
 $client_id        = is_string($_GET['id'] ?? null) ? $_GET['id'] : '';
 $selected_client  = null;
@@ -41,9 +45,11 @@ if ($selected_client === null) {
   http_response_code(404);
 }
 
-// App layout heading: the client's name. The sidebar card keeps the photo, meta and status.
-$page_heading    = $selected_client['name'] ?? 'Client Not Found';
-$page_heading_id = 'client-title';
+// Toolbar breadcrumbs: back to Clients, then this record's ID.
+$page_breadcrumbs = [
+  ['label' => 'Clients', 'href' => asset_url('dashboard/clients/')],
+  ['label' => $selected_client['id'] ?? 'Not Found'],
+];
 
 // Topbar: no finder, no Register Client.
 $page_topbar = [
@@ -400,7 +406,7 @@ $prescriptions_card = [
               </li>
             <?php endforeach; ?>
           </ul>
-          <?php component('facts', ['layout' => 'inline', 'items' => $item['facts']]); ?>
+          <?php component('facts', ['layout' => 'inline', 'value_tone' => 'default', 'items' => $item['facts']]); ?>
           <div class="client-prescription-actions flex">
             <?php component('button', [
               'label'      => 'View ' . $item['assessment'],
@@ -449,7 +455,7 @@ $sidebar_contact  = $selected_client === null ? [] : [
   ...$address_rows,
 ];
 $sidebar_sections = [
-  ['id' => 'client-contact-title', 'title' => 'Contact', 'items' => $sidebar_contact],
+  ['id' => 'client-contact-title', 'title' => 'Contact', 'items' => $sidebar_contact, 'title_hidden' => true],
 ];
 // Header line under the name: "30 years old, born 14 Dec 1995 · Client since Oct 2026". Either part is left out
 // when not recorded.
@@ -486,7 +492,12 @@ $clinic_card      = [
       return;
     }
 
-    component('facts', ['layout' => 'grid', 'columns' => 3, 'items' => $clinic_facts]);
+    component('facts', [
+      'layout'     => 'grid',
+      'columns'    => 3,
+      'value_tone' => 'default',
+      'items'      => $clinic_facts,
+    ]);
   },
 ];
 // Assessment status badge under the name, same labels and tones as the Clients list.
@@ -500,7 +511,14 @@ $status_badge     = $selected_client === null ? null : [
   'tone'  => $assessment_tones[$selected_client['assessment']] ?? 'neutral',
 ];
 // Gender avatar, same as the Clients list; matches the photo slot on the doctor profile.
-$photo            = client_avatar($selected_client['sex'] ?? '', '48', 'client-photo shrink-0 mb-3');
+$photo            = client_avatar($selected_client['sex'] ?? '', '48');
+// Reach the client: WhatsApp (Malaysian number, leading 0 → 60) and Call. None for a missing record.
+$client_phone     = preg_replace('/[^0-9+]/', '', (string) ($selected_client['phone'] ?? ''));
+$client_whatsapp  = preg_replace('/^0/', '60', ltrim($client_phone, '+'));
+$contact_actions  = $client_phone === '' ? [] : [
+  ['label' => 'WhatsApp', 'href' => 'https://wa.me/' . $client_whatsapp, 'icon' => 'whatsapp-line'],
+  ['label' => 'Call', 'href' => 'tel:' . $client_phone, 'icon' => 'phone-line'],
+];
 
 // Right column: Clinic always first, then cards with data, then empty ones; priority order within each group.
 $activity_cards = [
@@ -517,67 +535,23 @@ $activity_cards = array_merge(
   array_filter($activity_cards, static fn (array $item): bool => !$item['has_data']),
 );
 
+// Record frame: header and Contact on the left, the cards behind scroll tabs on the right.
+$record_view = [
+  'header'   => [
+    'title'    => $selected_client['name'] ?? 'Client Not Found',
+    'title_id' => 'client-title',
+    'photo'    => $selected_client !== null ? $photo : [],
+    'meta'     => $client_meta,
+    'badges'   => $status_badge !== null ? [$status_badge] : [],
+    'missing'  => $selected_client === null ? 'This client record is unavailable.' : '',
+    'actions'  => $contact_actions,
+  ],
+  'sections' => $sidebar_sections,
+  'tabs'     => $selected_client === null ? [] : [
+    'id'       => 'client-card',
+    'label'    => 'Client details',
+    'sections' => $activity_cards,
+  ],
+];
 ?>
-<section class="client-page lg:flex"
-  aria-labelledby="client-title">
-  <div class="client-sidebar min-w-0 lg:w-100 lg:shrink-0 lg:border-r lg:border-tone-200">
-    <?php // Sticky with a small top offset (top-2.5) while the cards scroll. ?>
-    <div class="client-sidebar-inner lg:sticky lg:top-2.5">
-      <div class="client-sidebar-header p-4">
-        <header class="section-header">
-          <?php if ($selected_client !== null): ?>
-            <?php component('thumbnail', $photo); ?>
-          <?php endif; ?>
-          <?php if ($client_meta !== []): ?>
-            <p class="client-meta mt-1 text-sm text-pretty color-muted">
-              <?php foreach (array_values($client_meta) as $index => $part): ?>
-                <?php if ($index > 0): ?>
-                  <span class="client-meta-divider" aria-hidden="true">·</span>
-                <?php endif; ?>
-                <span class="client-meta-item"><?= e($part['text']); ?><time datetime="<?= e($part['date']); ?>"><?=
-                  e($part['date_label']);
-                ?></time></span>
-              <?php endforeach; ?>
-            </p>
-          <?php endif; ?>
-          <?php if ($status_badge !== null): ?>
-            <div class="client-status mt-3">
-              <?php component('badge', $status_badge); ?>
-            </div>
-          <?php endif; ?>
-          <p class="section-description <?= $status_badge !== null ? 'mt-2' : ''; ?> text-sm color-muted">
-            <?= e($selected_client !== null
-              ? $selected_client['id'] . ' · Client record'
-              : 'This client record is unavailable.'); ?>
-          </p>
-        </header>
-      </div>
-      <?php foreach ($sidebar_sections as $sidebar_section): ?>
-        <?php if ($sidebar_section['items'] !== []): ?>
-          <section class="client-sidebar-section p-4"
-            aria-labelledby="<?= e($sidebar_section['id']); ?>">
-            <div id="<?= e($sidebar_section['id']); ?>" class="hidden client-sidebar-title text-sm color-muted">
-              <?= e($sidebar_section['title']); ?>
-            </div>
-            <?php component('facts', [
-              'layout'      => 'rows',
-              'label_width' => 'third',
-              'size'        => 'compact',
-              'dividers'    => false,
-              'items'       => $sidebar_section['items'],
-            ]); ?>
-          </section>
-        <?php endif; ?>
-      <?php endforeach; ?>
-    </div>
-  </div>
-  <?php if ($selected_client !== null): ?>
-    <div class="client-main flex-1 min-w-0 p-4 border-t border-tone-200 lg:border-t-0">
-      <div class="client-activity grid gap-4 max-w-3xl mx-auto">
-        <?php foreach ($activity_cards as $activity_card): ?>
-          <?php component('card', $activity_card['card']); ?>
-        <?php endforeach; ?>
-      </div>
-    </div>
-  <?php endif; ?>
-</section>
+<?php component('app/record', $record_view); ?>

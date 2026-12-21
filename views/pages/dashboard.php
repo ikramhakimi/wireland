@@ -31,9 +31,8 @@ $product_sales = [
 ];
 
 $page_header = [
-  'title'       => $page_title,
-  'title_id'    => 'dashboard-title',
-  'description' => 'The numbers behind your business.',
+  'title'    => $page_title,
+  'title_id' => 'dashboard-title',
 ];
 
 ?>

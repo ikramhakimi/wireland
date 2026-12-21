@@ -1,19 +1,25 @@
 <?php
 
-$page_title   = 'Order Details';
-$page_current    = 'orders';
-$page_flush      = true;
-$page_app_header = false;
-$order_id     = is_string($_GET['id'] ?? null) ? $_GET['id'] : '';
-$order_state  = (static fn (string $orders_detail_id): array =>
+$page_title       = 'Order Details';
+$page_current     = 'orders';
+$page_flush       = true;
+$page_app_title   = false;
+$order_id         = is_string($_GET['id'] ?? null) ? $_GET['id'] : '';
+$order_state      = (static fn (string $orders_detail_id): array =>
   require __DIR__ . '/../../../includes/orders-state.php')($order_id);
-$order        = $order_state['orders'][$order_id] ?? null;
+$order            = $order_state['orders'][$order_id] ?? null;
 
 if ($order === null) {
   http_response_code(404);
 }
 
-// The page heads its own panel (h1, meta line and delivery); the layout heading band is off ($page_app_header).
+// Toolbar breadcrumbs: back to Orders, then this order's ID.
+$page_breadcrumbs = [
+  ['label' => 'Orders', 'href' => asset_url('dashboard/orders/')],
+  ['label' => $order['id'] ?? 'Not Found'],
+];
+
+// The page heads its own panel (h1, meta line and delivery); the layout h1 is off ($page_app_title).
 $order_heading = $order['id'] ?? 'Order Not Found';
 $order_meta    = [];
 
