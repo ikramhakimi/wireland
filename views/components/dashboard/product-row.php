@@ -25,8 +25,8 @@ $price       = number_format((float) $item['price'], 2);
 $thumbnail   = ['size' => '24', 'src' => $item['image'] ?? '', 'class' => 'shrink-0'];
 // Status shows as colored text, in the badge's text shade for the same tone.
 $statuses    = [
-  'Active'   => 'text-emerald-600',
-  'Draft'    => 'text-amber-600',
+  'Active'   => 'color-positive',
+  'Draft'    => 'color-warning',
   'Archived' => 'color-muted',
 ];
 // Draft and Archived names take the status color at normal weight; otherwise low or zero stock marks the name red.
@@ -83,7 +83,7 @@ $render_stock = static function () use ($stock_label, $restock, $stock): void {
 ?>
 <li <?= $hidden ? 'hidden' : ''; ?> data-product-id="<?= e($item['id']); ?>"
   class="data-table-row js-component-products-row">
-  <div class="data-table-record grid gap-2 p-4 rounded-lg border border-tone-200 bg-white @3xl:hidden">
+  <div class="data-table-record grid gap-2 p-4 rounded-lg border border-line bg-surface @3xl:hidden">
     <div class="data-table-heading flex items-start justify-between gap-3">
       <div class="data-table-identity flex items-center gap-3 min-w-0">
         <?php component('thumbnail', ['size' => '40'] + $thumbnail); ?>
@@ -112,8 +112,8 @@ $render_stock = static function () use ($stock_label, $restock, $stock): void {
     </div>
   </div>
 
-  <div class="data-table-columns hidden min-w-0 px-2 hover:bg-tone-50 @3xl:flex">
-    <div class="data-table-content hidden flex-1 min-w-0 min-h-10 divide-x divide-tone-200 @3xl:flex">
+  <div class="data-table-columns hidden min-w-0 px-2 hover:bg-surface-subtle @3xl:flex">
+    <div class="data-table-content hidden flex-1 min-w-0 min-h-10 divide-x divide-line @3xl:flex">
       <div class="data-table-cell data-table-cell-sku <?= $cell_class; ?> <?= $columns['SKU']; ?>">
         <p class="data-table-label sr-only">SKU</p>
         <?php // Mouse shortcut to the product; keyboard and screen readers use the name link in the next cell. ?>
@@ -126,7 +126,7 @@ $render_stock = static function () use ($stock_label, $restock, $stock): void {
         <?php component('thumbnail', $thumbnail); ?>
         <h4 class="data-table-name min-w-0 font-medium color-strong wrap-anywhere">
           <a href="<?= e($view_href); ?>"
-            class="data-table-link hover:underline focus-visible:outline-2 focus-visible:outline-blue-800
+            class="data-table-link hover:underline focus-visible:outline-2 focus-visible:outline-focus
               <?= $name_class; ?> js-component-products-name"><?= e($item['name']); ?></a><?php $render_rx(); ?>
         </h4>
       </div>
@@ -152,7 +152,7 @@ $render_stock = static function () use ($stock_label, $restock, $stock): void {
       <div class="data-table-cell data-table-cell-actions <?= $cell_class; ?> <?= $columns['Actions']; ?>">
         <a href="<?= e($edit_href); ?>" aria-label="<?= e('Edit Product: ' . $item['name']); ?>"
           class="data-table-action font-medium color-default hover:underline hover:color-strong
-            focus-visible:outline-2 focus-visible:outline-blue-800">Edit</a>
+            focus-visible:outline-2 focus-visible:outline-focus">Edit</a>
       </div>
     </div>
   </div>

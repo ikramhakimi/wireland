@@ -18,14 +18,14 @@ if ($query === '' || $items === []) {
 ?>
 <nav aria-label="Other matches"
   class="app-finder-elsewhere flex flex-wrap items-center gap-x-3 gap-y-1 px-5 py-2 text-sm
-    bg-white border-b border-tone-200 color-muted">
+    bg-surface border-b border-line color-muted">
   <span class="app-finder-elsewhere-lead">“<?= e($query); ?>” also matches</span>
   <ul class="app-finder-elsewhere-list flex flex-wrap items-center gap-x-3 gap-y-1">
     <?php foreach ($items as $item): ?>
       <li>
         <a href="<?= e($item['href']); ?>"
           class="app-finder-elsewhere-link color-strong underline-offset-2
-            hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800">
+            hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
           <?= e($item['label']); ?>
         </a>
       </li>
@@ -34,7 +34,7 @@ if ($query === '' || $items === []) {
   <?php if ($all_href !== ''): ?>
     <a href="<?= e($all_href); ?>"
       class="app-finder-elsewhere-all color-primary underline-offset-2
-        hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800">
+        hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
       See all results
     </a>
   <?php endif; ?>

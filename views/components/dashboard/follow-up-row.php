@@ -27,7 +27,7 @@ $has_refill_order = $refill_order['href'] !== '' || $refill_order['eligible'] ||
 $gender           = client_avatar($item['client']['sex'] ?? '', '24');
 $link_class       = 'underline decoration-tone-300 underline-offset-4
   hover:decoration-current
-  focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800';
+  focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus';
 $badges           = [];
 // Operations is the default owner, so only Doctor rows carry a team badge.
 if ($show_team && $record['team'] !== 'ops') {
@@ -47,7 +47,7 @@ if ($item['approval'] !== []) {
 }
 
 ?>
-<li class="queue-row group/row bg-white ring-1 ring-tone-300 rounded-md mt-1 hover:bg-tone-50">
+<li class="queue-row group/row bg-surface ring-1 ring-line-strong rounded-md mt-1 hover:bg-surface-subtle">
   <div class="queue-row-content grid gap-y-2 min-w-0 px-4 pt-4 pb-2
     @3xl:flex @3xl:items-start @3xl:gap-4 @3xl:py-3">
     <div class="queue-row-identity flex items-start gap-2 min-w-0 @3xl:basis-1/4 @3xl:shrink-0">
@@ -93,7 +93,7 @@ if ($item['approval'] !== []) {
         </div>
       <?php endif; ?>
       <?php if ($item['handover_note'] !== ''): ?>
-        <div class="queue-row-note pl-3 border-l border-tone-300">
+        <div class="queue-row-note pl-3 border-l border-line-strong">
           <p class="queue-row-note-label text-sm color-muted"><?= e($item['handover_label']); ?></p>
           <p class="queue-row-note-text leading-5 line-clamp-2 whitespace-pre-line color-default"><?= e(
             trim($item['handover_note']),
@@ -107,7 +107,7 @@ if ($item['approval'] !== []) {
         </div>
       <?php endif; ?>
     </div>
-    <div class="queue-row-actions flex flex-wrap items-center gap-x-4 gap-y-2 mt-1 pt-2 border-t border-tone-200
+    <div class="queue-row-actions flex flex-wrap items-center gap-x-4 gap-y-2 mt-1 pt-2 border-t border-line
       @3xl:flex-nowrap @3xl:items-start @3xl:w-60 @3xl:shrink-0 @3xl:mt-0 @3xl:pt-0 @3xl:border-t-0">
       <?php // From @3xl open rows hold the age in a fixed right-aligned column, so ages line up across rows. ?>
       <div class="queue-row-status mr-auto<?= $is_open ? ' @3xl:flex @3xl:justify-end @3xl:w-20 @3xl:mr-0' : ''; ?>">

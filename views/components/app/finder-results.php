@@ -27,14 +27,14 @@ $option    = 0;
   <?php endif; ?>
   <?php foreach ($groups as $group_index => $group): ?>
     <div role="group" aria-labelledby="<?= e($id_prefix . '-' . $group['type']); ?>"
-      class="app-finder-group <?= $group_index > 0 ? '-mx-1 mt-1 px-1 pt-1 border-t border-tone-200' : ''; ?>">
+      class="app-finder-group <?= $group_index > 0 ? '-mx-1 mt-1 px-1 pt-1 border-t border-line' : ''; ?>">
       <p id="<?= e($id_prefix . '-' . $group['type']); ?>" aria-hidden="true"
         class="app-finder-group-title px-3 pt-2 pb-1 text-sm color-muted"><?= e($group['label']); ?></p>
       <?php foreach ($group['rows'] as $row): ?>
         <a id="<?= e($id_prefix . '-option-' . ++$option); ?>" href="<?= e($row['href']); ?>" role="option"
           aria-selected="false" tabindex="-1" data-finder-result
           class="app-finder-option flex items-center gap-3 min-h-9 px-3 py-1.5 rounded-sm color-strong
-            hover:bg-tone-100 aria-selected:bg-tone-100">
+            hover:bg-surface-muted aria-selected:bg-surface-muted">
           <span class="app-finder-option-text grid flex-1 min-w-0">
             <span class="app-finder-option-title truncate"><?= e($row['title']); ?></span>
             <?php if ($row['meta'] !== []): ?>
@@ -53,12 +53,12 @@ $option    = 0;
   <?php if ($footer !== []): ?>
     <div role="group" aria-label="More results"
       class="app-finder-footer
-        <?= $groups !== [] || $empty !== '' ? '-mx-1 mt-1 px-1 pt-1 border-t border-tone-200' : ''; ?>">
+        <?= $groups !== [] || $empty !== '' ? '-mx-1 mt-1 px-1 pt-1 border-t border-line' : ''; ?>">
       <?php foreach ($footer as $link): ?>
         <a id="<?= e($id_prefix . '-option-' . ++$option); ?>" href="<?= e($link['href']); ?>" role="option"
           aria-selected="false" tabindex="-1"
           class="app-finder-option app-finder-more flex items-center gap-3 min-h-7 px-3 py-1 rounded-sm color-strong
-            hover:bg-tone-100 aria-selected:bg-tone-100">
+            hover:bg-surface-muted aria-selected:bg-surface-muted">
           <?php svg('search-line', 'app-finder-more-icon size-4 shrink-0 color-muted'); ?>
           <span class="app-finder-more-label min-w-0 truncate"><?= e($link['label']); ?></span>
         </a>
@@ -78,17 +78,17 @@ $option    = 0;
           <?php if (($group['more_href'] ?? '') !== ''): ?>
             <a href="<?= e($group['more_href']); ?>"
               class="app-finder-group-more text-sm color-primary underline-offset-2
-                hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800">
+                hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
               <?= e($group['more_label']); ?>
             </a>
           <?php endif; ?>
         </div>
-        <ul class="app-finder-list divide-y divide-tone-200 rounded-lg border border-tone-200 overflow-hidden">
+        <ul class="app-finder-list divide-y divide-line rounded-lg border border-line overflow-hidden">
           <?php foreach ($group['rows'] as $row): ?>
             <li>
               <a href="<?= e($row['href']); ?>"
                 class="app-finder-row flex items-center gap-4 px-4 py-3 color-strong
-                  hover:bg-tone-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-800">
+                  hover:bg-surface-subtle focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus">
                 <span class="app-finder-row-text grid flex-1 min-w-0">
                   <span class="app-finder-row-title truncate font-medium"><?= e($row['title']); ?></span>
                   <?php if ($row['meta'] !== []): ?>

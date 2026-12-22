@@ -1781,6 +1781,16 @@
       border-color: var(--color-line);
     }
   }
+  .divide-line-strong {
+    :where(& > :not(:last-child)) {
+      border-color: var(--color-line-strong);
+    }
+  }
+  .divide-line-subtle {
+    :where(& > :not(:last-child)) {
+      border-color: var(--color-line-subtle);
+    }
+  }
   .divide-tone-100 {
     :where(& > :not(:last-child)) {
       border-color: var(--color-tone-100);
@@ -1980,6 +1990,9 @@
   .border-line-subtle {
     border-color: var(--color-line-subtle);
   }
+  .border-negative {
+    border-color: var(--color-negative);
+  }
   .border-negative-line {
     border-color: var(--color-negative-line);
   }
@@ -2048,6 +2061,9 @@
   }
   .border-transparent {
     border-color: transparent;
+  }
+  .border-warning {
+    border-color: var(--color-warning);
   }
   .border-warning-line {
     border-color: var(--color-warning-line);
@@ -2924,6 +2940,9 @@
   .decoration-tone-400 {
     text-decoration-color: var(--color-tone-400);
   }
+  .decoration-warning {
+    text-decoration-color: var(--color-warning);
+  }
   .decoration-wavy {
     text-decoration-style: wavy;
   }
@@ -3010,6 +3029,9 @@
   }
   .ring-line {
     --tw-ring-color: var(--color-line);
+  }
+  .ring-line-strong {
+    --tw-ring-color: var(--color-line-strong);
   }
   .ring-negative-line {
     --tw-ring-color: var(--color-negative-line);
@@ -3240,6 +3262,13 @@
     &:is(:where(.group\/product):hover *) {
       @media (hover: hover) {
         text-underline-offset: 4px;
+      }
+    }
+  }
+  .group-hover\/row\:color-primary {
+    &:is(:where(.group\/row):hover *) {
+      @media (hover: hover) {
+        color: var(--color-primary-ink);
       }
     }
   }
@@ -3682,6 +3711,13 @@
       }
     }
   }
+  .hover\:bg-surface-subtle {
+    &:hover {
+      @media (hover: hover) {
+        background-color: var(--color-surface-subtle);
+      }
+    }
+  }
   .hover\:bg-tone-50 {
     &:hover {
       @media (hover: hover) {
@@ -3923,6 +3959,11 @@
       cursor: not-allowed;
     }
   }
+  .disabled\:bg-surface-subtle {
+    &:disabled {
+      background-color: var(--color-surface-subtle);
+    }
+  }
   .disabled\:bg-tone-50 {
     &:disabled {
       background-color: var(--color-tone-50);
@@ -3968,6 +4009,11 @@
       border-color: var(--color-blue-600);
     }
   }
+  .has-checked\:border-primary {
+    &:has(*:checked) {
+      border-color: var(--color-primary);
+    }
+  }
   .has-checked\:border-tone-800 {
     &:has(*:checked) {
       border-color: var(--color-tone-800);
@@ -3983,9 +4029,19 @@
       background-color: var(--color-blue-50);
     }
   }
+  .has-checked\:bg-primary-surface {
+    &:has(*:checked) {
+      background-color: var(--color-primary-surface);
+    }
+  }
   .has-checked\:bg-tone-50 {
     &:has(*:checked) {
       background-color: var(--color-tone-50);
+    }
+  }
+  .has-checked\:color-primary {
+    &:has(*:checked) {
+      color: var(--color-primary-ink);
     }
   }
   .has-checked\:color-strong {
@@ -4012,6 +4068,11 @@
   .has-focus-visible\:outline-blue-600 {
     &:has(*:focus-visible) {
       outline-color: var(--color-blue-600);
+    }
+  }
+  .has-focus-visible\:outline-focus {
+    &:has(*:focus-visible) {
+      outline-color: var(--color-focus);
     }
   }
   .has-focus-visible\:outline-tone-900 {
@@ -4089,6 +4150,11 @@
   .aria-pressed\:text-white {
     &[aria-pressed="true"] {
       color: var(--color-white);
+    }
+  }
+  .aria-selected\:bg-surface-muted {
+    &[aria-selected="true"] {
+      background-color: var(--color-surface-muted);
     }
   }
   .aria-selected\:bg-tone-100 {
@@ -6103,9 +6169,19 @@
       }
     }
   }
+  .\[\&\[aria-pressed\=true\]\]\:bg-surface-muted {
+    &[aria-pressed=true] {
+      background-color: var(--color-surface-muted);
+    }
+  }
   .\[\&\[aria-pressed\=true\]\]\:bg-tone-100 {
     &[aria-pressed=true] {
       background-color: var(--color-tone-100);
+    }
+  }
+  .\[\&\[aria-pressed\=true\]_\.sales-bar\]\:bg-surface-inverse {
+    &[aria-pressed=true] .sales-bar {
+      background-color: var(--color-surface-inverse);
     }
   }
   .\[\&\[aria-pressed\=true\]_\.sales-bar\]\:bg-tone-800 {

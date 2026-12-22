@@ -16,7 +16,7 @@ $queue_list = [
   'header'     => static function (): void {
     ?>
     <div aria-hidden="true" class="data-table-header hidden px-4 py-3
-      text-sm font-medium color-muted border-b border-tone-200">
+      text-sm font-medium color-muted border-b border-line">
       <div class="data-table-heading-group flex gap-4 min-w-0 basis-2/5 shrink-0">
         <span class="data-table-heading w-3/4 shrink-0">Client</span>
         <span class="data-table-heading w-6 shrink-0">Updates</span>

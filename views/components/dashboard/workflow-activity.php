@@ -9,14 +9,14 @@
 
 ?>
 <?php if ($days === []): ?>
-  <div class="assessments-panel rounded-lg bg-white">
+  <div class="assessments-panel rounded-lg bg-surface">
     <p class="assessments-empty p-4 text-base color-muted"><?= e($empty); ?></p>
   </div>
 <?php else: ?>
   <?php foreach ($days as $day_label => $day_events): ?>
     <section class="activity-day mt-8 first:mt-0" aria-label="<?= e($day_label); ?>">
       <h2 class="activity-day-title pb-2 pt-3 text-lg font-semibold color-strong"><?= e($day_label); ?></h2>
-      <ul class="activity-list divide-y divide-tone-200 rounded-lg bg-white" role="list">
+      <ul class="activity-list divide-y divide-line rounded-lg bg-surface" role="list">
         <?php foreach ($day_events as $event): ?>
           <li class="activity-item flex gap-4 px-4 py-3 text-base">
             <?php if ($event['time'] !== ''): ?>

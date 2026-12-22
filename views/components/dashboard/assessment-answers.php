@@ -37,7 +37,7 @@ if ($items === []) {
     <section class="assessment-answers-group" aria-labelledby="assessment-answers-<?= e($group_key); ?>">
       <h4 id="assessment-answers-<?= e($group_key); ?>" class="assessment-answers-heading text-sm font-medium
         color-muted"><?= e($group_label); ?></h4>
-      <dl class="assessment-answers-list grid mt-2 text-base divide-y divide-dashed divide-tone-300">
+      <dl class="assessment-answers-list grid mt-2 text-base divide-y divide-dashed divide-line-strong">
         <?php foreach ($grouped[$group_key] as $question_id => $options): ?>
           <?php $first = $options[0]; ?>
           <div class="assessment-answer grid grid-cols-4 items-start gap-4">
@@ -53,14 +53,14 @@ if ($items === []) {
                   <span tabindex="0" class="assessment-answer-short tooltip-trigger inline-flex items-center text-base
                     color-muted cursor-help
                     hover:underline
-                    focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800
+                    focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus
                     js-component-tooltip-trigger"><?= e($first['short']); ?></span>
                   <?php
                 },
               ]); ?>
             </dt>
             <dd class="assessment-answer-value col-span-3 min-w-0">
-              <ul class="assessment-answer-options grid divide-y divide-dashed divide-tone-300" role="list">
+              <ul class="assessment-answer-options grid divide-y divide-dashed divide-line-strong" role="list">
                 <?php foreach ($options as $item): ?>
                   <li class="assessment-answer-option flex items-center justify-between gap-3 min-h-12">
                     <span class="assessment-answer-text flex items-center gap-2 min-w-0 py-2 text-pretty color-strong">
@@ -75,8 +75,8 @@ if ($items === []) {
                             'trigger_content' => static function (): void {
                               ?>
                               <span tabindex="0" class="assessment-answer-flag tooltip-trigger inline-flex shrink-0
-                                items-center justify-center size-5 rounded-md text-amber-600 cursor-help
-                                focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800
+                                items-center justify-center size-5 rounded-md color-warning cursor-help
+                                focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus
                                 js-component-tooltip-trigger">
                                 <?php svg('error-warning-line', 'size-5'); ?>
                                 <span class="sr-only">Flagged</span>
@@ -98,9 +98,9 @@ if ($items === []) {
                           'trigger_content' => static function () use ($round): void {
                             ?>
                             <span tabindex="0" class="assessment-answer-asked tooltip-trigger inline-flex items-center
-                              px-2 py-0.5 font-mono text-sm rounded-md border border-tone-200 bg-tone-50 color-default
-                              cursor-help
-                              focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800
+                              px-2 py-0.5 font-mono text-sm rounded-md border border-line bg-surface-subtle
+                              color-default cursor-help
+                              focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus
                               js-component-tooltip-trigger">Q<?= e($round); ?></span>
                             <?php
                           },

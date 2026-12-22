@@ -27,7 +27,7 @@ $checkins = $checkins ?? [];
       $decision = $checkin['decision'] ?? [];
       $action   = $checkin['action'] ?? [];
       ?>
-      <li class="assessment-checkin p-4 rounded-lg bg-tone-50">
+      <li class="assessment-checkin p-4 rounded-lg bg-surface-subtle">
         <div class="assessment-checkin-header flex flex-wrap items-start justify-between gap-2">
           <div class="assessment-checkin-heading min-w-0">
             <h4 class="assessment-checkin-product text-base font-medium color-strong"><?= e($checkin['product']); ?></h4>
@@ -64,7 +64,7 @@ $checkins = $checkins ?? [];
         <?php endif; ?>
         <?php if ($decision !== [] || $action !== []): ?>
           <div class="assessment-checkin-decision flex flex-wrap items-center justify-between gap-2 mt-4 pt-4 border-t
-            border-tone-200">
+            border-line">
             <?php if ($decision !== []): ?>
               <div class="assessment-checkin-decision-details flex flex-wrap items-center gap-2 min-w-0">
                 <?php component('badge', $decision['badge']); ?>

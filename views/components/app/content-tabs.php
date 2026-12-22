@@ -38,14 +38,14 @@ $tabs = [
 ?>
 <div class="app-content-tabs flex-1 flex flex-col min-w-0 lg:min-h-0 js-component-scroll-tabs">
   <?php if ($has_bar): ?>
-    <div class="app-content-tabs-bar flex items-end h-11 px-5 border-b border-tone-200
+    <div class="app-content-tabs-bar flex items-end h-11 px-5 border-b border-line
       [&_.tabs-list]:shadow-none [&_.tabs-trigger]:font-normal">
       <div class="-mb-px min-w-0">
         <?php component('tabs', $tabs); ?>
       </div>
     </div>
   <?php endif; ?>
-  <div class="app-content-tabs-body flex-1 p-5 bg-tone-50
+  <div class="app-content-tabs-body flex-1 p-5 bg-surface-subtle
     bg-[radial-gradient(circle,var(--color-tone-200)_1px,transparent_1px)] bg-size-[12px_12px]
     lg:min-h-0 lg:overflow-auto
     js-component-scroll-tabs-body">

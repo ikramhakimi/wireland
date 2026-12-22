@@ -160,17 +160,17 @@ $close_helper = $ask === null ? 'To ask the client something first, use Question
 // assessment-preview.js fills it from the form and unhides it.
 $plan_preview = static function () use ($doctor_name): void {
   ?>
-  <div class="assessment-preview grid gap-2 p-4 rounded-lg border border-dashed border-tone-300 bg-tone-50
+  <div class="assessment-preview grid gap-2 p-4 rounded-lg border border-dashed border-line-strong bg-surface-subtle
     js-assessment-preview" aria-live="polite" hidden>
     <?php if ($doctor_name !== ''): ?>
       <p class="assessment-preview-from text-sm color-muted">From <?= e($doctor_name); ?></p>
     <?php endif; ?>
     <p class="assessment-preview-message text-base text-pretty whitespace-pre-line color-strong
       js-assessment-preview-message" data-empty="Your message shows here."></p>
-    <ul class="assessment-preview-items grid divide-y divide-tone-200 text-base js-assessment-preview-items"
+    <ul class="assessment-preview-items grid divide-y divide-line text-base js-assessment-preview-items"
       role="list" hidden></ul>
-    <span class="assessment-preview-cta flex items-center justify-center min-h-9 rounded-lg bg-tone-900 text-sm
-      font-medium color-invert-strong js-assessment-preview-cta" hidden></span>
+    <span class="assessment-preview-cta flex items-center justify-center min-h-9 rounded-lg bg-surface-inverse-strong
+      text-sm font-medium color-invert-strong js-assessment-preview-cta" hidden></span>
   </div>
   <?php
 };
@@ -199,12 +199,13 @@ $plan_form = static function () use ($form, $action, $hidden_fields, $plan_outco
   ?>
   <form action="<?= e($action); ?>" method="post" class="assessment-decision-form group/plan grid gap-6">
     <?php $hidden_fields($form === 'outcome' ? 'consult_outcome' : 'decide', $plan_outcome); ?>
-    <div class="assessment-plan-sections bg-white grid rounded-md border border-tone-300 divide-y divide-tone-300">
+    <div class="assessment-plan-sections bg-surface grid rounded-md border border-line-strong divide-y
+      divide-line-strong">
       <?php if ($show_rx): ?>
         <div class="assessment-plan-section grid">
           <?php $section_switch('assessment-plan-rx', 'rx', 'Prescription', 'Items, dosage and refills'); ?>
           <div class="assessment-plan-items hidden gap-3 px-4 pb-4 group-has-[#assessment-plan-rx:checked]/plan:grid">
-            <ul class="assessment-plan-list grid divide-y divide-dashed divide-tone-200" role="list"
+            <ul class="assessment-plan-list grid divide-y divide-dashed divide-line" role="list"
               aria-label="Prescription items">
               <?php foreach ($rx_products as $product_id => $product): ?>
                 <?php
@@ -266,8 +267,8 @@ $plan_form = static function () use ($form, $action, $hidden_fields, $plan_outco
         <div class="assessment-plan-products hidden gap-3 px-4 pb-4
           group-has-[#assessment-plan-products:checked]/plan:grid js-assessment-product-finder">
           <?php component('forms/field', $product_filter_field); ?>
-          <ul class="assessment-plan-choices grid max-h-56 overflow-y-auto px-3 rounded-md border border-tone-200
-            divide-y divide-tone-200" role="list" aria-label="Recommended products">
+          <ul class="assessment-plan-choices grid max-h-56 overflow-y-auto px-3 rounded-md border border-line
+            divide-y divide-line" role="list" aria-label="Recommended products">
             <?php foreach ($basic_products as $product_id => $product): ?>
               <li class="assessment-plan-product flex items-center justify-between gap-3 min-h-10
                 js-assessment-product" data-name="<?= e(strtolower($product['name'])); ?>">
@@ -308,7 +309,7 @@ $plan_form = static function () use ($form, $action, $hidden_fields, $plan_outco
       <?php endif; ?>
     </div>
     <?php component('forms/field', $plan_message_field); ?>
-    <div class="assessment-decision-footer grid gap-3 pt-4 border-t border-tone-200">
+    <div class="assessment-decision-footer grid gap-3 pt-4 border-t border-line">
       <p class="assessment-decision-summary text-sm text-pretty color-strong js-assessment-plan-summary"
         aria-live="polite" hidden></p>
       <div class="assessment-decision-actions flex gap-2">
