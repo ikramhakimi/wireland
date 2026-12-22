@@ -20,7 +20,7 @@ if ($total === 0) {
   return;
 }
 ?>
-<article class="card card-testimonial flex flex-col min-w-0 p-6 rounded-xl bg-tone-100 color-strong
+<article class="card card-testimonial flex flex-col min-w-0 p-6 rounded-xl bg-surface-muted color-strong
   sm:p-8 <?= e($class); ?>
   js-component-testimonial" aria-label="<?= e($label); ?>" aria-roledescription="carousel">
   <header class="card-header flex items-center justify-between gap-4">
@@ -72,7 +72,7 @@ if ($total === 0) {
             js-component-testimonial-dot" aria-label="Show testimonial <?= $index + 1; ?>"
             aria-current="<?= $index === 0 ? 'true' : 'false'; ?>">
             <span class="testimonial-dot-mark size-1.5 rounded-full bg-tone-300
-              group-aria-[current=true]:bg-tone-800" aria-hidden="true"></span>
+              group-aria-[current=true]:bg-surface-inverse" aria-hidden="true"></span>
           </button>
         <?php endforeach; ?>
       </div>

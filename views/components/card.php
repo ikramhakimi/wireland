@@ -38,7 +38,7 @@ $padding        = $padding_sizes[$size] ?? $padding_sizes['default'];
 $radius_class   = ($radius ?? 'default') === 'small' ? 'rounded-md' : 'rounded-lg';
 
 ?>
-<article class="card <?= e($class); ?> flex flex-col min-w-0 ring-1 ring-tone-200 shadow-md--shadow-tone-800/5 <?= $radius_class; ?> bg-white">
+<article class="card <?= e($class); ?> flex flex-col min-w-0 ring-1 ring-line shadow-md--shadow-tone-800/5 <?= $radius_class; ?> bg-surface">
   <?php if ($title !== ''): ?>
     <header class="card-header flex <?= ($header_number !== '' || $header_icon !== '') ? 'items-center gap-3' : 'flex-col gap-1'; ?> <?= $padding['header']; ?>">
       <?php if ($header_number !== '' || $header_icon !== ''): ?>
@@ -70,7 +70,7 @@ $radius_class   = ($radius ?? 'default') === 'small' ? 'rounded-md' : 'rounded-l
     <?php $content(); ?>
   <?php endif; ?>
   <?php if (is_callable($actions)): ?>
-    <div class="card-actions <?= $actions_border ? 'border-t border-tone-100' : ''; ?> <?= $actions_flush ? '' : 'flex flex-wrap items-center gap-2 ' . $padding['body']; ?>">
+    <div class="card-actions <?= $actions_border ? 'border-t border-line-subtle' : ''; ?> <?= $actions_flush ? '' : 'flex flex-wrap items-center gap-2 ' . $padding['body']; ?>">
       <?php $actions(); ?>
     </div>
   <?php endif; ?>

@@ -16,7 +16,7 @@ $cart_href    = $cart_href ?? '';
 $doctors_href = asset_url('#our-doctors');
 ?>
 <header
-  class="fixed inset-x-0 top-0 z-40 bg-white transition-transform duration-300 ease-out
+  class="fixed inset-x-0 top-0 z-40 bg-surface transition-transform duration-300 ease-out
     motion-reduce:transition-none lg:relative lg:translate-y-0 lg:transition-none js-component-navbar-mobile"
 >
   <div class="container flex h-18 items-center justify-between px-4 lg:h-auto lg:px-6 lg:py-4">
@@ -31,11 +31,11 @@ $doctors_href = asset_url('#our-doctors');
           <?= e(t('site.menu.products.label')); ?>
           <?php svg('arrow-down-s-line', 'size-4 opacity-50 transition-transform group-open:rotate-180'); ?>
         </summary>
-        <div class="absolute left-0 top-full z-10 mt-3 w-56 rounded-lg border border-tone-200 bg-white p-2 shadow-lg">
-          <a href="#" class="block rounded-md px-3 py-2  color-strong hover:bg-tone-100"><?= e(t('site.menu.products.all')); ?></a>
-          <a href="#" class="block rounded-md px-3 py-2  color-strong hover:bg-tone-100"><?= e(t('site.menu.products.hair_growth')); ?></a>
-          <a href="#" class="block rounded-md px-3 py-2  color-strong hover:bg-tone-100"><?= e(t('site.menu.products.hair_loss_shampoo')); ?></a>
-          <a href="#" class="block rounded-md px-3 py-2  color-strong hover:bg-tone-100"><?= e(t('site.menu.products.scalp_care')); ?></a>
+        <div class="absolute left-0 top-full z-10 mt-3 w-56 rounded-lg border border-line bg-surface p-2 shadow-lg">
+          <a href="#" class="block rounded-md px-3 py-2  color-strong hover:bg-surface-muted"><?= e(t('site.menu.products.all')); ?></a>
+          <a href="#" class="block rounded-md px-3 py-2  color-strong hover:bg-surface-muted"><?= e(t('site.menu.products.hair_growth')); ?></a>
+          <a href="#" class="block rounded-md px-3 py-2  color-strong hover:bg-surface-muted"><?= e(t('site.menu.products.hair_loss_shampoo')); ?></a>
+          <a href="#" class="block rounded-md px-3 py-2  color-strong hover:bg-surface-muted"><?= e(t('site.menu.products.scalp_care')); ?></a>
         </div>
       </details>
       
@@ -44,13 +44,13 @@ $doctors_href = asset_url('#our-doctors');
           <?= e(t('site.menu.hair_loss.label')); ?>
           <?php svg('arrow-down-s-line', 'size-4 opacity-50 transition-transform group-open:rotate-180'); ?>
         </summary>
-        <div class="absolute left-0 top-full z-10 mt-3 w-56 rounded-lg border border-tone-200 bg-white p-2 shadow-lg">
-          <a href="#" class="block rounded-md px-3 py-2  color-strong hover:bg-tone-100"><?= e(t('site.menu.hair_loss.male_pattern_baldness')); ?></a>
-          <a href="#" class="block rounded-md px-3 py-2  color-strong hover:bg-tone-100"><?= e(t('site.menu.hair_loss.female_hair_loss')); ?></a>
-          <a href="#" class="block rounded-md px-3 py-2  color-strong hover:bg-tone-100"><?= e(t('site.menu.hair_loss.receding_hairline')); ?></a>
-          <a href="#" class="block rounded-md px-3 py-2  color-strong hover:bg-tone-100"><?= e(t('site.menu.hair_loss.thinning_hair')); ?></a>
-          <a href="#" class="block rounded-md px-3 py-2  color-strong hover:bg-tone-100"><?= e(t('site.menu.hair_loss.crown_hair_loss')); ?></a>
-          <a href="#" class="block rounded-md px-3 py-2  color-strong hover:bg-tone-100"><?= e(t('site.menu.hair_loss.hair_shedding')); ?></a>
+        <div class="absolute left-0 top-full z-10 mt-3 w-56 rounded-lg border border-line bg-surface p-2 shadow-lg">
+          <a href="#" class="block rounded-md px-3 py-2  color-strong hover:bg-surface-muted"><?= e(t('site.menu.hair_loss.male_pattern_baldness')); ?></a>
+          <a href="#" class="block rounded-md px-3 py-2  color-strong hover:bg-surface-muted"><?= e(t('site.menu.hair_loss.female_hair_loss')); ?></a>
+          <a href="#" class="block rounded-md px-3 py-2  color-strong hover:bg-surface-muted"><?= e(t('site.menu.hair_loss.receding_hairline')); ?></a>
+          <a href="#" class="block rounded-md px-3 py-2  color-strong hover:bg-surface-muted"><?= e(t('site.menu.hair_loss.thinning_hair')); ?></a>
+          <a href="#" class="block rounded-md px-3 py-2  color-strong hover:bg-surface-muted"><?= e(t('site.menu.hair_loss.crown_hair_loss')); ?></a>
+          <a href="#" class="block rounded-md px-3 py-2  color-strong hover:bg-surface-muted"><?= e(t('site.menu.hair_loss.hair_shedding')); ?></a>
         </div>
       </details>
 
@@ -59,13 +59,13 @@ $doctors_href = asset_url('#our-doctors');
           <?= e(t('site.menu.treatments.label')); ?>
           <?php svg('arrow-down-s-line', 'size-4 opacity-50 transition-transform group-open:rotate-180'); ?>
         </summary>
-        <div class="absolute left-0 top-full z-10 mt-3 w-56 rounded-lg border border-tone-200 bg-white p-2 shadow-lg">
-          <a href="#" class="block rounded-md px-3 py-2  color-strong hover:bg-tone-100"><?= e(t('site.menu.treatments.hair_transplant')); ?></a>
-          <a href="#" class="block rounded-md px-3 py-2  color-strong hover:bg-tone-100"><?= e(t('site.menu.treatments.sapphire_fue')); ?></a>
-          <a href="#" class="block rounded-md px-3 py-2  color-strong hover:bg-tone-100"><?= e(t('site.menu.treatments.prp_hair_treatment')); ?></a>
-          <a href="#" class="block rounded-md px-3 py-2  color-strong hover:bg-tone-100"><?= e(t('site.menu.treatments.hair_loss_medication')); ?></a>
-          <a href="#" class="block rounded-md px-3 py-2  color-strong hover:bg-tone-100"><?= e(t('site.menu.treatments.scalp_treatment')); ?></a>
-          <a href="#" class="block rounded-md px-3 py-2  color-strong hover:bg-tone-100"><?= e(t('site.menu.treatments.hair_regrowth_treatment')); ?></a>
+        <div class="absolute left-0 top-full z-10 mt-3 w-56 rounded-lg border border-line bg-surface p-2 shadow-lg">
+          <a href="#" class="block rounded-md px-3 py-2  color-strong hover:bg-surface-muted"><?= e(t('site.menu.treatments.hair_transplant')); ?></a>
+          <a href="#" class="block rounded-md px-3 py-2  color-strong hover:bg-surface-muted"><?= e(t('site.menu.treatments.sapphire_fue')); ?></a>
+          <a href="#" class="block rounded-md px-3 py-2  color-strong hover:bg-surface-muted"><?= e(t('site.menu.treatments.prp_hair_treatment')); ?></a>
+          <a href="#" class="block rounded-md px-3 py-2  color-strong hover:bg-surface-muted"><?= e(t('site.menu.treatments.hair_loss_medication')); ?></a>
+          <a href="#" class="block rounded-md px-3 py-2  color-strong hover:bg-surface-muted"><?= e(t('site.menu.treatments.scalp_treatment')); ?></a>
+          <a href="#" class="block rounded-md px-3 py-2  color-strong hover:bg-surface-muted"><?= e(t('site.menu.treatments.hair_regrowth_treatment')); ?></a>
         </div>
       </details>
 
@@ -91,7 +91,7 @@ $doctors_href = asset_url('#our-doctors');
       <button
         type="button"
         class="flex-center size-10 rounded-full color-strong transition-colors
-          hover:bg-tone-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tone-950"
+          hover:bg-tone-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
         aria-label="<?= e(t('site.navbar.view_cart')); ?>"
         aria-controls="site-cart"
         aria-expanded="false"
@@ -106,7 +106,7 @@ $doctors_href = asset_url('#our-doctors');
       <button
         type="button"
         class="flex-center size-10 cursor-pointer rounded-full color-strong transition-colors
-          hover:bg-tone-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tone-950"
+          hover:bg-tone-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
         aria-label="<?= e(t('site.navbar.open_menu')); ?>"
         aria-controls="site-mobile-menu"
         aria-expanded="false"
@@ -127,7 +127,7 @@ $doctors_href = asset_url('#our-doctors');
 >
   <button
     type="button"
-    class="absolute inset-0 cursor-pointer bg-tone-950/50 backdrop-blur-xs opacity-0 transition-opacity
+    class="absolute inset-0 cursor-pointer bg-overlay/50 backdrop-blur-xs opacity-0 transition-opacity
       duration-200 ease-out motion-reduce:transition-none js-component-navbar-drawer-backdrop"
     aria-label="<?= e(t('site.navbar.close_menu')); ?>"
     tabindex="-1"
@@ -135,7 +135,7 @@ $doctors_href = asset_url('#our-doctors');
   ></button>
 
   <aside
-    class="absolute inset-y-0 right-0 flex w-[min(24rem,calc(100%-2rem))] translate-x-full flex-col overflow-hidden bg-white
+    class="absolute inset-y-0 right-0 flex w-[min(24rem,calc(100%-2rem))] translate-x-full flex-col overflow-hidden bg-surface
       shadow-xl transition-transform duration-300 ease-[cubic-bezier(0.2,0,0,1)]
       motion-reduce:transition-none js-component-navbar-drawer-panel"
     role="dialog"
@@ -143,10 +143,10 @@ $doctors_href = asset_url('#our-doctors');
     aria-label="<?= e(t('site.navbar.site_navigation')); ?>"
     tabindex="-1"
   >
-    <div class="flex min-h-18 shrink-0 items-center justify-between gap-3 border-b border-tone-200 px-4
+    <div class="flex min-h-18 shrink-0 items-center justify-between gap-3 border-b border-line px-4
       pt-[env(safe-area-inset-top)]">
       <a href="<?= asset_url(''); ?>" class="flex items-center text-lg tracking-tight   color-strong
-          focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tone-950">
+          focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
         <span class="aspect-square w-9 flex-center border border-tone-600 mr-2 font-bold"><?= e(t('site.brand.mark')); ?></span>
         <span class="font-medium"><?= e(t('site.brand.wordmark')); ?></span>
       </a>
@@ -154,7 +154,7 @@ $doctors_href = asset_url('#our-doctors');
       <button
         type="button"
         class="flex-center size-12 shrink-0 cursor-pointer rounded-full color-strong transition-colors
-          hover:bg-tone-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tone-950"
+          hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
         aria-label="<?= e(t('site.navbar.close_menu')); ?>"
         data-drawer-close
       >
@@ -163,10 +163,10 @@ $doctors_href = asset_url('#our-doctors');
     </div>
 
     <nav class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-2" aria-label="<?= e(t('site.navbar.main_navigation')); ?>">
-      <details class="group border-b border-tone-200">
+      <details class="group border-b border-line">
         <summary class="flex min-h-14 cursor-pointer list-none items-start justify-between gap-4 rounded-md px-2 py-4
-          font-medium color-strong transition-colors hover:bg-tone-100
-          focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tone-950
+          font-medium color-strong transition-colors hover:bg-surface-muted
+          focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus
           [&::-webkit-details-marker]:hidden">
           <span class="min-w-0">
             <span class="block"><?= e(t('site.menu.hair_loss.label')); ?></span>
@@ -181,42 +181,42 @@ $doctors_href = asset_url('#our-doctors');
         </summary>
         <div class="space-y-1 pb-4 pl-2">
           <a href="#" class="flex min-h-11 items-center rounded-md px-3 py-2  color-strong transition-colors
-              hover:bg-tone-100 hover:color-strong focus-visible:outline-2
-              focus-visible:outline-offset-2 focus-visible:outline-tone-950">
+              hover:bg-surface-muted hover:color-strong focus-visible:outline-2
+              focus-visible:outline-offset-2 focus-visible:outline-focus">
             <?= e(t('site.menu.hair_loss.male_pattern_baldness')); ?>
           </a>
           <a href="#" class="flex min-h-11 items-center rounded-md px-3 py-2  color-strong transition-colors
-              hover:bg-tone-100 hover:color-strong focus-visible:outline-2
-              focus-visible:outline-offset-2 focus-visible:outline-tone-950">
+              hover:bg-surface-muted hover:color-strong focus-visible:outline-2
+              focus-visible:outline-offset-2 focus-visible:outline-focus">
             <?= e(t('site.menu.hair_loss.female_hair_loss')); ?>
           </a>
           <a href="#" class="flex min-h-11 items-center rounded-md px-3 py-2  color-strong transition-colors
-              hover:bg-tone-100 hover:color-strong focus-visible:outline-2
-              focus-visible:outline-offset-2 focus-visible:outline-tone-950">
+              hover:bg-surface-muted hover:color-strong focus-visible:outline-2
+              focus-visible:outline-offset-2 focus-visible:outline-focus">
             <?= e(t('site.menu.hair_loss.receding_hairline')); ?>
           </a>
           <a href="#" class="flex min-h-11 items-center rounded-md px-3 py-2  color-strong transition-colors
-              hover:bg-tone-100 hover:color-strong focus-visible:outline-2
-              focus-visible:outline-offset-2 focus-visible:outline-tone-950">
+              hover:bg-surface-muted hover:color-strong focus-visible:outline-2
+              focus-visible:outline-offset-2 focus-visible:outline-focus">
             <?= e(t('site.menu.hair_loss.thinning_hair')); ?>
           </a>
           <a href="#" class="flex min-h-11 items-center rounded-md px-3 py-2  color-strong transition-colors
-              hover:bg-tone-100 hover:color-strong focus-visible:outline-2
-              focus-visible:outline-offset-2 focus-visible:outline-tone-950">
+              hover:bg-surface-muted hover:color-strong focus-visible:outline-2
+              focus-visible:outline-offset-2 focus-visible:outline-focus">
             <?= e(t('site.menu.hair_loss.crown_hair_loss')); ?>
           </a>
           <a href="#" class="flex min-h-11 items-center rounded-md px-3 py-2  color-strong transition-colors
-              hover:bg-tone-100 hover:color-strong focus-visible:outline-2
-              focus-visible:outline-offset-2 focus-visible:outline-tone-950">
+              hover:bg-surface-muted hover:color-strong focus-visible:outline-2
+              focus-visible:outline-offset-2 focus-visible:outline-focus">
             <?= e(t('site.menu.hair_loss.hair_shedding')); ?>
           </a>
         </div>
       </details>
 
-      <details class="group border-b border-tone-200">
+      <details class="group border-b border-line">
         <summary class="flex min-h-14 cursor-pointer list-none items-start justify-between gap-4 rounded-md px-2 py-4
-          font-medium color-strong transition-colors hover:bg-tone-100
-          focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tone-950
+          font-medium color-strong transition-colors hover:bg-surface-muted
+          focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus
           [&::-webkit-details-marker]:hidden">
           <span class="min-w-0">
             <span class="block"><?= e(t('site.menu.treatments.label')); ?></span>
@@ -231,42 +231,42 @@ $doctors_href = asset_url('#our-doctors');
         </summary>
         <div class="space-y-1 pb-4 pl-2">
           <a href="#" class="flex min-h-11 items-center rounded-md px-3 py-2  color-strong transition-colors
-              hover:bg-tone-100 hover:color-strong focus-visible:outline-2
-              focus-visible:outline-offset-2 focus-visible:outline-tone-950">
+              hover:bg-surface-muted hover:color-strong focus-visible:outline-2
+              focus-visible:outline-offset-2 focus-visible:outline-focus">
             <?= e(t('site.menu.treatments.hair_transplant')); ?>
           </a>
           <a href="#" class="flex min-h-11 items-center rounded-md px-3 py-2  color-strong transition-colors
-              hover:bg-tone-100 hover:color-strong focus-visible:outline-2
-              focus-visible:outline-offset-2 focus-visible:outline-tone-950">
+              hover:bg-surface-muted hover:color-strong focus-visible:outline-2
+              focus-visible:outline-offset-2 focus-visible:outline-focus">
             <?= e(t('site.menu.treatments.sapphire_fue')); ?>
           </a>
           <a href="#" class="flex min-h-11 items-center rounded-md px-3 py-2  color-strong transition-colors
-              hover:bg-tone-100 hover:color-strong focus-visible:outline-2
-              focus-visible:outline-offset-2 focus-visible:outline-tone-950">
+              hover:bg-surface-muted hover:color-strong focus-visible:outline-2
+              focus-visible:outline-offset-2 focus-visible:outline-focus">
             <?= e(t('site.menu.treatments.prp_hair_treatment')); ?>
           </a>
           <a href="#" class="flex min-h-11 items-center rounded-md px-3 py-2  color-strong transition-colors
-              hover:bg-tone-100 hover:color-strong focus-visible:outline-2
-              focus-visible:outline-offset-2 focus-visible:outline-tone-950">
+              hover:bg-surface-muted hover:color-strong focus-visible:outline-2
+              focus-visible:outline-offset-2 focus-visible:outline-focus">
             <?= e(t('site.menu.treatments.hair_loss_medication')); ?>
           </a>
           <a href="#" class="flex min-h-11 items-center rounded-md px-3 py-2  color-strong transition-colors
-              hover:bg-tone-100 hover:color-strong focus-visible:outline-2
-              focus-visible:outline-offset-2 focus-visible:outline-tone-950">
+              hover:bg-surface-muted hover:color-strong focus-visible:outline-2
+              focus-visible:outline-offset-2 focus-visible:outline-focus">
             <?= e(t('site.menu.treatments.scalp_treatment')); ?>
           </a>
           <a href="#" class="flex min-h-11 items-center rounded-md px-3 py-2  color-strong transition-colors
-              hover:bg-tone-100 hover:color-strong focus-visible:outline-2
-              focus-visible:outline-offset-2 focus-visible:outline-tone-950">
+              hover:bg-surface-muted hover:color-strong focus-visible:outline-2
+              focus-visible:outline-offset-2 focus-visible:outline-focus">
             <?= e(t('site.menu.treatments.hair_regrowth_treatment')); ?>
           </a>
         </div>
       </details>
 
-      <details class="group border-b border-tone-200">
+      <details class="group border-b border-line">
         <summary class="flex min-h-14 cursor-pointer list-none items-start justify-between gap-4 rounded-md px-2 py-4
-          font-medium color-strong transition-colors hover:bg-tone-100
-          focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tone-950
+          font-medium color-strong transition-colors hover:bg-surface-muted
+          focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus
           [&::-webkit-details-marker]:hidden">
           <span class="min-w-0">
             <span class="block"><?= e(t('site.menu.products.label')); ?></span>
@@ -281,47 +281,47 @@ $doctors_href = asset_url('#our-doctors');
         </summary>
         <div class="space-y-1 pb-4 pl-2">
           <a href="#" class="flex min-h-11 items-center rounded-md px-3 py-2  color-strong transition-colors
-              hover:bg-tone-100 hover:color-strong focus-visible:outline-2
-              focus-visible:outline-offset-2 focus-visible:outline-tone-950">
+              hover:bg-surface-muted hover:color-strong focus-visible:outline-2
+              focus-visible:outline-offset-2 focus-visible:outline-focus">
             <?= e(t('site.menu.products.all')); ?>
           </a>
           <a href="#" class="flex min-h-11 items-center rounded-md px-3 py-2  color-strong transition-colors
-              hover:bg-tone-100 hover:color-strong focus-visible:outline-2
-              focus-visible:outline-offset-2 focus-visible:outline-tone-950">
+              hover:bg-surface-muted hover:color-strong focus-visible:outline-2
+              focus-visible:outline-offset-2 focus-visible:outline-focus">
             <?= e(t('site.menu.products.hair_growth')); ?>
           </a>
           <a href="#" class="flex min-h-11 items-center rounded-md px-3 py-2  color-strong transition-colors
-              hover:bg-tone-100 hover:color-strong focus-visible:outline-2
-              focus-visible:outline-offset-2 focus-visible:outline-tone-950">
+              hover:bg-surface-muted hover:color-strong focus-visible:outline-2
+              focus-visible:outline-offset-2 focus-visible:outline-focus">
             <?= e(t('site.menu.products.hair_loss_shampoo')); ?>
           </a>
           <a href="#" class="flex min-h-11 items-center rounded-md px-3 py-2  color-strong transition-colors
-              hover:bg-tone-100 hover:color-strong focus-visible:outline-2
-              focus-visible:outline-offset-2 focus-visible:outline-tone-950">
+              hover:bg-surface-muted hover:color-strong focus-visible:outline-2
+              focus-visible:outline-offset-2 focus-visible:outline-focus">
             <?= e(t('site.menu.products.scalp_care')); ?>
           </a>
         </div>
       </details>
 
-      <a href="<?= asset_url('shop/'); ?>" class="flex min-h-14 items-center border-b border-tone-200 px-2 font-medium color-strong
-          transition-colors hover:bg-tone-100 focus-visible:outline-2
-          focus-visible:outline-offset-2 focus-visible:outline-tone-950">
+      <a href="<?= asset_url('shop/'); ?>" class="flex min-h-14 items-center border-b border-line px-2 font-medium color-strong
+          transition-colors hover:bg-surface-muted focus-visible:outline-2
+          focus-visible:outline-offset-2 focus-visible:outline-focus">
         <?= e(t('site.menu.shop')); ?>
       </a>
       <a href="<?= e($doctors_href); ?>"
-        class="flex min-h-14 items-center border-b border-tone-200 px-2 font-medium color-strong
-          transition-colors hover:bg-tone-100 focus-visible:outline-2
-          focus-visible:outline-offset-2 focus-visible:outline-tone-950">
+        class="flex min-h-14 items-center border-b border-line px-2 font-medium color-strong
+          transition-colors hover:bg-surface-muted focus-visible:outline-2
+          focus-visible:outline-offset-2 focus-visible:outline-focus">
         <?= e(t('site.menu.doctors')); ?>
       </a>
-      <a href="#" class="flex min-h-14 items-center border-b border-tone-200 px-2 font-medium color-strong
-          transition-colors hover:bg-tone-100 focus-visible:outline-2
-          focus-visible:outline-offset-2 focus-visible:outline-tone-950">
+      <a href="#" class="flex min-h-14 items-center border-b border-line px-2 font-medium color-strong
+          transition-colors hover:bg-surface-muted focus-visible:outline-2
+          focus-visible:outline-offset-2 focus-visible:outline-focus">
         <?= e(t('site.menu.case_studies')); ?>
       </a>
-      <a href="#" class="flex min-h-14 items-center border-b border-tone-200 px-2 font-medium color-strong
-          transition-colors hover:bg-tone-100 focus-visible:outline-2
-          focus-visible:outline-offset-2 focus-visible:outline-tone-950">
+      <a href="#" class="flex min-h-14 items-center border-b border-line px-2 font-medium color-strong
+          transition-colors hover:bg-surface-muted focus-visible:outline-2
+          focus-visible:outline-offset-2 focus-visible:outline-focus">
         <?= e(t('site.menu.about')); ?>
       </a>
     </nav>

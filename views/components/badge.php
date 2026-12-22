@@ -28,18 +28,18 @@ $count         = isset($count) && !$icon_only ? (string) $count : '';
 // Solid tones use shades that keep white text at 4.5:1 or more.
 $tones         = [
   'outline' => [
-    'neutral'   => 'ring-1 ring-inset ring-tone-200 bg-tone-50 color-default',
-    'info'      => 'ring-1 ring-inset ring-blue-200 bg-blue-50 text-blue-600',
-    'attention' => 'ring-1 ring-inset ring-amber-200 bg-amber-50 text-amber-600',
-    'positive'  => 'ring-1 ring-inset ring-emerald-200 bg-emerald-50 text-emerald-600',
-    'negative'  => 'ring-1 ring-inset ring-red-200 bg-red-50 text-red-600',
+    'neutral'   => 'ring-1 ring-inset ring-line bg-surface-subtle color-default',
+    'info'      => 'ring-1 ring-inset ring-primary-line bg-primary-surface color-primary',
+    'attention' => 'ring-1 ring-inset ring-warning-line bg-warning-surface color-warning',
+    'positive'  => 'ring-1 ring-inset ring-positive-line bg-positive-surface color-positive',
+    'negative'  => 'ring-1 ring-inset ring-negative-line bg-negative-surface color-negative',
   ],
   'solid'   => [
     'neutral'   => 'bg-tone-600 text-white',
-    'info'      => 'bg-blue-600 text-white',
-    'attention' => 'bg-amber-600 text-white',
-    'positive'  => 'bg-emerald-600 text-white',
-    'negative'  => 'bg-red-600 text-white',
+    'info'      => 'bg-primary text-white',
+    'attention' => 'bg-warning text-white',
+    'positive'  => 'bg-positive text-white',
+    'negative'  => 'bg-negative text-white',
   ],
 ];
 // Heights stay on a 4px grid: sm 24px, md 28px, lg 32px. The inset ring draws the outline without adding height.

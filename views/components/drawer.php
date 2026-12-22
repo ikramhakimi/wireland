@@ -27,11 +27,11 @@ if ($id === '' || $title === '') {
 ?>
 <dialog id="<?= e($id); ?>" aria-labelledby="<?= e($id); ?>-title"
   <?php if ($description !== ''): ?>aria-describedby="<?= e($id); ?>-description"<?php endif; ?>
-  class="drawer <?= $panel_class; ?> fixed m-0 p-0 border-0 bg-white color-default overflow-hidden
-    backdrop:bg-tone-950/50 backdrop:backdrop-blur-xs
+  class="drawer <?= $panel_class; ?> fixed m-0 p-0 border-0 bg-surface color-default overflow-hidden
+    backdrop:bg-overlay/50 backdrop:backdrop-blur-xs
     js-component-drawer">
   <div class="drawer-panel flex flex-col h-full">
-    <header class="drawer-header flex shrink-0 items-start justify-between gap-4 p-5 border-b border-tone-200">
+    <header class="drawer-header flex shrink-0 items-start justify-between gap-4 p-5 border-b border-line">
       <div class="drawer-heading flex-1 min-w-0">
         <h2 id="<?= e($id); ?>-title" class="drawer-title text-lg font-medium text-pretty color-strong wrap-anywhere"><?= e($title); ?></h2>
         <?php if ($description !== ''): ?>
@@ -42,20 +42,20 @@ if ($id === '' || $title === '') {
       </div>
       <button type="button" aria-label="Close drawer" autofocus
         class="drawer-close flex shrink-0 items-center justify-center size-11 rounded-lg color-strong
-          hover:bg-tone-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800
+          hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus
           js-component-drawer-close">
         <?php svg('close-line', 'drawer-icon size-5'); ?>
       </button>
     </header>
     <div tabindex="0" role="region" aria-labelledby="<?= e($id); ?>-title"
       class="drawer-content flex-1 min-h-0 p-5 wrap-anywhere overflow-y-auto overscroll-contain
-        focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-800">
+        focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus">
       <?php if (is_callable($content)): ?>
         <?php $content(); ?>
       <?php endif; ?>
     </div>
     <?php if (is_callable($actions)): ?>
-      <footer class="drawer-actions flex shrink-0 flex-wrap items-center justify-end gap-2 p-5 border-t border-tone-200">
+      <footer class="drawer-actions flex shrink-0 flex-wrap items-center justify-end gap-2 p-5 border-t border-line">
         <?php $actions(); ?>
       </footer>
     <?php endif; ?>

@@ -6,7 +6,7 @@
  * Structure: Horizontally scrolling triggers with optional icons and count badges, and linked panels.
  * Data: id (unique per instance), label (accessible group name), items (keyed label/title/description arrays),
  *       items may set icon_before and icon_after (registered SVG names) and count (integer, including zero).
- *       items may set marker (background utility, e.g. bg-amber-600) for a decorative square before the label,
+ *       items may set marker (background utility, e.g. bg-warning) for a decorative square before the label,
  *       so the tabs double as a legend for status squares elsewhere on the page.
  *       items may set divider_before to add a decorative divider before a tab in panels mode.
  *       split_at_divider (optional, panels mode) aligns tabs after the divider to the end of the row.

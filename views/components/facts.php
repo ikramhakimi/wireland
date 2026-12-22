@@ -27,7 +27,7 @@ $columns = ($columns ?? 2) === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2';
 $class   = $class ?? '';
 $row_padding = ['compact' => 'py-1', 'default' => 'py-1.5', 'comfortable' => 'py-2', 'spacious' => 'py-3'];
 $row_pad     = $row_padding[$size ?? 'default'] ?? $row_padding['default'];
-$row_dividers = ($dividers ?? true) ? ' divide-y divide-dashed divide-tone-200' : '';
+$row_dividers = ($dividers ?? true) ? ' divide-y divide-dashed divide-line' : '';
 $value_align = ($value_align ?? 'left') === 'right' ? ' text-right' : '';
 $text_sizes  = ['inherit' => '', 'small' => ' text-sm', 'xs' => ' text-xs'];
 $list_text   = $text_sizes[$text_size ?? 'inherit'] ?? '';
@@ -70,7 +70,7 @@ if ($items === []) {
         <?php if (($item['href'] ?? '') !== ''): ?>
           <a href="<?= e($item['href']); ?>"
             class="facts-link underline decoration-tone-300 underline-offset-4 wrap-anywhere hover:decoration-current
-              focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800"><?= e($item['value']); ?></a>
+              focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"><?= e($item['value']); ?></a>
         <?php else: ?>
           <?= e($item['value']); ?>
         <?php endif; ?>

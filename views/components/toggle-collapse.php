@@ -37,8 +37,10 @@ $appearance  = $variant === 'filled'
 ?>
 <button type="button" aria-expanded="<?= $expanded ? 'true' : 'false'; ?>" aria-controls="<?= e($controls); ?>"
   class="toggle-collapse toggle-collapse-<?= e($variant); ?> group flex flex-wrap items-center justify-between gap-x-3 gap-y-1 w-full text-left <?= e($appearance); ?> color-strong cursor-pointer
-    <?= $variant === 'filled' ? 'aria-[expanded=false]:bg-tone-800 aria-[expanded=false]:color-invert-strong' : ''; ?>
-    focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800
+    <?= $variant === 'filled'
+      ? 'aria-[expanded=false]:bg-surface-inverse aria-[expanded=false]:color-invert-strong'
+      : ''; ?>
+    focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus
     <?= e($toggle_hook); ?> js-component-toggle-collapse">
   <span class="toggle-collapse-label<?= $label_class !== '' ? ' ' . $label_class : ''; ?> font-medium">
     <?= e($label); ?>

@@ -8,7 +8,7 @@
  * Data: id (required; the title gets "<id>-title" for aria-labelledby), title, description (optional),
  *       content (callable that renders the fields; wrap them in a `form-fields` grid),
  *       class (additional descriptive/utility classes).
- *       Group several sections in a card with `form-sections grid min-w-0 divide-y divide-tone-200`
+ *       Group several sections in a card with `form-sections grid min-w-0 divide-y divide-line`
  *       and pass the card `'content_wrap' => false`; each section supplies its own p-5 padding.
  *       Escape dynamic values inside callbacks with e(...).
  */

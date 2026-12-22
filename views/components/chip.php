@@ -38,9 +38,9 @@ $chip_class = implode(' ', array_filter([
   'font-medium text-left rounded-full',
   // Removable: the × circle (20px) sits 6px from the edge, like the top and bottom inset in a 32px chip.
   $removable ? 'pl-3 pr-1.5' : 'px-3',
-  'border border-tone-300 bg-white color-strong',
-  $removable ? 'cursor-pointer transition-colors hover:bg-tone-100' : '',
-  $removable ? 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800' : '',
+  'border border-line-strong bg-surface color-strong',
+  $removable ? 'cursor-pointer transition-colors hover:bg-surface-muted' : '',
+  $removable ? 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus' : '',
   $removable ? $js_hook : '',
 ]));
 

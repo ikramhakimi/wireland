@@ -14,7 +14,7 @@ $value_text = $value_text ?? '';
 $tone       = ($tone ?? 'default') === 'attention' ? 'attention' : 'default';
 $class      = $class ?? '';
 $percent    = (int) round($value / $max * 100);
-$bar_class  = $tone === 'attention' ? 'bg-amber-600' : 'bg-tone-900';
+$bar_class  = $tone === 'attention' ? 'bg-warning' : 'bg-selected';
 
 if ($label === '') {
   return;

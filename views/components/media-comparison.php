@@ -51,11 +51,11 @@ $after    = array_merge(['src' => '', 'alt' => '', 'label' => 'After'], $after);
   <div class="pointer-events-none absolute inset-y-0 left-[var(--position)] z-10 w-px -translate-x-1/2
     bg-tone-900/10" aria-hidden="true">
     <span class="absolute left-1/2 top-1/2 flex-center size-11 -translate-x-1/2 -translate-y-1/2
- rounded-full bg-white   color-strong
+ rounded-full bg-surface   color-strong
       shadow-lg shadow-tone-900/50 ring-4 ring-tone-900/50">
       <?php svg('expand-left-right-fill', 'size-6'); ?>
     </span>
   </div>
-  <div class="pointer-events-none absolute inset-0 z-30 hidden rounded-lg border-2 border-tone-800
+  <div class="pointer-events-none absolute inset-0 z-30 hidden rounded-lg border-2 border-line-inverse
     peer-focus-visible:block" aria-hidden="true"></div>
 </div>

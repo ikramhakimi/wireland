@@ -30,14 +30,14 @@ if ($id === '' || $label === '' || $text === '') {
     <?php $trigger_content(); ?>
   <?php elseif ($trigger === 'text'): ?>
     <span tabindex="0" class="tooltip-trigger inline-flex items-center text-sm color-strong cursor-pointer
-      hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800
+      hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus
       js-component-tooltip-trigger">
       <span class="tooltip-label"><?= e($label); ?></span>
     </span>
   <?php elseif ($trigger === 'icon'): ?>
     <span tabindex="0"
       class="tooltip-trigger inline-flex items-center justify-center size-5 rounded-lg color-muted cursor-pointer
-        hover:color-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800
+        hover:color-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus
         js-component-tooltip-trigger">
       <?php svg($icon, 'tooltip-icon size-5'); ?>
       <span class="tooltip-label sr-only"><?= e($label); ?></span>
@@ -51,10 +51,10 @@ if ($id === '' || $label === '' || $text === '') {
   ]); ?>
   <?php endif; ?>
   <div id="<?= e($id); ?>" role="tooltip" popover="manual"
-    class="tooltip-content fixed inset-auto w-max max-w-[min(16rem,calc(100vw-2rem))] m-0 px-3 py-1.5 text-xs rounded-md border-0 bg-tone-800 color-invert-strong wrap-anywhere overflow-visible
+    class="tooltip-content fixed inset-auto w-max max-w-[min(16rem,calc(100vw-2rem))] m-0 px-3 py-1.5 text-xs rounded-md border-0 bg-surface-inverse color-invert-strong wrap-anywhere overflow-visible
       js-component-tooltip-content">
     <span class="tooltip-text"><?= e($text); ?></span>
-    <span aria-hidden="true" class="tooltip-arrow absolute size-1.5 bg-tone-800 rotate-45 pointer-events-none
+    <span aria-hidden="true" class="tooltip-arrow absolute size-1.5 bg-surface-inverse rotate-45 pointer-events-none
       js-component-tooltip-arrow"></span>
   </div>
 </div>

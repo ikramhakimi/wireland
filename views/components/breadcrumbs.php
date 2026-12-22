@@ -24,8 +24,8 @@ $current_tone  = $inverse ? 'color-invert-strong' : ($size === 'medium' ? 'color
 $current_class = ($size === 'medium' ? 'font-semibold ' : '') . $current_tone;
 $items_tone    = $inverse ? 'color-invert-muted' : 'color-muted';
 $link_tone     = $inverse
-  ? 'hover:text-white focus-visible:outline-white'
-  : 'hover:color-strong focus-visible:outline-blue-800';
+  ? 'hover:text-white focus-visible:outline-focus-inverse'
+  : 'hover:color-strong focus-visible:outline-focus';
 
 if ($items === []) {
   return;

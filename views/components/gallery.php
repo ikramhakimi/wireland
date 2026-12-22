@@ -26,16 +26,16 @@ $video_modal    = [
   'content' => static function () use ($video): void {
     ?>
     <video controls playsinline preload="none" poster="<?= e($video['poster'] ?? ''); ?>"
-      class="gallery-video w-full aspect-video rounded-lg bg-tone-950 js-component-gallery-video">
+      class="gallery-video w-full aspect-video rounded-lg bg-surface-media js-component-gallery-video">
       <source src="<?= e($video['src']); ?>" type="video/mp4">
     </video>
     <?php
   },
 ];
-$thumb_class = 'gallery-thumb relative flex-center shrink-0 size-16 rounded-lg border-2 border-transparent bg-white
+$thumb_class = 'gallery-thumb relative flex-center shrink-0 size-16 rounded-lg border-2 border-transparent bg-surface
   overflow-hidden cursor-pointer
-  hover:border-tone-300 aria-[current=true]:border-tone-900
-  focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800
+  hover:border-line-strong aria-[current=true]:border-selected
+  focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus
   sm:size-20';
 
 ?>
@@ -43,7 +43,7 @@ $thumb_class = 'gallery-thumb relative flex-center shrink-0 size-16 rounded-lg b
   class="gallery group relative flex flex-col gap-3 min-w-0 <?= e($class); ?>
     lg:block
     js-component-gallery">
-  <div class="gallery-stage relative w-full aspect-square rounded-lg bg-white overflow-hidden">
+  <div class="gallery-stage relative w-full aspect-square rounded-lg bg-surface overflow-hidden">
     <?php foreach ($images as $index => $image): ?>
       <img src="<?= e($image['src']); ?>" alt="<?= e($image['alt'] ?? ''); ?>" width="640" height="640"
         <?= $index > 0 ? 'loading="lazy" hidden' : ''; ?>
@@ -64,7 +64,7 @@ $thumb_class = 'gallery-thumb relative flex-center shrink-0 size-16 rounded-lg b
             <img src="<?= e($video['poster']); ?>" alt="" width="80" height="80" loading="lazy"
               class="gallery-thumb-image size-full object-contain">
           <?php endif; ?>
-          <span class="gallery-thumb-play absolute inset-0 flex-center bg-tone-950/30 text-white" aria-hidden="true">
+          <span class="gallery-thumb-play absolute inset-0 flex-center bg-overlay/30 text-white" aria-hidden="true">
             <?php svg('play-fill', 'gallery-thumb-icon size-6'); ?>
           </span>
         </button>

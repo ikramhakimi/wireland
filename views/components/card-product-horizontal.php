@@ -19,7 +19,7 @@ $money       = static fn (float $amount): string => 'RM ' . number_format($amoun
 ?>
 <article class="card-product card-product-horizontal product-item relative flex items-start gap-4 min-w-0 p-1 rounded-lg
   has-[.product-link:focus-visible]:outline-2 has-[.product-link:focus-visible]:outline-offset-2
-  has-[.product-link:focus-visible]:outline-tone-950">
+  has-[.product-link:focus-visible]:outline-focus">
   <div class="product-image relative shrink-0 flex-center w-30 aspect-square rounded-lg bg-tone-300 color-muted"
     aria-hidden="true">
     <?php if ($image !== ''): ?>
