@@ -179,6 +179,8 @@ visual change is invisible; otherwise keep and list below.
 
 ## Decisions
 
+Decided 2026-12-23: D1, D2 and D3 approved as proposed.
+
 - **D1. Status text shade.** Badges use 600 text on a 50 background. Amber 600 on amber 50 is about 3.1:1
   and emerald 600 on emerald 50 about 3.5:1, both under the 4.5:1 AA minimum for small text. Proposal: all
   status text uses `-ink` (700). Small visual change: badge text one shade darker.
@@ -189,6 +191,25 @@ visual change is invisible; otherwise keep and list below.
 
 ---
 
+## Visual changes from the migration
+
+Everything else maps to the same value it had.
+
+- D1: status text in badges and inline status labels moves from 600 to 700 (`color-*`).
+- D2: every focus outline is `blue-800`; neutral focus outlines (zinc 600–950) and blue 600/700 change.
+- Underline tabs: the active border moves from zinc 800 to `selected` (zinc 900).
+- Queue row "clinic" and "video" icon chips: `amber-100` to `warning-surface` (amber 50), matching "replied".
+
 ## Unresolved uses
 
-Filled in during migration.
+Kept raw on purpose; revisit if a token is added for the role.
+
+| Where | Class | Why it stays |
+|---|---|---|
+| `views/components/dashboard/queue-age.php` | `bg-amber-400` (warm bar) | Lighter than `warning` on purpose: warm < late |
+| `views/components/timeline.php` | `border-amber-400` (current dot) | No 400 status token |
+| `assets/js/flow-diagram.js` | Mermaid hex theme colors | Mermaid needs parseable colors; tokens are oklch |
+| `assets/js/present-how-it-work.js`, `assets/js/app.js` | `text-tone-400/500/800` | Text is out of scope; use `color-*` when touched |
+| `views/pages/gallery.php`, `views/pages/product-3.php` | `text-tone-300` | Same as above |
+| Hover fills on `surface-muted` (13 uses) | `hover:bg-tone-200` | Token candidate: `surface-muted-hover` |
+| `views/pages/gallery.php` | `bg-tone-*` swatches | The swatches show the raw scale |
