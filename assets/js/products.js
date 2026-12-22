@@ -84,6 +84,9 @@
     if (id && !originalCategory) {
       categoryEditor.hidden = true;
       document.querySelector('.js-component-categories-title').textContent = 'Category Not Found';
+      // The toolbar breadcrumb names the category by ID; the breadcrumbs component has no JS hook.
+      const crumb = document.querySelector('.app-toolbar .breadcrumbs-current');
+      if (crumb) crumb.textContent = 'Not Found';
       return;
     }
     // SEO fields: slug follows the name until edited; preview and counters mirror the form.

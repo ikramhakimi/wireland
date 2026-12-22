@@ -96,7 +96,7 @@ $hq3_questions = [
 ];
 $hq3_total       = count($hq3_questions);
 $hq3_more        = $quiz_total - $hq3_total;
-$hq3_link        = 'hc-link link shrink-0 -my-3 py-3 text-sm font-medium cursor-pointer'; // 44px tap height
+$hq3_link        = 'hc-link link shrink-0 -my-3 py-3 font-medium cursor-pointer'; // 44px tap height
 $hq3_rail_label  = 'hq-rail-title text-xs font-medium tracking-wider uppercase color-default';
 $hq3_option_row  = 'items-center justify-between gap-4 min-h-16 px-5 py-4';
 $hq3_option_grid = 'flex-col items-start justify-between gap-3 p-4';
@@ -195,7 +195,7 @@ $hq3_continue     = [
 
       <!-- Question box -->
       <div class="hc-quiz-stage flex flex-col order-1 p-5 rounded-lg bg-tone-100 lg:order-none lg:col-span-2">
-        <div class="hq-status flex items-baseline justify-between gap-4 text-sm">
+        <div class="hq-status flex items-baseline justify-between gap-4">
           <p class="hq-status-step font-medium color-muted">
             <span class="js-component-hq3-step-label">Question 1 of <?= $hq3_total; ?></span>
           </p>
@@ -269,7 +269,7 @@ $hq3_continue     = [
             </h2>
             <p class="hq-result-reply mt-3 text-pretty color-default js-component-hq3-reply"><?= e($hq3_reply); ?></p>
 
-            <div class="hq-result-answers flex items-start gap-3 mt-6 p-4 text-sm rounded-md bg-white">
+            <div class="hq-result-answers flex items-start gap-3 mt-6 p-4 rounded-md bg-white">
               <?php svg('check-line', 'hq-result-answers-icon shrink-0 size-5 mt-px color-strong'); ?>
               <p class="hq-result-answers-text flex-1 min-w-0">
                 <span class="block font-medium color-strong js-component-hq3-answers"></span>
@@ -280,7 +280,7 @@ $hq3_continue     = [
 
             <div class="hq-result-action flex flex-col gap-3 mt-8 js-component-hq3-action">
               <?php component('button', $hq3_continue); ?>
-              <p class="hq-result-facts text-center text-sm color-muted">
+              <p class="hq-result-facts text-center color-muted">
                 Free · <?= $hq3_more; ?> more questions · No commitment
               </p>
             </div>
@@ -288,7 +288,7 @@ $hq3_continue     = [
             <?php component('hero-quiz/kit-strip', $hq3_strip_config); ?>
 
             <div class="hq-result-footer flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 mt-8">
-              <p class="hq-result-disclaimer text-xs color-muted">This is not a diagnosis.</p>
+              <p class="hq-result-disclaimer color-muted">This is not a diagnosis.</p>
               <button type="button" class="<?= $hq3_link; ?> js-component-hq3-restart">Start again</button>
             </div>
           </div>
@@ -311,11 +311,11 @@ $hq3_continue     = [
                     <?php svg('image-line', 'size-5'); ?>
                   </span>
                 <?php endif; ?>
-                <span class="hq-doctor-details flex flex-col min-w-0 text-sm/snug">
+                <span class="hq-doctor-details flex flex-col min-w-0 leading-snug">
                   <span class="hq-doctor-name font-semibold color-strong"><?= e($doctor['name']); ?></span>
                   <span class="hq-doctor-role color-default"><?= e($doctor['role']); ?></span>
                   <?php if ($doctor['registration'] !== ''): ?>
-                    <span class="hq-doctor-registration text-xs color-muted"><?= e($doctor['registration']); ?></span>
+                    <span class="hq-doctor-registration color-muted"><?= e($doctor['registration']); ?></span>
                   <?php endif; ?>
                 </span>
               </li>

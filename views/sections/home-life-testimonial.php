@@ -21,7 +21,7 @@ $headline_center_no_button = [
           </div>
           <div>
             
-            <div class="mt-4 pt-4 border-t border-tone-200 text-sm">
+            <div class="mt-4 pt-4 border-t border-tone-200">
               <div class="font-semibold color-strong">Faizal Nordin</div>
               <div class="color-muted">Bangsar, Kuala Lumpur</div>
             </div>

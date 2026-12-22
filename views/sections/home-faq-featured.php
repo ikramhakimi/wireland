@@ -135,7 +135,7 @@ $render_faq_list = static function (array $items, string $prefix): void {
           ]); ?>
         </div>
         <div id="<?= e($prefix . '-' . $key); ?>" hidden class="collapse-content py-3">
-          <p class="faq-answer text-sm leading-relaxed color-muted text-pretty"><?= e($faq['answer']); ?></p>
+          <p class="faq-answer text-base leading-relaxed color-muted text-pretty"><?= e($faq['answer']); ?></p>
         </div>
       </div>
     <?php endforeach; ?>
@@ -183,7 +183,7 @@ foreach ($faq_groups as $group_key => $group_label) {
         'variant' => 'pill',
       ]); ?>
     </div>
-    <p class="faq-ask mt-10 text-center text-sm color-muted">
+    <p class="faq-ask mt-10 text-center color-muted">
       Still have a question?
       <a class="faq-ask-link link inline-block py-2.5 font-medium"
         href="<?= e($faq_whatsapp_href); ?>">Ask on WhatsApp</a>

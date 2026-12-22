@@ -21,7 +21,7 @@ if ($label === '') {
 }
 ?>
 <div class="progress<?= $class !== '' ? ' ' . e($class) : ''; ?>">
-  <p class="progress-label flex justify-between gap-4 text-sm" aria-hidden="true">
+  <p class="progress-label flex justify-between gap-4" aria-hidden="true">
     <span class="font-medium color-strong"><?= e($label); ?></span>
     <?php if ($value_text !== ''): ?>
       <span class="tabular-nums <?= $tone === 'attention' ? 'font-medium color-warning' : 'color-muted'; ?>">

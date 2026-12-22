@@ -126,7 +126,7 @@ $faq_topics        = [
             <?= e($faq_topic['title']); ?>
           </h3>
           <div class="faq-topic-content sm:col-span-2">
-            <p class="faq-topic-description max-w-md pb-3 text-sm color-muted text-pretty sm:pt-6">
+            <p class="faq-topic-description max-w-md pb-3 text-base color-muted text-pretty sm:pt-6">
               <?= e($faq_topic['description']); ?>
             </p>
             <div class="faq-list grid divide-y divide-tone-200 pb-4 sm:pb-6">
@@ -143,7 +143,7 @@ $faq_topics        = [
                     ]); ?>
                   </h4>
                   <div id="<?= e($faq_panel_id); ?>" hidden class="faq-answer-panel mb-4 pl-5 border-l border-tone-200">
-                    <p class="faq-answer max-w-2xl text-sm leading-relaxed color-muted text-pretty">
+                    <p class="faq-answer max-w-2xl text-base leading-relaxed color-muted text-pretty">
                       <?= e($faq['answer']); ?>
                     </p>
                   </div>

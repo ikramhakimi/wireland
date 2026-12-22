@@ -44,7 +44,7 @@ $kit_sum     = static fn (array $items): float => array_sum(array_map(
       <?= e($title); ?>
     </p>
     <a href="<?= e($browse_href); ?>"
-      class="hc-link link shrink-0 text-sm font-medium">
+      class="hc-link link shrink-0 font-medium">
       Browse All
     </a>
   </div>
@@ -53,13 +53,13 @@ $kit_sum     = static fn (array $items): float => array_sum(array_map(
     <ol class="hc-kit-intro mt-5 divide-y divide-dashed divide-tone-200 js-component-<?= e($hook); ?>-kit-intro">
       <?php foreach ($intro as $index => $step): ?>
         <li class="hc-kit-step flex items-start gap-4 py-4">
-          <span class="hc-kit-step-number flex shrink-0 items-center justify-center size-8 text-sm font-semibold
+          <span class="hc-kit-step-number flex shrink-0 items-center justify-center size-8 font-semibold
             tabular-nums rounded-full bg-tone-100 color-strong" aria-hidden="true">
             <?= $index + 1; ?>
           </span>
           <span class="hc-kit-step-text flex flex-col gap-0.5">
-            <span class="hc-kit-step-title text-sm font-semibold color-strong"><?= e($step['title']); ?></span>
-            <span class="hc-kit-step-description text-sm text-pretty color-muted"><?= e($step['text']); ?></span>
+            <span class="hc-kit-step-title font-semibold color-strong"><?= e($step['title']); ?></span>
+            <span class="hc-kit-step-description text-pretty color-muted"><?= e($step['text']); ?></span>
           </span>
         </li>
       <?php endforeach; ?>
@@ -80,13 +80,13 @@ $kit_sum     = static fn (array $items): float => array_sum(array_map(
                 'class' => 'hc-product-thumb shrink-0',
               ]); ?>
               <span class="hc-product-text flex flex-1 flex-col min-w-0">
-                <span class="hc-product-name text-sm font-semibold color-strong
+                <span class="hc-product-name font-semibold color-strong
                   group-hover/product:underline group-hover/product:underline-offset-4">
                   <?= e($product['name']); ?>
                 </span>
-                <span class="hc-product-meta text-sm color-muted"><?= e($product['category']); ?></span>
+                <span class="hc-product-meta color-muted"><?= e($product['category']); ?></span>
               </span>
-              <span class="hc-product-price text-sm font-medium whitespace-nowrap color-strong">
+              <span class="hc-product-price font-medium whitespace-nowrap color-strong">
                 <?= e($money((float) $product['price'])); ?>
               </span>
             </a>
@@ -94,7 +94,7 @@ $kit_sum     = static fn (array $items): float => array_sum(array_map(
         <?php endforeach; ?>
       </ul>
       <div class="hc-kit-buy flex flex-wrap items-center justify-between gap-3 mt-5">
-        <p class="hc-kit-total flex flex-col text-sm">
+        <p class="hc-kit-total flex flex-col">
           <span class="hc-kit-total-label">All <?= count($items); ?></span>
           <span class="hc-kit-total-value text-title-sm/tight font-semibold color-strong">
             <?= e($money($kit_sum($items))); ?>
@@ -108,6 +108,6 @@ $kit_sum     = static fn (array $items): float => array_sum(array_map(
     </div>
   <?php endforeach; ?>
 
-  <p class="hc-kit-status text-sm color-strong empty:hidden js-component-<?= e($hook); ?>-add-status" role="status"></p>
+  <p class="hc-kit-status color-strong empty:hidden js-component-<?= e($hook); ?>-add-status" role="status"></p>
   <input type="hidden" class="js-component-<?= e($hook); ?>-token" value="<?= e($token); ?>">
 </aside>

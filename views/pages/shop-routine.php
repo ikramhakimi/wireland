@@ -114,10 +114,10 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
           <?php foreach ($routine_steps as $step_index => $step): ?>
             <fieldset class="routine-step js-shop-routine-step" data-step="<?= e($step['key']); ?>">
               <legend class="routine-step-header flex items-baseline gap-3">
-                <span class="routine-step-number text-sm color-muted tabular-nums"><?= $step_index + 1; ?></span>
+                <span class="routine-step-number color-muted tabular-nums"><?= $step_index + 1; ?></span>
                 <span class="routine-step-title font-medium color-strong text-title-sm"><?= e($step['title']); ?></span>
               </legend>
-              <p class="routine-step-text mt-1 text-sm color-muted text-pretty js-shop-routine-step-text">
+              <p class="routine-step-text mt-1 color-muted text-pretty js-shop-routine-step-text">
                 <?= e($step['text']); ?>
               </p>
 
@@ -145,10 +145,10 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
                     ]); ?>
                     <span class="routine-option-body flex flex-col gap-0.5 min-w-0">
                       <span class="routine-option-name font-medium color-strong"><?= e($item['name']); ?></span>
-                      <span class="routine-option-meta text-xs color-muted">
+                      <span class="routine-option-meta color-muted">
                         <?= e($item['category']); ?> · <?= e($item['size']); ?>
                       </span>
-                      <span class="routine-option-price flex items-baseline gap-2 text-sm tabular-nums">
+                      <span class="routine-option-price flex items-baseline gap-2 tabular-nums">
                         <?php if ($has_sale): ?>
                           <span class="sr-only">Sale price</span>
                         <?php endif; ?>
@@ -173,7 +173,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
                 <?php if ($step['type'] === 'radio'): ?>
                   <label
                     class="routine-option routine-option-skip flex items-center gap-3 p-3 rounded-lg
-                      border border-dashed border-tone-300 text-sm color-muted cursor-pointer
+                      border border-dashed border-tone-300 color-muted cursor-pointer
                       transition-colors duration-150 ease-out
                       hover:border-tone-400
                       has-checked:border-tone-900 has-checked:color-strong
@@ -202,8 +202,8 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
           <h2 id="routine-summary-title" class="routine-summary-title hidden font-medium color-strong lg:block">
             Your routine
           </h2>
-          <ol class="routine-summary-list hidden flex-col gap-3 mt-4 text-sm lg:flex js-shop-routine-list"></ol>
-          <p class="routine-summary-empty hidden mt-4 text-sm color-muted lg:block js-shop-routine-empty">
+          <ol class="routine-summary-list hidden flex-col gap-3 mt-4 lg:flex js-shop-routine-list"></ol>
+          <p class="routine-summary-empty hidden mt-4 color-muted lg:block js-shop-routine-empty">
             Nothing picked yet. Start with a shampoo.
           </p>
           <div
@@ -211,7 +211,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
               lg:mt-5 lg:pt-4 lg:border-t lg:border-tone-200"
             aria-live="polite"
           >
-            <span class="routine-summary-count text-sm color-muted js-shop-routine-count">Nothing picked yet</span>
+            <span class="routine-summary-count color-muted js-shop-routine-count">Nothing picked yet</span>
             <span class="routine-summary-amount font-medium color-strong tabular-nums js-shop-routine-total">RM 0.00</span>
           </div>
           <?php component('button', [
@@ -223,8 +223,8 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
             'disabled' => true,
             'js_hook'  => 'js-shop-routine-add',
           ]); ?>
-          <p class="routine-summary-error mt-3 text-sm color-negative js-shop-routine-error" role="alert" hidden></p>
-          <p class="routine-summary-note hidden mt-3 text-xs color-muted lg:block">Free delivery in 1–2 working days.</p>
+          <p class="routine-summary-error mt-3 color-negative js-shop-routine-error" role="alert" hidden></p>
+          <p class="routine-summary-note hidden mt-3 color-muted lg:block">Free delivery in 1–2 working days.</p>
         </aside>
       </div>
 

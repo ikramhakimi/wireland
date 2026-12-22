@@ -148,7 +148,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
       </div>
     <?php else: ?>
       <nav aria-label="Checkout progress" class="checkout-progress mt-6">
-        <ol class="checkout-steps flex items-center gap-2 text-sm
+        <ol class="checkout-steps flex items-center gap-2
           sm:gap-3">
           <?php foreach ($checkout_steps as $index => $step): ?>
             <li class="checkout-step flex items-center gap-2
@@ -191,7 +191,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
                 <legend class="checkout-legend block w-full text-base bg-tone-100 px-5 leading-12 mb-5 rounded-lg font-medium color-strong
                   sm:col-span-2"><?= e($group_label); ?></legend>
                 <?php if ($group === 'contact'): ?>
-                  <p class="checkout-login text-sm color-muted
+                  <p class="checkout-login color-muted
                     sm:col-span-2">
                     Already have an account?
                     <a href="<?= asset_url('login'); ?>" class="checkout-login-link link font-medium">Log in</a>
@@ -242,7 +242,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
               </li>
             <?php endforeach; ?>
           </ul>
-          <dl class="checkout-delivery grid mt-6 text-sm divide-y divide-dashed divide-tone-300">
+          <dl class="checkout-delivery grid mt-6 divide-y divide-dashed divide-tone-300">
             <?php foreach ($store_delivery_facts as $fact): ?>
               <div class="checkout-delivery-row grid grid-cols-2 items-baseline gap-4 py-1.5">
                 <dt class="checkout-delivery-label color-muted"><?= e($fact['label']); ?></dt>

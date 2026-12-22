@@ -22,7 +22,7 @@ $list_columns_class = $columns === 2 ? 'gap-x-5 sm:grid-cols-2' : '';
     color-strong">
     <?= e($title); ?>
     <?php if (!empty($action['label'])): ?>
-      <a href="<?= e($action['href'] ?? ''); ?>" class="list-thumb-action inline-flex items-center gap-1 text-sm
+      <a href="<?= e($action['href'] ?? ''); ?>" class="list-thumb-action inline-flex items-center gap-1
         font-normal color-muted underline-offset-4 hover:underline">
         <?= e($action['label']); ?>
         <span class="list-thumb-action-icon flex-center size-5 rounded-md bg-tone-100" aria-hidden="true">
@@ -30,7 +30,7 @@ $list_columns_class = $columns === 2 ? 'gap-x-5 sm:grid-cols-2' : '';
         </span>
       </a>
     <?php elseif ($count !== null): ?>
-      <span class="list-thumb-count text-sm font-normal color-muted"><?= (int) $count; ?></span>
+      <span class="list-thumb-count font-normal color-muted"><?= (int) $count; ?></span>
     <?php endif; ?>
   </h3>
   <ul class="list-thumb-list grid <?= $list_columns_class; ?>">
@@ -46,10 +46,10 @@ $list_columns_class = $columns === 2 ? 'gap-x-5 sm:grid-cols-2' : '';
             'class' => 'list-thumb-image shrink-0',
           ]); ?>
           <span class="list-thumb-info flex flex-1 flex-col gap-0.5 min-w-0">
-            <span class="list-thumb-name text-sm font-semibold color-strong underline-offset-4
+            <span class="list-thumb-name font-semibold color-strong underline-offset-4
               group-hover:underline"><?= e($item['title'] ?? ''); ?></span>
             <?php if (!empty($item['text'])): ?>
-              <span class="list-thumb-text text-sm text-pretty"><?= e($item['text']); ?></span>
+              <span class="list-thumb-text text-pretty"><?= e($item['text']); ?></span>
             <?php endif; ?>
           </span>
         </a>

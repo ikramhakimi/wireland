@@ -25,9 +25,9 @@ $doctors_href = asset_url('#our-doctors');
       <span class="font-semibold"><?= e(t('site.brand.wordmark')); ?></span>
     </a>
 
-    <nav class="hidden text-sm items-center gap-6 lg:flex" aria-label="<?= e(t('site.navbar.main_navigation')); ?>">
+    <nav class="hidden items-center gap-6 lg:flex" aria-label="<?= e(t('site.navbar.main_navigation')); ?>">
       <details class="group relative">
-        <summary class="text-sm flex cursor-pointer list-none items-center gap-0.5 font-medium   color-strong">
+        <summary class="flex cursor-pointer list-none items-center gap-0.5 font-medium   color-strong">
           <?= e(t('site.menu.products.label')); ?>
           <?php svg('arrow-down-s-line', 'size-4 opacity-50 transition-transform group-open:rotate-180'); ?>
         </summary>
@@ -40,7 +40,7 @@ $doctors_href = asset_url('#our-doctors');
       </details>
       
       <details class="group relative">
-        <summary class="text-sm flex cursor-pointer list-none items-center gap-0.5 font-medium   color-strong">
+        <summary class="flex cursor-pointer list-none items-center gap-0.5 font-medium   color-strong">
           <?= e(t('site.menu.hair_loss.label')); ?>
           <?php svg('arrow-down-s-line', 'size-4 opacity-50 transition-transform group-open:rotate-180'); ?>
         </summary>
@@ -55,7 +55,7 @@ $doctors_href = asset_url('#our-doctors');
       </details>
 
       <details class="group relative">
-        <summary class="text-sm flex cursor-pointer list-none items-center gap-0.5 font-medium   color-strong">
+        <summary class="flex cursor-pointer list-none items-center gap-0.5 font-medium   color-strong">
           <?= e(t('site.menu.treatments.label')); ?>
           <?php svg('arrow-down-s-line', 'size-4 opacity-50 transition-transform group-open:rotate-180'); ?>
         </summary>
@@ -71,8 +71,8 @@ $doctors_href = asset_url('#our-doctors');
 
       
 
-      <a href="<?= asset_url('shop/'); ?>" class="text-sm font-medium color-strong"><?= e(t('site.menu.shop')); ?></a>
-      <a href="<?= e($doctors_href); ?>" class="text-sm font-medium color-strong">
+      <a href="<?= asset_url('shop/'); ?>" class="font-medium color-strong"><?= e(t('site.menu.shop')); ?></a>
+      <a href="<?= e($doctors_href); ?>" class="font-medium color-strong">
         <?= e(t('site.menu.doctors')); ?>
       </a>
 
@@ -170,7 +170,7 @@ $doctors_href = asset_url('#our-doctors');
           [&::-webkit-details-marker]:hidden">
           <span class="min-w-0">
             <span class="block"><?= e(t('site.menu.hair_loss.label')); ?></span>
-            <span class="mt-1 block text-sm font-normal leading-relaxed color-default">
+            <span class="mt-1 block font-normal leading-relaxed color-default">
               <?= e(t('site.menu.hair_loss.description')); ?>
             </span>
           </span>
@@ -220,7 +220,7 @@ $doctors_href = asset_url('#our-doctors');
           [&::-webkit-details-marker]:hidden">
           <span class="min-w-0">
             <span class="block"><?= e(t('site.menu.treatments.label')); ?></span>
-            <span class="mt-1 block text-sm font-normal leading-relaxed color-default">
+            <span class="mt-1 block font-normal leading-relaxed color-default">
               <?= e(t('site.menu.treatments.description')); ?>
             </span>
           </span>
@@ -270,7 +270,7 @@ $doctors_href = asset_url('#our-doctors');
           [&::-webkit-details-marker]:hidden">
           <span class="min-w-0">
             <span class="block"><?= e(t('site.menu.products.label')); ?></span>
-            <span class="mt-1 block text-sm font-normal leading-relaxed color-default">
+            <span class="mt-1 block font-normal leading-relaxed color-default">
               <?= e(t('site.menu.products.description')); ?>
             </span>
           </span>

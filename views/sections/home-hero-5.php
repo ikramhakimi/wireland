@@ -100,7 +100,7 @@ $hero_marquee = [
               </div>
             </div>
             <figcaption class="result-caption">
-              <span class="result-concern block text-sm font-medium color-strong"><?= e($data['concern']); ?></span>
+              <span class="result-concern block font-medium color-strong"><?= e($data['concern']); ?></span>
               <span class="result-name block text-xs color-muted"><?= e($data['name']); ?></span>
             </figcaption>
           </figure>
@@ -109,12 +109,12 @@ $hero_marquee = [
         }
         ?>
         <figure class="review flex flex-col justify-between gap-6 w-72 p-5 rounded-lg bg-tone-100"<?= $hidden; ?>>
-          <blockquote class="review-quote text-sm text-pretty color-strong">“<?= e($data['quote']); ?>”</blockquote>
+          <blockquote class="review-quote text-base text-pretty color-strong">“<?= e($data['quote']); ?>”</blockquote>
           <figcaption class="review-author flex items-center gap-3">
             <?php component('thumbnail', ['type' => 'avatar', 'size' => '32', 'class' => 'review-image shrink-0']); ?>
             <span class="review-author-text flex flex-col">
-              <span class="review-name text-sm font-medium color-strong"><?= e($data['name']); ?></span>
-              <span class="review-detail text-xs color-muted"><?= e($data['detail']); ?></span>
+              <span class="review-name font-medium color-strong"><?= e($data['name']); ?></span>
+              <span class="review-detail color-muted"><?= e($data['detail']); ?></span>
             </span>
           </figcaption>
         </figure>
@@ -132,7 +132,7 @@ $hero_marquee = [
         <h1 id="home-hero-5-title" class="hero-title mt-8 text-title-lg font-semibold text-balance color-strong">
           <?= e($hero_title); ?>
         </h1>
-        <p class="hero-subtitle mt-4 text-sm text-pretty color-muted"><?= e($hero_eyebrow); ?></p>
+        <p class="hero-subtitle mt-4 text-base text-pretty color-muted"><?= e($hero_eyebrow); ?></p>
         <div class="hero-actions flex flex-wrap gap-2 mt-6">
           <?php component('button', $hero_action); ?>
           <?php component('button', $hero_action_shop); ?>
@@ -160,8 +160,8 @@ $hero_marquee = [
               </span>
             </button>
             <div class="video-meta min-w-0 flex-1 px-3 py-2 rounded-lg bg-white">
-              <p class="video-name text-sm font-medium color-strong"><?= e($hero_doctor['name']); ?></p>
-              <p class="video-role text-xs color-muted"><?= e($hero_doctor_meta); ?></p>
+              <p class="video-name font-medium color-strong"><?= e($hero_doctor['name']); ?></p>
+              <p class="video-role color-muted"><?= e($hero_doctor_meta); ?></p>
               <div class="video-progress mt-2 h-1 overflow-hidden rounded-full bg-tone-200" aria-hidden="true">
                 <div class="video-progress-bar h-full w-0 bg-tone-800 js-component-home-hero-video-progress"></div>
               </div>
@@ -172,7 +172,7 @@ $hero_marquee = [
     </div>
   </div>
   <?php component('marquee', $hero_marquee); ?>
-  <p class="hero-disclaimer container mt-4 text-xs color-muted">
+  <p class="hero-disclaimer container mt-4 color-muted">
     Individual results vary. Photos shared with client consent.
   </p>
 </section>

@@ -38,6 +38,7 @@ $shop_card     = static fn (array $item): array => [
   'href'        => asset_url('product/?id=' . rawurlencode($item['id'])),
   'price'       => $item['price'],
   'base_price'  => $item['base_price'] ?? 0,
+  'cart'        => ['product_id' => $item['id'], 'token' => $store_token],
 ];
 
 component('navbar', ['cart_href' => asset_url('cart/')]);
@@ -53,7 +54,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
       <p class="shop-empty mt-10">No products are available right now. Please check back soon.</p>
     <?php else: ?>
       <nav class="shop-filter flex flex-wrap items-center gap-2 mt-8" aria-label="Product categories">
-        <p class="shop-total text-sm color-muted mr-2"><?= $shop_count; ?> products</p>
+        <p class="shop-total color-muted mr-2"><?= $shop_count; ?> products</p>
         <?php foreach (array_keys($shop_groups) as $index => $category): ?>
           <?php component('button', [
             'label' => $category . ' (' . count($shop_groups[$category]) . ')',
@@ -74,10 +75,10 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
             <?= e($category); ?>
           </h2>
           <div class="shop-group-meta flex items-baseline gap-4">
-            <p class="shop-group-count text-sm color-muted"><?= count($items); ?> products</p>
+            <p class="shop-group-count color-muted"><?= count($items); ?> products</p>
             <?php if (isset($shop_category_slugs[$category])): ?>
               <a href="<?= e(asset_url('shop/' . $shop_category_slugs[$category] . '/')); ?>"
-                class="shop-group-link link text-sm">
+                class="shop-group-link link">
                 View All<span class="sr-only"> <?= e($category); ?></span>
               </a>
             <?php endif; ?>

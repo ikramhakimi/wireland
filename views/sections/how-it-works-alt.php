@@ -61,7 +61,7 @@ $treatment_items = [
             <h3 class="step-title text-xl font-semibold text-pretty color-strong">
               <?= e($step['title']); ?>
             </h3>
-            <p class="step-description mt-1 text-sm leading-relaxed text-pretty color-muted">
+            <p class="step-description mt-1 leading-relaxed text-pretty color-muted">
               <?= e($step['description']); ?>
             </p>
           </div>
@@ -77,7 +77,7 @@ $treatment_items = [
                   <div class="assessment-progress h-1 mt-2 rounded-full bg-tone-100" aria-hidden="true">
                     <div class="assessment-progress-fill w-1/3 h-full rounded-full bg-blue-500"></div>
                   </div>
-                  <p class="assessment-question mt-4 text-sm font-medium leading-snug color-strong">
+                  <p class="assessment-question mt-4 font-medium leading-snug color-strong">
                     When did you first notice hair loss?
                   </p>
                   <ul class="assessment-options flex flex-col gap-1.5 mt-3 text-xs">
@@ -118,7 +118,7 @@ $treatment_items = [
                       <p class="plan-eyebrow text-[10px] font-medium tracking-wide uppercase color-muted">
                         Made for you
                       </p>
-                      <p class="plan-title mt-1 text-sm font-medium leading-snug color-strong">
+                      <p class="plan-title mt-1 font-medium leading-snug color-strong">
                         Your personalised plan
                       </p>
                     </div>
@@ -185,7 +185,7 @@ $treatment_items = [
                   </div>
                   <div class="delivery-estimate mt-3 p-3 rounded-md bg-tone-50">
                     <p class="delivery-estimate-label text-[10px] color-muted">Estimated arrival</p>
-                    <p class="delivery-estimate-time mt-1 text-sm font-medium color-strong">Today, by 4:30 pm</p>
+                    <p class="delivery-estimate-time mt-1 font-medium color-strong">Today, by 4:30 pm</p>
                   </div>
                   <ol class="delivery-timeline grid grid-cols-4 gap-1 mt-4 mb-3 text-center text-[10px]"
                     aria-label="Example order progress">

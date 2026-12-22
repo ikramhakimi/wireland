@@ -21,7 +21,7 @@ $cart_href = $cart_href ?? asset_url('cart/');
 $token     = $token ?? '';
 $class     = $class ?? '';
 $money     = static fn (float $amount): string => 'RM ' . number_format($amount, 2);
-$link      = 'hc-link link shrink-0 -my-3 py-3 text-sm font-medium cursor-pointer'; // 44px tap height
+$link      = 'hc-link link shrink-0 -my-3 py-3 font-medium cursor-pointer'; // 44px tap height
 ?>
 <div class="hc-strip flex flex-col p-4 rounded-md bg-white<?= $class !== '' ? ' ' . e($class) : ''; ?>
   js-component-<?= e($hook); ?>-strip"
@@ -42,7 +42,7 @@ $link      = 'hc-link link shrink-0 -my-3 py-3 text-sm font-medium cursor-pointe
             <?php component('thumbnail', ['size' => '48']); ?>
           <?php endforeach; ?>
         </span>
-        <p class="hc-strip-total flex-1 min-w-0 text-sm/snug">
+        <p class="hc-strip-total flex-1 min-w-0 leading-snug">
           <span class="block font-medium color-strong"><?= count($items); ?> items</span>
           <span class="block tabular-nums color-muted"><?= $money($total); ?></span>
         </p>
@@ -56,11 +56,11 @@ $link      = 'hc-link link shrink-0 -my-3 py-3 text-sm font-medium cursor-pointe
           <li class="hc-strip-item flex items-center gap-3 py-2.5">
             <?php component('thumbnail', ['size' => '48', 'class' => 'shrink-0']); ?>
             <a href="<?= e(asset_url('product/?id=' . rawurlencode($item['id']))); ?>"
-              class="hc-strip-item-name flex-1 min-w-0 text-sm/snug hover:underline">
+              class="hc-strip-item-name flex-1 min-w-0 leading-snug hover:underline">
               <span class="block font-medium color-strong"><?= e($item['name']); ?></span>
               <span class="block color-muted"><?= e($item['category']); ?></span>
             </a>
-            <span class="hc-strip-item-price shrink-0 text-sm font-medium tabular-nums color-strong">
+            <span class="hc-strip-item-price shrink-0 font-medium tabular-nums color-strong">
               <?= $money((float) $item['price']); ?>
             </span>
           </li>
@@ -80,7 +80,7 @@ $link      = 'hc-link link shrink-0 -my-3 py-3 text-sm font-medium cursor-pointe
     </div>
   <?php endforeach; ?>
 
-  <p class="hc-strip-status mt-3 text-sm color-strong empty:hidden js-component-<?= e($hook); ?>-add-status"
+  <p class="hc-strip-status mt-3 color-strong empty:hidden js-component-<?= e($hook); ?>-add-status"
     role="status"></p>
   <input type="hidden" class="js-component-<?= e($hook); ?>-token" value="<?= e($token); ?>">
 </div>

@@ -33,12 +33,12 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
     </div>
     <?php component('headline', $order_heading); ?>
     <div class="order-received-confirmation grid gap-6 max-w-xl mt-10">
-      <p class="order-received-reference text-sm color-muted">Reference: <?= e($order['reference']); ?></p>
+      <p class="order-received-reference color-muted">Reference: <?= e($order['reference']); ?></p>
       <?php if (($order['payment'] ?? '') !== ''): ?>
-        <p class="order-received-payment text-sm color-muted">Payment method: <?= e($order['payment']); ?></p>
+        <p class="order-received-payment color-muted">Payment method: <?= e($order['payment']); ?></p>
       <?php endif; ?>
       <?php component('store/summary', ['lines' => $order['lines'], 'total' => $order['total']]); ?>
-      <p class="order-received-note text-sm">We’ve sent a confirmation to your email address.</p>
+      <p class="order-received-note">We’ve sent a confirmation to your email address.</p>
       <?php component('button', $continue_button); ?>
     </div>
   </div>

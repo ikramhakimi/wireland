@@ -74,13 +74,13 @@ $look_attrs = static fn (string $look): string => $look === '' || $reply_for ===
           <?php if ($is_active): ?>
             <?php foreach ($active_looks as $look => $style): ?>
               <?php if ($style['text'] !== ''): ?>
-                <span class="account-tracker-note text-xs <?= $style['note']; ?>"<?= $look_attrs($look); ?>>
+                <span class="account-tracker-note <?= $style['note']; ?>"<?= $look_attrs($look); ?>>
                   <?= e($style['text']); ?>
                 </span>
               <?php endif; ?>
             <?php endforeach; ?>
           <?php elseif ($note !== ''): ?>
-            <span class="account-tracker-note text-xs color-muted"><?= e($note); ?></span>
+            <span class="account-tracker-note color-muted"><?= e($note); ?></span>
           <?php endif; ?>
         </span>
       </li>

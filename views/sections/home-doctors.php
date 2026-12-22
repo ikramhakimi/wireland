@@ -41,14 +41,14 @@ $doctors      = doctor_profiles(require __DIR__ . '/../../includes/doctors-data.
 
             <div class="doctor-details flex flex-1 flex-col absolute left-5 bottom-4">
               <h3 class="doctor-name text-lg font-semibold color-strong"><?= e($doctor['name']); ?></h3>
-              <p class="doctor-role text-sm">
+              <p class="doctor-role">
                 <?= e($doctor['role']); ?>
                 <?php if ($doctor['registration'] !== ''): ?>
                   &ndash;
                   <?= e($doctor['registration']); ?>
                 <?php endif; ?>
               </p>
-              <p class="doctor-qualifications text-xs mt-1">
+              <p class="doctor-qualifications mt-1">
                 <?= e(implode(' · ', $doctor['qualifications'])); ?>
               </p>
             </div>

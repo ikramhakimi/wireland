@@ -31,6 +31,12 @@ $page_header = [
   'title_id'   => 'category-title',
   'title_hook' => 'js-component-categories-title',
 ];
+// Toolbar breadcrumbs name the page; the page keeps a screen-reader h1 for its section label.
+$page_app_title   = false;
+$page_breadcrumbs = [
+  ['label' => 'Product Categories', 'href' => asset_url('dashboard/product-categories/')],
+  ['label' => $is_new_category ? $page_title : ($category_found ? $category_id : 'Not Found')],
+];
 
 $category_section = [
   'id'          => 'category-section-information',
@@ -175,6 +181,7 @@ $category_card = [
 
 ?>
 <section class="min-w-0" aria-labelledby="category-title">
+  <h1 id="category-title" class="category-title sr-only js-component-categories-title"><?= e($page_header['title']); ?></h1>
   <?php if ($category_found): ?>
     <form method="dialog" data-category-id="<?= e($category_id); ?>"
       class="category-editor grid min-w-0 gap-4 js-component-categories-editor">

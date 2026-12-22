@@ -127,7 +127,7 @@ $hair_cycle_carousel = [
   
   <?php component('carousel', $hair_cycle_carousel); ?>
   <div class="cycle-footnote container">
-    <p class="cycle-note flex items-center<?= $is_center ? ' justify-center' : ''; ?> gap-2 mt-4 text-xs">
+    <p class="cycle-note flex items-center<?= $is_center ? ' justify-center' : ''; ?> gap-2 mt-4">
       <span class="size-8 flex-center bg-tone-100 rounded-full color-muted">
         <?php svg('information-line', 'size-5 shrink-0'); ?>
       </span>

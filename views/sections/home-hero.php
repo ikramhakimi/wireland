@@ -32,11 +32,11 @@ $hero_headline = [
         <div class="bg-tone-300 p-8 pb-5 rounded-lg h-full text-center flex flex-col justify-between overflow-hidden">
           <header>
             <h3 class="font-semibold text-lg color-strong">Our Products</h3>
-            <div class="text-sm mt-2">Personalize hair loss treatments. Every detail considered.</div>
+            <div class="mt-2">Personalize hair loss treatments. Every detail considered.</div>
           </header>
           
           <footer class="mt-15">
-            <a href="" class="bg-tone-200 rounded-full py-3 px-6 font-medium text-sm color-strong inline-flex-center gap-4">
+            <a href="" class="bg-tone-200 rounded-full py-3 px-6 font-medium color-strong inline-flex-center gap-4">
               <span>Browse Products</span>
             </a>
           </footer>
@@ -46,11 +46,11 @@ $hero_headline = [
         <div class="bg-tone-300 p-8 pb-5 rounded-lg h-full text-center flex flex-col justify-between overflow-hidden">
           <header>
             <h3 class="font-semibold text-lg color-strong">Our Treatments</h3>
-            <div class="text-sm mt-2">Personalize hair loss treatments. Every detail considered.</div>
+            <div class="mt-2">Personalize hair loss treatments. Every detail considered.</div>
           </header>
           
           <footer class="mt-15">
-            <a href="" class="bg-tone-200 rounded-full py-3 px-6 font-medium text-sm color-strong inline-flex-center gap-4">
+            <a href="" class="bg-tone-200 rounded-full py-3 px-6 font-medium color-strong inline-flex-center gap-4">
               <span>Explore Treatment</span>
             </a>
           </footer>

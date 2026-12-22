@@ -106,7 +106,7 @@ $questions = array_merge($checkin_questions, [$refill_question + ['type' => 'sin
         <legend class="quiz-step-title text-title-md font-semibold text-pretty color-strong" tabindex="-1">
           How is your <?= e($product['name']); ?> going?
         </legend>
-        <p id="checkin-photos-help" class="quiz-step-help mt-2 text-sm color-muted">
+        <p id="checkin-photos-help" class="quiz-step-help mt-2 color-muted">
           Start with at least <?= e($checkin_photo_min); ?> photos of your scalp. Use good light and the same
           angles each time so your doctor can compare them.
         </p>
@@ -129,7 +129,7 @@ $questions = array_merge($checkin_questions, [$refill_question + ['type' => 'sin
               </span>
               <span class="checkin-photo-text grid gap-0.5 min-w-0">
                 <span class="font-medium color-strong"><?= e($photo['label']); ?></span>
-                <span class="text-sm text-pretty color-muted"><?= e($photo['hint']); ?></span>
+                <span class="text-pretty color-muted"><?= e($photo['hint']); ?></span>
               </span>
               <span class="checkin-photo-status shrink-0 flex-center size-6 ml-auto rounded-md border border-tone-300
                 bg-white text-white transition-colors
@@ -140,7 +140,7 @@ $questions = array_merge($checkin_questions, [$refill_question + ['type' => 'sin
           <?php endforeach; ?>
         </div>
 
-        <p class="checkin-photos-note mt-4 text-sm text-pretty color-muted">
+        <p class="checkin-photos-note mt-4 text-pretty color-muted">
           Only your doctor sees your photos.
         </p>
         <div class="quiz-step-actions mt-10">
@@ -164,7 +164,7 @@ $questions = array_merge($checkin_questions, [$refill_question + ['type' => 'sin
             <?= e($question['title']); ?>
           </legend>
           <?php if ($question['helper'] !== ''): ?>
-            <p id="<?= e($question_id); ?>-help" class="quiz-step-help mt-2 text-sm color-muted">
+            <p id="<?= e($question_id); ?>-help" class="quiz-step-help mt-2 color-muted">
               <?= e($question['helper']); ?>
             </p>
           <?php endif; ?>

@@ -42,5 +42,5 @@ $icon      = $icon ?? '';
         title="Illustration to come"></span>
     <?php endif; ?>
   </span>
-  <span class="hc-tile-label text-sm/snug font-semibold"><?= e($label); ?></span>
+  <span class="hc-tile-label leading-snug font-semibold"><?= e($label); ?></span>
 </a>

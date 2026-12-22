@@ -73,8 +73,8 @@
     @apply mt-2 text-xs font-normal leading-5 color-muted;
   }
 
-  /* App helper text uses text-sm; same specificity as the base rule, so it must stay after it. */
-  :where(.app-body) .field .field-help {
+  /* App and site helper text uses text-sm; same specificity as the base rule, so it must stay after it. */
+  :where(.app-body, .site-body) .field .field-help {
     @apply text-sm;
   }
 
@@ -87,7 +87,7 @@
     @apply inline-flex items-center gap-2 min-h-6 text-sm leading-5 font-normal color-default;
   }
 
-  :where(.app-body) .choice-label {
+  :where(.app-body, .site-body) .choice-label {
     @apply text-base;
   }
 

@@ -17,6 +17,12 @@ $page_panel       = false;
 $registration     = require __DIR__ . '/../../../includes/dashboard-client-registration-state.php';
 $malaysia_states  = require __DIR__ . '/../../../includes/malaysia-states.php';
 $clients_url      = asset_url('dashboard/clients/');
+// Toolbar breadcrumbs name the page; the page keeps a screen-reader h1 for its section label.
+$page_app_title   = false;
+$page_breadcrumbs = [
+  ['label' => 'Clients', 'href' => $clients_url],
+  ['label' => $page_title],
+];
 
 // No Register Client action on its own page. The finder searches every type (layout default).
 $page_topbar = [
@@ -180,6 +186,7 @@ $cancel_button = [
 
 ?>
 <section class="min-w-0" aria-labelledby="register-client-title">
+  <h1 id="register-client-title" class="register-client-title sr-only"><?= e($page_title); ?></h1>
   <form action="<?= e(asset_url('dashboard/client-register/')); ?>" method="post"
     class="client-registration grid min-w-0 gap-4">
     <input type="hidden" name="token" value="<?= e($registration['token']); ?>">

@@ -20,7 +20,7 @@ $form_config  = ['auth_mode' => $auth_mode];
     md:px-8
     lg:px-12 lg:col-span-3">
     <?php component('auth/form', $form_config); ?>
-    <footer class="auth-footer flex items-center <?= $is_register ? 'justify-center' : 'justify-between'; ?> gap-3 text-[10px] color-muted">
+    <footer class="auth-footer flex items-center <?= $is_register ? 'justify-center' : 'justify-between'; ?> gap-3 color-muted">
       <button type="button" data-auth-notice="privacy"
         class="auth-footer-link min-h-11 cursor-pointer
           hover:color-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tone-800">
@@ -38,9 +38,9 @@ $form_config  = ['auth_mode' => $auth_mode];
     backdrop:bg-tone-950/50 backdrop:backdrop-blur-xs
     js-component-auth-notice">
   <h2 id="auth-notice-title" class="auth-notice-title text-xl font-semibold">Account access</h2>
-  <p class="auth-notice-description mt-3 mb-6 text-sm leading-7 js-component-auth-notice-description"></p>
+  <p class="auth-notice-description mt-3 mb-6 leading-7 js-component-auth-notice-description"></p>
   <form method="dialog" class="auth-notice-form">
-    <button class="auth-notice-close w-full min-h-11 px-4 py-3 text-sm rounded-lg bg-tone-800 text-white cursor-pointer
+    <button class="auth-notice-close w-full min-h-11 px-4 py-3 rounded-lg bg-tone-800 text-white cursor-pointer
       hover:bg-tone-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tone-800">Close</button>
   </form>
 </dialog>

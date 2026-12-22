@@ -79,6 +79,7 @@ $category_card = static fn (array $item): array => [
   'href'       => asset_url('product/?id=' . rawurlencode($item['id'])),
   'price'      => $item['price'],
   'base_price' => $item['base_price'] ?? 0,
+  'cart'       => ['product_id' => $item['id'], 'token' => $store_token],
 ];
 
 component('navbar', ['cart_href' => asset_url('cart/')]);
@@ -100,7 +101,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
         <h2 id="category-products-title" class="category-products-title font-medium color-strong text-title-sm">
           Products
         </h2>
-        <p class="category-products-count text-sm color-muted"><?= count($category_items); ?> products</p>
+        <p class="category-products-count color-muted"><?= count($category_items); ?> products</p>
       </div>
       <?php if ($category_items === []): ?>
         <p class="category-empty mt-6">No products are available in this category right now. Please check back soon.</p>

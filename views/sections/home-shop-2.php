@@ -172,7 +172,7 @@ $assessment_avatar = [
         <h2 class="assessment-title mt-7 mb-3 text-title-sm font-medium tracking-tighter">
           Good care starts<br>with one question.
         </h2>
-        <p class="assessment-description max-w-80 text-sm color-invert-muted">
+        <p class="assessment-description max-w-80 color-invert-muted">
           A quick question to help us understand where you’re starting.
         </p>
         <div class="assessment-panels grid mt-6">
@@ -182,12 +182,12 @@ $assessment_avatar = [
               <?php component('thumbnail', $assessment_avatar); ?>
               <span class="assessment-speaker-name">Dr Rujhan</span>
             </div>
-            <p class="assessment-question w-fit max-w-9/10 mb-3 px-4 py-3 text-sm color-invert-default rounded-tl-sm rounded-tr-xl rounded-b-xl border border-white/16 bg-tone-700/30 shadow-sm backdrop-blur-xs backdrop-saturate-115 wrap-anywhere">
+            <p class="assessment-question w-fit max-w-9/10 mb-3 px-4 py-3 color-invert-default rounded-tl-sm rounded-tr-xl rounded-b-xl border border-white/16 bg-tone-700/30 shadow-sm backdrop-blur-xs backdrop-saturate-115 wrap-anywhere">
               When did you first notice hair thinning?
             </p>
             <div class="assessment-options grid gap-2" role="group" aria-label="When did you first notice hair thinning?">
               <?php foreach ($assessment_answers as $index => $answer): ?>
-                <button type="button" class="assessment-option flex items-center gap-3 w-full min-h-12 px-5 py-3 text-left text-sm color-invert-default rounded-lg border border-white/16 bg-tone-700/30 shadow-sm backdrop-blur-xs backdrop-saturate-115 cursor-pointer transition-transform duration-150
+                <button type="button" class="assessment-option flex items-center gap-3 w-full min-h-12 px-5 py-3 text-left color-invert-default rounded-lg border border-white/16 bg-tone-700/30 shadow-sm backdrop-blur-xs backdrop-saturate-115 cursor-pointer transition-transform duration-150
                   hover:border-tone-400 focus-visible:outline-2 focus-visible:outline-offset-4 active:scale-98 motion-reduce:transform-none motion-reduce:transition-none
                   js-component-assessment-option" data-label="<?= e($answer['label']); ?>">
                   <span class="assessment-letter grid shrink-0 place-items-center size-6 text-xs rounded border border-tone-500 color-invert-default"
@@ -203,10 +203,10 @@ $assessment_avatar = [
               <?php component('thumbnail', $assessment_avatar); ?>
               <span class="assessment-speaker-name">Dr Rujhan</span>
             </div>
-            <p class="assessment-question w-fit max-w-9/10 mb-3 px-4 py-3 text-sm color-invert-default rounded-tl-sm rounded-tr-xl rounded-b-xl border border-white/16 bg-tone-700/30 shadow-sm backdrop-blur-xs backdrop-saturate-115 wrap-anywhere">
+            <p class="assessment-question w-fit max-w-9/10 mb-3 px-4 py-3 color-invert-default rounded-tl-sm rounded-tr-xl rounded-b-xl border border-white/16 bg-tone-700/30 shadow-sm backdrop-blur-xs backdrop-saturate-115 wrap-anywhere">
               When did you first notice hair thinning?
             </p>
-            <p class="assessment-selection w-fit max-w-9/10 ml-auto px-4 py-3 text-sm color-invert-default rounded-xl rounded-br-sm border border-white/16 bg-tone-500/45 shadow-sm backdrop-blur-xs backdrop-saturate-115 wrap-anywhere
+            <p class="assessment-selection w-fit max-w-9/10 ml-auto px-4 py-3 color-invert-default rounded-xl rounded-br-sm border border-white/16 bg-tone-500/45 shadow-sm backdrop-blur-xs backdrop-saturate-115 wrap-anywhere
               js-component-assessment-selection">In the last 6–12 months</p>
             <div class="assessment-reply-speaker mt-5">
               <div class="assessment-speaker flex items-center gap-2 mb-2 text-xs color-invert-muted">
@@ -214,25 +214,25 @@ $assessment_avatar = [
                 <span class="assessment-speaker-name">Dr Rujhan</span>
               </div>
             </div>
-            <div class="assessment-responses grid self-start w-fit max-w-9/10 px-4 py-3 text-sm color-invert-default rounded-tl-sm rounded-tr-xl rounded-b-xl border border-white/16 bg-tone-700/30 shadow-sm backdrop-blur-xs backdrop-saturate-115 wrap-anywhere
+            <div class="assessment-responses grid self-start w-fit max-w-9/10 px-4 py-3 color-invert-default rounded-tl-sm rounded-tr-xl rounded-b-xl border border-white/16 bg-tone-700/30 shadow-sm backdrop-blur-xs backdrop-saturate-115 wrap-anywhere
               focus:outline-none
               js-component-assessment-responses" tabindex="-1" role="status" aria-atomic="true">
               <?php foreach ($assessment_answers as $index => $answer): ?>
-                <p class="assessment-response col-start-1 row-start-1 text-sm <?= $index !== 3 ? 'invisible' : ''; ?>
+                <p class="assessment-response col-start-1 row-start-1 <?= $index !== 3 ? 'invisible' : ''; ?>
                   js-component-assessment-response" aria-hidden="<?= $index !== 3 ? 'true' : 'false'; ?>">
                   <?= e($answer['reply']); ?>
                 </p>
               <?php endforeach; ?>
             </div>
             <div class="assessment-actions flex flex-wrap items-center justify-between gap-3 mt-auto pt-5">
-              <button type="button" class="assessment-reset min-h-11 px-5 py-3 text-sm color-invert-default rounded-lg border border-tone-500 cursor-pointer
+              <button type="button" class="assessment-reset min-h-11 px-5 py-3 color-invert-default rounded-lg border border-tone-500 cursor-pointer
                 focus-visible:outline-2 focus-visible:outline-offset-4
                 js-component-assessment-reset">Start Again</button>
               <?php component('button', $assessment_button); ?>
             </div>
           </div>
         </div>
-        <p class="card-note mt-auto pt-5 text-xs color-invert-muted">
+        <p class="card-note mt-auto pt-5 color-invert-muted">
           A starting point, not a diagnosis. No personal details needed.
         </p>
       </article>
@@ -242,7 +242,7 @@ $assessment_avatar = [
   <div class="section-subheader container mt-15">
     <div class="section-subheader-content items-center justify-between pb-3 border-b border-tone-200 sm:flex">
       <h2 class="section-subheader-title text-lg font-semibold color-strong">Routine Sets</h2>
-      <div class="section-subheader-description text-sm">Pair your daily essentials and save on your routine.</div>
+      <div class="section-subheader-description text-base">Pair your daily essentials and save on your routine.</div>
     </div>
   </div>
 
@@ -268,7 +268,7 @@ $assessment_avatar = [
         Everything that comes with your treatment
       </h3>
       <p class="support-intro mt-5 text-center">Along with medication, if eligible, you get:</p>
-      <ul class="support-benefits space-y-2 mt-5 text-sm">
+      <ul class="support-benefits space-y-2 mt-5">
         <?php foreach ($support_benefits as $benefit): ?>
           <li class="support-benefit flex-split px-6 py-4 rounded-xl bg-tone-100">
             <span><?= e($benefit); ?></span>

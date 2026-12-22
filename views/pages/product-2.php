@@ -209,16 +209,16 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
         <?= e(store_money((int) round($product['price'] * 100))); ?>
       </p>
       <?php if (($product['base_price'] ?? 0) > $product['price']): ?>
-        <p class="product-regular text-sm color-muted">
+        <p class="product-regular color-muted">
           <span class="product-regular-label sr-only">Regular price</span>
           <s class="product-regular-value"><?= e(store_money((int) round($product['base_price'] * 100))); ?></s>
         </p>
-        <p class="product-saving text-sm color-positive">
+        <p class="product-saving color-positive">
           Save <?= e(store_money((int) round(($product['base_price'] - $product['price']) * 100))); ?>
         </p>
       <?php endif; ?>
     </div>
-    <p class="product-installment flex flex-wrap items-center gap-1.5 mt-1.5 text-xs leading-4 color-muted">
+    <p class="product-installment flex flex-wrap items-center gap-1.5 mt-1.5 leading-4 color-muted">
       <span>or <?= $installment_count; ?> payments of</span>
       <span class="font-medium color-strong"><?= e(store_money($installment_cents)); ?></span>
       <span>with</span>
@@ -257,7 +257,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
                     <span class="product-benefit-icon flex-center shrink-0 rounded-md" aria-hidden="true">
                       <?php svg('sparkling-line', 'size-4 shrink-0 color-muted'); ?>
                     </span>
-                    <span class="product-benefit-text min-w-0 text-sm"><?= e($benefit); ?></span>
+                    <span class="product-benefit-text min-w-0"><?= e($benefit); ?></span>
                   </li>
                 <?php endforeach; ?>
               </ul>
@@ -313,18 +313,18 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
           <div id="<?= e($block['id']); ?>" class="<?= $block_class; ?>">
             <h2 class="block-title text-2xl font-semibold color-strong"><?= e($block['title']); ?></h2>
             <?php if ($block['type'] === 'text'): ?>
-              <p class="block-body mt-3 text-sm text-pretty whitespace-pre-line"><?= e($block['text']); ?></p>
+              <p class="block-body mt-3 text-base text-pretty whitespace-pre-line"><?= e($block['text']); ?></p>
             <?php elseif ($block['type'] === 'steps'): ?>
               <ol class="steps-list grid mt-6 divide-y divide-dashed divide-tone-200">
                 <?php foreach ($block['items'] as $index => $item): ?>
                   <li class="steps-item flex flex-col gap-1 py-4 sm:flex-row sm:gap-6">
-                    <span class="steps-meta shrink-0 text-sm font-medium color-muted sm:w-36">Step <?= $index + 1; ?></span>
-                    <span class="steps-text min-w-0 text-sm sm:flex-1"><?= e($item); ?></span>
+                    <span class="steps-meta shrink-0 font-medium color-muted sm:w-36">Step <?= $index + 1; ?></span>
+                    <span class="steps-text min-w-0 sm:flex-1"><?= e($item); ?></span>
                   </li>
                 <?php endforeach; ?>
               </ol>
             <?php else: ?>
-              <ul class="group-list grid mt-6 text-sm divide-y divide-dashed divide-tone-200">
+              <ul class="group-list grid mt-6 divide-y divide-dashed divide-tone-200">
                 <?php foreach ($block['items'] as $item): ?>
                   <li class="flex gap-2 py-3">
                     <?php if (($block['icon'] ?? '') !== ''): ?>
@@ -336,7 +336,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
               </ul>
             <?php endif; ?>
             <?php if (($block['note'] ?? '') !== ''): ?>
-              <p class="block-note mt-6 text-xs text-pretty color-muted"><?= e($block['note']); ?></p>
+              <p class="block-note mt-6 text-pretty color-muted"><?= e($block['note']); ?></p>
             <?php endif; ?>
           </div>
         <?php endforeach; ?>
@@ -354,7 +354,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
             'class'       => 'mt-4',
           ]); ?>
           <?php if ($store_error !== ''): ?>
-            <p role="alert" class="product-error mt-4 text-sm color-negative"><?= e($store_error); ?></p>
+            <p role="alert" class="product-error mt-4 color-negative"><?= e($store_error); ?></p>
           <?php endif; ?>
           <form id="product-purchase" method="post"
             action="<?= e(asset_url('product-2/') . '?id=' . rawurlencode($product_id)); ?>"
@@ -377,7 +377,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
           </form>
           <div class="product-share flex items-center gap-3 mt-6">
             <?php component('button', $share_button); ?>
-            <p class="product-share-status text-sm color-muted" role="status" aria-live="polite"></p>
+            <p class="product-share-status color-muted" role="status" aria-live="polite"></p>
           </div>
         </div>
       </aside>
@@ -394,11 +394,11 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
     js-component-product-sticky" aria-hidden="true" inert>
     <div class="product-sticky-content container flex items-center justify-between gap-4">
       <div class="product-sticky-summary min-w-0">
-        <p class="product-sticky-name truncate text-sm font-medium color-strong"><?= e($product['name']); ?></p>
-        <p class="product-sticky-price text-sm color-muted"><?= e(store_money((int) round($product['price'] * 100))); ?></p>
+        <p class="product-sticky-name truncate font-medium color-strong"><?= e($product['name']); ?></p>
+        <p class="product-sticky-price color-muted"><?= e(store_money((int) round($product['price'] * 100))); ?></p>
       </div>
       <div class="product-sticky-actions flex shrink-0 items-center gap-6">
-        <p class="product-sticky-delivery hidden text-sm color-muted
+        <p class="product-sticky-delivery hidden color-muted
           md:block">Free delivery · 1–2 working days</p>
         <?php component('button', $sticky_button); ?>
       </div>

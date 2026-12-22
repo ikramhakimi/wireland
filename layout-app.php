@@ -162,7 +162,7 @@ $content_class      = $page_fit
           <?php endif; ?>
           <?php if ($page_app_title): ?>
             <h1 <?php if ($page_heading_id !== ''): ?>id="<?= e($page_heading_id); ?>"<?php endif; ?>
-              class="app-title min-w-0 truncate text-base font-semibold color-strong
+              class="app-title min-w-0 truncate text-base leading-4 color-strong
                 <?= e($page_heading_hook); ?>"><?= e($page_heading); ?></h1>
           <?php endif; ?>
         </div>

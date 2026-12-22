@@ -51,7 +51,7 @@ $hair_loss_options = [
       </div>
     </fieldset>
     <p aria-live="polite" aria-atomic="true"
-      class="mt-4 flex min-h-14 items-center rounded-xl border border-tone-200 bg-tone-50 px-4 text-sm
+      class="mt-4 flex min-h-14 items-center rounded-xl border border-tone-200 bg-tone-50 px-4
         color-muted js-component-modal-assesment-promo-summary">
       Please select an option above first
     </p>
@@ -64,7 +64,7 @@ $hair_loss_options = [
       Check if I qualify
     </a>
     <button type="button"
-      class="mx-auto mt-3 block p-1 text-sm underline underline-offset-2
+      class="mx-auto mt-3 block p-1 underline underline-offset-2
         js-component-modal-assesment-promo-close">
       Continue exploring
     </button>

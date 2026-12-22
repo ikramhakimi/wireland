@@ -59,15 +59,15 @@ $plan_card = [
         'class' => 'plan-doctor-image shrink-0',
       ]); ?>
       <div class="plan-doctor-text">
-        <p class="plan-doctor-name text-sm font-semibold color-strong"><?= e($hero_doctor['name']); ?></p>
-        <p class="plan-doctor-meta text-xs color-muted"><?= e($plan_doctor_meta); ?></p>
-        <p class="plan-doctor-registration text-xs color-muted"><?= e($hero_doctor['registration']); ?></p>
+        <p class="plan-doctor-name font-semibold color-strong"><?= e($hero_doctor['name']); ?></p>
+        <p class="plan-doctor-meta color-muted"><?= e($plan_doctor_meta); ?></p>
+        <p class="plan-doctor-registration color-muted"><?= e($hero_doctor['registration']); ?></p>
       </div>
     </div>
 
     <div class="plan-note mt-5 pt-5 border-t border-dashed border-tone-200">
       <h3 class="plan-note-title text-xs font-semibold uppercase tracking-wide color-muted">What I noticed</h3>
-      <p class="plan-note-text mt-2 text-sm text-pretty">
+      <p class="plan-note-text mt-2 text-pretty">
         Your answers suggest gradual thinning at the crown over the past year. A gentle daily routine is a
         good place to start, and there is one prescription option we can discuss.
       </p>
@@ -83,8 +83,8 @@ $plan_card = [
                 hover:bg-tone-50
                 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tone-800">
               <?php component('thumbnail', ['type' => 'product', 'size' => '32', 'class' => 'plan-item-image shrink-0']); ?>
-              <span class="plan-item-name flex-1 text-sm font-medium color-strong"><?= e($product['name']); ?></span>
-              <span class="plan-item-price text-sm tabular-nums">RM <?= e(number_format($product['price'], 2)); ?></span>
+              <span class="plan-item-name flex-1 font-medium color-strong"><?= e($product['name']); ?></span>
+              <span class="plan-item-price tabular-nums">RM <?= e(number_format($product['price'], 2)); ?></span>
             </a>
           </li>
         <?php endforeach; ?>
@@ -96,8 +96,8 @@ $plan_card = [
         <h3 class="plan-rx-title text-xs font-semibold uppercase tracking-wide color-muted">To discuss</h3>
         <?php component('badge', ['label' => 'Rx Required', 'tone' => 'attention']); ?>
       </div>
-      <p class="plan-rx-name mt-3 text-sm font-medium color-strong"><?= e($plan_rx['name']); ?></p>
-      <p class="plan-rx-text mt-1 text-xs color-muted text-pretty">
+      <p class="plan-rx-name mt-3 font-medium color-strong"><?= e($plan_rx['name']); ?></p>
+      <p class="plan-rx-text mt-1 color-muted text-pretty">
         Only prescribed if suitable after your review. We will explain how it works and possible side effects first.
       </p>
     </div>
@@ -132,7 +132,7 @@ $plan_card = [
             </li>
           <?php endforeach; ?>
         </ul>
-        <p class="hero-disclaimer mt-4 text-xs color-muted text-pretty">
+        <p class="hero-disclaimer mt-4 color-muted text-pretty">
           Free to start. You only pay for products you choose to buy.
         </p>
       </div>

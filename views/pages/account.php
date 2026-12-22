@@ -634,7 +634,7 @@ $account_layout = [
     ?>
     <div class="account-treatment">
       <header class="account-header">
-        <p class="account-topic text-sm font-medium color-muted">My account</p>
+        <p class="account-topic font-medium color-muted">My account</p>
         <h1 class="account-title mt-2 text-title-md font-semibold text-pretty color-strong">
           <?php if ($mode_title !== ''): ?>
             <?= e($mode_title); ?>
@@ -642,7 +642,7 @@ $account_layout = [
             Hi <?= e($account['client']['first_name']); ?>, here’s how your treatment is going
           <?php endif; ?>
         </h1>
-        <p class="account-description mt-2 max-w-lg text-sm text-pretty color-muted">
+        <p class="account-description mt-2 max-w-lg text-pretty color-muted">
           Hair growth takes months. We check in on WhatsApp before each supply runs out, so you can keep going
           without a gap.
         </p>
@@ -661,10 +661,10 @@ $account_layout = [
         <section class="account-concern flex flex-col gap-4 mt-8 p-5 rounded-xl border border-tone-200 bg-white
           sm:flex-row sm:items-center sm:justify-between sm:p-6" aria-labelledby="account-concern-title">
           <div class="account-concern-text">
-            <h2 id="account-concern-title" class="account-concern-title text-sm font-semibold color-strong">
+            <h2 id="account-concern-title" class="account-concern-title font-semibold color-strong">
               Something not right?
             </h2>
-            <p class="account-concern-description mt-1 max-w-lg text-sm text-pretty color-muted">
+            <p class="account-concern-description mt-1 max-w-lg text-pretty color-muted">
               <?= e($concern_entry['text']); ?>
             </p>
           </div>
@@ -694,21 +694,21 @@ $account_layout = [
                     <h2 id="<?= e($card['id']); ?>" class="treatment-title text-title-sm font-semibold color-strong">
                       <?= e($card['product']['name']); ?>
                     </h2>
-                    <p class="treatment-journey mt-1 text-sm color-muted"><?= e($card['journey']); ?></p>
+                    <p class="treatment-journey mt-1 color-muted"><?= e($card['journey']); ?></p>
                   </div>
                   <?php component('account/status-pill', $card['status']); ?>
                 </div>
 
                 <?php component('account/status-tracker', $card['tracker']); ?>
 
-                <p class="treatment-text mt-6 text-sm text-pretty color-default"><?= e($card['text']); ?></p>
+                <p class="treatment-text mt-6 text-pretty color-default"><?= e($card['text']); ?></p>
 
                 <?php if ($card['summary'] !== ''): ?>
                   <figure class="treatment-summary mt-4 p-4 rounded-lg bg-tone-50">
                     <figcaption class="treatment-summary-author text-xs color-muted">
                       From <?= e($follow_ups['doctor']); ?>
                     </figcaption>
-                    <blockquote class="treatment-summary-text mt-1 text-sm text-pretty color-strong">
+                    <blockquote class="treatment-summary-text mt-1 text-pretty color-strong">
                       <?= e($card['summary']); ?>
                     </blockquote>
                   </figure>
@@ -736,7 +736,7 @@ $account_layout = [
                 <?php if ($card['offer'] !== null): ?>
                   <div class="treatment-offer-box flex flex-col gap-3 mt-6 p-4 rounded-lg bg-tone-50
                     sm:flex-row sm:items-center sm:justify-between">
-                    <p class="treatment-offer-text text-sm text-pretty color-strong"><?= e($card['offer_text']); ?></p>
+                    <p class="treatment-offer-text text-pretty color-strong"><?= e($card['offer_text']); ?></p>
                     <?php component('button', $card['offer']); ?>
                   </div>
                 <?php endif; ?>
@@ -747,7 +747,7 @@ $account_layout = [
                   <?php endif; ?>
                   <?php component('button', $card['message']); ?>
                   <?php if ($card['refill_text'] !== ''): ?>
-                    <p class="treatment-hint text-sm text-pretty color-muted"><?= e($card['refill_text']); ?></p>
+                    <p class="treatment-hint text-pretty color-muted"><?= e($card['refill_text']); ?></p>
                   <?php endif; ?>
                 </div>
               </article>
@@ -769,7 +769,7 @@ $account_layout = [
               <h3 class="account-status-title text-title-sm font-semibold text-pretty color-strong">
                 Want a doctor to look at your hair?
               </h3>
-              <p class="account-status-text mt-2 max-w-lg text-sm text-pretty color-default">
+              <p class="account-status-text mt-2 max-w-lg text-pretty color-default">
                 Tell us about your hair and a doctor will recommend what suits you.
               </p>
             </div>
@@ -798,7 +798,7 @@ $account_layout = [
             'id'    => 'account-products-title',
             'title' => 'Popular everyday care',
           ]); ?>
-          <p class="account-section-text mt-4 text-sm text-pretty color-muted">No assessment needed for these.</p>
+          <p class="account-section-text mt-4 text-pretty color-muted">No assessment needed for these.</p>
           <ul class="account-products-list grid grid-cols-2 gap-x-4 gap-y-2 mt-5 sm:grid-cols-3" role="list">
             <?php foreach ($popular_cards as $popular_card): ?>
               <li class="account-products-item grid">
@@ -816,14 +816,14 @@ $account_layout = [
               <article class="treatment treatment-past rounded-xl border border-tone-200 bg-tone-50 p-5 sm:p-6"
                 aria-labelledby="<?= e($row['id']); ?>">
                 <div class="treatment-header flex flex-wrap items-start justify-between gap-3">
-                  <h2 id="<?= e($row['id']); ?>" class="treatment-title text-sm font-semibold color-muted">
+                  <h2 id="<?= e($row['id']); ?>" class="treatment-title font-semibold color-muted">
                     <?= e($row['title']); ?>
                   </h2>
                   <?php component('account/status-pill', ['label' => 'Past order', 'icon' => 'time-line']); ?>
                 </div>
-                <p class="treatment-past-status mt-2 text-sm color-muted"><?= e($row['status']); ?></p>
+                <p class="treatment-past-status mt-2 color-muted"><?= e($row['status']); ?></p>
                 <?php if ($row['summary'] !== ''): ?>
-                  <p class="treatment-past-summary-text mt-2 text-sm text-pretty color-muted">
+                  <p class="treatment-past-summary-text mt-2 text-pretty color-muted">
                     <?= e($follow_ups['doctor']); ?>: <?= e($row['summary']); ?>
                   </p>
                 <?php endif; ?>

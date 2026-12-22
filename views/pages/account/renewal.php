@@ -109,7 +109,7 @@ $unavailable_state = [
         <legend class="quiz-step-title text-title-md font-semibold text-pretty color-strong" tabindex="-1">
           Renew your <?= e($rx_names); ?>
         </legend>
-        <p id="renewal-photos-help" class="quiz-step-help mt-2 text-sm text-pretty color-muted">
+        <p id="renewal-photos-help" class="quiz-step-help mt-2 text-pretty color-muted">
           Your prescription has ended. Add 3 photos from the same angles as your first assessment, so your
           doctor can see how your hair has changed. Then a few short questions.
         </p>
@@ -132,7 +132,7 @@ $unavailable_state = [
               </span>
               <span class="checkin-photo-text grid gap-0.5 min-w-0">
                 <span class="font-medium color-strong"><?= e($photo['label']); ?></span>
-                <span class="text-sm text-pretty color-muted"><?= e($photo['hint']); ?></span>
+                <span class="text-pretty color-muted"><?= e($photo['hint']); ?></span>
               </span>
               <span class="checkin-photo-status shrink-0 flex-center size-6 ml-auto rounded-md border border-tone-300
                 bg-white text-white transition-colors
@@ -143,7 +143,7 @@ $unavailable_state = [
           <?php endforeach; ?>
         </div>
 
-        <p class="checkin-photos-note mt-4 text-sm text-pretty color-muted">
+        <p class="checkin-photos-note mt-4 text-pretty color-muted">
           Only your doctor sees your photos.
         </p>
         <div class="quiz-step-actions mt-10">
@@ -167,7 +167,7 @@ $unavailable_state = [
             <?= e($question['title']); ?>
           </legend>
           <?php if ($question['helper'] !== ''): ?>
-            <p id="<?= e($question_id); ?>-help" class="quiz-step-help mt-2 text-sm color-muted">
+            <p id="<?= e($question_id); ?>-help" class="quiz-step-help mt-2 color-muted">
               <?= e($question['helper']); ?>
             </p>
           <?php endif; ?>

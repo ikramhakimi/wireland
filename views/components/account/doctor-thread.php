@@ -63,7 +63,7 @@ $render_bubbles = static function (array $questions): void {
       <?php
     }
     ?>
-    <p class="account-thread-bubble mt-1 px-4 py-3 rounded-2xl rounded-tl-sm bg-tone-100 text-sm
+    <p class="account-thread-bubble mt-1 px-4 py-3 rounded-2xl rounded-tl-sm bg-tone-100
       text-pretty whitespace-pre-line color-strong"><?= e($question['text']); ?></p>
     <?php
     if (!empty($question['photo'])) {
@@ -81,7 +81,7 @@ $render_round = static function (array $round) use ($doctor, $render_bubbles): v
   <li class="account-thread-message flex gap-3">
     <?php component('thumbnail', ['type' => 'avatar', 'size' => '32', 'class' => 'account-thread-avatar shrink-0']); ?>
     <div class="account-thread-content min-w-0 max-w-lg">
-      <p class="account-thread-meta text-xs color-muted">
+      <p class="account-thread-meta color-muted">
         <span class="font-medium color-strong"><?= e($doctor); ?></span> · <?= e($round['asked_at']); ?>
       </p>
       <?php $render_bubbles($round['items'] ?? [['about' => $round['about'] ?? '', 'text' => $round['question']]]); ?>
@@ -90,11 +90,11 @@ $render_round = static function (array $round) use ($doctor, $render_bubbles): v
   <?php if (($round['reply'] ?? '') !== '' || $photos > 0): ?>
     <li class="account-thread-message account-thread-message-own flex justify-end">
       <div class="account-thread-content flex flex-col items-end min-w-0 max-w-lg">
-        <p class="account-thread-meta text-xs color-muted">
+        <p class="account-thread-meta color-muted">
           <span class="font-medium color-strong">You</span> · <?= e($round['replied_at'] ?? ''); ?>
         </p>
         <?php if (($round['reply'] ?? '') !== ''): ?>
-          <p class="account-thread-bubble mt-1 px-4 py-3 rounded-2xl rounded-tr-sm bg-tone-800 text-sm
+          <p class="account-thread-bubble mt-1 px-4 py-3 rounded-2xl rounded-tr-sm bg-tone-800
             text-pretty whitespace-pre-line color-invert-strong"><?= e($round['reply']); ?></p>
         <?php endif; ?>
         <?php if ($photos > 0): ?>
@@ -127,7 +127,7 @@ $render_round = static function (array $round) use ($doctor, $render_bubbles): v
     <li class="account-thread-message flex gap-3">
       <?php component('thumbnail', ['type' => 'avatar', 'size' => '32', 'class' => 'account-thread-avatar shrink-0']); ?>
       <div class="account-thread-content min-w-0 max-w-lg">
-        <p class="account-thread-meta text-xs color-muted">
+        <p class="account-thread-meta color-muted">
           <span class="font-medium color-strong"><?= e($doctor); ?></span> · <?= e($asked_at); ?>
         </p>
         <?php $render_bubbles($items !== [] ? $items : [['about' => $about, 'text' => $message]]); ?>
@@ -135,12 +135,12 @@ $render_round = static function (array $round) use ($doctor, $render_bubbles): v
     </li>
     <li class="account-thread-message account-thread-message-own flex justify-end js-account-reply-item" hidden>
       <div class="account-thread-content flex flex-col items-end min-w-0 max-w-lg">
-        <p class="account-thread-meta text-xs color-muted">
+        <p class="account-thread-meta color-muted">
           <span class="font-medium color-strong">You</span> · <time class="js-account-reply-time"></time>
         </p>
         <ul class="account-thread-images flex flex-wrap justify-end gap-2 mt-1 js-account-reply-images"
           role="list" hidden></ul>
-        <p class="account-thread-bubble mt-1 px-4 py-3 rounded-2xl rounded-tr-sm bg-tone-800 text-sm
+        <p class="account-thread-bubble mt-1 px-4 py-3 rounded-2xl rounded-tr-sm bg-tone-800
           text-pretty whitespace-pre-line color-invert-strong js-account-reply-text" hidden></p>
       </div>
     </li>
@@ -153,7 +153,7 @@ $render_round = static function (array $round) use ($doctor, $render_bubbles): v
       <?php component('button', $reply_link); ?>
     <?php endif; ?>
   </div>
-  <p class="account-thread-sent mt-5 text-sm text-pretty color-muted" data-reply-for="<?= e($assessment_id); ?>"
+  <p class="account-thread-sent mt-5 text-pretty color-muted" data-reply-for="<?= e($assessment_id); ?>"
     data-reply-show="sent" role="status" hidden>
     Reply sent and saved to your assessment. <?= e($doctor); ?> usually replies within <?= e($review_time); ?>.
     <?php if ($reply_url === ''): ?>

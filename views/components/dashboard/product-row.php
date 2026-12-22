@@ -116,8 +116,10 @@ $render_stock = static function () use ($stock_label, $restock, $stock): void {
     <div class="data-table-content hidden flex-1 min-w-0 min-h-10 divide-x divide-tone-200 @3xl:flex">
       <div class="data-table-cell data-table-cell-sku <?= $cell_class; ?> <?= $columns['SKU']; ?>">
         <p class="data-table-label sr-only">SKU</p>
-        <p class="data-table-reference tabular-nums color-muted truncate js-component-products-sku">
-          <?= e($item['sku']); ?>
+        <?php // Mouse shortcut to the product; keyboard and screen readers use the name link in the next cell. ?>
+        <p class="data-table-reference tabular-nums color-muted truncate">
+          <a href="<?= e($view_href); ?>" tabindex="-1"
+            class="data-table-link hover:color-strong js-component-products-sku"><?= e($item['sku']); ?></a>
         </p>
       </div>
       <div class="data-table-cell data-table-cell-product gap-3 <?= $cell_class; ?> <?= $columns['Product']; ?>">

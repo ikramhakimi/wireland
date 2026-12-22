@@ -54,7 +54,7 @@ $learn_button = [
         group-hover:underline focus-visible:outline-none"><?= e($title); ?></a>
     </h3>
     <?php if ($summary !== ''): ?>
-      <p class="treatment-summary mt-0.5 truncate text-sm"><?= e($summary); ?></p>
+      <p class="treatment-summary mt-0.5 truncate"><?= e($summary); ?></p>
     <?php endif; ?>
   </div>
 </article>

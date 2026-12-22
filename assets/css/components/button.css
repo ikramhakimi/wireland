@@ -49,9 +49,9 @@
     @apply font-normal;
   }
 
-  /* App controls use the app base size (13px); zero-specificity scope keeps overrides intact. */
-  :where(.app-body) .button-small,
-  :where(.app-body) .button-medium {
+  /* App and site controls use the base size (14px); zero-specificity scope keeps overrides intact. */
+  :where(.app-body, .site-body) .button-small,
+  :where(.app-body, .site-body) .button-medium {
     @apply text-base;
   }
 

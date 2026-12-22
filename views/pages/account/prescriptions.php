@@ -111,7 +111,7 @@ $account_layout = [
       data-quiz-config="<?= e(json_encode($quiz_config)); ?>">
       <header class="account-header">
         <h1 class="account-title text-title-md font-semibold text-pretty color-strong">Prescriptions</h1>
-        <p class="account-description mt-2 max-w-lg text-sm text-pretty color-muted">
+        <p class="account-description mt-2 max-w-lg text-pretty color-muted">
           Treatment our doctors prescribed for you. Prescription products can be ordered while the
           prescription is valid.
         </p>
@@ -140,7 +140,7 @@ $account_layout = [
                       class="account-prescription-title text-title-sm font-semibold color-strong">
                       Prescription <?= e($prescription['id']); ?>
                     </h2>
-                    <p class="account-prescription-doctor mt-1 text-sm color-muted">
+                    <p class="account-prescription-doctor mt-1 color-muted">
                       <?= e($prescription['doctor']); ?> · Issued <?= e($prescription['issued_on']); ?>
                     </p>
                   </div>
@@ -167,7 +167,7 @@ $account_layout = [
                     <?php component('button', $order_button($first_item, $prescription['status'] === 'active')); ?>
                   <?php else: ?>
                     <?php component('button', $renew_button); ?>
-                    <p class="account-prescription-hint text-sm text-pretty color-muted">
+                    <p class="account-prescription-hint text-pretty color-muted">
                       A doctor needs to review you again before you can reorder.
                     </p>
                   <?php endif; ?>

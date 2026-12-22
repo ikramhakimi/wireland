@@ -54,9 +54,9 @@ $cycle_months = [
       <div class="client flex items-center gap-3">
         <?php component('thumbnail', ['type' => 'avatar', 'size' => '48', 'class' => 'client-avatar shrink-0']); ?>
         <div class="client-content">
-          <p class="client-name text-sm font-medium color-strong"><?= e($client['name']); ?></p>
+          <p class="client-name font-medium color-strong"><?= e($client['name']); ?></p>
           <?php if ($client['meta'] !== ''): ?>
-            <p class="client-meta text-xs color-muted"><?= e($client['meta']); ?></p>
+            <p class="client-meta color-muted"><?= e($client['meta']); ?></p>
           <?php endif; ?>
         </div>
       </div>

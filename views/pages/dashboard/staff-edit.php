@@ -54,6 +54,17 @@ $page_header = [
   'title'    => $member_found ? $page_title : 'Staff Not Found',
   'title_id' => 'staff-title',
 ];
+// Toolbar breadcrumbs name the page; the page keeps a screen-reader h1 for its section label.
+$page_app_title   = false;
+$page_breadcrumbs = [['label' => 'Staff', 'href' => asset_url('dashboard/staff/')]];
+if ($is_new) {
+  $page_breadcrumbs[] = ['label' => $page_title];
+} elseif ($member_found) {
+  $page_breadcrumbs[] = ['label' => $member['name'], 'href' => $cancel_href];
+  $page_breadcrumbs[] = ['label' => 'Edit'];
+} else {
+  $page_breadcrumbs[] = ['label' => 'Not Found'];
+}
 
 $account_section = [
   'id'          => 'staff-section-account',
@@ -251,6 +262,7 @@ $staff_card = [
 
 ?>
 <section class="min-w-0" aria-labelledby="staff-title">
+  <h1 id="staff-title" class="staff-edit-title sr-only"><?= e($page_header['title']); ?></h1>
   <?php if ($member_found): ?>
     <form method="dialog" data-staff-id="<?= e($staff_id); ?>"
       data-role-presets="<?= e(json_encode($role_presets)); ?>"

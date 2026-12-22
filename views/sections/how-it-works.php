@@ -101,12 +101,12 @@ $steps = [
                       <h4 class="present-2-item-title min-w-0 text-base font-medium color-strong">
                         <?= e($item['name']); ?>
                       </h4>
-                      <p class="present-2-item-brief mt-1 text-xs color-muted"><?= e($item['brief']); ?></p>
+                      <p class="present-2-item-brief mt-1 color-muted"><?= e($item['brief']); ?></p>
                     </div>
                   </li>
                 <?php endforeach; ?>
               </ul>
-              <div class="present-2-doctor mt-4 flex items-center gap-2 text-sm font-medium color-default js-component-home-how-it-works-treatment-chunk">
+              <div class="present-2-doctor mt-4 flex items-center gap-2 font-medium color-default js-component-home-how-it-works-treatment-chunk">
                 <?php component('thumbnail', [
                   'type'  => 'avatar',
                   'size'  => '48',
@@ -136,7 +136,7 @@ $steps = [
                   </div>
                   <div class="present-3-delivery-detail px-3 pt-3 pb-2">
                     <p class="present-3-delivery-time font-medium text-lg color-strong">Today, by 4:30 pm</p>
-                    <p class="present-3-delivery-label text-sm color-muted leading-tight">Estimated arrival</p>
+                    <p class="present-3-delivery-label color-muted leading-tight">Estimated arrival</p>
                   </div>
                 </div>
               </div>
@@ -154,19 +154,19 @@ $steps = [
                 <h3 class="present-4-headline text-xl font-medium color-default">Chat with Dr Rujhan</h3>
               </div>
               <ol class="present-4-messages mt-6 flex w-90 max-w-full flex-col gap-3" aria-label="Doctor and client follow-up conversation">
-                <li class="present-4-bubble present-4-bubble-doctor max-w-[85%] self-start rounded-xl bg-tone-300 px-4 py-2 sm:px-6 sm:py-4 text-sm color-strong js-component-home-how-it-works-chat-chunk">
+                <li class="present-4-bubble present-4-bubble-doctor max-w-[85%] self-start rounded-xl bg-tone-300 px-4 py-2 sm:px-6 sm:py-4 color-strong js-component-home-how-it-works-chat-chunk">
                   <span class="present-4-speaker sr-only">Dr Rujhan: </span>Hi Ikram, just checking in.
                 </li>
-                <li class="present-4-bubble present-4-bubble-doctor max-w-[85%] self-start rounded-xl bg-tone-300 px-4 py-2 sm:px-6 sm:py-4 text-sm color-strong js-component-home-how-it-works-chat-chunk">
+                <li class="present-4-bubble present-4-bubble-doctor max-w-[85%] self-start rounded-xl bg-tone-300 px-4 py-2 sm:px-6 sm:py-4 color-strong js-component-home-how-it-works-chat-chunk">
                   <span class="present-4-speaker sr-only">Dr Rujhan: </span>How’s your treatment going?
                 </li>
-                <li class="present-4-bubble present-4-bubble-client max-w-[85%] self-end rounded-xl bg-white px-4 py-2 sm:px-6 sm:py-4 text-sm color-strong js-component-home-how-it-works-chat-chunk">
+                <li class="present-4-bubble present-4-bubble-client max-w-[85%] self-end rounded-xl bg-white px-4 py-2 sm:px-6 sm:py-4 color-strong js-component-home-how-it-works-chat-chunk">
                   <span class="present-4-speaker sr-only">Client: </span>It’s going well, thanks for checking in!
                 </li>
-                <li class="present-4-bubble present-4-bubble-doctor max-w-[85%] self-start rounded-xl bg-tone-300 px-4 py-2 sm:px-6 sm:py-4 text-sm color-strong js-component-home-how-it-works-chat-chunk">
+                <li class="present-4-bubble present-4-bubble-doctor max-w-[85%] self-start rounded-xl bg-tone-300 px-4 py-2 sm:px-6 sm:py-4 color-strong js-component-home-how-it-works-chat-chunk">
                   <span class="present-4-speaker sr-only">Dr Rujhan: </span>Any side effects or concerns?
                 </li>
-                <li class="present-4-bubble present-4-bubble-client max-w-[85%] self-end rounded-xl bg-white px-4 py-2 sm:px-6 sm:py-4 text-sm color-strong js-component-home-how-it-works-chat-chunk">
+                <li class="present-4-bubble present-4-bubble-client max-w-[85%] self-end rounded-xl bg-white px-4 py-2 sm:px-6 sm:py-4 color-strong js-component-home-how-it-works-chat-chunk">
                   <span class="present-4-speaker sr-only">Client: </span>None so far, thank you!
                 </li>
               </ol>

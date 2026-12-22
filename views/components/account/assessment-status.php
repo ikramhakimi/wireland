@@ -46,17 +46,17 @@ $reply_id = $current['id'] ?? '';
       <h2 id="account-status-title" class="account-status-title text-title-sm font-semibold text-pretty
         color-strong"><?= e($section['title']); ?></h2>
       <?php if (isset($section['sent'])): ?>
-        <p class="account-status-text mt-2 max-w-lg text-sm text-pretty color-default"
+        <p class="account-status-text mt-2 max-w-lg text-pretty color-default"
           data-reply-for="<?= e($reply_id); ?>" data-reply-show="open"><?= e($section['text']); ?></p>
-        <p class="account-status-text mt-2 max-w-lg text-sm text-pretty color-default"
+        <p class="account-status-text mt-2 max-w-lg text-pretty color-default"
           data-reply-for="<?= e($reply_id); ?>" data-reply-show="sent" hidden><?= e($section['sent']); ?></p>
       <?php else: ?>
-        <p class="account-status-text mt-2 max-w-lg text-sm text-pretty color-default">
+        <p class="account-status-text mt-2 max-w-lg text-pretty color-default">
           <?= e($section['text']); ?>
         </p>
       <?php endif; ?>
       <?php if (in_array($mode, ['plan_ready', 'plan_updated', 'not_suitable'], true)): ?>
-        <p class="account-status-author mt-1 text-sm color-muted">— <?= e($current['doctor']); ?></p>
+        <p class="account-status-author mt-1 color-muted">— <?= e($current['doctor']); ?></p>
       <?php endif; ?>
     </div>
 
@@ -87,8 +87,8 @@ $reply_id = $current['id'] ?? '';
     <?php elseif ($mode === 'on_treatment'): ?>
       <?php component('progress', $supply_progress); ?>
       <div class="account-checkins">
-        <h3 class="account-checkins-title text-sm font-semibold color-strong">Your check-ins</h3>
-        <p class="account-checkins-text mt-1 text-sm text-pretty color-muted">
+        <h3 class="account-checkins-title font-semibold color-strong">Your check-ins</h3>
+        <p class="account-checkins-text mt-1 text-pretty color-muted">
           Your doctor checks your progress and adjusts your plan if needed.
         </p>
         <?php component('timeline', [
@@ -123,8 +123,8 @@ $reply_id = $current['id'] ?? '';
     <?php elseif ($mode === 'plan_updated'): ?>
       <?php component('alert', $plan_changes_alert); ?>
       <div class="account-checkins">
-        <h3 class="account-checkins-title text-sm font-semibold color-strong">Your check-ins</h3>
-        <p class="account-checkins-text mt-1 text-sm text-pretty color-muted">
+        <h3 class="account-checkins-title font-semibold color-strong">Your check-ins</h3>
+        <p class="account-checkins-text mt-1 text-pretty color-muted">
           Your doctor checks your progress and adjusts your plan if needed.
         </p>
         <?php component('timeline', [
@@ -144,7 +144,7 @@ $reply_id = $current['id'] ?? '';
       </ul>
       <div class="account-plan-summary flex flex-col gap-4 p-4 rounded-lg bg-tone-100 sm:flex-row sm:items-center
         sm:justify-between">
-        <p class="account-plan-total text-sm">
+        <p class="account-plan-total">
           <span class="block color-muted"><?= count($plan_items); ?> products</span>
           <span class="block mt-0.5 text-base font-semibold color-strong">
             RM <?= e(number_format($plan_total, 2)); ?>
@@ -156,7 +156,7 @@ $reply_id = $current['id'] ?? '';
 
     <?php if ($mode !== 'needs_info' && ($current['thread_history'] ?? []) !== []): ?>
       <div class="account-messages">
-        <h3 class="account-messages-title text-sm font-semibold color-strong">
+        <h3 class="account-messages-title font-semibold color-strong">
           Your messages with <?= e($current['doctor']); ?>
         </h3>
         <?php component('account/doctor-thread', [

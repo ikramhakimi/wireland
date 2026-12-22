@@ -15,7 +15,7 @@ $popular_products = $show_products ? array_slice(array_values(array_filter(
 )), 0, $popular_limit) : [];
 $show_products = $popular_products !== [];
 ?>
-<section class="section footer footer-alt py-10 text-sm">
+<section class="section footer footer-alt py-10">
   <div class="footer-container container grid gap-12 md:gap-20">
     <?php if ($show_products || $show_menu): ?>
       <div class="footer-split grid gap-12 md:grid-cols-2 md:gap-10">

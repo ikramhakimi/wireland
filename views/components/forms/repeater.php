@@ -127,7 +127,7 @@ $render_row = static function (string $index, array $item) use ($id, $name, $ite
   data-min="<?= e((string) $min); ?>" data-max="<?= e((string) $max); ?>"
   <?php if ($helper !== ''): ?>aria-describedby="<?= e($id); ?>-help"<?php endif; ?>
   class="repeater min-w-0 js-component-repeater">
-  <legend class="repeater-legend mb-1 text-sm font-medium color-strong"><?= e($legend); ?></legend>
+  <legend class="repeater-legend mb-1 font-medium color-strong"><?= e($legend); ?></legend>
   <?php if ($helper !== ''): ?>
     <p id="<?= e($id); ?>-help" class="repeater-help mb-4 text-xs leading-5 color-muted"><?= e($helper); ?></p>
   <?php endif; ?>
@@ -138,7 +138,7 @@ $render_row = static function (string $index, array $item) use ($id, $name, $ite
     <?php endforeach; ?>
   </ol>
   <p <?php if ($count > 0): ?>hidden<?php endif; ?>
-    class="repeater-empty text-sm color-muted js-component-repeater-empty">
+    class="repeater-empty color-muted js-component-repeater-empty">
     No <?= e($sentence($item_label_plural)); ?> added.
   </p>
   <div class="repeater-footer flex flex-wrap items-center gap-4 mt-5">

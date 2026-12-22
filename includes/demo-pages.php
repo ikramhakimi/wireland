@@ -13,7 +13,6 @@ return [
       ['path' => 'home',             'label' => 'Home'],
       ['path' => 'home-1',           'label' => 'Home 1'],
       ['path' => 'home-2',           'label' => 'Home 2'],
-      ['path' => 'home-3',           'label' => 'Home 3'],
       ['path' => 'home-4',           'label' => 'Home 4'],
       ['path' => 'home-sections',    'label' => 'Home sections'],
       ['path' => 'shop',             'label' => 'Shop'],
@@ -49,9 +48,10 @@ return [
   [
     'label' => 'Other',
     'pages' => [
-      ['path' => 'design', 'label' => 'Design guideline'],
-      ['path' => 'scope',  'label' => 'Project scope'],
-      ['path' => '404',    'label' => '404'],
+      ['path' => 'design',  'label' => 'Design guideline'],
+      ['path' => 'gallery', 'label' => 'Gallery'],
+      ['path' => 'scope',   'label' => 'Project scope'],
+      ['path' => '404',     'label' => '404'],
     ],
   ],
   [

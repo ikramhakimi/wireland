@@ -128,7 +128,7 @@ component('navbar');
       </div>
     </div>
     <nav class="treatments-jump flex flex-wrap items-center gap-2 pb-8 border-b border-tone-200" aria-label="Treatment types">
-      <span class="jump-label mr-2 text-sm color-muted">Jump to</span>
+      <span class="jump-label mr-2 color-muted">Jump to</span>
       <?php foreach ($treatment_groups as $group): ?>
         <?php component('button', [
           'label' => $group['title'],
@@ -194,14 +194,14 @@ component('navbar');
 <section class="section treatments-cta" aria-labelledby="treatments-cta-title">
   <div class="container">
     <div class="cta-panel flex flex-col items-center px-6 py-16 text-center rounded-xl bg-tone-100">
-      <p class="cta-kicker text-sm color-muted"><?= e($cta['kicker']); ?></p>
+      <p class="cta-kicker color-muted"><?= e($cta['kicker']); ?></p>
       <h2 id="treatments-cta-title" class="cta-title max-w-xl mt-3 text-3xl font-semibold text-balance color-strong">
         <?= e($cta['title']); ?>
       </h2>
       <div class="cta-actions flex flex-col gap-2 mt-8 sm:flex-row">
         <?php foreach ($cta['actions'] as $action): ?><?php component('button', $action); ?><?php endforeach; ?>
       </div>
-      <p class="cta-note mt-6 text-xs color-muted"><?= e($cta['note']); ?></p>
+      <p class="cta-note mt-6 color-muted"><?= e($cta['note']); ?></p>
     </div>
   </div>
 </section>

@@ -31,7 +31,7 @@ $classes  = 'google-review google-review-' . $variant . ($class !== '' ? ' ' . e
         <?php svg('star-s-fill', 'size-5 fill-tone-500'); ?>
       <?php endfor; ?>
     </div>
-    <div class="google-review-count text-sm">From <?= e($count); ?> verified Google Reviews</div>
+    <div class="google-review-count">From <?= e($count); ?> verified Google Reviews</div>
     <div class="google-review-avatars <?= $align === 'start' ? 'flex items-center' : 'flex-center'; ?> gap-1 mt-5"
       aria-hidden="true">
       <?php for ($i = 0; $i < $avatars; $i++): ?>
@@ -59,7 +59,7 @@ $classes  = 'google-review google-review-' . $variant . ($class !== '' ? ' ' . e
         <?php for ($i = 0; $i < 5; $i++): ?>
           <?php svg('star-s-fill', 'size-4 fill-tone-500'); ?>
         <?php endfor; ?>
-        <span class="ml-1 text-sm font-semibold color-strong" aria-hidden="true"><?= e($rating); ?></span>
+        <span class="ml-1 font-semibold color-strong" aria-hidden="true"><?= e($rating); ?></span>
       </div>
       <div class="google-review-count text-xs">From <?= e($count); ?> Google Reviews</div>
     </div>
@@ -71,7 +71,7 @@ $classes  = 'google-review google-review-' . $variant . ($class !== '' ? ' ' . e
         <?php component('thumbnail', ['type' => 'avatar', 'size' => '32', 'class' => 'shrink-0']); ?>
       <?php endfor; ?>
     </span>
-    <span class="google-review-meta flex items-center gap-1 text-sm">
+    <span class="google-review-meta flex items-center gap-1">
       <?php svg('star-s-fill', 'size-4 fill-tone-500'); ?>
       <span class="sr-only"><?= e($label); ?>,</span>
       <span class="font-semibold color-strong tabular-nums" aria-hidden="true"><?= e($rating); ?></span>

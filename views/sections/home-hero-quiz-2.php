@@ -70,7 +70,7 @@ $hq_noticed = [
   'unsure'        => ['label' => 'I am not sure',          'icon' => 'question-line'],
 ];
 $hq_kit   = static fn (array $ids): array => array_values(array_filter(array_map($hq_pick, $ids)));
-$hq_link  = 'hc-link link shrink-0 text-sm font-medium';
+$hq_link  = 'hc-link link shrink-0 font-medium';
 
 $kits = [];
 foreach ($hq_concerns as $key => $concern) {
@@ -95,7 +95,7 @@ $hq_kit_config = [
 >
   <div class="hc-wrap w-full max-w-6xl mx-auto px-5 lg:px-0">
     <header class="section-header flex flex-col items-center max-w-176 mx-auto text-center">
-      <p class="hc-eyebrow text-sm font-medium color-default">
+      <p class="hc-eyebrow font-medium color-default">
         Free Online Assessment · Reply in 24 hours
       </p>
       <h1
@@ -157,8 +157,8 @@ $hq_kit_config = [
             Here's where to start.
           </h2>
           <?php component('hero-quiz/summary', ['hook' => 'hq']); ?>
-          <p class="hc-done-text mt-2 text-sm text-pretty color-default js-component-hq-reply"></p>
-          <p class="hc-disclaimer mt-1 text-xs color-default">
+          <p class="hc-done-text mt-2 text-pretty color-default js-component-hq-reply"></p>
+          <p class="hc-disclaimer mt-1 color-default">
             This is not a diagnosis. Only a doctor can recommend treatment.
           </p>
           <div class="hc-kit-doctor flex flex-wrap items-center gap-x-3 gap-y-1 pt-5">
@@ -170,7 +170,7 @@ $hq_kit_config = [
               'icon'    => '',
               'js_hook' => 'js-component-hq-continue',
             ]); ?>
-            <p class="hc-kit-doctor-facts text-xs color-muted">Free · Reply within 24 hours · No commitment</p>
+            <p class="hc-kit-doctor-facts color-muted">Free · Reply within 24 hours · No commitment</p>
           </div>
           <button type="button" class="<?= $hq_link; ?> mt-4 cursor-pointer js-component-hq-restart">Start again</button>
         </div>

@@ -49,12 +49,12 @@ $slides     = [
           class="auth-image relative w-full max-w-102.5 h-77.5 object-contain grayscale">
       </div>
       <div class="auth-copy w-full max-w-105 mx-auto mt-3 mb-5">
-        <p class="auth-eyebrow mb-4 text-[10px] tracking-[2px] color-default">CARE, AT YOUR PACE</p>
+        <p class="auth-eyebrow mb-4 text-xs tracking-[2px] color-default">CARE, AT YOUR PACE</p>
         <h2 class="auth-intro-title text-3xl font-medium leading-tight tracking-tight
           lg:text-[40px]">
           <?= e($slide['title']); ?><br><?= e($slide['subtitle']); ?>
         </h2>
-        <p class="auth-description mt-5 mb-6 text-[13px] leading-loose color-default">
+        <p class="auth-description mt-5 mb-6 text-base leading-loose color-default">
           <?= e($slide['description']); ?>
         </p>
       </div>
@@ -73,7 +73,7 @@ $slides     = [
           <span aria-hidden="true" class="auth-dot-mark w-4 h-1 rounded bg-current"></span>
         </button>
       <?php endforeach; ?>
-      <span class="auth-counter ml-auto text-[11px] tracking-[2px] color-default
+      <span class="auth-counter ml-auto text-xs tracking-[2px] color-default
         js-component-auth-intro-counter">01 / 03</span>
     </nav>
   <?php endif; ?>

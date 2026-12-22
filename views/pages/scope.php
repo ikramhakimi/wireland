@@ -12,7 +12,7 @@ $scope_groups = [
         'title'       => 'Homepage',
         'description' => 'Product-focused introduction to RR online care with assessment and purchase calls to action.',
         'pages'       => ['/home'],
-        'variants'    => ['/home-1', '/home-2', '/home-3', '/home-4', '/home-sections'],
+        'variants'    => ['/home-1', '/home-2', '/home-4', '/home-sections'],
       ],
       [
         'title'       => 'Shop & Products',
@@ -207,7 +207,7 @@ $scope_page_exists = static function (string $path): bool {
         <h2 class="text-2xl font-semibold color-strong">Scope of Work</h2>
         <?php foreach ($scope_groups as $group) : ?>
           <div class="mt-8 overflow-x-auto">
-            <table class="w-full min-w-4xl table-fixed border-collapse text-left text-sm leading-6 color-default">
+            <table class="w-full min-w-4xl table-fixed border-collapse text-left leading-6 color-default">
               <caption class="pb-4 text-left text-lg font-semibold color-strong">
                 <?= htmlspecialchars($group['label']); ?>
               </caption>
@@ -279,10 +279,10 @@ $scope_page_exists = static function (string $path): bool {
         <div class="mt-6 grid gap-8 sm:grid-cols-2">
           <div>
             <h3 class="text-lg font-semibold color-strong">Product Design</h3>
-            <p class="mt-2 text-sm text-pretty color-default">
+            <p class="mt-2 text-pretty color-default">
               Bringing ideas into focus. From wireframes to interactive prototypes, shaping how a product feels and flows.
             </p>
-            <p class="mt-3 text-sm color-default">Wireframing · Prototyping</p>
+            <p class="mt-3 color-default">Wireframing · Prototyping</p>
           </div>
 
           <div>
@@ -290,7 +290,7 @@ $scope_page_exists = static function (string $path): bool {
             <p class="mt-2 text-pretty color-default">
               Creating a shared design language. Thoughtful, reusable components that keep every experience consistent.
             </p>
-            <p class="mt-3 text-sm color-default">Design Systems · Figma · Sketch</p>
+            <p class="mt-3 color-default">Design Systems · Figma · Sketch</p>
           </div>
 
           <div>
@@ -298,7 +298,7 @@ $scope_page_exists = static function (string $path): bool {
             <p class="mt-2 text-pretty color-default">
               Bringing design to the browser. Building responsive interfaces with care for structure, style, and interaction.
             </p>
-            <p class="mt-3 text-sm color-default">HTML · CSS · JavaScript</p>
+            <p class="mt-3 color-default">HTML · CSS · JavaScript</p>
           </div>
 
           <div>
@@ -306,7 +306,7 @@ $scope_page_exists = static function (string $path): bool {
             <p class="mt-2 text-pretty color-default">
               Keeping progress clear. Tracking changes and collaborating through each iteration.
             </p>
-            <p class="mt-3 text-sm color-default">Git</p>
+            <p class="mt-3 color-default">Git</p>
           </div>
         </div>
       </section> -->

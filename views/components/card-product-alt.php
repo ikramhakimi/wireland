@@ -41,7 +41,7 @@ $money       = static fn (float $amount): string => 'RM ' . number_format($amoun
       <a href="<?= e($href); ?>" class="product-link underline-offset-4
         hover:underline focus-visible:outline-none"><?= e($name); ?></a>
     </h3>
-    <p class="product-price mt-1 text-sm ">
+    <p class="product-price mt-1 ">
       <?php if ($price_label !== ''): ?>
         <span class="product-price-label"><?= e($price_label); ?></span>
       <?php endif; ?>
@@ -54,7 +54,7 @@ $money       = static fn (float $amount): string => 'RM ' . number_format($amoun
       <?php endif; ?>
     </p>
     <?php if ($description !== ''): ?>
-      <p class="product-desc mt-1 text-sm color-muted"><?= e($description); ?></p>
+      <p class="product-desc mt-1 color-muted"><?= e($description); ?></p>
     <?php endif; ?>
   </div>
 </article>

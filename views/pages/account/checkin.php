@@ -42,7 +42,7 @@ $continue_button = [
         <legend class="quiz-step-title text-title-md font-semibold text-pretty color-strong" tabindex="-1">
           Add photos of your scalp
         </legend>
-        <p id="checkin-photos-help" class="quiz-step-help mt-2 text-sm color-muted">
+        <p id="checkin-photos-help" class="quiz-step-help mt-2 color-muted">
           Add at least <?= e($checkin_photo_min); ?>. Use good light and the same angles each time so your doctor
           can compare them.
         </p>
@@ -65,7 +65,7 @@ $continue_button = [
               </span>
               <span class="checkin-photo-text grid gap-0.5 min-w-0">
                 <span class="font-medium color-strong"><?= e($photo['label']); ?></span>
-                <span class="text-sm text-pretty color-muted"><?= e($photo['hint']); ?></span>
+                <span class="text-pretty color-muted"><?= e($photo['hint']); ?></span>
               </span>
               <span class="checkin-photo-status shrink-0 flex-center size-6 ml-auto rounded-md border border-tone-300
                 bg-white text-white transition-colors
@@ -76,7 +76,7 @@ $continue_button = [
           <?php endforeach; ?>
         </div>
 
-        <p class="checkin-photos-note mt-4 text-sm text-pretty color-muted">
+        <p class="checkin-photos-note mt-4 text-pretty color-muted">
           Only your doctor sees your photos.
         </p>
         <div class="quiz-step-actions mt-10">
@@ -99,7 +99,7 @@ $continue_button = [
             <?= e($question['title']); ?>
           </legend>
           <?php if ($question['helper'] !== ''): ?>
-            <p id="<?= e($question_id); ?>-help" class="quiz-step-help mt-2 text-sm color-muted">
+            <p id="<?= e($question_id); ?>-help" class="quiz-step-help mt-2 color-muted">
               <?= e($question['helper']); ?>
             </p>
           <?php endif; ?>

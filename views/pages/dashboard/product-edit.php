@@ -342,23 +342,24 @@ $product_card = [
 ];
 $cancel_url = $is_new ? asset_url('dashboard/products/') : asset_url('dashboard/product/') . '?id=' . rawurlencode($product_id);
 
-// Toolbar breadcrumbs: back to Products, then this product's ID. The page renders its own h1.
+// Toolbar breadcrumbs: back to Products, then this product's ID (or the create title). The page renders
+// its own h1; in create mode the breadcrumb already names the page, so the h1 is screen-reader only.
 $page_app_title   = false;
 $page_breadcrumbs = [
   ['label' => 'Products', 'href' => asset_url('dashboard/products/')],
-  ['label' => $is_new ? 'New' : ($product['id'] ?? 'Not Found')],
+  ['label' => $is_new ? $page_title : ($product['id'] ?? 'Not Found')],
 ];
 
 ?>
 <section class="product-edit min-w-0" aria-labelledby="edit-title">
-  <h1 id="edit-title" class="product-edit-title text-lg font-semibold color-strong wrap-anywhere">
+  <h1 id="edit-title" class="product-edit-title text-lg font-semibold color-strong wrap-anywhere<?= $is_new ? ' sr-only' : ''; ?>">
     <?= e($product !== null ? $page_title : 'Product Not Found'); ?>
   </h1>
   <?php if ($product === null): ?>
     <p class="product-missing mt-1 color-muted">Return to Products and select another product.</p>
   <?php endif; ?>
   <?php if ($product !== null): ?>
-    <form method="dialog" data-product-id="<?= e($product['id']); ?>" class="product-editor grid min-w-0 gap-5 mt-5 js-component-products-editor">
+    <form method="dialog" data-product-id="<?= e($product['id']); ?>" class="product-editor grid min-w-0 gap-5<?= $is_new ? '' : ' mt-5'; ?> js-component-products-editor">
       <?php component('card', $product_card); ?>
       <p role="status" class="product-feedback text-base color-negative js-component-products-feedback"></p>
       <div class="product-completion grid gap-2" aria-labelledby="product-completion-label">

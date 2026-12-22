@@ -63,7 +63,7 @@ $hero_marquee = [
     ?>
     <?php foreach ([false, true] as $is_repeat): ?>
       <?php foreach ($hero_facts as $fact): ?>
-        <p class="hero-fact flex items-center gap-2 whitespace-nowrap text-sm leading-5 color-strong"<?=
+        <p class="hero-fact flex items-center gap-2 whitespace-nowrap leading-5 color-strong"<?=
           $is_repeat ? ' aria-hidden="true"' : ''; ?>>
           <span class="hero-fact-icon size-5 shrink-0 rounded-sm bg-tone-100" aria-hidden="true"></span>
           <span class="hero-fact-text"><?= e($fact); ?></span>
@@ -82,11 +82,11 @@ $hero_marquee = [
         <h1 class="hero-title my-10 text-pretty font-semibold text-title-lg color-strong">
           <?= e($hero_title); ?>
         </h1>
-        <p class="hero-subtitle mt-5 text-sm color-muted text-pretty"><?= e($hero_subtitle); ?></p>
+        <p class="hero-subtitle mt-5 text-base color-muted text-pretty"><?= e($hero_subtitle); ?></p>
       </header>
 
       <div class="hero-aside lg:col-span-2">
-        <ul class="hero-notes flex flex-col gap-3 text-sm">
+        <ul class="hero-notes flex flex-col gap-3">
           <?php foreach ($hero_notes as $note): ?>
             <li class="hero-note flex items-center gap-2">
               <?php svg('checkbox-circle-line', 'size-5 shrink-0'); ?>

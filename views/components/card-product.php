@@ -82,7 +82,7 @@ $money       = static fn (float $amount): string => 'RM ' . number_format($amoun
         after:absolute after:inset-0 after:content-['']
         group-hover:underline focus-visible:outline-none"><?= e($name); ?></a>
     </h3>
-    <p class="product-price mt-0.5 text-sm">
+    <p class="product-price mt-0.5">
       <?php if ($price_label !== ''): ?>
         <span class="product-price-label"><?= e($price_label); ?></span>
       <?php endif; ?>
