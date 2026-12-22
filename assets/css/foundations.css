@@ -34,21 +34,77 @@
   --color-tone-950: var(--color-zinc-950);
 }
 
+/* Semantic color tokens. Markup uses these, not raw tone/blue/emerald/amber/red shades.
+ * Roles and the migration map: docs/color-tokens.md. */
+@theme {
+  /* Neutral surfaces and lines. */
+  --color-surface:         var(--color-white);
+  --color-surface-subtle:  var(--color-tone-50);
+  --color-surface-muted:   var(--color-tone-100);
+  --color-surface-inverse: var(--color-tone-800);
+  --color-surface-media:   var(--color-tone-950);
+  --color-overlay:         var(--color-tone-950);
+  --color-line-subtle:     var(--color-tone-100);
+  --color-line:            var(--color-tone-200);
+  --color-line-strong:     var(--color-tone-300);
+  --color-line-selected:   var(--color-tone-900);
+  --color-line-inverse:    var(--color-tone-800);
+
+  /* Primary (brand, also used for info). */
+  --color-primary:             var(--color-blue-600);
+  --color-primary-hover:       var(--color-blue-700);
+  --color-primary-pressed:     var(--color-blue-800);
+  --color-primary-ink:         var(--color-blue-700);
+  --color-primary-surface:     var(--color-blue-50);
+  --color-primary-line-subtle: var(--color-blue-100);
+  --color-primary-line:        var(--color-blue-200);
+
+  /* Status. */
+  --color-positive:             var(--color-emerald-600);
+  --color-positive-ink:         var(--color-emerald-700);
+  --color-positive-surface:     var(--color-emerald-50);
+  --color-positive-line-subtle: var(--color-emerald-100);
+  --color-positive-line:        var(--color-emerald-200);
+
+  --color-warning:             var(--color-amber-600);
+  --color-warning-ink:         var(--color-amber-700);
+  --color-warning-surface:     var(--color-amber-50);
+  --color-warning-line-subtle: var(--color-amber-100);
+  --color-warning-line:        var(--color-amber-200);
+
+  --color-negative:             var(--color-red-600);
+  --color-negative-ink:         var(--color-red-700);
+  --color-negative-surface:     var(--color-red-50);
+  --color-negative-line-subtle: var(--color-red-100);
+  --color-negative-line:        var(--color-red-200);
+
+  /* Focus outlines. */
+  --color-focus:         var(--color-blue-800);
+  --color-focus-inverse: var(--color-white);
+
+  /* Chart series. */
+  --color-chart-1: var(--color-blue-800);
+  --color-chart-2: var(--color-tone-200);
+  --color-chart-3: var(--color-blue-400);
+  --color-chart-4: var(--color-amber-500);
+  --color-chart-5: var(--color-tone-400);
+}
+
 /* Semantic text colors for light and dark surfaces. */
 @utility color-primary {
-  color: var(--color-blue-700);
+  color: var(--color-primary-ink);
 }
 
 @utility color-positive {
-  color: var(--color-emerald-700);
+  color: var(--color-positive-ink);
 }
 
 @utility color-negative {
-  color: var(--color-red-700);
+  color: var(--color-negative-ink);
 }
 
 @utility color-warning {
-  color: var(--color-amber-700);
+  color: var(--color-warning-ink);
 }
 
 @utility color-strong {

@@ -129,6 +129,11 @@
     --color-tone-800: var(--color-zinc-800);
     --color-tone-900: var(--color-zinc-900);
     --color-tone-950: var(--color-zinc-950);
+    --color-overlay: var(--color-tone-950);
+    --color-primary-ink: var(--color-blue-700);
+    --color-positive-ink: var(--color-emerald-700);
+    --color-warning-ink: var(--color-amber-700);
+    --color-negative-ink: var(--color-red-700);
   }
 }
 @layer base {
@@ -1946,6 +1951,9 @@
   .border-emerald-200 {
     border-color: var(--color-emerald-200);
   }
+  .border-overlay {
+    border-color: var(--color-overlay);
+  }
   .border-red-100 {
     border-color: var(--color-red-100);
   }
@@ -2517,10 +2525,6 @@
     font-size: var(--text-sm);
     line-height: var(--tw-leading, var(--text-sm--line-height));
   }
-  .text-sm\/snug {
-    font-size: var(--text-sm);
-    line-height: var(--leading-snug);
-  }
   .text-title-lg {
     font-size: var(--text-title-lg);
     line-height: var(--tw-leading, var(--text-title-lg--line-height));
@@ -2551,12 +2555,6 @@
   }
   .text-\[10px\] {
     font-size: 10px;
-  }
-  .text-\[11px\] {
-    font-size: 11px;
-  }
-  .text-\[13px\] {
-    font-size: 13px;
   }
   .leading-3 {
     --tw-leading: calc(var(--spacing) * 3);
@@ -2694,19 +2692,19 @@
     color: var(--color-tone-500);
   }
   .color-negative {
-    color: var(--color-red-700);
+    color: var(--color-negative-ink);
   }
   .color-positive {
-    color: var(--color-emerald-700);
+    color: var(--color-positive-ink);
   }
   .color-primary {
-    color: var(--color-blue-700);
+    color: var(--color-primary-ink);
   }
   .color-strong {
     color: var(--color-tone-900);
   }
   .color-warning {
-    color: var(--color-amber-700);
+    color: var(--color-warning-ink);
   }
   .text-amber-500 {
     color: var(--color-amber-500);
@@ -4782,12 +4780,6 @@
       padding-top: calc(var(--spacing) * 15);
     }
   }
-  .md\:text-base {
-    @media (width >= 48rem) {
-      font-size: var(--text-base);
-      line-height: var(--tw-leading, var(--text-base--line-height));
-    }
-  }
   .md\:transition-transform {
     @media (width >= 48rem) {
       transition-property: transform, translate, scale, rotate;
@@ -6569,7 +6561,7 @@
     line-height: var(--tw-leading, var(--text-sm--line-height));
   }
   .field .field-error {
-    color: var(--color-red-700);
+    color: var(--color-negative-ink);
   }
   .choice-label {
     display: inline-flex;
