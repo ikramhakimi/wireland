@@ -110,7 +110,7 @@ $hair_cycle_carousel = [
 ];
 ?>
 
-<section class="section hair-cycle bg-white" aria-label="How hair grows and results">
+<section class="section hair-cycle bg-surface" aria-label="How hair grows and results">
   <div class="section-header container">
     <?php component('headline', array_merge($hair_cycle_headline, $headline_copy ?? [])); ?>
   </div>
@@ -128,7 +128,7 @@ $hair_cycle_carousel = [
   <?php component('carousel', $hair_cycle_carousel); ?>
   <div class="cycle-footnote container">
     <p class="cycle-note flex items-center<?= $is_center ? ' justify-center' : ''; ?> gap-2 mt-4">
-      <span class="size-8 flex-center bg-tone-100 rounded-full color-muted">
+      <span class="size-8 flex-center bg-surface-muted rounded-full color-muted">
         <?php svg('information-line', 'size-5 shrink-0'); ?>
       </span>
       <span>Real clients. Results vary from person to person.</span>

@@ -2014,6 +2014,9 @@
   .border-primary-inverse {
     border-color: var(--color-primary-inverse);
   }
+  .border-primary-light {
+    border-color: var(--color-primary-light);
+  }
   .border-primary-line {
     border-color: var(--color-primary-line);
   }
@@ -3669,6 +3672,13 @@
       }
     }
   }
+  .hover\:border-line-inverse {
+    &:hover {
+      @media (hover: hover) {
+        border-color: var(--color-line-inverse);
+      }
+    }
+  }
   .hover\:border-line-strong {
     &:hover {
       @media (hover: hover) {
@@ -3843,6 +3853,11 @@
       width: auto;
     }
   }
+  .focus\:bg-surface {
+    &:focus {
+      background-color: var(--color-surface);
+    }
+  }
   .focus\:bg-white {
     &:focus {
       background-color: var(--color-white);
@@ -3932,6 +3947,11 @@
       --tw-scale-y: 98%;
       --tw-scale-z: 98%;
       scale: var(--tw-scale-x) var(--tw-scale-y);
+    }
+  }
+  .active\:bg-surface-inverse-strong {
+    &:active {
+      background-color: var(--color-surface-inverse-strong);
     }
   }
   .active\:bg-tone-200 {
@@ -4213,6 +4233,11 @@
       color: var(--color-white);
     }
   }
+  .aria-\[current\=true\]\:border-line-inverse {
+    &[aria-current="true"] {
+      border-color: var(--color-line-inverse);
+    }
+  }
   .aria-\[current\=true\]\:border-selected {
     &[aria-current="true"] {
       border-color: var(--color-selected);
@@ -4221,6 +4246,11 @@
   .aria-\[current\=true\]\:border-tone-800 {
     &[aria-current="true"] {
       border-color: var(--color-tone-800);
+    }
+  }
+  .aria-\[current\=true\]\:bg-surface-subtle {
+    &[aria-current="true"] {
+      background-color: var(--color-surface-subtle);
     }
   }
   .aria-\[current\=true\]\:bg-tone-50 {
@@ -4258,6 +4288,11 @@
       background-color: var(--color-surface-muted);
     }
   }
+  .data-\[hovered\=true\]\:bg-surface-muted {
+    &[data-hovered="true"] {
+      background-color: var(--color-surface-muted);
+    }
+  }
   .data-\[hovered\=true\]\:bg-tone-100 {
     &[data-hovered="true"] {
       background-color: var(--color-tone-100);
@@ -4270,6 +4305,11 @@
   }
   .data-\[readonly\=true\]\:bg-surface-muted {
     &[data-readonly="true"] {
+      background-color: var(--color-surface-muted);
+    }
+  }
+  .data-\[selected\=true\]\:bg-surface-muted {
+    &[data-selected="true"] {
       background-color: var(--color-surface-muted);
     }
   }

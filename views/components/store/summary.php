@@ -13,9 +13,9 @@ $total   = $total ?? 0;
 $savings = (int) ($savings ?? 0);
 $installments = (int) ($installments ?? 0);
 ?>
-<div class="order-summary grid gap-4 rounded-lg bg-tone-100 p-5">
+<div class="order-summary grid gap-4 rounded-lg bg-surface-muted p-5">
   <h2 class="order-title text-base font-semibold color-strong">Order Summary</h2>
-  <ul class="order-items grid divide-y divide-dashed divide-tone-200" aria-label="Order items">
+  <ul class="order-items grid divide-y divide-dashed divide-line" aria-label="Order items">
     <?php foreach ($lines as $line): ?>
       <li class="order-item flex items-start justify-between py-2">
         <span class="order-name min-w-0"><?= e($line['product']['name']); ?> × <?= $line['quantity']; ?></span>
@@ -23,7 +23,7 @@ $installments = (int) ($installments ?? 0);
       </li>
     <?php endforeach; ?>
   </ul>
-  <dl class="order-totals grid border-t border-tone-200 pt-5 divide-y divide-dashed divide-tone-200">
+  <dl class="order-totals grid border-t border-line pt-5 divide-y divide-dashed divide-line">
     <div class="order-subtotal flex justify-between  py-2">
       <dt class="order-label">Subtotal</dt>
       <dd class="order-value"><?= e(store_money($total)); ?></dd>
@@ -44,7 +44,7 @@ $installments = (int) ($installments ?? 0);
     </div>
   </dl>
   <?php if ($installments > 0 && $total > 0): ?>
-    <p class="order-installment flex flex-wrap items-center justify-center gap-1.5 color-muted bg-tone-50 py-2.5 rounded-md">
+    <p class="order-installment flex flex-wrap items-center justify-center gap-1.5 color-muted bg-surface-subtle py-2.5 rounded-md">
       or <?= $installments; ?> payments of
       <span class="font-medium color-strong"><?= e(store_money((int) round($total / $installments))); ?></span> with
       <?php svg('atome', 'h-4 w-auto'); ?>

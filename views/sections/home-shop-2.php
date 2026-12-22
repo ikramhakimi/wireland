@@ -161,7 +161,7 @@ $assessment_avatar = [
         'label'        => 'Sample testimonials',
         'testimonials' => $testimonials,
       ]); ?>
-      <article class="card card-assessment relative isolate flex flex-col min-w-0 p-6 rounded-xl bg-tone-800 color-invert-strong
+      <article class="card card-assessment relative isolate flex flex-col min-w-0 p-6 rounded-xl bg-surface-inverse color-invert-strong
         sm:p-8
         js-component-assessment">
         <div class="assessment-wallpaper absolute inset-0 -z-10 rounded-xl bg-[url('../images/chat-wallpaper.svg')] bg-auto opacity-2 pointer-events-none"
@@ -240,7 +240,7 @@ $assessment_avatar = [
   </div>
 
   <div class="section-subheader container mt-15">
-    <div class="section-subheader-content items-center justify-between pb-3 border-b border-tone-200 sm:flex">
+    <div class="section-subheader-content items-center justify-between pb-3 border-b border-line sm:flex">
       <h2 class="section-subheader-title text-lg font-semibold color-strong">Routine Sets</h2>
       <div class="section-subheader-description text-base">Pair your daily essentials and save on your routine.</div>
     </div>
@@ -270,7 +270,7 @@ $assessment_avatar = [
       <p class="support-intro mt-5 text-center">Along with medication, if eligible, you get:</p>
       <ul class="support-benefits space-y-2 mt-5">
         <?php foreach ($support_benefits as $benefit): ?>
-          <li class="support-benefit flex-split px-6 py-4 rounded-xl bg-tone-100">
+          <li class="support-benefit flex-split px-6 py-4 rounded-xl bg-surface-muted">
             <span><?= e($benefit); ?></span>
             <?php svg('checkbox-circle-line', 'size-5 color-positive'); ?>
           </li>

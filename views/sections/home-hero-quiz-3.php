@@ -194,7 +194,7 @@ $hq3_continue     = [
       </aside>
 
       <!-- Question box -->
-      <div class="hc-quiz-stage flex flex-col order-1 p-5 rounded-lg bg-tone-100 lg:order-none lg:col-span-2">
+      <div class="hc-quiz-stage flex flex-col order-1 p-5 rounded-lg bg-surface-muted lg:order-none lg:col-span-2">
         <div class="hq-status flex items-baseline justify-between gap-4">
           <p class="hq-status-step font-medium color-muted">
             <span class="js-component-hq3-step-label">Question 1 of <?= $hq3_total; ?></span>
@@ -203,7 +203,7 @@ $hq3_continue     = [
             class="hq-status-back inline-flex items-center gap-1 -my-3 py-3 font-medium color-strong cursor-pointer
               hover:underline
               disabled:invisible
-              focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tone-900
+              focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus
               js-component-hq3-back"
             disabled>
             <?php svg('arrow-left-line', 'size-4'); ?>
@@ -225,10 +225,10 @@ $hq3_continue     = [
                 <?php foreach ($question['options'] as $value => $option): ?>
                   <a href="<?= e($hq3_assessment([$name => $value])); ?>"
                     class="quiz-option flex <?= $is_grid ? $hq3_option_grid : $hq3_option_row; ?> font-medium
-                      rounded-md border border-tone-200 bg-white color-strong transition-colors
-                      hover:border-tone-300 hover:bg-tone-50
-                      aria-[current=true]:border-tone-800 aria-[current=true]:bg-tone-50
-                      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tone-900
+                      rounded-md border border-line bg-surface color-strong transition-colors
+                      hover:border-line-strong hover:bg-surface-subtle
+                      aria-[current=true]:border-line-inverse aria-[current=true]:bg-surface-subtle
+                      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus
                       js-component-hq3-answer"
                     data-name="<?= e($name); ?>" data-value="<?= e($value); ?>"
                     data-label="<?= e($option['label']); ?>"
@@ -239,7 +239,7 @@ $hq3_continue     = [
                     <?php endif; ?>>
                     <?php if ($is_grid): ?>
                       <span class="hc-tile-icon flex shrink-0 items-center justify-center size-12 rounded-full
-                        bg-tone-100 lg:size-14" aria-hidden="true">
+                        bg-surface-muted lg:size-14" aria-hidden="true">
                         <?php if ($option['icon'] !== ''): ?>
                           <img src="<?= e(asset_url($option['icon'])); ?>" alt="" width="56" height="56"
                             class="hc-tile-image size-full">
@@ -269,7 +269,7 @@ $hq3_continue     = [
             </h2>
             <p class="hq-result-reply mt-3 text-pretty color-default js-component-hq3-reply"><?= e($hq3_reply); ?></p>
 
-            <div class="hq-result-answers flex items-start gap-3 mt-6 p-4 rounded-md bg-white">
+            <div class="hq-result-answers flex items-start gap-3 mt-6 p-4 rounded-md bg-surface">
               <?php svg('check-line', 'hq-result-answers-icon shrink-0 size-5 mt-px color-strong'); ?>
               <p class="hq-result-answers-text flex-1 min-w-0">
                 <span class="block font-medium color-strong js-component-hq3-answers"></span>

@@ -13,7 +13,7 @@ $headline_center_no_button = [
   <div class="container">
     <?php component('headline', $headline_center_no_button); ?>
     <div class="carousel carousel-testimonial js-life-carousel-testimonial mt-10">
-      <div class="carousel-item bg-tone-100 rounded-lg grid grid-cols-4">
+      <div class="carousel-item bg-surface-muted rounded-lg grid grid-cols-4">
         <div class="col-span-2 flex flex-col items-stretch justify-between p-10">
           <div>
             <p class="font-display font-bold text-2xl color-strong">RR's products has helped me feel like myself again, it’s been life-changing.</p>
@@ -21,7 +21,7 @@ $headline_center_no_button = [
           </div>
           <div>
             
-            <div class="mt-4 pt-4 border-t border-tone-200">
+            <div class="mt-4 pt-4 border-t border-line">
               <div class="font-semibold color-strong">Faizal Nordin</div>
               <div class="color-muted">Bangsar, Kuala Lumpur</div>
             </div>

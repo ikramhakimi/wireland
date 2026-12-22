@@ -27,13 +27,13 @@ $stage_count = count($stages);
 // Active-stage looks: attention (client action) and calm. With reply_for both render, toggled by the reply JS.
 $active_looks = $attention
   ? array_filter([
-    'open' => ['bar' => 'bg-amber-600', 'note' => 'font-medium color-warning', 'icon' => 'text-amber-600',
+    'open' => ['bar' => 'bg-warning', 'note' => 'font-medium color-warning', 'icon' => 'color-warning',
       'text' => $stages[$active]['note'] ?? ''],
     'sent' => $reply_for !== ''
-      ? ['bar' => 'bg-tone-900', 'note' => 'color-muted', 'icon' => '', 'text' => $reply_note]
+      ? ['bar' => 'bg-selected', 'note' => 'color-muted', 'icon' => '', 'text' => $reply_note]
       : null,
   ])
-  : ['' => ['bar' => 'bg-tone-900', 'note' => 'color-muted', 'icon' => '', 'text' => $stages[$active]['note'] ?? '']];
+  : ['' => ['bar' => 'bg-selected', 'note' => 'color-muted', 'icon' => '', 'text' => $stages[$active]['note'] ?? '']];
 $look_attrs = static fn (string $look): string => $look === '' || $reply_for === ''
   ? ''
   : ' data-reply-for="' . e($reply_for) . '" data-reply-show="' . e($look) . '"' . ($look === 'sent' ? ' hidden' : '');
@@ -49,7 +49,7 @@ $look_attrs = static fn (string $look): string => $look === '' || $reply_for ===
       <li class="account-tracker-stage grid content-start gap-2" <?= $is_active ? 'aria-current="step"' : ''; ?>>
         <span class="account-tracker-bar relative block h-1 rounded-full overflow-hidden bg-tone-200" aria-hidden="true">
           <?php if ($is_done): ?>
-            <span class="absolute inset-y-0 left-0 w-full rounded-full bg-tone-900"></span>
+            <span class="absolute inset-y-0 left-0 w-full rounded-full bg-selected"></span>
           <?php elseif ($is_active): ?>
             <?php foreach ($active_looks as $look => $style): ?>
               <span class="absolute inset-y-0 left-0 w-1/2 rounded-full <?= $style['bar']; ?>"<?= $look_attrs($look); ?>></span>

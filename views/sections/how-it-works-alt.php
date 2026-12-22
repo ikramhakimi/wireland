@@ -50,7 +50,7 @@ $treatment_items = [
 
     <ol class="flow-steps grid grid-cols-1 gap-x-3 gap-y-10 mt-10 sm:grid-cols-2 lg:mx-30">
       <?php foreach ($steps as $step): ?>
-        <li class="step flex flex-col border border-tone-100 rounded-lg p-2">
+        <li class="step flex flex-col border border-line-subtle rounded-lg p-2">
           <div class="step-header m-3">
             <span class="step-pill inline-flex items-center justify-center size-12 text-base font-medium
               rounded-lg bg-tone-500 text-white">
@@ -69,36 +69,36 @@ $treatment_items = [
             <div class="step-image relative flex items-center justify-center min-h-92 aspect-4/3 mt-5 p-4
               rounded-md bg-tone-200 overflow-hidden select-none">
               <div class="assessment-preview flex items-center justify-center w-full pointer-events-none">
-                <div class="assessment-card flex flex-col w-full max-w-80 min-h-84 p-4 rounded-lg bg-white shadow-sm">
+                <div class="assessment-card flex flex-col w-full max-w-80 min-h-84 p-4 rounded-lg bg-surface shadow-sm">
                   <div class="assessment-header flex items-center justify-between gap-2 text-[10px] font-medium">
                     <span class="assessment-label color-strong">Hair assessment</span>
                     <span class="assessment-count color-muted">Question 2 of 6</span>
                   </div>
-                  <div class="assessment-progress h-1 mt-2 rounded-full bg-tone-100" aria-hidden="true">
-                    <div class="assessment-progress-fill w-1/3 h-full rounded-full bg-blue-500"></div>
+                  <div class="assessment-progress h-1 mt-2 rounded-full bg-surface-muted" aria-hidden="true">
+                    <div class="assessment-progress-fill w-1/3 h-full rounded-full bg-primary-light"></div>
                   </div>
                   <p class="assessment-question mt-4 font-medium leading-snug color-strong">
                     When did you first notice hair loss?
                   </p>
                   <ul class="assessment-options flex flex-col gap-1.5 mt-3 text-xs">
                     <li class="assessment-option flex items-center justify-between gap-2 px-3 py-2
-                      rounded-md border border-tone-200 color-muted">
+                      rounded-md border border-line color-muted">
                       <span class="assessment-option-label">Within the last month</span>
-                      <span class="assessment-option-radio size-3 shrink-0 rounded-full border border-tone-300"
+                      <span class="assessment-option-radio size-3 shrink-0 rounded-full border border-line-strong"
                         aria-hidden="true"></span>
                     </li>
                     <li class="assessment-option flex items-center justify-between gap-2 px-3 py-2
-                      rounded-md border border-blue-500 bg-blue-50 color-strong">
+                      rounded-md border border-primary-light bg-primary-surface color-strong">
                       <span class="assessment-option-label">1–12 months ago<span class="sr-only"> (selected)</span></span>
                       <span class="assessment-option-check flex items-center justify-center size-3 shrink-0
-                        rounded-full bg-blue-500 text-white" aria-hidden="true">
+                        rounded-full bg-primary-light text-white" aria-hidden="true">
                         <?php svg('check-line', 'assessment-check-icon size-2.5'); ?>
                       </span>
                     </li>
                     <li class="assessment-option flex items-center justify-between gap-2 px-3 py-2
-                      rounded-md border border-tone-200 color-muted">
+                      rounded-md border border-line color-muted">
                       <span class="assessment-option-label">More than a year ago</span>
-                      <span class="assessment-option-radio size-3 shrink-0 rounded-full border border-tone-300"
+                      <span class="assessment-option-radio size-3 shrink-0 rounded-full border border-line-strong"
                         aria-hidden="true"></span>
                     </li>
                   </ul>
@@ -112,7 +112,7 @@ $treatment_items = [
             <div class="step-image relative flex items-center justify-center min-h-92 aspect-4/3 mt-5 p-4
               rounded-md bg-tone-200 overflow-hidden select-none">
               <div class="plan-preview flex items-center justify-center w-full pointer-events-none">
-                <div class="plan-card flex flex-col w-full max-w-80 min-h-84 p-4 rounded-lg bg-white shadow-sm">
+                <div class="plan-card flex flex-col w-full max-w-80 min-h-84 p-4 rounded-lg bg-surface shadow-sm">
                   <div class="plan-header flex items-start justify-between gap-2">
                     <div class="plan-heading">
                       <p class="plan-eyebrow text-[10px] font-medium tracking-wide uppercase color-muted">
@@ -123,13 +123,13 @@ $treatment_items = [
                       </p>
                     </div>
                     <span class="plan-status flex items-center justify-center size-6 shrink-0 rounded-full
-                      bg-blue-50 text-blue-600" aria-label="Reviewed">
+                      bg-primary-surface color-primary" aria-label="Reviewed">
                       <?php svg('check-line', 'plan-status-icon size-3.5'); ?>
                     </span>
                   </div>
                   <ul class="plan-items flex flex-1 flex-col gap-2 mt-3 mb-3" aria-label="Example treatment items">
                     <?php foreach ($treatment_items as $item): ?>
-                      <li class="treatment flex items-center gap-3 p-2 rounded-md bg-tone-50">
+                      <li class="treatment flex items-center gap-3 p-2 rounded-md bg-surface-subtle">
                         <?php component('thumbnail', [
                           'type'  => 'product',
                           'size'  => '32',
@@ -145,7 +145,7 @@ $treatment_items = [
                       </li>
                     <?php endforeach; ?>
                   </ul>
-                  <div class="plan-doctor flex items-center gap-2 mt-auto pt-3 border-t border-tone-100">
+                  <div class="plan-doctor flex items-center gap-2 mt-auto pt-3 border-t border-line-subtle">
                     <?php component('thumbnail', [
                       'type'  => 'avatar',
                       'size'  => '32',
@@ -163,13 +163,13 @@ $treatment_items = [
             <div class="step-image relative flex items-center justify-center min-h-92 aspect-4/3 mt-5 p-4
               rounded-md bg-tone-200 overflow-hidden select-none">
               <div class="delivery-preview flex items-center justify-center w-full pointer-events-none">
-                <div class="delivery-card flex flex-col w-full max-w-80 min-h-84 p-4 rounded-lg bg-white shadow-sm">
+                <div class="delivery-card flex flex-col w-full max-w-80 min-h-84 p-4 rounded-lg bg-surface shadow-sm">
                   <div class="delivery-header flex items-center justify-between gap-2">
                     <p class="delivery-label text-[10px] font-medium tracking-wide uppercase color-muted">
                       Your order
                     </p>
                     <span class="delivery-status px-2 py-1 text-[10px] font-medium rounded-full
-                      bg-blue-50 text-blue-600">On its way</span>
+                      bg-primary-surface color-primary">On its way</span>
                   </div>
                   <div class="delivery-package flex items-center gap-3 mt-3">
                     <?php component('thumbnail', [
@@ -183,7 +183,7 @@ $treatment_items = [
                       <p class="delivery-package-label mt-0.5 text-[10px] color-muted">Prepared for your routine</p>
                     </div>
                   </div>
-                  <div class="delivery-estimate mt-3 p-3 rounded-md bg-tone-50">
+                  <div class="delivery-estimate mt-3 p-3 rounded-md bg-surface-subtle">
                     <p class="delivery-estimate-label text-[10px] color-muted">Estimated arrival</p>
                     <p class="delivery-estimate-time mt-1 font-medium color-strong">Today, by 4:30 pm</p>
                   </div>
@@ -191,33 +191,33 @@ $treatment_items = [
                     aria-label="Example order progress">
                     <li class="delivery-stage flex flex-col items-center gap-2 color-muted">
                       <span class="delivery-stage-marker flex items-center justify-center size-5 rounded-full
-                        bg-tone-800 text-white" aria-hidden="true">
+                        bg-surface-inverse text-white" aria-hidden="true">
                         <?php svg('check-line', 'delivery-stage-icon size-3'); ?>
                       </span>
                       <span class="delivery-stage-label">Confirmed</span>
                     </li>
                     <li class="delivery-stage flex flex-col items-center gap-2 color-muted">
                       <span class="delivery-stage-marker flex items-center justify-center size-5 rounded-full
-                        bg-tone-800 text-white" aria-hidden="true">
+                        bg-surface-inverse text-white" aria-hidden="true">
                         <?php svg('check-line', 'delivery-stage-icon size-3'); ?>
                       </span>
                       <span class="delivery-stage-label">Packed</span>
                     </li>
-                    <li class="delivery-stage flex flex-col items-center gap-2 font-medium text-blue-600"
+                    <li class="delivery-stage flex flex-col items-center gap-2 font-medium color-primary"
                       aria-current="step">
                       <span class="delivery-stage-marker flex items-center justify-center size-5 rounded-full
-                        bg-blue-500" aria-hidden="true">
-                        <span class="delivery-stage-dot size-1.5 rounded-full bg-white"></span>
+                        bg-primary-light" aria-hidden="true">
+                        <span class="delivery-stage-dot size-1.5 rounded-full bg-surface"></span>
                       </span>
                       <span class="delivery-stage-label">Shipped</span>
                     </li>
                     <li class="delivery-stage flex flex-col items-center gap-2 color-muted">
-                      <span class="delivery-stage-marker size-5 rounded-full border border-tone-200"
+                      <span class="delivery-stage-marker size-5 rounded-full border border-line"
                         aria-hidden="true"></span>
                       <span class="delivery-stage-label">Delivered</span>
                     </li>
                   </ol>
-                  <p class="delivery-note mt-auto pt-3 text-[10px] color-muted border-t border-tone-100">
+                  <p class="delivery-note mt-auto pt-3 text-[10px] color-muted border-t border-line-subtle">
                     Your treatment is on the way to your door.
                   </p>
                 </div>
@@ -227,8 +227,8 @@ $treatment_items = [
             <div class="step-image relative flex items-center justify-center min-h-92 aspect-4/3 mt-5 p-4
               rounded-md bg-tone-200 overflow-hidden select-none">
               <div class="chat-preview flex items-center justify-center w-full pointer-events-none">
-                <div class="chat-card flex flex-col w-full max-w-80 min-h-84 p-4 rounded-lg bg-white shadow-sm">
-                  <div class="chat-header flex items-center gap-2 pb-3 border-b border-tone-100">
+                <div class="chat-card flex flex-col w-full max-w-80 min-h-84 p-4 rounded-lg bg-surface shadow-sm">
+                  <div class="chat-header flex items-center gap-2 pb-3 border-b border-line-subtle">
                     <?php component('thumbnail', [
                       'type'  => 'avatar',
                       'size'  => '32',
@@ -240,25 +240,25 @@ $treatment_items = [
                       <p class="chat-doctor-label mt-0.5 text-[10px] color-muted">Your care team</p>
                     </div>
                     <span class="chat-status ml-auto px-2 py-1 text-[10px] font-medium rounded-full
-                      bg-blue-50 text-blue-600">Check-in</span>
+                      bg-primary-surface color-primary">Check-in</span>
                   </div>
                   <p class="chat-timestamp mt-3 text-center text-[10px] color-muted">Today</p>
                   <ol class="chat-messages flex flex-col gap-2 mt-2 mb-3 text-xs leading-snug"
                     aria-label="Example follow-up conversation">
-                    <li class="chat-message max-w-[90%] self-start px-3 py-2 rounded-lg bg-tone-100 color-default">
+                    <li class="chat-message max-w-[90%] self-start px-3 py-2 rounded-lg bg-surface-muted color-default">
                       <span class="chat-speaker sr-only">Dr Rujhan: </span>
                       Hi! How’s your treatment routine going?
                     </li>
-                    <li class="chat-message max-w-[90%] self-end px-3 py-2 rounded-lg bg-blue-50 color-strong">
+                    <li class="chat-message max-w-[90%] self-end px-3 py-2 rounded-lg bg-primary-surface color-strong">
                       <span class="chat-speaker sr-only">Client: </span>
                       Going well. I’ve been keeping to my plan.
                     </li>
-                    <li class="chat-message max-w-[90%] self-start px-3 py-2 rounded-lg bg-tone-100 color-default">
+                    <li class="chat-message max-w-[90%] self-start px-3 py-2 rounded-lg bg-surface-muted color-default">
                       <span class="chat-speaker sr-only">Dr Rujhan: </span>
                       Great! Let me know if you have any questions along the way.
                     </li>
                   </ol>
-                  <p class="chat-note mt-auto pt-3 text-[10px] color-muted border-t border-tone-100">
+                  <p class="chat-note mt-auto pt-3 text-[10px] color-muted border-t border-line-subtle">
                     Support throughout your treatment.
                   </p>
                 </div>

@@ -40,7 +40,7 @@ $cta_button = [
   'icon'  => 'arrow-right-line',
 ];
 ?>
-<section class="section how-it-works-timeline bg-white" aria-label="How it works">
+<section class="section how-it-works-timeline bg-surface" aria-label="How it works">
   <div class="section-header container">
     <?php component('headline', array_merge($headline, $headline_copy ?? [])); ?>
   </div>

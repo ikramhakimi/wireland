@@ -69,7 +69,7 @@ $slides     = [
           <?= $index === 0 ? 'aria-current="true"' : ''; ?>
           class="auth-dot flex items-center justify-center w-7 h-11 color-muted cursor-pointer
             aria-current:color-strong focus-visible:outline-2 focus-visible:outline-offset-2
-            focus-visible:outline-tone-800">
+            focus-visible:outline-focus">
           <span aria-hidden="true" class="auth-dot-mark w-4 h-1 rounded bg-current"></span>
         </button>
       <?php endforeach; ?>

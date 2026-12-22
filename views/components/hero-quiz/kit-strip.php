@@ -23,7 +23,7 @@ $class     = $class ?? '';
 $money     = static fn (float $amount): string => 'RM ' . number_format($amount, 2);
 $link      = 'hc-link link shrink-0 -my-3 py-3 font-medium cursor-pointer'; // 44px tap height
 ?>
-<div class="hc-strip flex flex-col p-4 rounded-md bg-white<?= $class !== '' ? ' ' . e($class) : ''; ?>
+<div class="hc-strip flex flex-col p-4 rounded-md bg-surface<?= $class !== '' ? ' ' . e($class) : ''; ?>
   js-component-<?= e($hook); ?>-strip"
   data-cart="<?= e($cart_href); ?>">
   <p class="hc-strip-title text-xs font-medium tracking-wider uppercase color-default">
@@ -49,7 +49,7 @@ $link      = 'hc-link link shrink-0 -my-3 py-3 font-medium cursor-pointer'; // 4
       </div>
 
       <ul id="<?= e($list_id); ?>"
-        class="hc-strip-items flex flex-col mt-3 divide-y divide-dashed divide-tone-200
+        class="hc-strip-items flex flex-col mt-3 divide-y divide-dashed divide-line
           js-component-<?= e($hook); ?>-strip-items"
         hidden>
         <?php foreach ($items as $item): ?>

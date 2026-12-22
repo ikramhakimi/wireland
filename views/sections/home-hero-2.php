@@ -65,7 +65,7 @@ $plan_card = [
       </div>
     </div>
 
-    <div class="plan-note mt-5 pt-5 border-t border-dashed border-tone-200">
+    <div class="plan-note mt-5 pt-5 border-t border-dashed border-line">
       <h3 class="plan-note-title text-xs font-semibold uppercase tracking-wide color-muted">What I noticed</h3>
       <p class="plan-note-text mt-2 text-pretty">
         Your answers suggest gradual thinning at the crown over the past year. A gentle daily routine is a
@@ -73,15 +73,15 @@ $plan_card = [
       </p>
     </div>
 
-    <div class="plan-routine mt-5 pt-5 border-t border-dashed border-tone-200">
+    <div class="plan-routine mt-5 pt-5 border-t border-dashed border-line">
       <h3 class="plan-routine-title text-xs font-semibold uppercase tracking-wide color-muted">Daily routine</h3>
       <ul class="plan-items mt-3 flex flex-col gap-2">
         <?php foreach ($plan_routine as $product): ?>
           <li class="plan-item">
             <a href="<?= e(asset_url('product/?id=' . rawurlencode($product['id']))); ?>"
               class="plan-item-link flex items-center gap-3 min-h-10 -mx-2 px-2 py-1 rounded-md
-                hover:bg-tone-50
-                focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tone-800">
+                hover:bg-surface-subtle
+                focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
               <?php component('thumbnail', ['type' => 'product', 'size' => '32', 'class' => 'plan-item-image shrink-0']); ?>
               <span class="plan-item-name flex-1 font-medium color-strong"><?= e($product['name']); ?></span>
               <span class="plan-item-price tabular-nums">RM <?= e(number_format($product['price'], 2)); ?></span>
@@ -91,7 +91,7 @@ $plan_card = [
       </ul>
     </div>
 
-    <div class="plan-rx mt-5 pt-5 border-t border-dashed border-tone-200">
+    <div class="plan-rx mt-5 pt-5 border-t border-dashed border-line">
       <div class="plan-rx-header flex items-center justify-between gap-3">
         <h3 class="plan-rx-title text-xs font-semibold uppercase tracking-wide color-muted">To discuss</h3>
         <?php component('badge', ['label' => 'Rx Required', 'tone' => 'attention']); ?>
@@ -121,10 +121,10 @@ $plan_card = [
           <?php component('button', $hero_shop_link); ?>
         </div>
 
-        <ul class="hero-stats grid grid-cols-1 gap-px mt-8 rounded-xl border border-tone-200 bg-tone-200 overflow-hidden
+        <ul class="hero-stats grid grid-cols-1 gap-px mt-8 rounded-xl border border-line bg-tone-200 overflow-hidden
           sm:grid-cols-3">
           <?php foreach ($plan_proof_stats as $stat): ?>
-            <li class="stat flex items-baseline gap-3 px-4 py-3 bg-white sm:flex-col sm:gap-1 sm:p-5">
+            <li class="stat flex items-baseline gap-3 px-4 py-3 bg-surface sm:flex-col sm:gap-1 sm:p-5">
               <span class="stat-value shrink-0 min-w-14 text-title-sm font-semibold color-strong tabular-nums sm:min-w-0">
                 <?= e($stat['value']); ?>
               </span>
