@@ -83,18 +83,20 @@ Same set for each. `<s>` is `positive` (emerald), `warning` (amber) or `negative
 
 | Token           | Value       | Role                                      |
 |-----------------|-------------|-------------------------------------------|
-| `focus`         | see D2      | Focus outline on light surfaces           |
+| `focus`         | `blue-800`  | Focus outline on light surfaces           |
 | `focus-inverse` | `white`     | Focus outline on dark surfaces            |
 
 ## Chart
 
-| Token     | Value      | Role                                       |
-|-----------|------------|--------------------------------------------|
-| `chart-1` | `blue-800` | Main series (current sales chart value)    |
-| `chart-2` | `tone-200` | Comparison series and gridlines (current)  |
-| `chart-3` | `blue-400` | Third series                               |
-| `chart-4` | `amber-500`| Fourth series                              |
-| `chart-5` | `tone-400` | Fifth series, "other"                      |
+| Token     | Value         | Role                                            |
+|-----------|---------------|-------------------------------------------------|
+| `chart-1` | `tone-800`    | Highlighted series or selected bar              |
+| `chart-2` | `tone-400`    | Base series and default bars                    |
+| `chart-3` | `blue-600`    | Third series                                    |
+| `chart-4` | `amber-500`   | Fourth series                                   |
+| `chart-5` | `emerald-600` | Fifth series                                    |
+
+Gridlines use `line`. Pair colors with labels or a legend; do not rely on color alone.
 
 ---
 

@@ -87,11 +87,11 @@
   --color-focus-inverse: var(--color-white);
 
   /* Chart series. */
-  --color-chart-1: var(--color-blue-800);
-  --color-chart-2: var(--color-tone-200);
-  --color-chart-3: var(--color-blue-400);
+  --color-chart-1: var(--color-tone-800);
+  --color-chart-2: var(--color-tone-400);
+  --color-chart-3: var(--color-blue-600);
   --color-chart-4: var(--color-amber-500);
-  --color-chart-5: var(--color-tone-400);
+  --color-chart-5: var(--color-emerald-600);
 }
 
 /* Semantic text colors for light and dark surfaces. */

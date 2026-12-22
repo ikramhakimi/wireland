@@ -47,6 +47,15 @@ $design_action_colors = [
     'code' => 'outline-focus-inverse', 'role' => 'Focus outlines on dark surfaces'],
 ];
 
+$design_chart_colors = [
+  ['name' => 'chart-1 · zinc 800', 'class' => 'bg-chart-1', 'code' => 'bg-chart-1',
+    'role' => 'Highlighted series or selected bar'],
+  ['name' => 'chart-2 · zinc 400', 'class' => 'bg-chart-2', 'code' => 'bg-chart-2', 'role' => 'Base series and bars'],
+  ['name' => 'chart-3 · blue 600', 'class' => 'bg-chart-3', 'code' => 'bg-chart-3', 'role' => 'Third series'],
+  ['name' => 'chart-4 · amber 500', 'class' => 'bg-chart-4', 'code' => 'bg-chart-4', 'role' => 'Fourth series'],
+  ['name' => 'chart-5 · emerald 600', 'class' => 'bg-chart-5', 'code' => 'bg-chart-5', 'role' => 'Fifth series'],
+];
+
 $design_status_tones = [
   [
     'title'  => 'Info',
@@ -174,6 +183,22 @@ $design_status_tones = [
       <p class="section-demo-note mt-6 text-sm color-default">
         Use the badge and alert components instead of combining these tokens by hand. For status text on light
         surfaces, use color-primary, color-positive, color-warning, or color-negative.
+      </p>
+    </div>
+    <div class="section-demo p-10 text-base rounded-md border border-line bg-surface">
+      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Chart Palette</h3>
+      <div class="color-swatches grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+        <?php foreach ($design_chart_colors as $color) : ?>
+          <div class="swatch">
+            <div class="swatch-color h-20 rounded-xl <?= e($color['class']); ?>"></div>
+            <p class="swatch-name mt-3 text-sm font-medium color-strong"><?= e($color['name']); ?></p>
+            <p class="swatch-role mt-1 text-xs"><?= e($color['role']); ?></p>
+            <code class="swatch-code block mt-1 text-xs color-muted"><?= e($color['code']); ?></code>
+          </div>
+        <?php endforeach; ?>
+      </div>
+      <p class="section-demo-note mt-6 text-sm color-default">
+        Gridlines use border-line. Pair series colors with labels or a legend.
       </p>
     </div>
   </div>

@@ -117,9 +117,9 @@ $card_config = [
                   aria-label="<?= e($day['label'] . ', RM ' . number_format($day['value'], 2)); ?>"
                   class="sales-day relative flex items-end justify-center min-w-0 h-full px-px pt-2 border-0 bg-transparent cursor-crosshair touch-auto
                     hover:bg-surface-muted focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus
-                    [&[aria-pressed=true]]:bg-surface-muted [&[aria-pressed=true]_.sales-bar]:bg-surface-inverse
+                    [&[aria-pressed=true]]:bg-surface-muted [&[aria-pressed=true]_.sales-bar]:bg-chart-1
                     js-component-sales-day">
-                  <span aria-hidden="true" class="sales-bar block w-full rounded-t-sm bg-tone-400"
+                  <span aria-hidden="true" class="sales-bar block w-full rounded-t-sm bg-chart-2"
                     style="height: <?= e($day['value'] / $chart_max * 100); ?>%;"></span>
                 </button>
               <?php endforeach; ?>
