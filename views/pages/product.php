@@ -178,7 +178,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
                   <ul class="product-format product-format-overlay absolute bottom-3 left-3 flex flex-wrap gap-1
                     md:top-3 md:right-3 md:bottom-auto md:left-auto" aria-label="Product format">
                     <?php foreach ($format_pills as $pill): ?>
-                      <li class="badge inline-flex px-2.5 py-0.5 text-xs font-medium rounded-full border border-tone-300 bg-white color-default">
+                      <li class="badge inline-flex px-2.5 py-0.5 text-xs font-medium rounded-full border border-line-strong bg-surface color-default">
                         <?= e($pill); ?>
                       </li>
                     <?php endforeach; ?>
@@ -229,7 +229,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
               <span class="sr-only">Atome</span>
             </p>
           </div>
-          <div class="product-delivery grid mt-5 divide-y divide-dashed divide-tone-300">
+          <div class="product-delivery grid mt-5 divide-y divide-dashed divide-line-strong">
             <?php foreach ($delivery_facts as $fact): ?>
               <div class="product-delivery-row grid grid-cols-2 items-baseline justify-between gap-4 py-1.5">
                 <div class="product-delivery-label color-muted"><?= e($fact['label']); ?></div>
@@ -270,9 +270,9 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
               </div>
             </div>
           <?php endif; ?>
-          <div id="product-information" class="product-details mt-8 border-t border-tone-200">
+          <div id="product-information" class="product-details mt-8 border-t border-line">
             <?php foreach ($detail_items as $detail): ?>
-              <div id="product-detail-<?= e($detail['id']); ?>" class="product-detail scroll-mt-24 border-b border-tone-200">
+              <div id="product-detail-<?= e($detail['id']); ?>" class="product-detail scroll-mt-24 border-b border-line">
                 <h2 class="product-detail-heading">
                   <?php component('toggle-collapse', [
                     'label'    => $detail['label'],
@@ -322,7 +322,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
     </section>
   <?php endif; ?>
   <div class="product-sticky fixed inset-x-0 bottom-0 z-30 translate-y-full pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]
-    border-t border-tone-200 bg-white transition-transform duration-300 ease-out
+    border-t border-line bg-surface transition-transform duration-300 ease-out
     data-[visible]:translate-y-0 motion-reduce:transition-none
     js-component-product-sticky" aria-hidden="true" inert>
     <div class="product-sticky-content container flex items-center justify-between gap-4">

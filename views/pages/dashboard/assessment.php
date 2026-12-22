@@ -713,7 +713,7 @@ if ($record !== null) {
         ]);
         foreach ($messages as $message_label => $message_text) {
           ?>
-          <div class="assessment-message mt-4 p-3 rounded-lg bg-tone-50">
+          <div class="assessment-message mt-4 p-3 rounded-lg bg-surface-subtle">
             <p class="assessment-message-label text-xs color-muted"><?= e($message_label); ?></p>
             <p class="assessment-message-text mt-1 text-base text-pretty whitespace-pre-line color-strong"><?= e($message_text); ?></p>
           </div>
@@ -721,7 +721,7 @@ if ($record !== null) {
         }
         if ($is_mine && assessment_consultation_pending($record)) {
           ?>
-          <div class="assessment-outcome grid gap-4 mt-5 pt-5 border-t border-dashed border-tone-300">
+          <div class="assessment-outcome grid gap-4 mt-5 pt-5 border-t border-dashed border-line-strong">
             <div class="assessment-outcome-header">
               <h4 class="assessment-outcome-title text-lg font-semibold color-strong">Consultation Outcome</h4>
               <p class="assessment-outcome-text mt-1 text-base text-pretty color-default">
@@ -775,7 +775,7 @@ if ($record !== null) {
         $last_round = $record['thread'] !== [] ? $record['thread'][count($record['thread']) - 1] : null;
         ?>
         <?php if ($last_round !== null): ?>
-          <div class="assessment-waiting p-3 rounded-lg bg-tone-50">
+          <div class="assessment-waiting p-3 rounded-lg bg-surface-subtle">
             <p class="assessment-waiting-question text-base text-pretty whitespace-pre-line color-strong">
               <?= e($last_round['question']); ?>
             </p>
@@ -868,7 +868,7 @@ if ($record !== null) {
           ]); ?>
         <?php endif; ?>
         <?php if ($renewal_view['prescription'] !== []): ?>
-          <div class="assessment-renewal-prescription grid gap-3 p-4 rounded-lg bg-tone-50">
+          <div class="assessment-renewal-prescription grid gap-3 p-4 rounded-lg bg-surface-subtle">
             <p class="assessment-renewal-id text-base font-medium tabular-nums color-strong">
               Renewing <?= e($renewal_view['prescription']['id']); ?>
             </p>
@@ -986,7 +986,7 @@ if ($record !== null) {
       ?>
       <ol class="assessment-rounds grid gap-3" role="list">
         <?php foreach ($round_items as $round): ?>
-          <li class="assessment-round grid gap-1 p-4 rounded-lg bg-tone-50">
+          <li class="assessment-round grid gap-1 p-4 rounded-lg bg-surface-subtle">
             <div class="assessment-round-header flex flex-wrap items-center gap-2">
               <p class="assessment-round-title text-base font-medium color-strong"><?= e($round['title']); ?></p>
               <?php if ($round['current']): ?>
@@ -1325,7 +1325,7 @@ $record_view = [
     <aside class="app-record-section assessment-pad p-5" aria-label="<?= e($decision_pad['title']); ?>">
       <div class="assessment-pad-content"><?php $decision_pad['content'](); ?></div>
       <?php if (is_callable($decision_pad['actions'])): ?>
-        <div class="assessment-pad-actions flex flex-wrap items-center gap-2 mt-5 pt-5 border-t border-tone-200">
+        <div class="assessment-pad-actions flex flex-wrap items-center gap-2 mt-5 pt-5 border-t border-line">
           <?php $decision_pad['actions'](); ?>
         </div>
       <?php endif; ?>

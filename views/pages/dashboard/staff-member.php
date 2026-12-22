@@ -123,7 +123,7 @@ $clients_card  = [
           $client['next_follow_up'] !== null ? 'Next follow-up ' . $format_date($client['next_follow_up']) : '',
         ]));
         ?>
-        <li class="doctor-client flex flex-wrap items-center justify-between gap-3 p-4 rounded-md bg-tone-100">
+        <li class="doctor-client flex flex-wrap items-center justify-between gap-3 p-4 rounded-md bg-surface-muted">
           <div class="doctor-client-heading min-w-0">
             <p class="doctor-client-name text-base font-medium color-strong"><?= e($client['name']); ?></p>
             <p class="doctor-client-meta mt-1 text-sm color-muted"><?= e($client_meta); ?></p>
@@ -155,13 +155,14 @@ $content_card  = [
   'content'     => static function () use ($doctor_pages): void {
     ?>
     <ol class="doctor-content grid gap-1" role="list">
-      <li class="doctor-content-item p-4 rounded-md bg-tone-100">
+      <li class="doctor-content-item p-4 rounded-md bg-surface-muted">
         <p class="doctor-content-title text-base font-medium color-strong">Homepage</p>
         <p class="doctor-content-meta mt-1 text-sm color-muted">Our Doctors section, all published doctors</p>
       </li>
       <?php foreach ($doctor_pages as $treatment): ?>
         <?php $treatment_published = $treatment['status'] === 'published'; ?>
-        <li class="doctor-content-item flex flex-wrap items-center justify-between gap-3 p-4 rounded-md bg-tone-100">
+        <li class="doctor-content-item flex flex-wrap items-center justify-between gap-3 p-4 rounded-md
+          bg-surface-muted">
           <div class="doctor-content-heading min-w-0">
             <p class="doctor-content-title text-base font-medium color-strong"><?= e($treatment['name']); ?></p>
             <p class="doctor-content-meta mt-1 text-sm color-muted">Treatment page</p>

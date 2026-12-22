@@ -3287,6 +3287,16 @@
       background-color: var(--color-tone-300);
     }
   }
+  .group-has-checked\:border-line-inverse {
+    &:is(:where(.group):has(*:checked) *) {
+      border-color: var(--color-line-inverse);
+    }
+  }
+  .group-has-checked\:border-selected {
+    &:is(:where(.group):has(*:checked) *) {
+      border-color: var(--color-selected);
+    }
+  }
   .group-has-checked\:border-tone-800 {
     &:is(:where(.group):has(*:checked) *) {
       border-color: var(--color-tone-800);
@@ -3295,6 +3305,21 @@
   .group-has-checked\:border-tone-900 {
     &:is(:where(.group):has(*:checked) *) {
       border-color: var(--color-tone-900);
+    }
+  }
+  .group-has-checked\:bg-selected {
+    &:is(:where(.group):has(*:checked) *) {
+      background-color: var(--color-selected);
+    }
+  }
+  .group-has-checked\:bg-surface-inverse {
+    &:is(:where(.group):has(*:checked) *) {
+      background-color: var(--color-surface-inverse);
+    }
+  }
+  .group-has-checked\:bg-surface-inverse-strong {
+    &:is(:where(.group):has(*:checked) *) {
+      background-color: var(--color-surface-inverse-strong);
     }
   }
   .group-has-checked\:bg-tone-800 {
@@ -3332,9 +3357,19 @@
       display: grid;
     }
   }
+  .group-has-\[\[data-filled\]\]\:border-line-inverse {
+    &:is(:where(.group):has(*:is([data-filled])) *) {
+      border-color: var(--color-line-inverse);
+    }
+  }
   .group-has-\[\[data-filled\]\]\:border-tone-800 {
     &:is(:where(.group):has(*:is([data-filled])) *) {
       border-color: var(--color-tone-800);
+    }
+  }
+  .group-has-\[\[data-filled\]\]\:bg-surface-inverse {
+    &:is(:where(.group):has(*:is([data-filled])) *) {
+      background-color: var(--color-surface-inverse);
     }
   }
   .group-has-\[\[data-filled\]\]\:bg-tone-800 {
@@ -4029,9 +4064,19 @@
       border-color: var(--color-blue-600);
     }
   }
+  .has-checked\:border-line-inverse {
+    &:has(*:checked) {
+      border-color: var(--color-line-inverse);
+    }
+  }
   .has-checked\:border-primary {
     &:has(*:checked) {
       border-color: var(--color-primary);
+    }
+  }
+  .has-checked\:border-selected {
+    &:has(*:checked) {
+      border-color: var(--color-selected);
     }
   }
   .has-checked\:border-tone-800 {
@@ -4052,6 +4097,11 @@
   .has-checked\:bg-primary-surface {
     &:has(*:checked) {
       background-color: var(--color-primary-surface);
+    }
+  }
+  .has-checked\:bg-surface-subtle {
+    &:has(*:checked) {
+      background-color: var(--color-surface-subtle);
     }
   }
   .has-checked\:bg-tone-50 {
@@ -4142,6 +4192,11 @@
       outline-color: var(--color-focus);
     }
   }
+  .has-\[\[data-filled\]\]\:border-line-inverse {
+    &:has(*:is([data-filled])) {
+      border-color: var(--color-line-inverse);
+    }
+  }
   .has-\[\[data-filled\]\]\:border-tone-800 {
     &:has(*:is([data-filled])) {
       border-color: var(--color-tone-800);
@@ -4200,6 +4255,11 @@
   .aria-\[current\=page\]\:bg-surface-inverse-strong {
     &[aria-current="page"] {
       background-color: var(--color-surface-inverse-strong);
+    }
+  }
+  .aria-\[current\=page\]\:bg-surface-muted {
+    &[aria-current="page"] {
+      background-color: var(--color-surface-muted);
     }
   }
   .aria-\[current\=page\]\:bg-tone-100 {
@@ -5572,6 +5632,11 @@
       border-bottom-width: 0px;
     }
   }
+  .lg\:border-line {
+    @media (width >= 64rem) {
+      border-color: var(--color-line);
+    }
+  }
   .lg\:border-tone-200 {
     @media (width >= 64rem) {
       border-color: var(--color-tone-200);
@@ -6071,6 +6136,20 @@
         border-top-style: var(--tw-border-style);
         border-top-width: calc(1px * var(--tw-divide-y-reverse));
         border-bottom-width: calc(1px * calc(1 - var(--tw-divide-y-reverse)));
+      }
+    }
+  }
+  .\@3xl\:divide-line {
+    @container (width >= 48rem) {
+      :where(& > :not(:last-child)) {
+        border-color: var(--color-line);
+      }
+    }
+  }
+  .\@3xl\:divide-line-subtle {
+    @container (width >= 48rem) {
+      :where(& > :not(:last-child)) {
+        border-color: var(--color-line-subtle);
       }
     }
   }

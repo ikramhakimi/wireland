@@ -79,7 +79,7 @@ $gate_privacy_note = 'Your answers stay private, are seen only by our clinical t
   . 'We’ll only contact you about your assessment, and you can update or delete your details at any time. '
   . 'Protected under Malaysia’s PDPA.';
 ?>
-<div class="quiz flex flex-col min-h-dvh bg-tone-100 js-component-quiz" data-quiz-page="register"
+<div class="quiz flex flex-col min-h-dvh bg-surface-muted js-component-quiz" data-quiz-page="register"
   data-quiz-config="<?= e(json_encode($quiz_config)); ?>">
   <?php component('navbar-quiz', $quiz_header); ?>
 
@@ -112,7 +112,7 @@ $gate_privacy_note = 'Your answers stay private, are seen only by our clinical t
         Already have an account?
         <a href="<?= asset_url('login'); ?>" class="link font-medium">Log In</a>
       </p>
-      <p class="quiz-gate-privacy mt-6 pt-5 text-pretty border-t border-tone-200 color-muted">
+      <p class="quiz-gate-privacy mt-6 pt-5 text-pretty border-t border-line color-muted">
         <?= e($gate_privacy_note); ?>
       </p>
     </section>

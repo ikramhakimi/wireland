@@ -179,14 +179,14 @@ if ($product !== null) {
         return;
       }
       ?>
-      <ul class="product-orders grid divide-y divide-tone-200" role="list">
+      <ul class="product-orders grid divide-y divide-line" role="list">
         <?php foreach ($recent_orders as $order): ?>
           <?php $order_url = asset_url('dashboard/order/') . '?id=' . rawurlencode($order['id']); ?>
           <li class="product-order flex flex-wrap items-start justify-between gap-2 py-4 first:pt-0 last:pb-0">
             <div class="product-order-content min-w-0">
               <a href="<?= e($order_url); ?>" class="product-order-link text-base font-medium tabular-nums color-strong
                 underline decoration-tone-300 underline-offset-4 hover:decoration-current
-                focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800">
+                focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
                 <?= e($order['id']); ?>
               </a>
               <p class="product-order-client mt-1 text-base color-strong wrap-anywhere">
@@ -247,8 +247,9 @@ $page_actions     = $product === null ? [] : [
           <button type="button" aria-label="View Product Image <?= $index + 1; ?>"
             aria-haspopup="dialog" aria-controls="product-image-preview"
             <?= !isset($detail_images[$index]) ? 'disabled' : ''; ?>
-            class="product-image-slot relative aspect-square min-w-0 rounded-lg bg-white overflow-hidden cursor-zoom-in
-              disabled:cursor-default focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800
+            class="product-image-slot relative aspect-square min-w-0 rounded-lg bg-surface overflow-hidden
+              cursor-zoom-in
+              disabled:cursor-default focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus
               js-component-modal-open">
             <span role="img" aria-label="Image <?= $index + 1; ?>: No image"
               class="product-placeholder absolute inset-0 flex flex-col items-center justify-center gap-2 text-xs color-muted">
@@ -258,7 +259,7 @@ $page_actions     = $product === null ? [] : [
             <?php if (isset($detail_images[$index])): ?>
               <img src="<?= asset_url($detail_images[$index]); ?>"
                 alt="<?= e($product['name']); ?> — Image <?= $index + 1; ?>" width="160" height="160"
-                class="product-image relative size-full bg-white object-contain">
+                class="product-image relative size-full bg-surface object-contain">
             <?php endif; ?>
           </button>
         <?php endfor; ?>
@@ -306,7 +307,7 @@ $page_actions     = $product === null ? [] : [
                 </div>
               <?php endforeach; ?>
             </dl>
-            <div data-field="description" class="product-description mt-6 pt-6 text-base leading-relaxed border-t border-dashed border-tone-200 wrap-anywhere
+            <div data-field="description" class="product-description mt-6 pt-6 text-base leading-relaxed border-t border-dashed border-line wrap-anywhere
                 js-component-products-value">
               <?php $detail_value('description'); ?>
             </div>

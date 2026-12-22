@@ -262,7 +262,7 @@
       });
       // Same rule as product-row.php: Draft and Archived names take the status color at normal weight,
       // otherwise low stock marks the name red.
-      const nameClasses = { draft: 'text-amber-600', archived: 'color-muted' };
+      const nameClasses = { draft: 'color-warning', archived: 'color-muted' };
       all('name').forEach((element) => {
         element.classList.toggle('color-negative', !nameClasses[status] && needsRestock(product));
         element.classList.toggle('font-normal', Boolean(nameClasses[status]));
@@ -496,7 +496,7 @@
         image.alt = `${product.name} — Image ${index + 1}`;
         image.width = 160;
         image.height = 160;
-        image.className = 'product-image relative size-full bg-white object-contain';
+        image.className = 'product-image relative size-full bg-surface object-contain';
         image.addEventListener('load', () => {
           placeholder.hidden = true;
           slot.disabled = false;

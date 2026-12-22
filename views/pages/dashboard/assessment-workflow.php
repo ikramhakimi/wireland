@@ -173,8 +173,8 @@ $decision_targets = [
 
 $owner_roles = [
   'Product'    => ['label' => 'Designer', 'class' => 'text-pink-500'],
-  'Doctors'    => ['label' => 'Doctor', 'class' => 'text-blue-500'],
-  'Operations' => ['label' => 'Operation', 'class' => 'text-amber-500'],
+  'Doctors'    => ['label' => 'Doctor', 'class' => 'color-primary'],
+  'Operations' => ['label' => 'Operation', 'class' => 'color-warning'],
   'Developer'  => ['label' => 'Developer', 'class' => 'text-violet-500'],
 ];
 
@@ -270,7 +270,7 @@ $emphasis_pattern = '/(' . implode('|', array_map(static function (string $phras
 $render_content = static function (string $text) use ($emphasis_pattern): void {
   foreach (preg_split($emphasis_pattern, $text, -1, PREG_SPLIT_DELIM_CAPTURE) as $index => $part) {
     if ($index % 2 === 1) {
-      ?><strong class="reference-emphasis px-1 font-medium rounded bg-amber-50 color-strong"><?= e($part); ?></strong><?php
+      ?><strong class="reference-emphasis px-1 font-medium rounded bg-warning-surface color-strong"><?= e($part); ?></strong><?php
     } else {
       echo e($part);
     }
@@ -327,7 +327,7 @@ foreach ($workflow_sections as $workflow_section) {
         <div class="reference-table hidden min-w-0 md:block">
           <table class="reference-grid w-full table-fixed text-left text-base text-pretty wrap-anywhere">
             <caption class="reference-caption sr-only"><?= e($workflow_section['title']); ?></caption>
-            <thead class="reference-head border-b border-tone-200">
+            <thead class="reference-head border-b border-line">
               <tr class="reference-row">
                 <?php foreach ($workflow_section['columns'] as $column): ?>
                   <th scope="col" class="reference-heading px-3 py-3 text-left align-top font-medium text-pretty color-strong
@@ -335,7 +335,7 @@ foreach ($workflow_sections as $workflow_section) {
                 <?php endforeach; ?>
               </tr>
             </thead>
-            <tbody class="reference-body divide-y divide-tone-100">
+            <tbody class="reference-body divide-y divide-line-subtle">
               <?php foreach ($workflow_section['rows'] as $row): ?>
                 <tr class="reference-row">
                   <th scope="row" class="reference-label py-3 pe-3 text-left align-top font-medium text-pretty color-strong">

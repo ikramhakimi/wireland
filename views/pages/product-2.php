@@ -166,7 +166,7 @@ $body_nav    = array_combine(
   array_column($body_blocks, 'id'),
   array_map(static fn (array $block): string => $block['nav'] ?? $block['title'], $body_blocks),
 );
-$block_class = 'body-block py-10 border-t border-tone-300 first:pt-0 first:border-t-0';
+$block_class = 'body-block py-10 border-t border-line-strong first:pt-0 first:border-t-0';
 
 $share_button = [
   'label'         => 'Share',
@@ -249,9 +249,9 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
             <?php component('button', $hero_add_button); ?>
           </form>
           <?php if ($product_benefits !== []): ?>
-            <div class="product-benefits mt-8 pt-8 border-t border-tone-200">
+            <div class="product-benefits mt-8 pt-8 border-t border-line">
               <h2 class="product-benefits-title text-base font-semibold color-strong">Key Benefits</h2>
-              <ul class="product-benefits-list grid mt-3 divide-y divide-dashed divide-tone-200">
+              <ul class="product-benefits-list grid mt-3 divide-y divide-dashed divide-line">
                 <?php foreach ($product_benefits as $benefit): ?>
                   <li class="product-benefit flex items-center gap-4 py-3">
                     <span class="product-benefit-icon flex-center shrink-0 rounded-md" aria-hidden="true">
@@ -274,7 +274,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
                 <?php if ($index === 0 && $format_pills !== []): ?>
                   <ul class="product-format absolute top-3 right-3 flex flex-wrap gap-1" aria-label="Product format">
                     <?php foreach ($format_pills as $pill): ?>
-                      <li class="badge inline-flex px-2.5 py-0.5 text-xs font-medium rounded-full border border-tone-300 bg-white color-default">
+                      <li class="badge inline-flex px-2.5 py-0.5 text-xs font-medium rounded-full border border-line-strong bg-surface color-default">
                         <?= e($pill); ?>
                       </li>
                     <?php endforeach; ?>
@@ -287,9 +287,9 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
       </div>
     </div>
   </section>
-  <nav class="product-nav border-b border-tone-200" aria-label="On this page">
+  <nav class="product-nav border-b border-line" aria-label="On this page">
     <div class="container py-5">
-      <ul class="product-nav-list flex flex-wrap gap-y-3 divide-x divide-tone-200 -ml-4">
+      <ul class="product-nav-list flex flex-wrap gap-y-3 divide-x divide-line -ml-4">
         <?php foreach ($body_nav as $id => $label): ?>
           <li class="product-nav-item px-4 leading-4">
             <a class="product-nav-link group inline-flex items-center gap-2 font-medium
@@ -315,7 +315,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
             <?php if ($block['type'] === 'text'): ?>
               <p class="block-body mt-3 text-base text-pretty whitespace-pre-line"><?= e($block['text']); ?></p>
             <?php elseif ($block['type'] === 'steps'): ?>
-              <ol class="steps-list grid mt-6 divide-y divide-dashed divide-tone-200">
+              <ol class="steps-list grid mt-6 divide-y divide-dashed divide-line">
                 <?php foreach ($block['items'] as $index => $item): ?>
                   <li class="steps-item flex flex-col gap-1 py-4 sm:flex-row sm:gap-6">
                     <span class="steps-meta shrink-0 font-medium color-muted sm:w-36">Step <?= $index + 1; ?></span>
@@ -324,7 +324,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
                 <?php endforeach; ?>
               </ol>
             <?php else: ?>
-              <ul class="group-list grid mt-6 divide-y divide-dashed divide-tone-200">
+              <ul class="group-list grid mt-6 divide-y divide-dashed divide-line">
                 <?php foreach ($block['items'] as $item): ?>
                   <li class="flex gap-2 py-3">
                     <?php if (($block['icon'] ?? '') !== ''): ?>
@@ -343,7 +343,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
       </div>
 
       <aside class="body-summary order-first lg:order-none" aria-label="Purchase">
-        <div class="summary-card p-6 rounded-xl bg-tone-100 lg:sticky lg:top-6">
+        <div class="summary-card p-6 rounded-xl bg-surface-muted lg:sticky lg:top-6">
           <?= $pricing_html; ?>
           <?php component('facts', [
             'items'       => $delivery_facts,
@@ -389,7 +389,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
     </section>
   <?php endif; ?>
   <div class="product-sticky fixed inset-x-0 bottom-0 z-30 translate-y-full pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]
-    border-t border-tone-200 bg-white transition-transform duration-300 ease-out
+    border-t border-line bg-surface transition-transform duration-300 ease-out
     data-[visible]:translate-y-0 motion-reduce:transition-none
     js-component-product-sticky" aria-hidden="true" inert>
     <div class="product-sticky-content container flex items-center justify-between gap-4">

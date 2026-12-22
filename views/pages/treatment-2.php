@@ -121,15 +121,15 @@ component('navbar');
           <?php endif; ?>
         </div>
       </div>
-      <div class="hero-patterns min-w-0 p-6 rounded-lg bg-tone-100 aspect-square">
+      <div class="hero-patterns min-w-0 p-6 rounded-lg bg-surface-muted aspect-square">
       </div>
     </div>
   </div>
 </section>
 <?php if ($body_nav !== []): ?>
-  <nav class="treatment-nav border-b border-tone-200 text-sms bg-tone-100s" aria-label="On this page">
+  <nav class="treatment-nav border-b border-line text-sms bg-tone-100s" aria-label="On this page">
     <div class="container py-5">
-      <ul class="treatment-nav-list flex flex-wrap gap-y-3 divide-x divide-tone-200 -ml-4">
+      <ul class="treatment-nav-list flex flex-wrap gap-y-3 divide-x divide-line -ml-4">
         <?php foreach ($body_nav as $key => $id): ?>
           <li class="treatment-nav-item px-4 leading-4">
             <a class="treatment-nav-link group inline-flex items-center gap-2 font-medium capitalize
@@ -148,7 +148,7 @@ component('navbar');
   </nav>
 <?php endif; ?>
 <?php if ($hero_facts !== []): ?>
-  <div class="treatment-stats border-b border-tone-200 hidden">
+  <div class="treatment-stats border-b border-line hidden">
     <div class="container py-6">
       <?php component('facts', [
         'items'      => $hero_facts,

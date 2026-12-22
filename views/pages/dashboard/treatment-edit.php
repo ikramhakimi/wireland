@@ -91,12 +91,12 @@ $section = static fn (string $id, string $title, array $fields, string $descript
 $editor_card = static fn (string $title, string $description, array $sections): array => [
   'title'        => $title,
   'description'  => $description,
-  'class'        => 'ring-tone-200',
+  'class'        => 'ring-line',
   'size'         => 'medium',
   'content_wrap' => false,
   'content'      => static function () use ($sections): void {
     ?>
-    <div class="form-sections grid min-w-0 divide-y divide-tone-200">
+    <div class="form-sections grid min-w-0 divide-y divide-line">
       <?php foreach ($sections as $form_section): ?>
         <?php component('forms/form-section', $form_section); ?>
       <?php endforeach; ?>

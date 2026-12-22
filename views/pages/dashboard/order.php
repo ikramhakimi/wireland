@@ -180,14 +180,14 @@ if ($order !== null) {
 
   $follow_ups_url = asset_url('dashboard/follow-ups/') . '?order=' . rawurlencode($order_id);
   $link_classes   = 'underline decoration-tone-300 underline-offset-4 wrap-anywhere hover:decoration-current '
-    . 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800';
+    . 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus';
 
   $items_section = [
     'id'      => 'order-items',
     'title'   => 'Items',
     'content' => static function () use ($items, $label_total, $link_classes): void {
       ?>
-      <ul class="order-items grid divide-y divide-tone-200" role="list">
+      <ul class="order-items grid divide-y divide-line" role="list">
         <?php foreach ($items as $item): ?>
           <?php $rx = $item['prescription']; ?>
           <li class="order-item flex items-start gap-4 py-4 first:pt-0 last:pb-0">
@@ -234,7 +234,7 @@ if ($order !== null) {
   $delivery_content = static function () use ($timeline, $shipment, $order, $delivery_form): void {
     ?>
     <div class="order-delivery grid gap-5">
-      <div class="order-timeline py-10 rounded-md bg-tone-100">
+      <div class="order-timeline py-10 rounded-md bg-surface-muted">
         <?php component('timeline', [
           'size'      => 'compact',
           'inline'    => true,
@@ -303,7 +303,7 @@ if ($order !== null) {
             <?php if ($item['history'] === []): ?>
               <p class="order-chain-empty text-base color-muted">No follow-ups yet.</p>
             <?php else: ?>
-              <ol class="order-attempts grid divide-y divide-tone-200">
+              <ol class="order-attempts grid divide-y divide-line">
                 <?php foreach ($item['history'] as $attempt): ?>
                   <?php
                   $recorded  = $attempt['outcome'] !== '';
@@ -356,7 +356,7 @@ if ($order !== null) {
   ];
 }
 ?>
-<section class="section-order grid min-w-0 divide-y divide-tone-200" aria-labelledby="order-title">
+<section class="section-order grid min-w-0 divide-y divide-line" aria-labelledby="order-title">
   <header class="order-header grid min-w-0 gap-5 p-5">
     <div class="order-heading grid gap-1">
       <h1 id="order-title" class="order-title text-2xl font-semibold color-strong leading-7 wrap-anywhere">
@@ -388,9 +388,9 @@ if ($order !== null) {
     <?php if ($delivery_flash !== null): ?>
       <div class="order-flash p-5"><?php component('alert', $delivery_flash); ?></div>
     <?php endif; ?>
-    <div class="order-content grid min-w-0 divide-y divide-tone-200">
+    <div class="order-content grid min-w-0 divide-y divide-line">
       <?php foreach ($order_rows as $row): ?>
-        <div class="order-row grid min-w-0 divide-y divide-tone-200
+        <div class="order-row grid min-w-0 divide-y divide-line
           <?= count($row) > 1 ? 'md:grid-cols-2 md:divide-y-0 md:divide-x' : ''; ?>">
           <?php foreach ($row as $section): ?>
             <section id="<?= e($section['id']); ?>" class="order-section grid content-start min-w-0 gap-4 p-5"

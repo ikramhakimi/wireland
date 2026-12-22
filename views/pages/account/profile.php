@@ -298,7 +298,7 @@ $account_layout = [
               Choose how we contact you. Order and delivery updates are always sent.
             </p>
             <form id="profile-notifications-form" method="post" action="#"
-              class="account-profile-form grid mt-2 divide-y divide-dashed divide-tone-200">
+              class="account-profile-form grid mt-2 divide-y divide-dashed divide-line">
               <?php foreach ($notification_options as $option): ?>
                 <div class="account-profile-option py-4">
                   <?php component('forms/choice', [
@@ -331,7 +331,7 @@ $account_layout = [
           </section>
         </div>
 
-        <aside class="account-aside grid gap-4 p-5 rounded-lg bg-tone-100 xl:sticky xl:top-6 xl:col-span-4"
+        <aside class="account-aside grid gap-4 p-5 rounded-lg bg-surface-muted xl:sticky xl:top-6 xl:col-span-4"
           aria-labelledby="account-aside-title">
           <div class="account-aside-header">
             <h2 id="account-aside-title" class="account-aside-title text-base font-semibold color-strong">
@@ -346,7 +346,7 @@ $account_layout = [
             'class'     => 'account-aside-facts',
           ]); ?>
 
-          <section class="account-privacy grid gap-3 pt-4 border-t border-tone-200" aria-labelledby="profile-privacy-title">
+          <section class="account-privacy grid gap-3 pt-4 border-t border-line" aria-labelledby="profile-privacy-title">
             <h3 id="profile-privacy-title" class="account-privacy-title font-semibold color-strong">Your data</h3>
             <p class="account-privacy-text text-pretty color-muted">
               Your assessments and prescriptions are seen only by our clinical team and protected under Malaysia’s
@@ -359,7 +359,7 @@ $account_layout = [
             <?php component('modal', $delete_modal); ?>
           </section>
 
-          <div class="account-logout-wrap pt-4 border-t border-tone-200">
+          <div class="account-logout-wrap pt-4 border-t border-line">
             <?php component('button', $logout_button); ?>
           </div>
         </aside>

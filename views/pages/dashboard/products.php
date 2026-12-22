@@ -177,9 +177,9 @@ $columns    = [
     class="data-table @container text-base js-component-ui-overview-table js-component-products-filters">
     <?php // The page scrolls in the window; the column header sticks to the top of the viewport from lg. ?>
     <div class="data-table-scroll">
-      <div class="data-table-header hidden @3xl:flex lg:sticky lg:top-0 lg:z-1 bg-tone-50 border-b border-tone-200">
+      <div class="data-table-header hidden @3xl:flex lg:sticky lg:top-0 lg:z-1 bg-surface-subtle border-b border-line">
         <div class="data-table-header-row flex items-center w-full px-2 text-sm font-medium color-muted">
-          <div aria-hidden="true" class="data-table-headings hidden flex-1 min-w-0 divide-x divide-tone-200 @3xl:flex">
+          <div aria-hidden="true" class="data-table-headings hidden flex-1 min-w-0 divide-x divide-line @3xl:flex">
             <?php foreach ($columns as $label => $class): ?>
               <span class="data-table-heading <?= e($cell_class . ' py-2 ' . $class); ?>"><?= e($label); ?></span>
             <?php endforeach; ?>
@@ -193,7 +193,7 @@ $columns    = [
       </p>
 
       <?php // Hidden rows stay in the page so products.js can filter and page browser-saved changes. ?>
-      <ul class="data-table-list grid gap-3 px-4 @3xl:block @3xl:px-0 @3xl:divide-y @3xl:divide-tone-200
+      <ul class="data-table-list grid gap-3 px-4 @3xl:block @3xl:px-0 @3xl:divide-y @3xl:divide-line
         js-component-products-list" role="list">
         <?php foreach ($products as $item): ?>
           <?php component('dashboard/product-row', [
@@ -206,7 +206,7 @@ $columns    = [
       </ul>
     </div>
   </div>
-  <div class="data-table-footer shrink-0 p-4 border-t border-tone-200 js-component-products-pagination">
+  <div class="data-table-footer shrink-0 p-4 border-t border-line js-component-products-pagination">
     <?php component('pagination', $pagination); ?>
   </div>
 </section>

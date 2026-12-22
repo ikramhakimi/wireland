@@ -165,11 +165,11 @@ $preview_section = [
   },
 ];
 $category_card = [
-  'class'        => 'ring-tone-200',
+  'class'        => 'ring-line',
   'content_wrap' => false,
   'content'      => static function () use ($category_section, $photo_section, $seo_section, $preview_section): void {
     ?>
-    <div class="form-sections grid min-w-0 divide-y divide-tone-200">
+    <div class="form-sections grid min-w-0 divide-y divide-line">
       <?php component('forms/form-section', $category_section); ?>
       <?php component('forms/form-section', $photo_section); ?>
       <?php component('forms/form-section', $seo_section); ?>

@@ -106,7 +106,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
       <div class="cart-layout grid items-start gap-8 mt-10
         md:grid-cols-12">
         <div class="cart-content min-w-0 md:col-span-6 lg:col-span-8">
-          <ul class="cart-items divide-y divide-dashed divide-tone-200" aria-label="Cart items">
+          <ul class="cart-items divide-y divide-dashed divide-line" aria-label="Cart items">
             <?php foreach ($store_lines as $line): ?>
               <?php
               $item            = $line['product'];
@@ -186,7 +186,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
 
                   <ul class="cart-item-badges flex flex-wrap gap-1 mt-3" aria-label="Product details">
                     <?php foreach ([$item['format'], $item['size']] as $badge): ?>
-                      <li class="badge cart-item-badge inline-flex px-2 py-0.5 text-xs font-medium rounded-md border border-tone-300 color-default">
+                      <li class="badge cart-item-badge inline-flex px-2 py-0.5 text-xs font-medium rounded-md border border-line-strong color-default">
                         <?= e($badge); ?>
                       </li>
                     <?php endforeach; ?>
@@ -234,7 +234,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
               </li>
             <?php endforeach; ?>
           </ul>
-          <dl class="cart-delivery grid mt-6 divide-y divide-dashed divide-tone-300">
+          <dl class="cart-delivery grid mt-6 divide-y divide-dashed divide-line-strong">
             <?php foreach ($store_delivery_facts as $fact): ?>
               <div class="cart-delivery-row grid grid-cols-2 items-baseline gap-4 py-1.5">
                 <dt class="cart-delivery-label color-muted"><?= e($fact['label']); ?></dt>

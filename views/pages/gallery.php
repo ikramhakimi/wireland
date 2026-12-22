@@ -14,8 +14,8 @@ $page_current     = 'gallery';
 
 // Stage backgrounds the switch can apply. The first one is the default.
 $backdrops = [
-  ['label' => 'Tone', 'class' => 'bg-tone-100'],
-  ['label' => 'White', 'class' => 'bg-white'],
+  ['label' => 'Tone', 'class' => 'bg-surface-muted'],
+  ['label' => 'White', 'class' => 'bg-surface'],
 ];
 
 $tone_swatches = [
@@ -97,7 +97,7 @@ $order_facts = [
 ];
 
 ?>
-<div class="gallery min-h-screen p-5 bg-white font-sans color-default">
+<div class="gallery min-h-screen p-5 bg-surface font-sans color-default">
   <h1 class="sr-only">Gallery</h1>
   <div
     class="gallery-stage grid gap-5 p-5 rounded-3xl <?= e($backdrops[0]['class']); ?>
@@ -114,7 +114,7 @@ $order_facts = [
           <ul class="gallery-swatches grid grid-cols-5 gap-3">
             <?php foreach ($tone_swatches as $swatch): ?>
               <li class="gallery-swatch min-w-0">
-                <span class="gallery-swatch-chip block aspect-square rounded-md ring-1 ring-tone-200 <?= e($swatch['class']); ?>"></span>
+                <span class="gallery-swatch-chip block aspect-square rounded-md ring-1 ring-line <?= e($swatch['class']); ?>"></span>
                 <span class="gallery-swatch-name block mt-1 text-xs truncate color-muted"><?= e($swatch['name']); ?></span>
               </li>
             <?php endforeach; ?>
@@ -280,7 +280,7 @@ $order_facts = [
           ?>
           <ul class="gallery-rows grid gap-2">
             <?php foreach ($secret_fields as $secret_field): ?>
-              <li class="gallery-row flex items-center justify-between gap-4 px-3 py-2 rounded-md ring-1 ring-tone-200">
+              <li class="gallery-row flex items-center justify-between gap-4 px-3 py-2 rounded-md ring-1 ring-line">
                 <span class="gallery-row-label font-medium color-strong"><?= e($secret_field['name']); ?></span>
                 <span class="gallery-row-value truncate color-muted"><?= e($secret_field['value']); ?></span>
               </li>
@@ -405,14 +405,15 @@ $order_facts = [
     </div>
   </div>
 
-  <div class="gallery-backdrop fixed bottom-4 right-4 z-[60] flex gap-1 p-1 rounded-lg bg-tone-900 shadow-lg"
+  <div class="gallery-backdrop fixed bottom-4 right-4 z-[60] flex gap-1 p-1 rounded-lg bg-surface-inverse-strong
+    shadow-lg"
     role="group" aria-label="Stage background">
     <?php foreach ($backdrops as $index => $backdrop): ?>
       <button type="button" aria-pressed="<?= $index === 0 ? 'true' : 'false'; ?>"
         data-class="<?= e($backdrop['class']); ?>"
         class="gallery-backdrop-option px-3 py-1.5 font-medium rounded-md text-tone-300
           hover:text-white
-          focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800
+          focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus
           aria-pressed:bg-tone-700 aria-pressed:text-white
           js-component-backdrop-option">
         <?= e($backdrop['label']); ?>
