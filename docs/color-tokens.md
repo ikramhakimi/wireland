@@ -40,14 +40,15 @@ Names describe the role, not the place. `tone-100` is the dashboard page and als
 | `surface`         | `white`          | Consumer page; dashboard panels, cards, forms, tables       |
 | `surface-subtle`  | `tone-50`        | Read-only fields, upload areas, nested blocks in a panel    |
 | `surface-muted`   | `tone-100`       | Dashboard page; consumer cards and sections; hover rows     |
-| `surface-inverse` | `tone-800`       | Dark sections (pair with `color-invert-*`)                  |
+| `surface-inverse` | `tone-800`       | Dark sections, dark buttons, tooltips, sent chat bubbles    |
+| `surface-inverse-strong` | `tone-900` | Darker controls: app mark, dark CTAs, inverse demo panels |
 | `surface-media`   | `tone-950`       | Video and image frames before media loads                   |
 | `overlay`         | `tone-950` / 50% | Modal and drawer backdrops (`bg-overlay/50`)                |
 | `line-subtle`     | `tone-100`       | Table row borders and dividers inside dense tables          |
 | `line`            | `tone-200`       | Card borders, dividers, section borders                     |
 | `line-strong`     | `tone-300`       | Input and control borders                                   |
-| `line-selected`   | `tone-900`       | Selected option borders                                     |
-| `line-inverse`    | `tone-800`       | Borders on dark surfaces                                    |
+| `line-inverse`    | `tone-800`       | Borders on dark surfaces, and borders of `surface-inverse`  |
+| `selected`        | `tone-900`       | Selected, done and progress states: fill and border         |
 
 ---
 
@@ -59,6 +60,9 @@ Names describe the role, not the place. `tone-100` is the dashboard page and als
 | `primary-hover`        | `blue-700` | Primary button hover                          |
 | `primary-pressed`      | `blue-800` | Primary button pressed, link hover            |
 | `primary-ink`          | `blue-700` | Text and icons (`color-primary`)              |
+| `primary-light`        | `blue-500` | Primary button gradient start, light marks    |
+| `primary-dark`         | `blue-900` | Primary button pressed gradient end           |
+| `primary-inverse`      | `blue-400` | Focus border and ring on dark surfaces        |
 | `primary-surface`      | `blue-50`  | Info alert and badge background, selected bg  |
 | `primary-line-subtle`  | `blue-100` | Info alert border                             |
 | `primary-line`         | `blue-200` | Info badge border                             |
@@ -100,6 +104,10 @@ Same set for each. `<s>` is `positive` (emerald), `warning` (amber) or `negative
 - Decorative gradients (`from-*`, `via-*`, `to-*`) in hero and promo art.
 - `tone-*` fills that are not surfaces or lines: skeletons, progress tracks, avatar and image placeholders,
   illustration parts, divider strokes drawn as elements (`bg-tone-200` lines), `tone-400`–`tone-700` fills.
+- `tone-400`–`tone-700` borders (hover borders, dashed placeholders, borders on dark sections).
+- `tone-*` with opacity other than `tone-950` (`bg-tone-800/50` labels on media); `tone-950/<n>` is `overlay`.
+- Gradient stops in `tone-*` (dark button gradient).
+- Preview tools on dark chrome (`preview-switcher`): `emerald-400` status dot and icon.
 - Opacity tints of white and black on media (`bg-white/10`, `ring-white/20`, `bg-black/15`).
 - `text-white`: out of scope; text keeps its current utilities.
 
@@ -117,17 +125,19 @@ suffix (`/50`).
 | `bg-white`                             | `bg-surface`              |
 | `bg-tone-50`                           | `bg-surface-subtle`       |
 | `bg-tone-100`                          | `bg-surface-muted`        |
-| `bg-tone-800` (dark section)           | `bg-surface-inverse`      |
+| `bg-tone-800`                          | `bg-surface-inverse`      |
+| `bg-tone-900` (dark control)           | `bg-surface-inverse-strong` |
+| `bg-tone-900` (selected, done, progress) | `bg-selected`           |
 | `bg-tone-950` (media frame)            | `bg-surface-media`        |
 | `bg-tone-950/<n>` (backdrop)           | `bg-overlay/<n>`          |
 | `border-tone-100`, `divide-tone-100`   | `border-line-subtle`, ... |
 | `border-tone-200`, `divide-tone-200`, `ring-tone-200` | `border-line`, ... |
 | `border-tone-300`, `divide-tone-300`, `ring-tone-300` | `border-line-strong`, ... |
-| `border-tone-900` (selected)           | `border-line-selected`    |
-| `border-tone-800` (on dark)            | `border-line-inverse`     |
+| `border-tone-800`                      | `border-line-inverse`     |
+| `border-tone-900`                      | `border-selected`         |
 
-`bg-tone-800` and `bg-tone-900` that are progress fills, selected chips or marks: judge per use. Unclear
-cases keep `tone-*` and go in the list at the end of this file.
+`bg-tone-900` is judged per use: selected, done and progress states use `selected`, everything else uses
+`surface-inverse-strong`. Unclear cases keep `tone-*` and go in the list at the end of this file.
 
 ### Primary and status
 
@@ -142,6 +152,12 @@ cases keep `tone-*` and go in the list at the end of this file.
 | `border-blue-100`           | `border-primary-line-subtle`    |
 | `border-blue-200`           | `border-primary-line`           |
 | `ring-blue-600/<n>`         | `ring-primary/<n>`              |
+| `*-blue-500`                | `*-primary-light`               |
+| `*-blue-400` (on dark)      | `*-primary-inverse`             |
+| `to-blue-900`               | `to-primary-dark`               |
+| `bg-<status>-100`           | `bg-<s>-surface`                |
+| `bg-<status>-200` (marks)   | `bg-<s>-line`                   |
+| `text-<hue>-500/600/700`    | `color-<s>` (D1)                |
 | same pattern for emerald → `positive`, amber → `warning`, red → `negative` | |
 
 Off-scale shades (`blue-400`, `blue-500`, `amber-400`, `emerald-400`, ...): map to the nearest role if the
@@ -154,6 +170,7 @@ visual change is invisible; otherwise keep and list below.
 | `outline-blue-800`, `outline-tone-950`, `outline-tone-900`, | `outline-focus`        |
 | `outline-tone-800`, `outline-blue-700`, `outline-blue-600`, |                        |
 | `outline-tone-700` (focus states)                           |                        |
+| `outline-amber-800`, `outline-tone-600` (focus states)      |                        |
 | `outline-white` (focus on dark)                             | `outline-focus-inverse`|
 
 ---

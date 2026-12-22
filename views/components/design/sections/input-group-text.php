@@ -22,7 +22,7 @@ $input_group_text_examples = [
 
 ?>
 <section id="design-input-group-text" aria-labelledby="design-input-group-text-title"
-  class="section border-t border-tone-200">
+  class="section border-t border-line">
   <header class="section-header">
     <h2 id="design-input-group-text-title" class="section-title text-title-md font-semibold color-strong">Input Group Text</h2>
     <p class="section-description mt-3 text-sm leading-relaxed">
@@ -31,7 +31,7 @@ $input_group_text_examples = [
     <p class="section-source mt-3 text-sm">Source: <code>views/components/forms/input-group.php</code></p>
   </header>
   <div class="section-content grid gap-8 mt-6">
-    <div class="section-demo grid min-w-0 gap-8 p-5 rounded-md border border-tone-200 bg-tone-100
+    <div class="section-demo grid min-w-0 gap-8 p-5 rounded-md border border-line bg-surface-muted
       sm:p-10">
       <?php foreach ($input_group_text_examples as $example): ?>
         <div class="input-group-example min-w-0 max-w-xl">
@@ -44,7 +44,7 @@ $input_group_text_examples = [
         Add <code>'size' => 'small'</code> for a 32px group.
       </p>
     </div>
-    <div class="section-demo grid min-w-0 gap-8 p-5 rounded-md border border-tone-200 bg-tone-100
+    <div class="section-demo grid min-w-0 gap-8 p-5 rounded-md border border-line bg-surface-muted
       sm:p-10">
       <h3 class="section-demo-title text-title-sm font-semibold color-strong">Small (32 px)</h3>
       <?php foreach ($input_group_text_examples as $example): ?>

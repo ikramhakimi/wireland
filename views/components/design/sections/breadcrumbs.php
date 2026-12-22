@@ -9,7 +9,7 @@ $design_breadcrumbs = [
 ];
 
 ?>
-<section id="design-breadcrumbs" aria-labelledby="design-breadcrumbs-title" class="section border-t border-tone-200">
+<section id="design-breadcrumbs" aria-labelledby="design-breadcrumbs-title" class="section border-t border-line">
   <?php component('components/design/section-header', [
     'id'          => 'design-breadcrumbs',
     'title'       => 'Breadcrumbs',
@@ -20,17 +20,17 @@ $design_breadcrumbs = [
     'sources'     => ['views/components/breadcrumbs.php'],
   ]); ?>
   <div class="section-content grid gap-10 mt-6 text-sm leading-relaxed">
-    <div class="section-demo p-10 text-base rounded-md border border-tone-200 bg-white">
+    <div class="section-demo p-10 text-base rounded-md border border-line bg-surface">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Page Hierarchy</h3>
       <?php component('breadcrumbs', $design_breadcrumbs); ?>
     </div>
-    <div class="section-demo p-10 text-base rounded-md border border-tone-200 bg-white">
+    <div class="section-demo p-10 text-base rounded-md border border-line bg-surface">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Medium</h3>
       <?php component('breadcrumbs', ['size' => 'medium'] + $design_breadcrumbs); ?>
     </div>
-    <div class="section-demo p-10 text-base rounded-md border border-tone-200 bg-white">
+    <div class="section-demo p-10 text-base rounded-md border border-line bg-surface">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Inverse</h3>
-      <div class="breadcrumbs-demo-inverse p-6 rounded-md bg-tone-900">
+      <div class="breadcrumbs-demo-inverse p-6 rounded-md bg-surface-inverse-strong">
         <?php component('breadcrumbs', ['tone' => 'inverse'] + $design_breadcrumbs); ?>
       </div>
     </div>

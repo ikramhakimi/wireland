@@ -40,7 +40,7 @@ states → responsive → JS hooks.
 - Typography: alignment, family, size, weight, line height, tracking.
 - Appearance: radius, border, background, text color, shadow.
 - Behavior/motion: overflow, cursor, transitions, duration, easing.
-- Keep related utilities together (`px-5 py-4`, `border border-zinc-200`).
+- Keep related utilities together (`px-5 py-4`, `border border-line`).
 - Same order inside state and responsive groups.
 
 ## Multiline Class Attributes
@@ -49,15 +49,31 @@ Short attributes stay on one line. Long ones:
 - Base classes first (descriptive first).
 - State variants on their own line (`hover:`, `focus-visible:`, `disabled:`).
 - One line per breakpoint: `sm`, `md`, `lg`, `xl`, `2xl`. Combined variants stay on their breakpoint line
-  (`md:hover:bg-zinc-100`).
+  (`md:hover:bg-surface-muted`).
 - JS hooks on the final line.
 - Indent continuation lines 2 spaces beyond the line containing `class`.
 
 ```html
 <button
   class="button button-primary flex items-center gap-2 px-4 py-2
-    hover:bg-zinc-800
+    hover:bg-primary-hover
     md:px-5
     js-form-submit"
 >
 ```
+
+## Colors
+
+Use the semantic tokens from `assets/css/foundations.css`; roles and the full map are in
+[color-tokens.md](color-tokens.md).
+
+- Surfaces: `bg-surface`, `bg-surface-subtle`, `bg-surface-muted`, `bg-surface-inverse`, `bg-surface-media`,
+  `bg-overlay/<n>`.
+- Lines: `border-line-subtle`, `border-line`, `border-line-strong`, `border-line-selected`,
+  `border-line-inverse` (also `divide-*` and `ring-*`).
+- Primary and status: `primary`, `positive`, `warning`, `negative`, each with `-surface`, `-line-subtle`,
+  `-line`, `-ink`; primary adds `-hover` and `-pressed`.
+- Focus: `outline-focus`, or `outline-focus-inverse` on dark surfaces.
+- Text: `color-*` utilities (`color-strong`, `color-primary`, ...).
+- Raw `tone-*` only for the exceptions in color-tokens.md (skeletons, tracks, placeholders, illustration).
+  No raw `blue/emerald/amber/red`; `pink/orange/violet` are decorative only.

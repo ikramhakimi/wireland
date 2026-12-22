@@ -38,23 +38,27 @@
  * Roles and the migration map: docs/color-tokens.md. */
 @theme {
   /* Neutral surfaces and lines. */
-  --color-surface:         var(--color-white);
-  --color-surface-subtle:  var(--color-tone-50);
-  --color-surface-muted:   var(--color-tone-100);
-  --color-surface-inverse: var(--color-tone-800);
-  --color-surface-media:   var(--color-tone-950);
-  --color-overlay:         var(--color-tone-950);
-  --color-line-subtle:     var(--color-tone-100);
-  --color-line:            var(--color-tone-200);
-  --color-line-strong:     var(--color-tone-300);
-  --color-line-selected:   var(--color-tone-900);
-  --color-line-inverse:    var(--color-tone-800);
+  --color-surface:                var(--color-white);
+  --color-surface-subtle:         var(--color-tone-50);
+  --color-surface-muted:          var(--color-tone-100);
+  --color-surface-inverse:        var(--color-tone-800);
+  --color-surface-inverse-strong: var(--color-tone-900);
+  --color-surface-media:          var(--color-tone-950);
+  --color-overlay:                var(--color-tone-950);
+  --color-line-subtle:            var(--color-tone-100);
+  --color-line:                   var(--color-tone-200);
+  --color-line-strong:            var(--color-tone-300);
+  --color-line-inverse:           var(--color-tone-800);
+  --color-selected:               var(--color-tone-900);
 
   /* Primary (brand, also used for info). */
   --color-primary:             var(--color-blue-600);
   --color-primary-hover:       var(--color-blue-700);
   --color-primary-pressed:     var(--color-blue-800);
   --color-primary-ink:         var(--color-blue-700);
+  --color-primary-light:       var(--color-blue-500);
+  --color-primary-dark:        var(--color-blue-900);
+  --color-primary-inverse:     var(--color-blue-400);
   --color-primary-surface:     var(--color-blue-50);
   --color-primary-line-subtle: var(--color-blue-100);
   --color-primary-line:        var(--color-blue-200);

@@ -27,21 +27,21 @@ $design_image_field_existing = [
 ];
 
 ?>
-<section id="design-file-upload" aria-labelledby="design-file-upload-title" class="section border-t border-tone-200">
+<section id="design-file-upload" aria-labelledby="design-file-upload-title" class="section border-t border-line">
   <header class="section-header">
     <h2 id="design-file-upload-title" class="section-title text-title-md font-semibold color-strong">File Upload</h2>
     <p class="section-description mt-2 text-sm color-muted">Local selection, previews, removal and ordering. The consuming page handles saving or uploading.</p>
   </header>
   <div class="upload-examples grid gap-8 mt-6">
-    <div class="upload-example rounded-lg bg-white p-5">
+    <div class="upload-example rounded-lg bg-surface p-5">
       <p class="upload-description mb-4 text-sm color-muted">Up to 4 images · JPEG, PNG or WebP · 1 MB each.</p>
       <?php component('forms/file-upload', $design_upload_images); ?>
     </div>
-    <div class="upload-example rounded-lg bg-white p-5">
+    <div class="upload-example rounded-lg bg-surface p-5">
       <p class="upload-description mb-4 text-sm color-muted">Up to 2 documents · PDF or TXT · 5 MB each.</p>
       <?php component('forms/file-upload', $design_upload_documents); ?>
     </div>
-    <div class="upload-example rounded-lg bg-white p-5">
+    <div class="upload-example rounded-lg bg-surface p-5">
       <p class="upload-description mb-4 text-sm color-muted">Single image · empty, existing and small photo.</p>
       <div class="upload-image-fields grid gap-6">
         <?php component('forms/field', $design_image_field_empty); ?>

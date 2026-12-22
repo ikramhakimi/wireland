@@ -40,7 +40,7 @@ $choice_layouts = [
 ];
 
 ?>
-<section id="design-switch" aria-labelledby="design-switch-title" class="section border-t border-tone-200">
+<section id="design-switch" aria-labelledby="design-switch-title" class="section border-t border-line">
   <?php component('components/design/section-header', [
     'id'          => 'design-switch',
     'title'       => 'Switch',
@@ -49,7 +49,7 @@ $choice_layouts = [
     'sources'     => ['views/components/forms/choice.php'],
   ]); ?>
   <div class="section-content grid gap-10 mt-6 text-sm leading-relaxed">
-    <div class="section-demo p-10 text-base rounded-md border border-tone-200 bg-white">
+    <div class="section-demo p-10 text-base rounded-md border border-line bg-surface">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Switch States</h3>
       <fieldset class="choice-group">
         <legend class="choice-title sr-only">Switch toggle states</legend>
@@ -77,7 +77,7 @@ $choice_layouts = [
         the thumb between positions.
       </p>
     </div>
-    <div class="section-demo min-w-0 p-5 rounded-md border border-tone-200 bg-tone-100
+    <div class="section-demo min-w-0 p-5 rounded-md border border-line bg-surface-muted
       sm:p-10">
       <h3 class="section-demo-title mb-6 text-title-sm font-semibold color-strong">Switch Layouts</h3>
       <div class="choice-layouts grid min-w-0 gap-8">

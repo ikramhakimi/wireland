@@ -26,7 +26,7 @@ $design_finder_sizes = [
 ];
 
 ?>
-<section id="design-input-group" aria-labelledby="design-input-group-title" class="section border-t border-tone-200">
+<section id="design-input-group" aria-labelledby="design-input-group-title" class="section border-t border-line">
   <header class="section-header">
     <h2 id="design-input-group-title" class="section-title text-title-md font-semibold color-strong">Input Group</h2>
     <p class="section-description mt-3 text-sm leading-relaxed">
@@ -41,7 +41,7 @@ $design_finder_sizes = [
     </p>
   </header>
   <div class="section-content mt-6">
-    <div class="section-demo p-5 rounded-md border border-tone-200 bg-tone-100">
+    <div class="section-demo p-5 rounded-md border border-line bg-surface-muted">
       <form action="<?= asset_url('design'); ?>#design-input-group" method="get" class="input-group-demo max-w-xl">
         <?php component('forms/input-group', $design_input_group); ?>
       </form>
@@ -51,7 +51,7 @@ $design_finder_sizes = [
         </p>
       <?php endif; ?>
     </div>
-    <div class="section-demo mt-6 p-5 rounded-md border border-tone-200 bg-tone-100">
+    <div class="section-demo mt-6 p-5 rounded-md border border-line bg-surface-muted">
       <h3 class="section-demo-title mb-4 text-title-sm font-semibold color-strong">Small (32 px)</h3>
       <form action="<?= asset_url('design'); ?>#design-input-group" method="get" class="input-group-demo max-w-xl">
         <?php component('forms/input-group', array_replace($design_input_group, [
@@ -60,7 +60,7 @@ $design_finder_sizes = [
         ])); ?>
       </form>
     </div>
-    <div class="section-demo grid gap-6 mt-6 p-5 rounded-md border border-tone-200 bg-tone-100">
+    <div class="section-demo grid gap-6 mt-6 p-5 rounded-md border border-line bg-surface-muted">
       <h3 class="section-demo-title text-title-sm font-semibold color-strong">Finder</h3>
       <?php foreach ($design_finder_sizes as $finder_size => $finder_label): ?>
         <form action="<?= asset_url('design'); ?>#design-input-group" method="get" class="input-group-demo max-w-xl">
@@ -72,7 +72,7 @@ $design_finder_sizes = [
         </form>
       <?php endforeach; ?>
       <form action="<?= asset_url('design'); ?>#design-input-group" method="get"
-        class="input-group-demo input-group-demo-inverse max-w-xl p-4 rounded-md bg-tone-900">
+        class="input-group-demo input-group-demo-inverse max-w-xl p-4 rounded-md bg-surface-inverse-strong">
         <h4 class="input-group-demo-title mb-2 text-sm font-medium color-invert-strong">Inverse (Small)</h4>
         <?php component('forms/input-group', array_replace($design_finder, [
           'id'   => 'design-finder-inverse',
