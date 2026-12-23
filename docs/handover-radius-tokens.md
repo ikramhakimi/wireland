@@ -1,7 +1,7 @@
 # Handover: Radius tokens
 
-Date: 2026-12-23. Status: **approved, not started.** R1–R5 approved by the user on 2026-12-23. Nothing in the code
-has changed yet.
+Date: 2026-12-23. Status: **done.** R1–R5 approved by the user on 2026-12-23; T0–T5 committed on
+`feat/semantic-color-tokens`. The spec, map and exceptions now live in [radius-tokens.md](radius-tokens.md).
 
 Goal: name corner radii by role, the same way [color-tokens.md](color-tokens.md) names colors, so a brand change
 edits one place instead of 600 class names. Scope: default UI, components and sections for Public and Dashboard.

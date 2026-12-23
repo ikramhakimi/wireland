@@ -75,7 +75,9 @@ Everything else maps to the same value it had. These moved down to the 12px ceil
 
 | Where | Class | Why it stays |
 |---|---|---|
-| `views/sections/home-shop-2.php` (chat bubble art) | `rounded-tl-sm rounded-tr-xl rounded-b-xl`, `rounded-br-sm` | Decorative composition, not a role |
 | `assets/css/components/button-getstart.css` | `border-radius: 9999px` | A pill, same as `rounded-full` |
 | `assets/css/components/media-comparison.css` | `border-radius: 0` | A reset |
 | Everywhere | `rounded-full`, `rounded-none`, `rounded-t-none` | Shape and resets, not sizes |
+
+The chat bubbles in `views/sections/home-shop-2.php` were first listed as one-offs (R4). They use the same shape as
+the thread bubbles (`surface` with an `inset` tail), so they moved to tokens with no visual change.
