@@ -247,7 +247,7 @@ $page_actions     = $product === null ? [] : [
           <button type="button" aria-label="View Product Image <?= $index + 1; ?>"
             aria-haspopup="dialog" aria-controls="product-image-preview"
             <?= !isset($detail_images[$index]) ? 'disabled' : ''; ?>
-            class="product-image-slot relative aspect-square min-w-0 rounded-lg bg-surface overflow-hidden
+            class="product-image-slot relative aspect-square min-w-0 rounded-panel bg-surface overflow-hidden
               cursor-zoom-in
               disabled:cursor-default focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus
               js-component-modal-open">

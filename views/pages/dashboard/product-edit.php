@@ -166,7 +166,7 @@ if ($product !== null) {
         </div>
         <?php if ($group['title'] === 'Basic Information'): ?>
           <section id="product-included-products" hidden aria-labelledby="included-products-title"
-            class="product-combo min-w-0 mt-8 p-5 rounded-md bg-surface-subtle js-component-products-combo">
+            class="product-combo min-w-0 mt-8 p-5 rounded-control bg-surface-subtle js-component-products-combo">
             <h4 id="included-products-title" class="product-heading mb-1 text-lg font-medium color-strong">Included Products</h4>
             <p id="combo-help" class="product-help mb-5 text-base color-muted">
               Choose at least 2 different products, set quantities, then set the collection price below.
@@ -201,7 +201,7 @@ if ($product !== null) {
                   ]); ?>
                 </div>
                 <div aria-hidden="true"
-                  class="product-photo flex shrink-0 items-center justify-center size-18 rounded-md bg-surface-muted color-muted">
+                  class="product-photo flex shrink-0 items-center justify-center size-18 rounded-control bg-surface-muted color-muted">
                   <?php svg('image-line', 'product-photo-icon size-6'); ?>
                 </div>
               <div class="product-fields grid flex-1 min-w-0 items-start gap-4
@@ -280,7 +280,8 @@ if ($product !== null) {
                 ]); ?>
               </div>
             </div>
-            <div class="product-pricing-summary flex flex-col gap-5 -mx-4 -mb-4 mt-5 p-4 rounded-md bg-surface-muted">
+            <div class="product-pricing-summary flex flex-col gap-5 -mx-4 -mb-4 mt-5 p-4
+              rounded-control bg-surface-muted">
               <div hidden class="product-breakdown pb-5 border-b border-line-strong
                 js-component-products-price-breakdown">
                 <h4 class="product-heading mb-5 text-base font-medium color-strong">Combined Product Prices</h4>

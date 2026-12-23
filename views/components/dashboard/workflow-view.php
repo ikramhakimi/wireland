@@ -46,7 +46,7 @@ $queue_list = [
 ?>
 <?php if ($view['sections'] === []): ?>
   <?php // Pending Consult holds one status and Open is almost all New, so they skip the headings. ?>
-  <div class="assessments-panel rounded-lg">
+  <div class="assessments-panel rounded-panel">
     <?php component('dashboard/queue-list', $queue_list + ['rows' => $view['rows']]); ?>
   </div>
 <?php else: ?>

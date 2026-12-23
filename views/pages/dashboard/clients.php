@@ -150,7 +150,7 @@ $doctors          = require __DIR__ . '/../../../includes/doctors-data.php';
           ?>
           <li class="data-table-row">
             <div class="data-table-record<?= $index === 0 ? '' : ' mt-3'; ?> grid gap-2 p-4
-              rounded-lg border border-line bg-surface @3xl:hidden">
+              rounded-panel border border-line bg-surface @3xl:hidden">
               <div class="data-table-heading flex items-start justify-between gap-3">
                 <p class="data-table-identity flex items-center gap-2 min-w-0">
                   <a href="<?= e($view_href); ?>" class="<?= e($id_link_class); ?>"><?= e($client['id']); ?></a>

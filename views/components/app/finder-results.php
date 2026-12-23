@@ -33,7 +33,7 @@ $option    = 0;
       <?php foreach ($group['rows'] as $row): ?>
         <a id="<?= e($id_prefix . '-option-' . ++$option); ?>" href="<?= e($row['href']); ?>" role="option"
           aria-selected="false" tabindex="-1" data-finder-result
-          class="app-finder-option flex items-center gap-3 min-h-9 px-3 py-1.5 rounded-sm color-strong
+          class="app-finder-option flex items-center gap-3 min-h-9 px-3 py-1.5 rounded-inset color-strong
             hover:bg-surface-muted aria-selected:bg-surface-muted">
           <span class="app-finder-option-text grid flex-1 min-w-0">
             <span class="app-finder-option-title truncate"><?= e($row['title']); ?></span>
@@ -57,7 +57,7 @@ $option    = 0;
       <?php foreach ($footer as $link): ?>
         <a id="<?= e($id_prefix . '-option-' . ++$option); ?>" href="<?= e($link['href']); ?>" role="option"
           aria-selected="false" tabindex="-1"
-          class="app-finder-option app-finder-more flex items-center gap-3 min-h-7 px-3 py-1 rounded-sm color-strong
+          class="app-finder-option app-finder-more flex items-center gap-3 min-h-7 px-3 py-1 rounded-inset color-strong
             hover:bg-surface-muted aria-selected:bg-surface-muted">
           <?php svg('search-line', 'app-finder-more-icon size-4 shrink-0 color-muted'); ?>
           <span class="app-finder-more-label min-w-0 truncate"><?= e($link['label']); ?></span>
@@ -83,7 +83,7 @@ $option    = 0;
             </a>
           <?php endif; ?>
         </div>
-        <ul class="app-finder-list divide-y divide-line rounded-lg border border-line overflow-hidden">
+        <ul class="app-finder-list divide-y divide-line rounded-panel border border-line overflow-hidden">
           <?php foreach ($group['rows'] as $row): ?>
             <li>
               <a href="<?= e($row['href']); ?>"

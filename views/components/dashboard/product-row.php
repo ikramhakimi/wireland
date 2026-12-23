@@ -83,7 +83,7 @@ $render_stock = static function () use ($stock_label, $restock, $stock): void {
 ?>
 <li <?= $hidden ? 'hidden' : ''; ?> data-product-id="<?= e($item['id']); ?>"
   class="data-table-row js-component-products-row">
-  <div class="data-table-record grid gap-2 p-4 rounded-lg border border-line bg-surface @3xl:hidden">
+  <div class="data-table-record grid gap-2 p-4 rounded-panel border border-line bg-surface @3xl:hidden">
     <div class="data-table-heading flex items-start justify-between gap-3">
       <div class="data-table-identity flex items-center gap-3 min-w-0">
         <?php component('thumbnail', ['size' => '40'] + $thumbnail); ?>

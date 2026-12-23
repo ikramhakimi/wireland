@@ -66,7 +66,7 @@ $review_toggle = [
 ];
 
 ?>
-<div class="review min-w-0 m-1 p-4 rounded-md bg-surface-muted">
+<div class="review min-w-0 m-1 p-4 rounded-control bg-surface-muted">
   <div class="collapse-heading">
     <?php component('toggle-collapse', $review_toggle); ?>
   </div>

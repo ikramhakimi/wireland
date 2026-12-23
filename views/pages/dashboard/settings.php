@@ -198,7 +198,7 @@ $render_navigation = static function (string $id_prefix) use ($settings_sections
       <?php foreach ($settings_sections as $key => $section): ?>
         <li class="settings-nav-item">
           <a href="<?= e($settings_url . '?section=' . $key); ?>"
-            class="settings-nav-link flex items-center gap-2 min-h-7 px-3 rounded-md text-base color-default
+            class="settings-nav-link flex items-center gap-2 min-h-7 px-3 rounded-control text-base color-default
               hover:bg-surface-muted hover:color-strong
               focus-visible:outline-2 focus-visible:outline-focus
               aria-[current=page]:bg-surface-muted aria-[current=page]:font-medium aria-[current=page]:color-strong"
@@ -223,7 +223,7 @@ $render_navigation = static function (string $id_prefix) use ($settings_sections
       </div>
     </aside>
 
-    <details class="settings-disclosure group mb-6 rounded-lg border border-line bg-surface lg:hidden">
+    <details class="settings-disclosure group mb-6 rounded-panel border border-line bg-surface lg:hidden">
       <summary class="settings-summary flex items-center justify-between gap-2 min-h-11 px-4
         text-base font-medium color-strong cursor-pointer list-none
         focus-visible:outline-2 focus-visible:outline-focus [&::-webkit-details-marker]:hidden">

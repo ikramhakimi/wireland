@@ -234,7 +234,7 @@ if ($order !== null) {
   $delivery_content = static function () use ($timeline, $shipment, $order, $delivery_form): void {
     ?>
     <div class="order-delivery grid gap-5">
-      <div class="order-timeline py-10 rounded-md bg-surface-muted">
+      <div class="order-timeline py-10 rounded-control bg-surface-muted">
         <?php component('timeline', [
           'size'      => 'compact',
           'inline'    => true,

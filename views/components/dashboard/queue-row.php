@@ -32,8 +32,8 @@ $renewal    = $item['renewal'] ?? '';
 $changes    = $renewal === '' ? $item['changes'] : $renewal . ' : ' . $item['changes'];
 $context    = trim($item['context'] ?? '');
 $row_style  = ($datatable ?? false)
-  ? 'group/row bg-surface hover:bg-surface-subtle ring-1 ring-line-strong rounded-md mt-1'
-  : 'border-t border-dashed border-line first:border-t-0 first:rounded-t-md last:rounded-b-md';
+  ? 'group/row bg-surface hover:bg-surface-subtle ring-1 ring-line-strong rounded-control mt-1'
+  : 'border-t border-dashed border-line first:border-t-0 first:rounded-t-control last:rounded-b-control';
 // Update icons mark what changed (client reply, pending consultation); the group heading already gives the status.
 // Replied uses the Workflow Brief sidebar icon (Client Replies).
 $update_icons = [

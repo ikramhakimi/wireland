@@ -47,7 +47,7 @@ if ($item['approval'] !== []) {
 }
 
 ?>
-<li class="queue-row group/row bg-surface ring-1 ring-line-strong rounded-md mt-1 hover:bg-surface-subtle">
+<li class="queue-row group/row bg-surface ring-1 ring-line-strong rounded-control mt-1 hover:bg-surface-subtle">
   <div class="queue-row-content grid gap-y-2 min-w-0 px-4 pt-4 pb-2
     @3xl:flex @3xl:items-start @3xl:gap-4 @3xl:py-3">
     <div class="queue-row-identity flex items-start gap-2 min-w-0 @3xl:basis-1/4 @3xl:shrink-0">

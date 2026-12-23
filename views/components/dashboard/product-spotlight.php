@@ -70,7 +70,7 @@ $card_config = [
                     <th scope="row" class="report-cell pl-5 pr-0 py-3.5 text-left font-normal border-b
                       border-line-subtle">
                       <div class="product-summary flex items-center gap-2 min-h-11 text-left">
-                        <img src="<?= e($product['image']); ?>" alt="" width="36" height="36" class="ranking-image shrink-0 w-9 h-9 p-1 rounded-md bg-surface-muted object-contain outline outline-black/6 -outline-offset-1
+                        <img src="<?= e($product['image']); ?>" alt="" width="36" height="36" class="ranking-image shrink-0 w-9 h-9 p-1 rounded-control bg-surface-muted object-contain outline outline-black/6 -outline-offset-1
                             max-[480px]:w-7 max-[480px]:h-8">
                         <span class="ranking-name flex-1 min-w-0 text-sm font-normal color-default"><?= e($product['name']); ?></span>
                       </div>

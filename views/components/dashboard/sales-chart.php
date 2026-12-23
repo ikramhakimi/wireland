@@ -78,7 +78,7 @@ $card_config = [
           </div>
           <div class="sales-navigation flex gap-2 shrink-0" aria-label="Explore days">
             <button type="button" aria-label="Previous day"
-              class="sales-nav flex items-center justify-center size-11 rounded-lg border border-line bg-surface color-default cursor-pointer
+              class="sales-nav flex items-center justify-center size-11 rounded-panel border border-line bg-surface color-default cursor-pointer
                 hover:bg-surface-subtle focus-visible:outline-2 focus-visible:outline-offset-2
                 focus-visible:outline-focus
                 disabled:bg-surface-subtle disabled:color-muted disabled:cursor-not-allowed
@@ -86,7 +86,7 @@ $card_config = [
               <?php svg('arrow-left-line', 'sales-nav-icon size-4'); ?>
             </button>
             <button type="button" aria-label="Next day" disabled
-              class="sales-nav flex items-center justify-center size-11 rounded-lg border border-line bg-surface color-default cursor-pointer
+              class="sales-nav flex items-center justify-center size-11 rounded-panel border border-line bg-surface color-default cursor-pointer
                 hover:bg-surface-subtle focus-visible:outline-2 focus-visible:outline-offset-2
                 focus-visible:outline-focus
                 disabled:bg-surface-subtle disabled:color-muted disabled:cursor-not-allowed
@@ -119,7 +119,7 @@ $card_config = [
                     hover:bg-surface-muted focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus
                     [&[aria-pressed=true]]:bg-surface-muted [&[aria-pressed=true]_.sales-bar]:bg-chart-1
                     js-component-sales-day">
-                  <span aria-hidden="true" class="sales-bar block w-full rounded-t-sm bg-chart-2"
+                  <span aria-hidden="true" class="sales-bar block w-full rounded-t-inset bg-chart-2"
                     style="height: <?= e($day['value'] / $chart_max * 100); ?>%;"></span>
                 </button>
               <?php endforeach; ?>
@@ -145,7 +145,7 @@ $card_config = [
       <?php endif; ?>
       <script type="application/json" class="sales-data js-component-sales-data"><?= json_encode($chart_days, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?></script>
       <dialog id="sales-report" aria-labelledby="sales-report-title"
-        class="report-dialog w-[min(34rem,calc(100vw-2rem))] max-h-[calc(100dvh-3rem)] m-auto p-6 rounded-lg border border-line bg-surface color-default overflow-y-auto
+        class="report-dialog w-[min(34rem,calc(100vw-2rem))] max-h-[calc(100dvh-3rem)] m-auto p-6 rounded-panel border border-line bg-surface color-default overflow-y-auto
           backdrop:bg-overlay/50 backdrop:backdrop-blur-xs js-component-sales-dialog">
         <header class="report-header flex items-start justify-between gap-4">
           <div class="report-heading">
@@ -156,7 +156,7 @@ $card_config = [
           </div>
           <form method="dialog" class="report-close-form">
             <button type="submit" aria-label="Close sales report"
-              class="report-close flex items-center justify-center size-11 rounded-lg bg-surface-muted cursor-pointer
+              class="report-close flex items-center justify-center size-11 rounded-panel bg-surface-muted cursor-pointer
                 hover:bg-tone-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
               <?php svg('close-line', 'report-close-icon size-4'); ?>
             </button>

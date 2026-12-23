@@ -486,7 +486,7 @@ $render_overview_toolbar = static function (string $tab) use (
 // Shared header row for the list-based tables.
 $render_overview_table_header = static function (array $columns, string $table_id, bool $has_rows): void {
   ?>
-  <div class="data-table-header hidden @3xl:flex bg-surface-muted rounded-md">
+  <div class="data-table-header hidden @3xl:flex bg-surface-muted rounded-control">
     <div class="data-table-header-row flex items-center gap-6 w-full px-4 py-3 text-xs font-medium color-muted">
       <div class="data-table-heading flex shrink-0 justify-center w-5">
         <?php component('forms/choice', [
@@ -547,7 +547,7 @@ $render_overview_record = static function (string $table_id, array $row, array $
 
   ?>
   <div class="data-table-record<?= $first ? '' : ' mt-3'; ?> grid gap-2 p-4
-    rounded-lg border border-line bg-surface @3xl:hidden">
+    rounded-panel border border-line bg-surface @3xl:hidden">
     <div class="data-table-heading flex items-start justify-between gap-3">
       <div class="data-table-identity flex items-center gap-3">
         <?php if ($is_product): ?>

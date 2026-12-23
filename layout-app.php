@@ -124,9 +124,10 @@ $content_class      = $page_fit
   <div class="app-core flex h-full w-full [&_*]:[scrollbar-width:none] [&_*::-webkit-scrollbar]:hidden">
     <nav aria-label="<?= e($app_nav['nav_label']); ?>" class="app-side w-55 shrink-0 flex flex-col gap-4 overflow-y-auto p-3">
       <a href="<?= e($app_nav['brand']['href']); ?>" aria-label="<?= e($app_nav['brand']['label']); ?>"
-        class="app-side-brand flex items-center gap-2 px-2 py-1 rounded-md color-strong
+        class="app-side-brand flex items-center gap-2 px-2 py-1 rounded-control color-strong
           focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
-        <span class="app-side-mark flex-center size-8 font-semibold rounded-md bg-surface-inverse-strong text-white">
+        <span class="app-side-mark flex-center size-8 font-semibold
+          rounded-control bg-surface-inverse-strong text-white">
           <?= e($app_nav['brand']['mark']); ?>
         </span>
       </a>
@@ -139,7 +140,7 @@ $content_class      = $page_fit
               <li>
                 <a href="<?= e($side_link['href']); ?>"
                   <?= in_array($app_nav['page_current'], $side_link['current'], true) ? 'aria-current="page"' : ''; ?>
-                  class="app-side-link flex items-center gap-2 h-7 px-2 rounded-md color-default
+                  class="app-side-link flex items-center gap-2 h-7 px-2 rounded-control color-default
                     hover:bg-tone-200 focus-visible:outline-2 focus-visible:outline-focus
                     aria-[current=page]:bg-tone-200 aria-[current=page]:color-strong">
                   <?php if ($side_link['icon'] !== ''): ?>
@@ -153,7 +154,7 @@ $content_class      = $page_fit
         </div>
       <?php endforeach; ?>
     </nav>
-    <div class="app-main border border-line flex-1 flex flex-col min-w-0 rounded-lg overflow-hidden m-2 ml-0">
+    <div class="app-main border border-line flex-1 flex flex-col min-w-0 rounded-panel overflow-hidden m-2 ml-0">
       <div class="app-toolbar bg-surface border-b border-line grid grid-cols-3 items-center gap-4 py-2 px-5">
         <div class="app-toolbar-start flex items-center gap-3 min-w-0
           [&_.breadcrumbs-link]:color-strong [&_.breadcrumbs-current]:font-normal">

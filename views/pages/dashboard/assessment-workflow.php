@@ -270,7 +270,7 @@ $emphasis_pattern = '/(' . implode('|', array_map(static function (string $phras
 $render_content = static function (string $text) use ($emphasis_pattern): void {
   foreach (preg_split($emphasis_pattern, $text, -1, PREG_SPLIT_DELIM_CAPTURE) as $index => $part) {
     if ($index % 2 === 1) {
-      ?><strong class="reference-emphasis px-1 font-medium rounded bg-warning-surface color-strong"><?= e($part); ?></strong><?php
+      ?><strong class="reference-emphasis px-1 font-medium rounded-inset bg-warning-surface color-strong"><?= e($part); ?></strong><?php
     } else {
       echo e($part);
     }

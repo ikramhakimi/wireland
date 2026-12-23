@@ -27,7 +27,7 @@ $checkins = $checkins ?? [];
       $decision = $checkin['decision'] ?? [];
       $action   = $checkin['action'] ?? [];
       ?>
-      <li class="assessment-checkin p-4 rounded-lg bg-surface-subtle">
+      <li class="assessment-checkin p-4 rounded-panel bg-surface-subtle">
         <div class="assessment-checkin-header flex flex-wrap items-start justify-between gap-2">
           <div class="assessment-checkin-heading min-w-0">
             <h4 class="assessment-checkin-product text-base font-medium color-strong"><?= e($checkin['product']); ?></h4>
@@ -54,7 +54,7 @@ $checkins = $checkins ?? [];
           <ul class="assessment-photos grid grid-cols-3 gap-3" role="list">
             <?php foreach ($checkin['photos'] as $view): ?>
               <li class="assessment-photo grid gap-2">
-                <div class="assessment-photo-frame flex-center aspect-square rounded-lg bg-tone-200 color-muted">
+                <div class="assessment-photo-frame flex-center aspect-square rounded-panel bg-tone-200 color-muted">
                   <?php svg('image-line', 'size-6'); ?>
                 </div>
                 <p class="assessment-photo-label text-sm color-muted"><?= e($view); ?></p>

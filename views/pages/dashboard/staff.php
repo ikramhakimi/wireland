@@ -215,7 +215,7 @@ $edit_url   = asset_url('dashboard/staff-edit/');
           ?>
           <li class="data-table-row">
             <div class="data-table-record<?= $index === 0 ? '' : ' mt-3'; ?> grid gap-2 p-4
-              rounded-lg border border-line bg-surface @3xl:hidden">
+              rounded-panel border border-line bg-surface @3xl:hidden">
               <div class="data-table-heading flex items-start justify-between gap-3">
                 <div class="data-table-identity flex items-center gap-3 min-w-0">
                   <?php component('thumbnail', $thumbnail); ?>

@@ -160,7 +160,7 @@ $close_helper = $ask === null ? 'To ask the client something first, use Question
 // assessment-preview.js fills it from the form and unhides it.
 $plan_preview = static function () use ($doctor_name): void {
   ?>
-  <div class="assessment-preview grid gap-2 p-4 rounded-lg border border-dashed border-line-strong bg-surface-subtle
+  <div class="assessment-preview grid gap-2 p-4 rounded-panel border border-dashed border-line-strong bg-surface-subtle
     js-assessment-preview" aria-live="polite" hidden>
     <?php if ($doctor_name !== ''): ?>
       <p class="assessment-preview-from text-sm color-muted">From <?= e($doctor_name); ?></p>
@@ -169,7 +169,7 @@ $plan_preview = static function () use ($doctor_name): void {
       js-assessment-preview-message" data-empty="Your message shows here."></p>
     <ul class="assessment-preview-items grid divide-y divide-line text-base js-assessment-preview-items"
       role="list" hidden></ul>
-    <span class="assessment-preview-cta flex items-center justify-center min-h-9 rounded-lg bg-surface-inverse-strong
+    <span class="assessment-preview-cta flex items-center justify-center min-h-9 rounded-panel bg-surface-inverse-strong
       text-sm font-medium color-invert-strong js-assessment-preview-cta" hidden></span>
   </div>
   <?php
@@ -199,7 +199,7 @@ $plan_form = static function () use ($form, $action, $hidden_fields, $plan_outco
   ?>
   <form action="<?= e($action); ?>" method="post" class="assessment-decision-form group/plan grid gap-6">
     <?php $hidden_fields($form === 'outcome' ? 'consult_outcome' : 'decide', $plan_outcome); ?>
-    <div class="assessment-plan-sections bg-surface grid rounded-md border border-line-strong divide-y
+    <div class="assessment-plan-sections bg-surface grid rounded-control border border-line-strong divide-y
       divide-line-strong">
       <?php if ($show_rx): ?>
         <div class="assessment-plan-section grid">
@@ -267,7 +267,7 @@ $plan_form = static function () use ($form, $action, $hidden_fields, $plan_outco
         <div class="assessment-plan-products hidden gap-3 px-4 pb-4
           group-has-[#assessment-plan-products:checked]/plan:grid js-assessment-product-finder">
           <?php component('forms/field', $product_filter_field); ?>
-          <ul class="assessment-plan-choices grid max-h-56 overflow-y-auto px-3 rounded-md border border-line
+          <ul class="assessment-plan-choices grid max-h-56 overflow-y-auto px-3 rounded-control border border-line
             divide-y divide-line" role="list" aria-label="Recommended products">
             <?php foreach ($basic_products as $product_id => $product): ?>
               <li class="assessment-plan-product flex items-center justify-between gap-3 min-h-10

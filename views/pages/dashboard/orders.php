@@ -226,7 +226,7 @@ $id_link_class = 'data-table-reference shrink-0 tabular-nums color-muted hover:u
           ?>
           <li class="data-table-row">
             <div class="data-table-record<?= $index === 0 ? '' : ' mt-3'; ?> grid gap-2 p-4
-              rounded-lg border border-line bg-surface @3xl:hidden">
+              rounded-panel border border-line bg-surface @3xl:hidden">
               <p class="data-table-name font-medium color-strong wrap-anywhere">
                 <?php if ($client_href !== ''): ?>
                   <a href="<?= e($client_href); ?>" class="<?= $link_class; ?>"><?= e($client); ?></a>
@@ -257,7 +257,7 @@ $id_link_class = 'data-table-reference shrink-0 tabular-nums color-muted hover:u
                 <?php // Order ID, status square and client name share one cell, like the Clients table. ?>
                 <div class="data-table-cell data-table-cell-order gap-2 <?= $cell_class; ?> <?= $columns['Order']; ?>">
                   <a href="<?= e($order_href); ?>" class="<?= e($id_link_class); ?>"><?= e($id); ?></a>
-                  <span aria-hidden="true" class="data-table-status-square size-2 shrink-0 rounded-xs
+                  <span aria-hidden="true" class="data-table-status-square size-2 shrink-0 rounded-mark
                     <?= $status_squares[$badge['tone'] ?? 'neutral'] ?? $status_squares['neutral']; ?>"></span>
                   <p class="data-table-name min-w-0 font-medium color-strong wrap-anywhere">
                     <?php if ($client_href !== ''): ?>

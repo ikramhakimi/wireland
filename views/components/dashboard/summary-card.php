@@ -46,7 +46,7 @@ $card_config = [
   'actions'       => function () use ($card): void {
     ?>
     <a href="<?= e($card['href']); ?>" aria-label="<?= e($card['action'] . ': ' . $card['label']); ?>"
-      class="card-action inline-flex items-center justify-between gap-3 w-full min-h-9 px-5 py-3 text-base font-medium rounded-b-lg color-strong transition-colors duration-150
+      class="card-action inline-flex items-center justify-between gap-3 w-full min-h-9 px-5 py-3 text-base font-medium rounded-b-panel color-strong transition-colors duration-150
         hover:bg-surface-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus
         motion-reduce:transition-none">
       <span class="card-action-label capitalize"><?= e($card['action']); ?></span>

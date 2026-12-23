@@ -75,7 +75,7 @@ if ($items === []) {
                             'trigger_content' => static function (): void {
                               ?>
                               <span tabindex="0" class="assessment-answer-flag tooltip-trigger inline-flex shrink-0
-                                items-center justify-center size-5 rounded-md color-warning cursor-help
+                                items-center justify-center size-5 rounded-control color-warning cursor-help
                                 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus
                                 js-component-tooltip-trigger">
                                 <?php svg('error-warning-line', 'size-5'); ?>
@@ -98,7 +98,7 @@ if ($items === []) {
                           'trigger_content' => static function () use ($round): void {
                             ?>
                             <span tabindex="0" class="assessment-answer-asked tooltip-trigger inline-flex items-center
-                              px-2 py-0.5 font-mono text-sm rounded-md border border-line bg-surface-subtle
+                              px-2 py-0.5 font-mono text-sm rounded-control border border-line bg-surface-subtle
                               color-default cursor-help
                               focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus
                               js-component-tooltip-trigger">Q<?= e($round); ?></span>

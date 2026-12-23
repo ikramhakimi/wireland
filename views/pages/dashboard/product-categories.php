@@ -85,7 +85,7 @@ $render_visibility = static function (bool $is_hidden): void {
           $edit_label   = 'Edit Category: ' . $category['name'];
           ?>
           <li class="data-table-row">
-            <div class="data-table-record grid gap-2 p-4 rounded-lg border border-line bg-surface @3xl:hidden">
+            <div class="data-table-record grid gap-2 p-4 rounded-panel border border-line bg-surface @3xl:hidden">
               <div class="data-table-heading flex items-start justify-between gap-3">
                 <div class="data-table-identity-content min-w-0">
                   <p class="data-table-name font-medium color-strong wrap-anywhere js-component-categories-name">
