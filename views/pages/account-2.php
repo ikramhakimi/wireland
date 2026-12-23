@@ -596,7 +596,7 @@ $account_layout = [
       <?php if ($cards === []): ?>
         <?php component('empty-state', $empty_state); ?>
       <?php else: ?>
-        <div class="treatments mt-8 rounded-xl border border-line bg-surface">
+        <div class="treatments mt-8 rounded-surface border border-line bg-surface">
           <?php foreach ($card_groups as $group): ?>
             <section class="treatments-group border-b border-line-subtle"
               aria-labelledby="<?= e($group['id']); ?>-title">
@@ -720,7 +720,7 @@ $account_layout = [
         <ul class="treatment-past-list grid gap-4 mt-4" role="list" aria-label="Past orders">
           <?php foreach ($past_rows as $row): ?>
             <li class="treatment-past-item">
-              <article class="treatment treatment-past rounded-xl border border-line bg-surface-subtle p-5 sm:p-6"
+              <article class="treatment treatment-past rounded-surface border border-line bg-surface-subtle p-5 sm:p-6"
                 aria-labelledby="<?= e($row['id']); ?>">
                 <div class="treatment-header flex flex-wrap items-start justify-between gap-3">
                   <h2 id="<?= e($row['id']); ?>" class="treatment-title font-semibold color-muted">

@@ -111,7 +111,7 @@ $account_layout = [
           <?php foreach ($orders as $order): ?>
             <?php $status = $statuses[$order['status']] ?? ['label' => '', 'icon' => '']; ?>
             <li class="account-orders-item">
-              <article class="account-order rounded-xl border border-line bg-surface p-5 sm:p-6"
+              <article class="account-order rounded-surface border border-line bg-surface p-5 sm:p-6"
                 aria-labelledby="order-<?= e($order['id']); ?>">
                 <div class="account-order-header flex flex-wrap items-start justify-between gap-3">
                   <div class="account-order-heading">

@@ -33,7 +33,8 @@ $slides     = [
 
 ?>
 <aside aria-label="About RR HairClinic"
-  class="auth-intro relative hidden flex-col min-w-0 px-12 py-10 bg-tone-300 color-strong overflow-hidden m-2 rounded-xl
+  class="auth-intro relative hidden flex-col min-w-0 px-12 py-10 bg-tone-300 color-strong overflow-hidden m-2
+    rounded-surface
     md:flex
     lg:col-span-2
     js-component-auth-intro">
@@ -70,7 +71,7 @@ $slides     = [
           class="auth-dot flex items-center justify-center w-7 h-11 color-muted cursor-pointer
             aria-current:color-strong focus-visible:outline-2 focus-visible:outline-offset-2
             focus-visible:outline-focus">
-          <span aria-hidden="true" class="auth-dot-mark w-4 h-1 rounded bg-current"></span>
+          <span aria-hidden="true" class="auth-dot-mark w-4 h-1 rounded-inset bg-current"></span>
         </button>
       <?php endforeach; ?>
       <span class="auth-counter ml-auto text-xs tracking-[2px] color-default

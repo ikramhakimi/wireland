@@ -91,7 +91,7 @@ $account_layout = [
           <?php foreach ($assessments as $assessment): ?>
             <?php $status = $statuses[$assessment['status']] ?? ['label' => '', 'icon' => '']; ?>
             <li class="account-assessments-item">
-              <article class="account-assessment rounded-xl border border-line bg-surface"
+              <article class="account-assessment rounded-surface border border-line bg-surface"
                 aria-labelledby="assessment-<?= e($assessment['id']); ?>">
                 <div class="account-assessment-body p-5 sm:p-6">
                   <div class="account-assessment-header flex flex-wrap items-start justify-between gap-3">

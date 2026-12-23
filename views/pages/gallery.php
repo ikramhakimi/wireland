@@ -100,7 +100,7 @@ $order_facts = [
 <div class="gallery min-h-screen p-5 bg-surface font-sans color-default">
   <h1 class="sr-only">Gallery</h1>
   <div
-    class="gallery-stage grid gap-5 p-5 rounded-3xl <?= e($backdrops[0]['class']); ?>
+    class="gallery-stage grid gap-5 p-5 rounded-surface <?= e($backdrops[0]['class']); ?>
       md:grid-cols-2
       lg:grid-cols-4
       js-component-backdrop-stage">
@@ -114,7 +114,7 @@ $order_facts = [
           <ul class="gallery-swatches grid grid-cols-5 gap-3">
             <?php foreach ($tone_swatches as $swatch): ?>
               <li class="gallery-swatch min-w-0">
-                <span class="gallery-swatch-chip block aspect-square rounded-md ring-1 ring-line <?= e($swatch['class']); ?>"></span>
+                <span class="gallery-swatch-chip block aspect-square rounded-control ring-1 ring-line <?= e($swatch['class']); ?>"></span>
                 <span class="gallery-swatch-name block mt-1 text-xs truncate color-muted"><?= e($swatch['name']); ?></span>
               </li>
             <?php endforeach; ?>
@@ -280,7 +280,8 @@ $order_facts = [
           ?>
           <ul class="gallery-rows grid gap-2">
             <?php foreach ($secret_fields as $secret_field): ?>
-              <li class="gallery-row flex items-center justify-between gap-4 px-3 py-2 rounded-md ring-1 ring-line">
+              <li class="gallery-row flex items-center justify-between gap-4 px-3 py-2
+                rounded-control ring-1 ring-line">
                 <span class="gallery-row-label font-medium color-strong"><?= e($secret_field['name']); ?></span>
                 <span class="gallery-row-value truncate color-muted"><?= e($secret_field['value']); ?></span>
               </li>
@@ -304,16 +305,20 @@ $order_facts = [
             <?php foreach ($checkin_weeks as $week): ?>
               <li class="gallery-bar flex flex-col justify-end items-center gap-2 flex-1 h-full" aria-hidden="true">
                 <span class="flex items-end gap-1 w-full">
-                  <span class="flex-1 rounded-sm bg-tone-300 <?= e($week['a']); ?>"></span>
-                  <span class="flex-1 rounded-sm bg-tone-600 <?= e($week['b']); ?>"></span>
+                  <span class="flex-1 rounded-inset bg-tone-300 <?= e($week['a']); ?>"></span>
+                  <span class="flex-1 rounded-inset bg-tone-600 <?= e($week['b']); ?>"></span>
                 </span>
                 <span class="text-xs color-muted"><?= e($week['label']); ?></span>
               </li>
             <?php endforeach; ?>
           </ul>
           <p class="gallery-legend flex gap-4 mt-4 text-xs color-muted">
-            <span class="flex items-center gap-1.5"><span class="size-2 rounded-sm bg-tone-300"></span>Sent</span>
-            <span class="flex items-center gap-1.5"><span class="size-2 rounded-sm bg-tone-600"></span>Reviewed</span>
+            <span class="flex items-center gap-1.5">
+              <span class="size-2 rounded-inset bg-tone-300"></span>Sent
+            </span>
+            <span class="flex items-center gap-1.5">
+              <span class="size-2 rounded-inset bg-tone-600"></span>Reviewed
+            </span>
           </p>
           <?php
         },
@@ -405,13 +410,13 @@ $order_facts = [
     </div>
   </div>
 
-  <div class="gallery-backdrop fixed bottom-4 right-4 z-[60] flex gap-1 p-1 rounded-lg bg-surface-inverse-strong
+  <div class="gallery-backdrop fixed bottom-4 right-4 z-[60] flex gap-1 p-1 rounded-panel bg-surface-inverse-strong
     shadow-lg"
     role="group" aria-label="Stage background">
     <?php foreach ($backdrops as $index => $backdrop): ?>
       <button type="button" aria-pressed="<?= $index === 0 ? 'true' : 'false'; ?>"
         data-class="<?= e($backdrop['class']); ?>"
-        class="gallery-backdrop-option px-3 py-1.5 font-medium rounded-md text-tone-300
+        class="gallery-backdrop-option px-3 py-1.5 font-medium rounded-control text-tone-300
           hover:text-white
           focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus
           aria-pressed:bg-tone-700 aria-pressed:text-white

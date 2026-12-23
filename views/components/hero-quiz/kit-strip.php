@@ -23,7 +23,7 @@ $class     = $class ?? '';
 $money     = static fn (float $amount): string => 'RM ' . number_format($amount, 2);
 $link      = 'hc-link link shrink-0 -my-3 py-3 font-medium cursor-pointer'; // 44px tap height
 ?>
-<div class="hc-strip flex flex-col p-4 rounded-md bg-surface<?= $class !== '' ? ' ' . e($class) : ''; ?>
+<div class="hc-strip flex flex-col p-4 rounded-control bg-surface<?= $class !== '' ? ' ' . e($class) : ''; ?>
   js-component-<?= e($hook); ?>-strip"
   data-cart="<?= e($cart_href); ?>">
   <p class="hc-strip-title text-xs font-medium tracking-wider uppercase color-default">

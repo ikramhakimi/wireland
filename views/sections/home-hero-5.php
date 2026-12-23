@@ -87,14 +87,14 @@ $hero_marquee = [
         if ($item['type'] === 'result') {
           ?>
           <figure class="result flex flex-col gap-3 w-64"<?= $hidden; ?>>
-            <div class="result-media grid grid-cols-2 gap-1 aspect-4/3 overflow-hidden rounded-lg">
+            <div class="result-media grid grid-cols-2 gap-1 aspect-4/3 overflow-hidden rounded-panel">
               <div class="result-before flex items-end p-2 bg-tone-300" role="img"
                 aria-label="<?= e($data['concern']); ?> before treatment">
-                <span class="result-label px-2 py-0.5 text-xs font-medium rounded-sm bg-surface color-strong">Month 0</span>
+                <span class="result-label px-2 py-0.5 text-xs font-medium rounded-inset bg-surface color-strong">Month 0</span>
               </div>
               <div class="result-after flex items-end p-2 bg-tone-200" role="img"
                 aria-label="<?= e($data['concern']); ?> at month <?= e($data['month']); ?>">
-                <span class="result-label px-2 py-0.5 text-xs font-medium rounded-sm bg-surface color-strong">
+                <span class="result-label px-2 py-0.5 text-xs font-medium rounded-inset bg-surface color-strong">
                   Month <?= e($data['month']); ?>
                 </span>
               </div>
@@ -108,7 +108,8 @@ $hero_marquee = [
           continue;
         }
         ?>
-        <figure class="review flex flex-col justify-between gap-6 w-72 p-5 rounded-lg bg-surface-muted"<?= $hidden; ?>>
+        <figure class="review flex flex-col justify-between gap-6 w-72 p-5
+          rounded-panel bg-surface-muted"<?= $hidden; ?>>
           <blockquote class="review-quote text-base text-pretty color-strong">“<?= e($data['quote']); ?>”</blockquote>
           <figcaption class="review-author flex items-center gap-3">
             <?php component('thumbnail', ['type' => 'avatar', 'size' => '32', 'class' => 'review-image shrink-0']); ?>
@@ -140,7 +141,7 @@ $hero_marquee = [
       </header>
 
       <div class="hero-media lg:col-span-6">
-        <div class="video relative aspect-4/3 overflow-hidden rounded-xl bg-tone-200">
+        <div class="video relative aspect-4/3 overflow-hidden rounded-surface bg-tone-200">
           <div class="video-frame flex-center absolute inset-0 p-4 text-center text-xs color-muted" role="img"
             aria-label="<?= e($hero_doctor['name']); ?> introducing the online assessment">
             Doctor intro video, about 45 seconds
@@ -155,11 +156,11 @@ $hero_marquee = [
                 <?php svg('play-fill', 'size-5'); ?>
               </span>
               <span class="video-pause-icon flex gap-1 js-component-home-hero-video-icon-pause" hidden>
-                <span class="w-1 h-4 rounded-sm bg-current"></span>
-                <span class="w-1 h-4 rounded-sm bg-current"></span>
+                <span class="w-1 h-4 rounded-inset bg-current"></span>
+                <span class="w-1 h-4 rounded-inset bg-current"></span>
               </span>
             </button>
-            <div class="video-meta min-w-0 flex-1 px-3 py-2 rounded-lg bg-surface">
+            <div class="video-meta min-w-0 flex-1 px-3 py-2 rounded-panel bg-surface">
               <p class="video-name font-medium color-strong"><?= e($hero_doctor['name']); ?></p>
               <p class="video-role color-muted"><?= e($hero_doctor_meta); ?></p>
               <div class="video-progress mt-2 h-1 overflow-hidden rounded-full bg-tone-200" aria-hidden="true">

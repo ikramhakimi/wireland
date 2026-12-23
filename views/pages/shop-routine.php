@@ -125,7 +125,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
                 <?php foreach ($step['items'] as $item): ?>
                   <?php $has_sale = (float) ($item['base_price'] ?? 0) > (float) $item['price']; ?>
                   <label
-                    class="routine-option group relative flex items-center gap-4 p-3 rounded-lg border border-line bg-surface
+                    class="routine-option group relative flex items-center gap-4 p-3 rounded-panel border border-line bg-surface
                       cursor-pointer transition-colors duration-150 ease-out
                       hover:border-tone-400
                       has-checked:border-selected has-checked:bg-surface-subtle
@@ -172,7 +172,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
 
                 <?php if ($step['type'] === 'radio'): ?>
                   <label
-                    class="routine-option routine-option-skip flex items-center gap-3 p-3 rounded-lg
+                    class="routine-option routine-option-skip flex items-center gap-3 p-3 rounded-panel
                       border border-dashed border-line-strong color-muted cursor-pointer
                       transition-colors duration-150 ease-out
                       hover:border-tone-400
@@ -196,7 +196,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
 
         <aside
           class="routine-summary fixed inset-x-0 bottom-0 z-30 p-4 border-t border-line bg-surface
-            lg:sticky lg:top-24 lg:self-start lg:w-80 lg:shrink-0 lg:p-6 lg:rounded-xl lg:border"
+            lg:sticky lg:top-24 lg:self-start lg:w-80 lg:shrink-0 lg:p-6 lg:rounded-surface lg:border"
           aria-labelledby="routine-summary-title"
         >
           <h2 id="routine-summary-title" class="routine-summary-title hidden font-medium color-strong lg:block">

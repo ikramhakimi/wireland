@@ -188,7 +188,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
             <?php foreach ($field_groups as $group => $group_label): ?>
               <fieldset class="checkout-fields grid gap-y-4 gap-x-3
                 sm:grid-cols-2">
-                <legend class="checkout-legend block w-full text-base bg-surface-muted px-5 leading-12 mb-5 rounded-lg font-medium color-strong
+                <legend class="checkout-legend block w-full text-base bg-surface-muted px-5 leading-12 mb-5 rounded-panel font-medium color-strong
                   sm:col-span-2"><?= e($group_label); ?></legend>
                 <?php if ($group === 'contact'): ?>
                   <p class="checkout-login color-muted
@@ -213,7 +213,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
               </fieldset>
             <?php endforeach; ?>
             <fieldset class="checkout-payment grid gap-4">
-              <legend class="checkout-legend block w-full text-base bg-surface-muted px-5 leading-12 mb-5 rounded-lg font-medium color-strong">Payment</legend>
+              <legend class="checkout-legend block w-full text-base bg-surface-muted px-5 leading-12 mb-5 rounded-panel font-medium color-strong">Payment</legend>
               <div class="checkout-payment-options flex flex-col items-start gap-1">
                 <?php foreach ($payment_methods as $method => $method_label): ?>
                   <?php component('forms/choice', [

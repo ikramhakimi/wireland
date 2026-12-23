@@ -121,7 +121,7 @@ component('navbar');
           <?php endif; ?>
         </div>
       </div>
-      <div class="hero-patterns min-w-0 p-6 rounded-lg bg-surface-muted aspect-square">
+      <div class="hero-patterns min-w-0 p-6 rounded-panel bg-surface-muted aspect-square">
       </div>
     </div>
   </div>
@@ -136,7 +136,7 @@ component('navbar');
               hover:color-strong hover:underline"
               href="#<?= e($id); ?>">
               <span><?= e($treatment['blocks'][$key]['title']); ?></span>
-              <span class="treatment-nav-icon flex-center size-4 rounded-sm bg-tone-200 color-muted
+              <span class="treatment-nav-icon flex-center size-4 rounded-inset bg-tone-200 color-muted
                 group-hover:bg-tone-500 group-hover:text-white">
                 <?php svg('arrow-right-down-line', 'size-3 shrink-0'); ?>
               </span>

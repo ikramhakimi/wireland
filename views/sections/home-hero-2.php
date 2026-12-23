@@ -79,7 +79,7 @@ $plan_card = [
         <?php foreach ($plan_routine as $product): ?>
           <li class="plan-item">
             <a href="<?= e(asset_url('product/?id=' . rawurlencode($product['id']))); ?>"
-              class="plan-item-link flex items-center gap-3 min-h-10 -mx-2 px-2 py-1 rounded-md
+              class="plan-item-link flex items-center gap-3 min-h-10 -mx-2 px-2 py-1 rounded-control
                 hover:bg-surface-subtle
                 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
               <?php component('thumbnail', ['type' => 'product', 'size' => '32', 'class' => 'plan-item-image shrink-0']); ?>
@@ -121,7 +121,8 @@ $plan_card = [
           <?php component('button', $hero_shop_link); ?>
         </div>
 
-        <ul class="hero-stats grid grid-cols-1 gap-px mt-8 rounded-xl border border-line bg-tone-200 overflow-hidden
+        <ul class="hero-stats grid grid-cols-1 gap-px mt-8
+          rounded-surface border border-line bg-tone-200 overflow-hidden
           sm:grid-cols-3">
           <?php foreach ($plan_proof_stats as $stat): ?>
             <li class="stat flex items-baseline gap-3 px-4 py-3 bg-surface sm:flex-col sm:gap-1 sm:p-5">

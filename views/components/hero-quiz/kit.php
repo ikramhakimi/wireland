@@ -30,7 +30,7 @@ $kit_sum     = static fn (array $items): float => array_sum(array_map(
 ));
 ?>
 <aside
-  class="hc-kit flex flex-col p-5 border border-line rounded-lg bg-surface <?=
+  class="hc-kit flex flex-col p-5 border border-line rounded-panel bg-surface <?=
     $class !== '' ? ' ' . e($class) : ''; ?>
     js-component-<?= e($hook); ?>-kit"
   <?= $hidden ? 'hidden' : ''; ?>

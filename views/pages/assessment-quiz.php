@@ -60,7 +60,7 @@ $continue_button = [
               <?php $option_id = $question_id . '-' . $option['value']; ?>
               <label for="<?= e($option_id); ?>"
                 class="quiz-option group flex items-center justify-between gap-4 min-h-16 px-5 py-4 font-medium
-                  rounded-xl border border-line bg-surface color-strong cursor-pointer transition-colors
+                  rounded-surface border border-line bg-surface color-strong cursor-pointer transition-colors
                   hover:border-line-strong hover:bg-surface-subtle
                   has-checked:border-line-inverse has-checked:bg-surface-subtle
                   has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus">
@@ -69,7 +69,7 @@ $continue_button = [
                   <?php if (in_array($option['value'], $exclusive, true)): ?>data-exclusive="true"<?php endif; ?>>
                 <span class="quiz-option-label"><?= e($option['label']); ?></span>
                 <?php if ($is_multiple): ?>
-                  <span class="quiz-option-box shrink-0 flex-center size-6 rounded-md border border-line-strong
+                  <span class="quiz-option-box shrink-0 flex-center size-6 rounded-control border border-line-strong
                     bg-surface text-white transition-colors
                     group-has-checked:border-line-inverse group-has-checked:bg-surface-inverse" aria-hidden="true">
                     <?php svg('check-line', 'size-4 opacity-0 group-has-checked:opacity-100'); ?>

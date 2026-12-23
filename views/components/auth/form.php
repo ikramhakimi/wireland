@@ -89,7 +89,7 @@ $submit_button = [
     <?php endif; ?>
     <?php component('button', $submit_button); ?>
     <?php if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST'): ?>
-      <p role="status" class="auth-status p-3 text-xs leading-loose rounded-lg bg-surface-muted">
+      <p role="status" class="auth-status p-3 text-xs leading-loose rounded-panel bg-surface-muted">
         <?= $is_register ? 'Registration' : 'Log in'; ?> is not available yet. Please try again once account access is enabled.
       </p>
     <?php endif; ?>

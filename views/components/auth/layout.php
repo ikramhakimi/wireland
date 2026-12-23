@@ -34,13 +34,14 @@ $form_config  = ['auth_mode' => $auth_mode];
   </div>
 </div>
 <dialog aria-labelledby="auth-notice-title"
-  class="auth-notice fixed inset-0 w-[min(26rem,calc(100%-2rem))] m-auto p-7 rounded-2xl border border-line bg-surface color-strong
+  class="auth-notice fixed inset-0 w-[min(26rem,calc(100%-2rem))] m-auto p-7 rounded-surface border border-line bg-surface color-strong
     backdrop:bg-overlay/50 backdrop:backdrop-blur-xs
     js-component-auth-notice">
   <h2 id="auth-notice-title" class="auth-notice-title text-xl font-semibold">Account access</h2>
   <p class="auth-notice-description mt-3 mb-6 leading-7 js-component-auth-notice-description"></p>
   <form method="dialog" class="auth-notice-form">
-    <button class="auth-notice-close w-full min-h-11 px-4 py-3 rounded-lg bg-surface-inverse text-white cursor-pointer
+    <button class="auth-notice-close w-full min-h-11 px-4 py-3
+      rounded-panel bg-surface-inverse text-white cursor-pointer
       hover:bg-tone-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">Close</button>
   </form>
 </dialog>

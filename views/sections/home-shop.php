@@ -110,7 +110,7 @@ $headline        = [
         <?php foreach ($shop_category_cards as $card): ?>
           <li>
             <a href="<?= e($card['href']); ?>" class="card card-shop-category group relative block h-60
-              overflow-hidden rounded-lg bg-tone-200 hover:bg-tone-300">
+              overflow-hidden rounded-panel bg-tone-200 hover:bg-tone-300">
               <span class="card-icon absolute top-4 right-4" aria-hidden="true">
                 <?php svg('image-line', 'product-image-placeholder size-6'); ?>
               </span>

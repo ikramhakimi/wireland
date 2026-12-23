@@ -47,7 +47,7 @@ $block_class = 'body-block py-10 border-t border-line-strong first:pt-0 first:bo
           <ul class="group-list grid mt-6 divide-y divide-dashed divide-line">
             <?php foreach ($block['items'] ?? [] as $item): ?>
               <li class="flex gap-4 py-3">
-                <div class="benefit-icon flex-center size-12 rounded-lg bg-surface-muted"><?php svg('sparkling-line', 'size-5 shrink-0 color-muted'); ?></div>
+                <div class="benefit-icon flex-center size-12 rounded-panel bg-surface-muted"><?php svg('sparkling-line', 'size-5 shrink-0 color-muted'); ?></div>
                 <span class="benefit-body min-w-0">
                   <span class="benefit-title block font-semibold color-strong"><?= e($item['title']); ?></span>
                   <span class="benefit-text block mt-1"><?= e($item['text']); ?></span>
@@ -154,7 +154,7 @@ $block_class = 'body-block py-10 border-t border-line-strong first:pt-0 first:bo
           <h2 class="block-title text-2xl capitalize font-semibold color-strong"><?= e($block['title']); ?></h2>
           <p class="block-body mt-3 text-pretty lg:pr-30"><?= e($block['body'] ?? ''); ?></p>
           <?php if (!empty($block['tiers'])): ?>
-            <dl class="pricing-tiers bg-surface-muted rounded-lg px-5 py-3 grid mt-6 divide-y divide-dashed
+            <dl class="pricing-tiers bg-surface-muted rounded-panel px-5 py-3 grid mt-6 divide-y divide-dashed
               divide-line-strong">
               <?php foreach ($block['tiers'] as $tier): ?>
                 <div class="pricing-tier grid grid-cols-2 gap-4 py-3">
@@ -213,7 +213,7 @@ $block_class = 'body-block py-10 border-t border-line-strong first:pt-0 first:bo
     </div>
 
     <aside class="body-summary order-first lg:order-none lg:col-span-4">
-      <div class="summary-card p-6 rounded-xl bg-surface-muted lg:sticky lg:top-6">
+      <div class="summary-card p-6 rounded-surface bg-surface-muted lg:sticky lg:top-6">
         <?php if (!empty($summary['price'])):
           $summary_price = $summary['price'];
           $price_prefix  = 'From ';

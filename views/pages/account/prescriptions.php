@@ -132,7 +132,7 @@ $account_layout = [
             $first_item = $prescription['items'][0]['product_id'] ?? '';
             ?>
             <li class="account-prescriptions-item">
-              <article class="account-prescription rounded-xl border border-line bg-surface p-5 sm:p-6"
+              <article class="account-prescription rounded-surface border border-line bg-surface p-5 sm:p-6"
                 aria-labelledby="prescription-<?= e($prescription['id']); ?>">
                 <div class="account-prescription-header flex flex-wrap items-start justify-between gap-3">
                   <div class="account-prescription-heading">

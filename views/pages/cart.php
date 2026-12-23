@@ -175,7 +175,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
                 </form>
                 <?php component('modal', $remove_modal); ?>
                 <img src="<?= e(asset_url($item['image'])); ?>" alt="" width="128" height="128"
-                  class="cart-image size-20 shrink-0 rounded-lg object-contain
+                  class="cart-image size-20 shrink-0 rounded-panel object-contain
                     sm:size-32">
                 <div class="cart-item-content min-w-0 flex-1">
                   <a href="<?= e(asset_url('product/?id=' . rawurlencode($item['id']))); ?>"
@@ -186,7 +186,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
 
                   <ul class="cart-item-badges flex flex-wrap gap-1 mt-3" aria-label="Product details">
                     <?php foreach ([$item['format'], $item['size']] as $badge): ?>
-                      <li class="badge cart-item-badge inline-flex px-2 py-0.5 text-xs font-medium rounded-md border border-line-strong color-default">
+                      <li class="badge cart-item-badge inline-flex px-2 py-0.5 text-xs font-medium rounded-control border border-line-strong color-default">
                         <?= e($badge); ?>
                       </li>
                     <?php endforeach; ?>
@@ -248,7 +248,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
                 <p class="cart-follow-up-title font-medium color-strong"><?= e($cart_follow_up['title']); ?></p>
                 <p class="cart-follow-up-text mt-1 color-muted"><?= e($cart_follow_up['text']); ?></p>
               </div>
-              <div class="cart-follow-up-badge flex-center size-12 shrink-0 aspect-square rounded-lg bg-tone-200">
+              <div class="cart-follow-up-badge flex-center size-12 shrink-0 aspect-square rounded-panel bg-tone-200">
                 <?php svg($cart_follow_up['icon'], 'cart-follow-up-icon size-5 shrink-0 color-muted'); ?>
               </div>
             </div>

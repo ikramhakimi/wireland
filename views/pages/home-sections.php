@@ -75,7 +75,7 @@ component('navbar');
     <div class="text-xs color-muted mb-2 text-center flex items-center justify-center">
       <div class="bg-tone-300 rounded-full px-3 py-1"><?= e($demo_label); ?></div>
     </div>
-    <div class="bg-surface rounded-md overflow-hidden"><?php section($section_name, $demo_data); ?></div>
+    <div class="bg-surface rounded-control overflow-hidden"><?php section($section_name, $demo_data); ?></div>
   </section>
 <?php endforeach; ?>
 

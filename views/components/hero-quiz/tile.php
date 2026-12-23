@@ -22,7 +22,7 @@ $image     = $image ?? '';
 $icon      = $icon ?? '';
 ?>
 <a href="<?= e($href); ?>"
-  class="hc-tile flex flex-col items-start justify-between gap-3 p-3 border border-transparent rounded-lg bg-surface
+  class="hc-tile flex flex-col items-start justify-between gap-3 p-3 border border-transparent rounded-panel bg-surface
     color-strong
     hover:border-line-inverse aria-[current=true]:border-line-inverse
     focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus

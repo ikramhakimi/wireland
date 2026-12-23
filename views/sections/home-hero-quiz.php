@@ -140,12 +140,12 @@ $hc_kit_config = [
     </header>
 
     <div class="hc-quiz-layout grid gap-4 mt-10 lg:grid-cols-5 lg:items-stretch">
-      <div class="hc-quiz-stage flex flex-col p-5 rounded-lg bg-surface-muted md:p-8 lg:col-span-3">
+      <div class="hc-quiz-stage flex flex-col p-5 rounded-panel bg-surface-muted md:p-8 lg:col-span-3">
         <div class="hc-quiz-bar flex flex-wrap items-center gap-x-4 gap-y-3">
           <button
             type="button"
             class="hc-back inline-flex items-center gap-1 min-h-11 pr-4 pl-3 font-medium
-              border border-line-strong rounded-lg bg-surface color-strong cursor-pointer
+              border border-line-strong rounded-panel bg-surface color-strong cursor-pointer
               <?= $hc_focus; ?>
               js-component-hc-back"
             hidden

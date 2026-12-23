@@ -193,7 +193,7 @@ component('navbar');
 
 <section class="section treatments-cta" aria-labelledby="treatments-cta-title">
   <div class="container">
-    <div class="cta-panel flex flex-col items-center px-6 py-16 text-center rounded-xl bg-surface-muted">
+    <div class="cta-panel flex flex-col items-center px-6 py-16 text-center rounded-surface bg-surface-muted">
       <p class="cta-kicker color-muted"><?= e($cta['kicker']); ?></p>
       <h2 id="treatments-cta-title" class="cta-title max-w-xl mt-3 text-3xl font-semibold text-balance color-strong">
         <?= e($cta['title']); ?>

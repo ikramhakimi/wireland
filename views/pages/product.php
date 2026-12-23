@@ -170,7 +170,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
           <ul class="product-photos flex gap-2 overflow-x-auto snap-x snap-mandatory scroll-px-5 -mx-5 px-5
             lg:grid lg:grid-cols-2 lg:overflow-visible lg:mx-0 lg:px-0" aria-label="Product photos">
             <?php foreach ($product_photos as $index => $photo): ?>
-              <li class="product-photo relative flex-center shrink-0 w-70 aspect-square snap-start rounded-lg bg-tone-300 color-muted
+              <li class="product-photo relative flex-center shrink-0 w-70 aspect-square snap-start rounded-panel bg-tone-300 color-muted
                 lg:w-auto <?= $index === 0 ? 'lg:col-span-2' : ''; ?>">
                 <?php svg('image-line', 'product-photo-placeholder size-6'); ?>
                 <span class="sr-only">Photo <?= $photo; ?> placeholder</span>
@@ -265,7 +265,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
                 <p class="product-follow-up-title font-medium color-strong"><?= e($product_follow_up['title']); ?></p>
                 <p class="product-follow-up-text mt-1 color-muted"><?= e($product_follow_up['text']); ?></p>
               </div>
-              <div class="rounded-lg bg-tone-200 size-12 aspect-square flex-center">
+              <div class="rounded-panel bg-tone-200 size-12 aspect-square flex-center">
                 <?php svg($product_follow_up['icon'], 'product-follow-up-icon size-5 shrink-0 color-muted'); ?>
               </div>
             </div>

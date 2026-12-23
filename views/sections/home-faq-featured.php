@@ -160,7 +160,7 @@ foreach ($faq_groups as $group_key => $group_label) {
   <div class="section-content mx-auto max-w-6xl px-5 sm:px-0">
     <?php component('headline', array_merge($headline, $headline_copy ?? [])); ?>
     <div
-      class="faq-featured flex flex-col items-center gap-5 max-w-5xl mx-auto mt-10 p-6 text-center rounded-lg bg-surface-muted
+      class="faq-featured flex flex-col items-center gap-5 max-w-5xl mx-auto mt-10 p-6 text-center rounded-panel bg-surface-muted
         sm:p-10"
     >
       <h3 class="faq-featured-question text-title-sm font-medium color-strong text-balance">

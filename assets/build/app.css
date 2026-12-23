@@ -1923,6 +1923,9 @@
   .rounded-tr-sm {
     border-top-right-radius: var(--radius-sm);
   }
+  .rounded-tr-surface {
+    border-top-right-radius: var(--radius-surface);
+  }
   .rounded-tr-xl {
     border-top-right-radius: var(--radius-xl);
   }
@@ -1934,9 +1937,16 @@
     border-bottom-right-radius: var(--radius-panel);
     border-bottom-left-radius: var(--radius-panel);
   }
+  .rounded-b-surface {
+    border-bottom-right-radius: var(--radius-surface);
+    border-bottom-left-radius: var(--radius-surface);
+  }
   .rounded-b-xl {
     border-bottom-right-radius: var(--radius-xl);
     border-bottom-left-radius: var(--radius-xl);
+  }
+  .rounded-br-inset {
+    border-bottom-right-radius: var(--radius-inset);
   }
   .rounded-br-sm {
     border-bottom-right-radius: var(--radius-sm);
@@ -5367,6 +5377,11 @@
   .lg\:overflow-y-auto {
     @media (width >= 64rem) {
       overflow-y: auto;
+    }
+  }
+  .lg\:rounded-surface {
+    @media (width >= 64rem) {
+      border-radius: var(--radius-surface);
     }
   }
   .lg\:rounded-xl {

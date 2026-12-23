@@ -142,7 +142,8 @@ $reply_id = $current['id'] ?? '';
           </li>
         <?php endforeach; ?>
       </ul>
-      <div class="account-plan-summary flex flex-col gap-4 p-4 rounded-lg bg-surface-muted sm:flex-row sm:items-center
+      <div class="account-plan-summary flex flex-col gap-4 p-4
+        rounded-panel bg-surface-muted sm:flex-row sm:items-center
         sm:justify-between">
         <p class="account-plan-total">
           <span class="block color-muted"><?= count($plan_items); ?> products</span>

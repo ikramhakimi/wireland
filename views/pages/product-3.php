@@ -339,7 +339,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
           <ul class="product-photos flex gap-2 overflow-x-auto snap-x snap-mandatory scroll-px-5 -mx-5 px-5
             lg:grid lg:grid-cols-4 lg:overflow-visible lg:mx-0 lg:px-0" aria-label="Product photos">
             <?php foreach ($product_photos as $index => $photo): ?>
-              <li class="product-photo relative flex-center shrink-0 w-70 aspect-square snap-start rounded-lg bg-tone-300 color-muted
+              <li class="product-photo relative flex-center shrink-0 w-70 aspect-square snap-start rounded-panel bg-tone-300 color-muted
                 lg:w-auto <?= $index === 0 ? 'lg:col-span-4' : ''; ?>">
                 <?php svg('image-line', 'product-photo-placeholder size-6'); ?>
                 <span class="sr-only">Photo <?= $photo; ?> placeholder</span>
@@ -487,7 +487,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
                       </ul>
                     </div>
                   </div>
-                  <p class="product-suitability-note mt-4 color-muted bg-surface-muted py-3 px-5 rounded-md">
+                  <p class="product-suitability-note mt-4 color-muted bg-surface-muted py-3 px-5 rounded-control">
                     Not sure what suits your scalp?
                     <a href="<?= e(asset_url('assessment/')); ?>"
                       class="product-suitability-link link font-medium">Start Free Assessment</a>
@@ -515,7 +515,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
             </figure>
 
             <a href="<?= e($whatsapp_href); ?>" target="_blank" rel="noopener noreferrer"
-              class="product-ask flex items-center gap-4 mt-5 p-4 rounded-lg bg-surface-muted
+              class="product-ask flex items-center gap-4 mt-5 p-4 rounded-panel bg-surface-muted
                 hover:bg-tone-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
               <span class="product-ask-icon flex-center shrink-0 size-10 rounded-full bg-surface color-muted">
                 <?php svg('whatsapp-line', 'size-5 shrink-0'); ?>
@@ -561,7 +561,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
         <ul class="product-reviews-list grid gap-3 mt-8
           md:grid-cols-3">
           <?php foreach ($product_reviews as $review): ?>
-            <li class="product-review flex flex-col p-5 rounded-lg border border-line bg-surface">
+            <li class="product-review flex flex-col p-5 rounded-panel border border-line bg-surface">
               <div class="product-review-rating flex gap-0.5">
                 <?php $render_stars($review['rating'], 'size-4'); ?>
                 <span class="sr-only">Rated <?= (int) $review['rating']; ?> out of 5</span>
@@ -585,7 +585,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
         <ol class="product-routine-steps grid gap-3 mt-8
           md:grid-cols-3">
           <?php foreach ($routine_steps as $step): ?>
-            <li class="product-routine-step p-3 rounded-lg border border-line bg-surface">
+            <li class="product-routine-step p-3 rounded-panel border border-line bg-surface">
               <p class="product-routine-label px-1 mb-2 text-xs font-medium color-muted">
                 <?= e($step['label']); ?>
                 <?php if ($step['id'] === $product_id): ?>
@@ -604,7 +604,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
           <?php endforeach; ?>
         </ol>
         <?php if ($show_duo): ?>
-          <div class="product-duo flex flex-col gap-4 mt-3 p-5 rounded-lg bg-surface-muted
+          <div class="product-duo flex flex-col gap-4 mt-3 p-5 rounded-panel bg-surface-muted
             sm:flex-row sm:items-center sm:justify-between">
             <div class="product-duo-content min-w-0">
               <p class="product-duo-title font-medium color-strong">

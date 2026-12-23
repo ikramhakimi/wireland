@@ -19,7 +19,7 @@ if ($items === []) {
       <?php $is_current = $item['key'] === $current; ?>
       <li class="account-nav-item shrink-0">
         <a href="<?= e($item['href']); ?>"
-          class="account-nav-link block px-3 py-2 font-medium rounded-lg whitespace-nowrap
+          class="account-nav-link block px-3 py-2 font-medium rounded-panel whitespace-nowrap
             <?= $is_current ? 'bg-surface-muted color-strong' : 'color-muted
             hover:bg-surface-subtle hover:color-strong'; ?>"
           <?= $is_current ? 'aria-current="page"' : ''; ?>><?= e($item['label']); ?></a>

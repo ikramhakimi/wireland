@@ -28,7 +28,7 @@ $size_classes = [
   'large'  => ['outline' => 'h-12', 'button' => 'size-11', 'control' => 'w-14 h-11 text-base'],
 ][$size];
 $button_class = 'stepper-button flex items-center justify-center shrink-0 ' . $size_classes['button']
-  . ' color-default rounded-md cursor-pointer
+  . ' color-default rounded-control cursor-pointer
   hover:bg-surface-muted hover:color-strong
   focus-visible:outline-2 focus-visible:outline-focus
   disabled:color-muted disabled:bg-transparent disabled:cursor-not-allowed';

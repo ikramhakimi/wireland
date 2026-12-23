@@ -33,11 +33,11 @@ $styles       = $is_plain
     'summary'   => '',
     'list'      => 'mt-2 divide-y divide-dashed divide-line',
     'row'       => 'py-3',
-    'follow_up' => 'my-1 px-4 py-3 rounded-lg bg-surface-subtle',
+    'follow_up' => 'my-1 px-4 py-3 rounded-panel bg-surface-subtle',
     'restart'   => 'pt-4 border-t border-dashed border-line',
   ]
   : [
-    'wrapper'   => 'rounded-xl border border-line bg-surface',
+    'wrapper'   => 'rounded-surface border border-line bg-surface',
     'summary'   => 'm-3',
     'list'      => 'divide-y divide-line-subtle border-t border-line-subtle',
     'row'       => 'px-5 py-4',
@@ -52,7 +52,7 @@ if ($questions === []) {
 <details class="account-answers group<?= e(rtrim(' ' . $styles['wrapper'])); ?><?= $class !== '' ? ' ' . e($class) : ''; ?>">
   <?php // Toggle matches account/section-heading: zinc-100 bar, px-5, leading-12, text-base medium. ?>
   <summary class="account-answers-toggle flex items-center justify-between gap-3<?= e(rtrim(' ' . $styles['summary'])); ?>
-    px-5 rounded-lg bg-surface-muted list-none cursor-pointer [&::-webkit-details-marker]:hidden">
+    px-5 rounded-panel bg-surface-muted list-none cursor-pointer [&::-webkit-details-marker]:hidden">
     <?php // leading-12 sits on the h2 (as in section-heading) so text-base doesn't reset the line height. ?>
     <h2 class="account-answers-title text-base leading-12 font-medium color-strong"><?= e($title); ?></h2>
     <?php svg('arrow-down-s-line', 'size-5 color-muted transition-transform group-open:rotate-180'); ?>

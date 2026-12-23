@@ -254,7 +254,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
               <ul class="product-benefits-list grid mt-3 divide-y divide-dashed divide-line">
                 <?php foreach ($product_benefits as $benefit): ?>
                   <li class="product-benefit flex items-center gap-4 py-3">
-                    <span class="product-benefit-icon flex-center shrink-0 rounded-md" aria-hidden="true">
+                    <span class="product-benefit-icon flex-center shrink-0 rounded-control" aria-hidden="true">
                       <?php svg('sparkling-line', 'size-4 shrink-0 color-muted'); ?>
                     </span>
                     <span class="product-benefit-text min-w-0"><?= e($benefit); ?></span>
@@ -267,7 +267,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
         <div class="product-gallery min-w-0">
           <ul class="product-photos grid grid-cols-4 gap-2" aria-label="Product photos">
             <?php foreach ($product_photos as $index => $photo): ?>
-              <li class="product-photo relative flex-center aspect-square rounded-lg bg-tone-300 color-muted
+              <li class="product-photo relative flex-center aspect-square rounded-panel bg-tone-300 color-muted
                 <?= $index === 0 ? 'col-span-4' : ''; ?>">
                 <?php svg('image-line', 'product-photo-placeholder ' . ($index === 0 ? 'size-6' : 'size-4')); ?>
                 <span class="sr-only">Photo <?= $photo; ?> placeholder</span>
@@ -296,7 +296,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
               hover:color-strong hover:underline"
               href="#<?= e($id); ?>">
               <span><?= e($label); ?></span>
-              <span class="product-nav-icon flex-center size-4 rounded-sm bg-tone-200 color-muted
+              <span class="product-nav-icon flex-center size-4 rounded-inset bg-tone-200 color-muted
                 group-hover:bg-tone-500 group-hover:text-white">
                 <?php svg('arrow-right-down-line', 'size-3 shrink-0'); ?>
               </span>
@@ -343,7 +343,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
       </div>
 
       <aside class="body-summary order-first lg:order-none" aria-label="Purchase">
-        <div class="summary-card p-6 rounded-xl bg-surface-muted lg:sticky lg:top-6">
+        <div class="summary-card p-6 rounded-surface bg-surface-muted lg:sticky lg:top-6">
           <?= $pricing_html; ?>
           <?php component('facts', [
             'items'       => $delivery_facts,

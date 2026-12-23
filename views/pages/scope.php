@@ -198,7 +198,7 @@ $scope_page_exists = static function (string $path): bool {
 <section class="pt-50">
   <div class="container">
     <div>
-      <div class="bg-tone-400 rounded-md size-20 mb-10"></div>
+      <div class="bg-tone-400 rounded-control size-20 mb-10"></div>
       <h1 class="font-display text-4xl leading-12 text-pretty color-strong" style="font-weight: 700 !important;">
         Project Scope
       </h1>

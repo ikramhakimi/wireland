@@ -331,7 +331,7 @@ $account_layout = [
           </section>
         </div>
 
-        <aside class="account-aside grid gap-4 p-5 rounded-lg bg-surface-muted xl:sticky xl:top-6 xl:col-span-4"
+        <aside class="account-aside grid gap-4 p-5 rounded-panel bg-surface-muted xl:sticky xl:top-6 xl:col-span-4"
           aria-labelledby="account-aside-title">
           <div class="account-aside-header">
             <h2 id="account-aside-title" class="account-aside-title text-base font-semibold color-strong">
