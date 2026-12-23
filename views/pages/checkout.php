@@ -154,7 +154,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
             <li class="checkout-step flex items-center gap-2
               sm:gap-3" <?= $step['status'] === 'current' ? 'aria-current="step"' : ''; ?>>
               <?php if ($index > 0): ?>
-                <span class="checkout-step-line h-px w-6 bg-tone-300
+                <span class="checkout-step-line h-px w-6 bg-line-strong
                   sm:w-12" aria-hidden="true"></span>
               <?php endif; ?>
               <span class="checkout-step-marker flex-center size-6 shrink-0 text-xs font-medium tabular-nums rounded-full

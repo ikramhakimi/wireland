@@ -101,7 +101,7 @@ $doctors_href = asset_url('#our-doctors');
       </button>
       <?php endif; ?>
 
-      <span class="h-6 w-px bg-tone-200 lg:h-8 lg:bg-gradient-to-b lg:from-transparent lg:via-tone-300 lg:to-transparent" aria-hidden="true"></span>
+      <span class="h-6 w-px bg-line lg:h-8 lg:bg-gradient-to-b lg:from-transparent lg:via-tone-300 lg:to-transparent" aria-hidden="true"></span>
 
       <button
         type="button"

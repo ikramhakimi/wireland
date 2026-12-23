@@ -105,7 +105,8 @@ Gridlines use `line`. Pair colors with labels or a legend; do not rely on color 
 - `pink-*`, `orange-*`, `violet-*`: decorative only.
 - Decorative gradients (`from-*`, `via-*`, `to-*`) in hero and promo art.
 - `tone-*` fills that are not surfaces or lines: skeletons, progress tracks, avatar and image placeholders,
-  illustration parts, divider strokes drawn as elements (`bg-tone-200` lines), `tone-400`–`tone-700` fills.
+  illustration parts, `tone-400`–`tone-700` fills. Divider strokes drawn as elements use `bg-line` or
+  `bg-line-strong` (see Dividers in `/design`).
 - `tone-400`–`tone-700` borders (hover borders, dashed placeholders, borders on dark sections).
 - `tone-*` with opacity other than `tone-950` (`bg-tone-800/50` labels on media); `tone-950/<n>` is `overlay`.
 - Gradient stops in `tone-*` (dark button gradient).

@@ -98,9 +98,9 @@ $gate_privacy_note = 'Your answers stay private, are seen only by our clinical t
         <?php component('button', $google_button); ?>
       </div>
       <div class="quiz-gate-divider flex items-center gap-3.5 my-6 text-xs color-muted">
-        <span class="quiz-gate-divider-line flex-1 h-px bg-tone-200" aria-hidden="true"></span>
+        <span class="quiz-gate-divider-line flex-1 h-px bg-line" aria-hidden="true"></span>
         <span class="quiz-gate-divider-label">or sign up with email</span>
-        <span class="quiz-gate-divider-line flex-1 h-px bg-tone-200" aria-hidden="true"></span>
+        <span class="quiz-gate-divider-line flex-1 h-px bg-line" aria-hidden="true"></span>
       </div>
       <form action="<?= e($quiz_routes['account']); ?>" method="get" class="quiz-gate-form grid gap-5 js-quiz-gate-form">
         <?php foreach ($gate_fields as $gate_field): ?>

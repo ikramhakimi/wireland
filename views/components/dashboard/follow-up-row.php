@@ -127,7 +127,7 @@ if ($item['approval'] !== []) {
         <?php if ($contact_href !== ''): ?>
           <a href="<?= e($contact_href); ?>" aria-label="<?= e($contact_label . ' for ' . $name); ?>"
             class="queue-row-contact link"><?= e($contact_label); ?></a>
-          <span class="queue-row-action-divider w-px h-4 bg-tone-200" aria-hidden="true"></span>
+          <span class="queue-row-action-divider w-px h-4 bg-line" aria-hidden="true"></span>
         <?php endif; ?>
         <button type="button" aria-controls="<?= e($item['drawer_id']); ?>"
           aria-label="<?= e($action_label . ' for ' . $name . ' (' . $record['id'] . ')'); ?>"

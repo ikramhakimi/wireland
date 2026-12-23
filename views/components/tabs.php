@@ -86,7 +86,7 @@ $render_divider = static function (array $item) use ($split_at_divider): void {
   }
   ?>
   <span aria-hidden="true"
-    class="tabs-divider w-px self-center h-3<?= $split_at_divider ? ' shrink-0 ml-auto' : ''; ?> bg-tone-300">
+    class="tabs-divider w-px self-center h-3<?= $split_at_divider ? ' shrink-0 ml-auto' : ''; ?> bg-line-strong">
   </span>
   <?php
 };

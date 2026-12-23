@@ -69,9 +69,9 @@ $submit_button = [
     </button>
   </div>
   <div class="auth-divider flex items-center gap-3.5 my-6 text-xs color-muted">
-    <span class="auth-divider-line flex-1 h-px bg-tone-200" aria-hidden="true"></span>
+    <span class="auth-divider-line flex-1 h-px bg-line" aria-hidden="true"></span>
     <span class="auth-divider-label">or continue with email</span>
-    <span class="auth-divider-line flex-1 h-px bg-tone-200" aria-hidden="true"></span>
+    <span class="auth-divider-line flex-1 h-px bg-line" aria-hidden="true"></span>
   </div>
   <form action="<?= asset_url($form_route); ?>" method="post" class="auth-form grid gap-4.5">
     <?php component('forms/field', $email_field); ?>
