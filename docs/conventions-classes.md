@@ -120,15 +120,20 @@ Full guide: `/design` → Spacing & Layout.
 
 Full guide: `/design` → Dividers. Try spacing first; add a line only when space alone does not show the split.
 
-| Type | Classes | Spacing |
-|---|---|---|
-| Section | `.section border-t border-line` | Section padding |
-| Block | `border-t border-line` on the lower block | `mt-N pt-N`, equal; inside a card N = card padding |
-| Rows | `divide-y divide-line` on the parent | `py-2` / `py-3` / `py-4` on every row |
-| Items in a group | `divide-y divide-dashed divide-line` | Same as rows |
-| Columns | `divide-x divide-line` on the parent | Same `px-N` on every column |
-| Inline | `<span aria-hidden="true" class="w-px h-4 bg-line">` | The row gap; `h-4` for xs/sm, `h-5` for base |
+Pick one density per screen: **compact** (dense dashboard lists, drawers, compact cards), **default** (most
+dashboard and account screens, default cards), **comfort** (public pages, short summaries).
 
+| Type | Classes | Compact | Default | Comfort |
+|---|---|---|---|---|
+| Block | `border-t border-line` on the lower block, `mt-N pt-N` | `4` | `6` | `8` |
+| Rows | `divide-y divide-line` on the parent, `py-N` on each row | `2` | `3` | `4` |
+| Items in a group | `divide-y divide-dashed divide-line`, `py-N` | `2` | `3` | `4` |
+| Columns | `divide-x divide-line` on the parent, `px-N` on each column | `3` | `4` | `6` |
+| Inline | `<span aria-hidden="true" class="w-px h-4 bg-line">` in a `gap-N` row | `2` | `3` | `4` |
+| Section | `.section border-t border-line` (`py-15 sm:py-20`) | `10` | `15` | `20` |
+
+- Inside a card, a block divider uses the card padding (`p-4` → `mt-4 pt-4`, `p-5` → `mt-5 pt-5`).
+- Inline separators: `h-4` next to xs/sm text, `h-5` next to base text.
 - Weight: `line` by default, `line-subtle` for dense table rows, `line-inverse` on dark surfaces.
 - No `gap` together with `divide-*`; no row border against a bordered card edge; no empty elements as lines
   (except labelled and inline separators); 2px lines only for selected states.
