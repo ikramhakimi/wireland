@@ -194,7 +194,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
                   <p class="checkout-login color-muted
                     sm:col-span-2">
                     Already have an account?
-                    <a href="<?= asset_url('login'); ?>" class="checkout-login-link link font-medium">Log in</a>
+                    <a href="<?= asset_url('login'); ?>" class="checkout-login-link link link-underline font-medium">Log in</a>
                     to check out faster, or continue as a guest.
                   </p>
                 <?php endif; ?>

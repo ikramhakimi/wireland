@@ -28,6 +28,7 @@ Section files are named after the component they document: `components/badge.php
 | Form Section | `views/components/design/sections/form-section.php` (`component('forms/form-section', ...)`). Heading 1/3, fields 2/3 from `lg`; group sections in one card with `form-sections divide-y divide-line`. |
 | Description List | `views/components/design/sections/facts.php` (`component('facts', ...)`). Rows default to `text-sm`; pass `text_size => 'inherit'` to follow the parent. |
 | Headline | `views/components/headline.php` and `views/pages/shop.php` (`component('headline', ...)`) |
+| Link | `views/components/design/sections/link.php`. `link` + one variant + one color. Variant: default (underline on hover), `link-underline` (link sits mid-sentence or in legal text, so color alone does not mark it), `link-animated` (marketing pages only), `link-subtle` (repeated on every list row). Color: default primary; `link-neutral` (footer, legal); `link-positive`, `link-warning`, `link-negative` only inside a message of that tone. A prompt line followed by a link ("Already have an account? Log in") keeps `link font-medium`. |
 | Product Card / Grid | Demo `card.php` (`component('card-product', ...)`). For the grid, see `shop-grid` in `views/pages/shop.php`. |
 
 1. Start with the relevant index entry. For unlisted components, search `includes/design-sections.php`.

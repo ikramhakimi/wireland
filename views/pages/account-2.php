@@ -632,7 +632,7 @@ $account_layout = [
                       <?php if ($card['offer'] !== null): ?>
                         <p class="treatment-offer mt-2 leading-normal text-pretty color-default">
                           <?= e($card['offer_text']); ?>
-                          <a class="treatment-offer-link link font-medium"
+                          <a class="treatment-offer-link link link-underline font-medium"
                             href="<?= e($card['offer']['href']); ?>"><?= e($card['offer']['label']); ?></a>
                         </p>
                       <?php endif; ?>

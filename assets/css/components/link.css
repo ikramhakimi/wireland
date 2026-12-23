@@ -1,24 +1,81 @@
-/* Text link: blue, underline on hover only, shared focus ring.
+/* Text link: primary ink, underline on hover only, shared focus ring.
    Use on standalone links and links inside sentences; buttons and clickable cards keep their own styles.
+   Color comes from --link-color and --link-color-hover, so semantic modifiers only swap the two variables.
    Component-layer rules let utility overrides (size, weight, spacing) keep their precedence. */
 @layer components {
   .link {
-    color: var(--color-blue-700);
+    --link-color:       var(--color-primary-ink);
+    --link-color-hover: var(--color-primary-pressed);
+    color: var(--link-color);
     cursor: pointer;
   }
 
   .link:hover {
-    color: var(--color-blue-800);
+    color: var(--link-color-hover);
     text-decoration-line: underline;
   }
 
   .link:focus-visible {
-    outline: 2px solid var(--color-blue-700);
+    outline: 2px solid var(--color-primary-ink);
     outline-offset: 4px;
   }
 
-  /* Subtle link (.link.link-subtle): strong text at rest, link blue on hover, for a link repeated on every row
-     of a list (Review in a queue). Touch screens have no hover, so the link stays blue there. */
+  /* Semantic colors (.link.link-<tone>). Status tones have no hover shade: the underline marks hover. */
+  .link-neutral {
+    --link-color:       var(--color-tone-900);
+    --link-color-hover: var(--color-tone-900);
+  }
+
+  .link-positive {
+    --link-color:       var(--color-positive-ink);
+    --link-color-hover: var(--color-positive-ink);
+  }
+
+  .link-warning {
+    --link-color:       var(--color-warning-ink);
+    --link-color-hover: var(--color-warning-ink);
+  }
+
+  .link-negative {
+    --link-color:       var(--color-negative-ink);
+    --link-color-hover: var(--color-negative-ink);
+  }
+
+  /* Underlined link (.link.link-underline): underline at rest, soft until hover. For links inside running
+     text, where color alone does not mark the link. */
+  .link-underline {
+    text-decoration-line: underline;
+    text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
+    text-underline-offset: 0.2em;
+  }
+
+  .link-underline:hover {
+    text-decoration-color: currentColor;
+  }
+
+  /* Animated underline (.link.link-animated): the underline draws in from the left on hover. Drawn with a
+     1px background so it can grow (paint-only, an allowed exception to the transform/opacity rule in
+     docs/motion-tokens.md); reduced motion shows it at once. */
+  .link-animated {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    background-size: 0 1px;
+  }
+
+  .link-animated:hover {
+    text-decoration-line: none;
+    background-size: 100% 1px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .link-animated {
+      transition: background-size var(--transition-duration-fast) var(--ease-out);
+    }
+  }
+
+  /* Subtle link (.link.link-subtle): strong text at rest, link color on hover, for a link repeated on every row
+     of a list (Review in a queue). Touch screens have no hover, so the link stays in its color there. */
   @media (hover: hover) and (pointer: fine) {
     .link-subtle:not(:hover) {
       color: var(--color-tone-800);

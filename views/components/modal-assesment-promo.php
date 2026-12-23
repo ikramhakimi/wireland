@@ -70,7 +70,7 @@ $hair_loss_options = [
     </button>
     <p class="-mx-2 mt-4 text-center text-xs leading-[18px]">
       Your details help us recommend the right treatment for you — based on how your body works.
-      By entering I agree to the <a href="#" class="link font-medium">Terms and Conditions</a>
+      By entering I agree to the <a href="#" class="link link-underline font-medium">Terms and Conditions</a>
     </p>
   </div>
 </dialog>
