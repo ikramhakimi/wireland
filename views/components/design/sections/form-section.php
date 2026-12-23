@@ -51,24 +51,20 @@ $design_form_card = [
 ];
 
 ?>
-<section id="design-form-section" aria-labelledby="design-form-section-title" class="section border-t border-line">
-  <header class="section-header">
-    <h2 id="design-form-section-title" class="section-title text-title-md font-semibold color-strong">Form Section</h2>
-    <p class="section-description mt-3 leading-relaxed">
-      Group related fields under a heading. From <code>lg</code>, the heading and optional description take the
-      first third and the fields take two thirds; below <code>lg</code> they stack. Put several sections in one
-      card (<code>'content_wrap' => false</code>) inside <code>form-sections</code> with
-      <code>divide-y divide-line</code>. Wrap fields in a <code>form-fields</code> grid. The Address section
-      shows a section without a description.
-    </p>
-    <p class="section-source mt-3">
-      Source: <code>views/components/forms/form-section.php</code>. Used in
-      <code>views/pages/dashboard/client-register.php</code>.
-    </p>
-  </header>
-  <div class="section-content mt-6">
-    <div class="section-demo p-5 rounded-control border border-line bg-surface-muted
-      sm:p-10">
+<section id="design-form-section" aria-labelledby="design-form-section-title"
+  class="design-section py-10 border-t border-line scroll-mt-6 js-component-design-section">
+  <?php component('components/design/section-header', [
+    'id'          => 'design-form-section',
+    'title'       => 'Form Section',
+    'description' => 'Group related fields under a heading. From `lg`, the heading and optional description take '
+                   . 'the first third and the fields take two thirds; below `lg` they stack. Put several sections '
+                   . "in one card (`'content_wrap' => false`) inside `form-sections` with `divide-y divide-line`, "
+                   . 'and wrap fields in a `form-fields` grid. Used in '
+                   . '`views/pages/dashboard/client-register.php`.',
+    'sources'     => ['views/components/forms/form-section.php'],
+  ]); ?>
+  <div class="section-content grid gap-8 mt-8">
+    <div class="section-demo p-8 rounded-control border border-line bg-surface-muted js-component-design-demo">
       <?php component('card', $design_form_card); ?>
     </div>
   </div>

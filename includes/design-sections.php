@@ -2,7 +2,8 @@
 
 // Design reference registry: drives the /design sidebar and section order.
 // target: section id on the page (null = not documented yet).
-// file:   views/components/design/sections/<file>.php, named after the component it documents.
+// file:   views/components/design/sections/<file>.php, named after the component it documents
+//         (card-patterns groups the purpose-built card components).
 return [
   'Foundations' => [
     ['label' => 'Colors', 'target' => 'design-colors', 'file' => 'colors'],
@@ -52,6 +53,7 @@ return [
   ],
   'Data Display' => [
     ['label' => 'Cards', 'target' => 'design-cards', 'file' => 'card'],
+    ['label' => 'Card Patterns', 'target' => 'design-card-patterns', 'file' => 'card-patterns'],
     ['label' => 'Description List', 'target' => 'design-facts', 'file' => 'facts'],
     ['label' => 'Badges', 'target' => 'design-badges', 'file' => 'badge'],
     ['label' => 'Thumbnails', 'target' => 'design-thumbnails', 'file' => 'thumbnail'],

@@ -28,7 +28,7 @@ if ($id === '' || $title === '') {
   <div class="modal-panel flex flex-col max-h-[calc(100dvh-2rem)]">
     <header class="modal-header flex shrink-0 items-start justify-between gap-4 p-5">
       <div class="modal-heading flex-1 min-w-0">
-        <h2 id="<?= e($id); ?>-title" class="modal-title text-base font-medium text-pretty color-strong wrap-anywhere"><?= e($title); ?></h2>
+        <h2 id="<?= e($id); ?>-title" class="modal-title text-lg font-medium text-pretty color-strong wrap-anywhere"><?= e($title); ?></h2>
         <?php if ($description !== ''): ?>
           <p id="<?= e($id); ?>-description" class="modal-description mt-1 text-sm leading-relaxed text-pretty color-muted wrap-anywhere">
             <?= e($description); ?>
@@ -36,14 +36,14 @@ if ($id === '' || $title === '') {
         <?php endif; ?>
       </div>
       <button type="button" aria-label="Close modal" autofocus
-        class="modal-close flex shrink-0 items-center justify-center size-8 rounded-panel color-strong cursor-pointer
+        class="modal-close flex shrink-0 items-center justify-center size-8 rounded-panel color-strong cursor-pointer -m-2
           hover:bg-surface-muted active:bg-tone-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus
           js-component-modal-close">
         <?php svg('close-line', 'modal-icon size-5'); ?>
       </button>
     </header>
     <div tabindex="0" role="region" aria-labelledby="<?= e($id); ?>-title"
-      class="modal-content flex-1 min-h-0 p-5 text-sm leading-relaxed wrap-anywhere overflow-y-auto overscroll-contain
+      class="modal-content flex-1 min-h-0 p-5 leading-relaxed wrap-anywhere overflow-y-auto overscroll-contain
         focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus">
       <?php if (is_callable($content)): ?>
         <?php $content(); ?>

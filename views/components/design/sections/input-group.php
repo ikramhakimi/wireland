@@ -26,22 +26,20 @@ $design_finder_sizes = [
 ];
 
 ?>
-<section id="design-input-group" aria-labelledby="design-input-group-title" class="section border-t border-line">
-  <header class="section-header">
-    <h2 id="design-input-group-title" class="section-title text-title-md font-semibold color-strong">Input Group</h2>
-    <p class="section-description mt-3 leading-relaxed">
-      A text input and action button inside one field outline. The action uses the shared small button (32px); small groups use the xs button (28px).
-      Use <code>'variant' => 'finder'</code> for a search input with a submit icon on the left.
-      Choose <code>'size' => 'small'</code> (32 px, any group) for compact toolbars or <code>'size' => 'default'</code> (40 px)
-      for standard forms. Set <code>'tone' => 'inverse'</code> on a finder that sits on a dark surface.
-      Place the component inside a form to submit its value.
-    </p>
-    <p class="section-source mt-3 color-muted">
-      Source: <code>views/components/forms/input-group.php</code>
-    </p>
-  </header>
-  <div class="section-content mt-6">
-    <div class="section-demo p-5 rounded-control border border-line bg-surface-muted">
+<section id="design-input-group" aria-labelledby="design-input-group-title"
+  class="design-section py-10 border-t border-line scroll-mt-6 js-component-design-section">
+  <?php component('components/design/section-header', [
+    'id'          => 'design-input-group',
+    'title'       => 'Input Group',
+    'description' => 'A text input and action button inside one field outline. The action uses the small button '
+                   . "(32px); small groups use the xs button (28px). Use `'variant' => 'finder'` for a search "
+                   . "input with a submit icon on the left, `'size' => 'small'` for compact toolbars, and `'tone' "
+                   . "=> 'inverse'` for a finder on a dark surface. Place the component inside a form to submit "
+                   . 'its value.',
+    'sources'     => ['views/components/forms/input-group.php'],
+  ]); ?>
+  <div class="section-content grid gap-8 mt-8">
+    <div class="section-demo p-8 rounded-control border border-line bg-surface-muted js-component-design-demo">
       <form action="<?= asset_url('design'); ?>#design-input-group" method="get" class="input-group-demo max-w-xl">
         <?php component('forms/input-group', $design_input_group); ?>
       </form>
@@ -51,8 +49,9 @@ $design_finder_sizes = [
         </p>
       <?php endif; ?>
     </div>
-    <div class="section-demo mt-6 p-5 rounded-control border border-line bg-surface-muted">
-      <h3 class="section-demo-title mb-4 text-title-sm font-semibold color-strong">Small (32 px)</h3>
+    <div class="section-demo grid gap-6 p-8 rounded-control border border-line bg-surface-muted
+      js-component-design-demo">
+      <h3 class="section-demo-title text-xl font-semibold color-strong">Small (32 px)</h3>
       <form action="<?= asset_url('design'); ?>#design-input-group" method="get" class="input-group-demo max-w-xl">
         <?php component('forms/input-group', array_replace($design_input_group, [
           'id'   => 'design-search-group-small',
@@ -60,8 +59,9 @@ $design_finder_sizes = [
         ])); ?>
       </form>
     </div>
-    <div class="section-demo grid gap-6 mt-6 p-5 rounded-control border border-line bg-surface-muted">
-      <h3 class="section-demo-title text-title-sm font-semibold color-strong">Finder</h3>
+    <div class="section-demo grid gap-6 grid gap-6 p-8 rounded-control border border-line bg-surface-muted
+      js-component-design-demo">
+      <h3 class="section-demo-title text-xl font-semibold color-strong">Finder</h3>
       <?php foreach ($design_finder_sizes as $finder_size => $finder_label): ?>
         <form action="<?= asset_url('design'); ?>#design-input-group" method="get" class="input-group-demo max-w-xl">
           <h4 class="input-group-demo-title mb-2 font-medium color-strong"><?= e($finder_label); ?></h4>

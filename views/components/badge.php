@@ -47,25 +47,25 @@ $tones         = [
 // Leading and trailing icons pull 2px into the side padding so the icon side looks as balanced as the text side.
 $sizes         = [
   'sm' => [
-    'box'       => 'px-2 py-0.5',
+    'box'       => 'px-2 py-1',
     'text'      => 'text-sm leading-4',
     'icon'      => 'size-4',
     'icon_only' => 'p-0.5',
     'only_icon' => 'size-4',
   ],
   'md' => [
-    'box'       => 'px-3 py-1',
-    'text'      => 'text-sm leading-4',
+    'box'       => 'px-2.5 py-1',
+    'text'      => 'text-sm leading-5',
     'icon'      => 'size-4',
     'icon_only' => 'p-1',
     'only_icon' => 'size-4',
   ],
   'lg' => [
-    'box'       => 'px-3 py-1',
+    'box'       => 'px-2.5 py-1',
     'text'      => 'text-base leading-5',
-    'icon'      => 'size-5',
+    'icon'      => 'size-4',
     'icon_only' => 'p-1',
-    'only_icon' => 'size-5',
+    'only_icon' => 'size-4',
   ],
 ];
 $tone          = isset($tones['outline'][$tone ?? '']) ? $tone : 'neutral';

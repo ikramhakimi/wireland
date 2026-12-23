@@ -84,18 +84,31 @@ $design_fields = [
   ],
 ];
 
+
+$design_select_rules = [
+  'do'   => [
+    'Use a select for one form value from a list.',
+    'Start with a prompt option, such as Choose a preference, until a value is chosen.',
+    'Use radios instead when there are only a few options and all of them should stay visible.',
+  ],
+  'dont' => [
+    'Use a select for actions or navigation; use a dropdown.',
+    'Preselect a value the person has not confirmed.',
+  ],
+];
 ?>
-<section id="design-select" aria-labelledby="design-select-title" class="section border-t border-line">
+<section id="design-select" aria-labelledby="design-select-title"
+  class="design-section py-10 border-t border-line scroll-mt-6 js-component-design-section">
   <?php component('components/design/section-header', [
     'id'          => 'design-select',
     'title'       => 'Select',
-    'description' => 'Use selects to choose one value from a list. Show a clear prompt before a choice is made '
-                   . 'and keep the selected value visible.',
+    'description' => 'Use selects to choose one value from a list. Show a clear prompt before a choice is made and '
+                   . 'keep the selected value visible.',
     'sources'     => ['views/components/forms/field.php'],
   ]); ?>
-  <div class="section-content grid gap-10 mt-6 leading-relaxed">
-    <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">Select States</h3>
+  <div class="section-content grid gap-8 mt-8">
+    <div class="section-demo grid gap-6 p-8 rounded-control border border-line bg-surface js-component-design-demo">
+      <h3 class="section-demo-title text-xl font-semibold color-strong">Select States</h3>
       <div class="form-examples grid gap-6 md:grid-cols-2">
         <div class="form-example">
           <h4 class="form-example-title mb-3 font-medium color-default">Empty Prompt</h4>
@@ -121,6 +134,10 @@ $design_fields = [
           ])); ?>
         </div>
       </div>
+    </div>
+    <div class="section-demo grid gap-6 p-8 rounded-control border border-line bg-surface js-component-design-demo">
+      <h3 class="section-demo-title text-xl font-semibold color-strong">Do &amp; Don&rsquo;t</h3>
+      <?php component('components/design/guide-rules', $design_select_rules); ?>
     </div>
   </div>
 </section>

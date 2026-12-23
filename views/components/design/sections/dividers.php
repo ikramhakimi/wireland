@@ -146,7 +146,8 @@ $design_divider_steps_list = [
 ];
 
 ?>
-<section id="design-dividers" aria-labelledby="design-dividers-title" class="section border-t border-line">
+<section id="design-dividers" aria-labelledby="design-dividers-title"
+  class="design-section py-10 border-t border-line scroll-mt-6 js-component-design-section">
   <?php component('components/design/section-header', [
     'id'          => 'design-dividers',
     'title'       => 'Dividers',
@@ -154,9 +155,9 @@ $design_divider_steps_list = [
                    . 'keep the space on both sides equal, and pick the weight by level.',
     'sources'     => ['assets/css/foundations.css', 'docs/conventions-classes.md'],
   ]); ?>
-  <div class="section-content grid gap-10 mt-6 leading-relaxed">
-    <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">Divider Types</h3>
+  <div class="section-content grid gap-8 mt-8">
+    <div class="section-demo grid gap-6 p-8 rounded-control border border-line bg-surface js-component-design-demo">
+      <h3 class="section-demo-title text-xl font-semibold color-strong">Divider Types</h3>
       <div class="divider-densities grid gap-4 sm:grid-cols-3">
         <?php foreach ($design_divider_densities as $design_density): ?>
           <div class="divider-density p-4 rounded-panel bg-surface-subtle">
@@ -165,12 +166,12 @@ $design_divider_steps_list = [
           </div>
         <?php endforeach; ?>
       </div>
-      <p class="divider-legend flex items-center gap-2 mt-6 text-sm color-default">
+      <p class="divider-legend flex items-center gap-2 text-sm color-default">
         <span aria-hidden="true" class="size-4 rounded-inset bg-primary-surface"></span>
         Space on each side of the line. Keep one density per screen.
       </p>
 
-      <div class="type-specimens mt-4 divide-y divide-line">
+      <div class="type-specimens divide-y divide-line">
         <?php foreach ($design_divider_types as $design_divider): ?>
           <div class="type-specimen grid gap-6 py-8
             lg:grid-cols-4">
@@ -226,8 +227,8 @@ $design_divider_steps_list = [
       </div>
     </div>
 
-    <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">Horizontal</h3>
+    <div class="section-demo grid gap-6 p-8 rounded-control border border-line bg-surface js-component-design-demo">
+      <h3 class="section-demo-title text-xl font-semibold color-strong">Horizontal</h3>
       <div class="divider-examples grid gap-8 md:grid-cols-2">
         <figure class="divider-example">
           <div class="p-6 rounded-panel border border-line bg-surface">
@@ -294,8 +295,8 @@ $design_divider_steps_list = [
       </div>
     </div>
 
-    <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">Vertical</h3>
+    <div class="section-demo grid gap-6 p-8 rounded-control border border-line bg-surface js-component-design-demo">
+      <h3 class="section-demo-title text-xl font-semibold color-strong">Vertical</h3>
       <div class="divider-examples grid gap-8 md:grid-cols-2">
         <figure class="divider-example">
           <div class="grid grid-cols-3 py-5 rounded-panel border border-line bg-surface divide-x divide-line">
@@ -332,13 +333,13 @@ $design_divider_steps_list = [
       </div>
     </div>
 
-    <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">Applying Dividers</h3>
+    <div class="section-demo grid gap-6 p-8 rounded-control border border-line bg-surface js-component-design-demo">
+      <h3 class="section-demo-title text-xl font-semibold color-strong">Applying Dividers</h3>
       <?php component('components/design/guide-steps', ['steps' => $design_divider_steps]); ?>
     </div>
 
-    <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">
+    <div class="section-demo grid gap-6 p-8 rounded-control border border-line bg-surface js-component-design-demo">
+      <h3 class="section-demo-title text-xl font-semibold color-strong">
         Do &amp; Don&rsquo;t
       </h3>
       <div class="guide-pairs grid gap-6">

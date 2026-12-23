@@ -1,10 +1,23 @@
-// Design navigation: close the shared mobile drawer when a section link is selected.
-// Required hook: .js-component-dashboard-drawer (provided by the design shell).
+// Design navigation: open and close the mobile drawer, and close it when a section link is selected.
+// Required hooks: .js-component-dashboard-drawer (dialog), .js-component-dashboard-open and
+// .js-component-dashboard-close (buttons), all provided by layout-design.php.
 (() => {
   const drawer = document.querySelector('.js-component-dashboard-drawer');
-  if (!drawer) return;
+  if (!drawer || typeof drawer.showModal !== 'function') return;
+
+  document.querySelectorAll('.js-component-dashboard-open').forEach((button) => {
+    button.setAttribute('aria-haspopup', 'dialog');
+    button.addEventListener('click', () => drawer.showModal());
+  });
+  drawer.querySelectorAll('.js-component-dashboard-close').forEach((button) => {
+    button.addEventListener('click', () => drawer.close());
+  });
 
   drawer.addEventListener('click', (event) => {
+    if (event.target === drawer) {
+      drawer.close();
+      return;
+    }
     if (!(event.target instanceof Element)) return;
     const link = event.target.closest('a[href^="#"]');
     if (!link || !drawer.open) return;
@@ -20,6 +33,70 @@
   });
 })();
 
+
+// Design scrollspy: mark the sidebar link of the section at the top of the viewport with aria-current="true".
+// Required hooks: .js-component-design-nav (both sidebars) with a[href^="#design-"] links to section ids.
+(() => {
+  const links = Array.from(document.querySelectorAll('.js-component-design-nav a[href^="#design-"]'));
+  if (!links.length || !('IntersectionObserver' in window)) return;
+
+  const sections = Array.from(new Set(links.map((link) => link.hash.slice(1))))
+    .map((id) => document.getElementById(id))
+    .filter(Boolean);
+  const visible = new Set();
+  let currentId = '';
+
+  const setCurrent = (id) => {
+    if (id === currentId) return;
+    currentId = id;
+    links.forEach((link) => {
+      if (link.hash.slice(1) === id) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) visible.add(entry.target);
+      else visible.delete(entry.target);
+    });
+    const first = sections.find((section) => visible.has(section));
+    if (first) setCurrent(first.id);
+  }, { rootMargin: '0px 0px -70% 0px' });
+
+  sections.forEach((section) => observer.observe(section));
+})();
+
+// Design demo anchors: give each demo an id from its section id and title, and turn the title into a link.
+// Required hooks: .js-component-design-section[id] containing .js-component-design-demo boxes; the demo title is
+// the box's own h3 (direct child, or inside its direct header child).
+(() => {
+  const slugify = (text) => text.toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const usedIds = new Set(Array.from(document.querySelectorAll('[id]'), (element) => element.id));
+
+  document.querySelectorAll('.js-component-design-section[id] .js-component-design-demo').forEach((demo) => {
+    const title = demo.querySelector(':scope > h3, :scope > header > h3');
+    const section = demo.closest('.js-component-design-section');
+    if (!title || !section || demo.id || title.querySelector('a')) return;
+
+    const base = `${section.id}-${slugify(title.textContent)}`;
+    let id = base;
+    for (let index = 2; usedIds.has(id); index += 1) id = `${base}-${index}`;
+    usedIds.add(id);
+    demo.id = id;
+    demo.classList.add('scroll-mt-24');
+
+    const link = document.createElement('a');
+    link.href = `#${id}`;
+    link.className = 'section-demo-anchor hover:underline underline-offset-4 '
+      + 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus';
+    link.append(...title.childNodes);
+    title.append(link);
+  });
+
+  const target = window.location.hash && document.getElementById(window.location.hash.slice(1));
+  if (target && target.classList.contains('section-demo')) target.scrollIntoView();
+})();
 
 // Design pagination: switch local example pages and keep current/disabled states in sync.
 // Required hooks: .js-component-design-pagination and its -panel, -page, -previous, -next descendants.

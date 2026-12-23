@@ -10,14 +10,12 @@ $design_sections = require __DIR__ . '/../../includes/design-sections.php';
 ?>
 <div class="design-page font-sans color-default">
   <div class="design-container">
-    <header class="design-header max-w-3xl">
-      <p class="design-eyebrow text-sm font-medium color-muted">Wireland / Design reference</p>
-      <h1 class="design-title mt-4 text-4xl font-semibold leading-tight text-pretty color-strong sm:text-5xl">
-        One visual language.<br>Every experience.
-      </h1>
-      <p class="design-description mt-5 text-base leading-7 text-pretty">
-        Shared foundations and component examples for the website, Client, Doctor, and Admin dashboards.
-        This is the starting reference; additional variants and interactions will be documented as they are defined.
+    <header class="design-header max-w-3xl pt-5 pb-10">
+      <p class="design-eyebrow text-sm font-medium color-muted">Wireland</p>
+      <h1 class="design-title mt-1 text-title-lg font-semibold text-pretty color-strong">Design Reference</h1>
+      <p class="design-description mt-3 leading-relaxed text-pretty">
+        Tokens, components and usage rules for the website and the Client, Doctor and Admin dashboards.
+        Each section shows the supported sizes, variants and states, with the source file to reuse.
       </p>
     </header>
 

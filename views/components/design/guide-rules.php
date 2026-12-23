@@ -2,8 +2,9 @@
 
 /**
  * Component: Design guide rules
- * Purpose: Side-by-side "Do" and "Don't" lists for a /design foundation section.
- * Structure: Two columns from sm; each item has a check (do) or cross (don't) icon.
+ * Purpose: Side-by-side "Do" and "Don't" lists for a /design foundation or component section.
+ * Structure: Two columns from sm; each item has a check (do) or cross (don't) icon. No outer margin: place it in
+ *            a grid demo (gap-6), usually the last demo of a section, titled "Do &amp; Don&rsquo;t".
  * Data: do (list of plain-text rules), dont (list of plain-text rules).
  */
 $rule_groups = [
@@ -12,7 +13,7 @@ $rule_groups = [
 ];
 
 ?>
-<div class="guide-rules grid gap-6 mt-10 sm:grid-cols-2">
+<div class="guide-rules grid gap-6 sm:grid-cols-2">
   <?php foreach ($rule_groups as $rule_type => $rules): ?>
     <div class="guide-rule-group">
       <h4 class="guide-rule-title font-medium color-strong"><?= $rule_type === 'do' ? 'Do' : 'Don&rsquo;t'; ?></h4>

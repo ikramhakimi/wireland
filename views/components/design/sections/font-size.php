@@ -39,23 +39,26 @@ $design_font_size_rules = [
 ];
 
 ?>
-<section id="design-font-size" aria-labelledby="design-font-size-title" class="section border-t border-line">
+<section id="design-font-size" aria-labelledby="design-font-size-title"
+  class="design-section py-10 border-t border-line scroll-mt-6 js-component-design-section">
   <?php component('components/design/section-header', [
     'id'          => 'design-font-size',
     'title'       => 'Font Size',
     'description' => 'Choose a size that matches the role of the text. Use a responsive title when a heading '
-                   . 'should grow on desktop; use a fixed size when the text sits inside a component with a '
-                   . 'fixed layout.',
+                   . 'should grow on desktop; use a fixed size when the text sits inside a component with a fixed '
+                   . 'layout.',
     'sources'     => ['assets/css/foundations.css'],
   ]); ?>
-  <div class="section-content grid gap-10 mt-6 leading-relaxed">
-    <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">Responsive Titles</h3>
-      <p class="foundation-note max-w-3xl mt-3">
-        Title tokens switch size at md, so one class covers mobile and desktop. Use them for page, section, and
-        content headings. Each size utility includes its line-height; keep font weight separate.
-      </p>
-      <div class="type-specimens mt-5 divide-y divide-line">
+  <div class="section-content grid gap-8 mt-8">
+    <div class="section-demo grid gap-6 p-8 rounded-control border border-line bg-surface js-component-design-demo">
+      <header class="section-demo-header">
+        <h3 class="section-demo-title text-xl font-semibold color-strong">Responsive Titles</h3>
+        <p class="section-demo-description max-w-3xl mt-2 leading-relaxed color-default">
+          Title tokens switch size at md, so one class covers mobile and desktop. Use them for page, section, and
+          content headings. Each size utility includes its line-height; keep font weight separate.
+        </p>
+      </header>
+      <div class="type-specimens divide-y divide-line">
         <div class="type-specimen grid gap-4 py-6
           md:grid-cols-3">
           <div class="type-details min-w-0">
@@ -99,15 +102,17 @@ $design_font_size_rules = [
       </div>
     </div>
 
-    <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">Fixed Sizes</h3>
-      <p class="foundation-note max-w-3xl mt-3">
-        Fixed sizes stay the same at every breakpoint. The site and the app use a denser scale than Tailwind's
-        default: base is 14px, sm 12px, xs 10px and lg 16px. Use text-xl and text-lg for component headings and
-        emphasised labels. Body text inherits text-base; there is no text-body token. Line heights sit on the 4px
-        grid; see Line Height for reading text.
-      </p>
-      <div class="type-specimens mt-5 divide-y divide-line">
+    <div class="section-demo grid gap-6 p-8 rounded-control border border-line bg-surface js-component-design-demo">
+      <header class="section-demo-header">
+        <h3 class="section-demo-title text-xl font-semibold color-strong">Fixed Sizes</h3>
+        <p class="section-demo-description max-w-3xl mt-2 leading-relaxed color-default">
+          Fixed sizes stay the same at every breakpoint. The site and the app use a denser scale than Tailwind's
+          default: base is 14px, sm 12px, xs 10px and lg 16px. Use text-xl and text-lg for component headings and
+          emphasised labels. Body text inherits text-base; there is no text-body token. Line heights sit on the 4px
+          grid; see Line Height for reading text.
+        </p>
+      </header>
+      <div class="type-specimens divide-y divide-line">
         <div class="type-specimen grid gap-4 py-6
           md:grid-cols-3">
           <div class="type-details min-w-0">
@@ -177,13 +182,13 @@ $design_font_size_rules = [
       </div>
     </div>
 
-    <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">Choosing a Size</h3>
+    <div class="section-demo grid gap-6 p-8 rounded-control border border-line bg-surface js-component-design-demo">
+      <h3 class="section-demo-title text-xl font-semibold color-strong">Choosing a Size</h3>
       <?php component('components/design/guide-steps', ['steps' => $design_font_size_steps]); ?>
     </div>
 
-    <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">
+    <div class="section-demo grid gap-6 p-8 rounded-control border border-line bg-surface js-component-design-demo">
+      <h3 class="section-demo-title text-xl font-semibold color-strong">
         Do &amp; Don&rsquo;t
       </h3>
       <div class="guide-pairs grid gap-6">

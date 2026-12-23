@@ -162,21 +162,24 @@ $design_color_rules = [
 ];
 
 ?>
-<section id="design-colors" aria-labelledby="design-colors-title" class="section border-t border-line">
+<section id="design-colors" aria-labelledby="design-colors-title"
+  class="design-section py-10 border-t border-line scroll-mt-6 js-component-design-section">
   <?php component('components/design/section-header', [
     'id'          => 'design-colors',
     'title'       => 'Colors',
-    'description' => 'Choose colors by purpose: backgrounds, text, actions, and messages. Pair status colors '
-                   . 'with clear text so meaning does not depend on color alone.',
+    'description' => 'Choose colors by purpose: backgrounds, text, actions, and messages. Pair status colors with '
+                   . 'clear text so meaning does not depend on color alone.',
     'sources'     => ['assets/css/foundations.css', 'views/components/badge.php', 'views/components/alert.php'],
   ]); ?>
-  <div class="section-content grid gap-10 mt-6 leading-relaxed">
-    <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">Neutral Palette</h3>
-      <p class="foundation-description mt-2">
-        Surfaces and lines. Use the code label as the class reference; never the raw zinc shade.
-      </p>
-      <div class="color-swatches grid grid-cols-2 gap-3 mt-5 sm:grid-cols-3 lg:grid-cols-6">
+  <div class="section-content grid gap-8 mt-8">
+    <div class="section-demo grid gap-6 p-8 rounded-control border border-line bg-surface js-component-design-demo">
+      <header class="section-demo-header">
+        <h3 class="section-demo-title text-xl font-semibold color-strong">Neutral Palette</h3>
+        <p class="section-demo-description max-w-3xl mt-2 leading-relaxed color-default">
+          Surfaces and lines. Use the code label as the class reference; never the raw zinc shade.
+        </p>
+      </header>
+      <div class="color-swatches grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
         <?php foreach ($design_neutral_colors as $color) : ?>
           <div class="swatch">
             <div class="swatch-color h-20 rounded-surface <?= e($color['class']); ?>"></div>
@@ -187,8 +190,8 @@ $design_color_rules = [
         <?php endforeach; ?>
       </div>
     </div>
-    <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">Action Palette</h3>
+    <div class="section-demo grid gap-6 p-8 rounded-control border border-line bg-surface js-component-design-demo">
+      <h3 class="section-demo-title text-xl font-semibold color-strong">Action Palette</h3>
       <div class="color-swatches grid grid-cols-2 gap-3 sm:grid-cols-3">
         <?php foreach ($design_action_colors as $color) : ?>
           <div class="swatch">
@@ -200,8 +203,8 @@ $design_color_rules = [
         <?php endforeach; ?>
       </div>
     </div>
-    <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">Status Palette</h3>
+    <div class="section-demo grid gap-6 p-8 rounded-control border border-line bg-surface js-component-design-demo">
+      <h3 class="section-demo-title text-xl font-semibold color-strong">Status Palette</h3>
       <div class="status-tones grid gap-8">
         <?php foreach ($design_status_tones as $tone) : ?>
           <div class="status-tone">
@@ -220,13 +223,13 @@ $design_color_rules = [
           </div>
         <?php endforeach; ?>
       </div>
-      <p class="section-demo-note mt-6 color-default">
+      <p class="section-demo-note max-w-3xl leading-relaxed color-default">
         Use the badge and alert components instead of combining these tokens by hand. For status text on light
         surfaces, use color-primary, color-positive, color-warning, or color-negative.
       </p>
     </div>
-    <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">Chart Palette</h3>
+    <div class="section-demo grid gap-6 p-8 rounded-control border border-line bg-surface js-component-design-demo">
+      <h3 class="section-demo-title text-xl font-semibold color-strong">Chart Palette</h3>
       <div class="color-swatches grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
         <?php foreach ($design_chart_colors as $color) : ?>
           <div class="swatch">
@@ -237,17 +240,17 @@ $design_color_rules = [
           </div>
         <?php endforeach; ?>
       </div>
-      <p class="section-demo-note mt-6 color-default">
+      <p class="section-demo-note max-w-3xl leading-relaxed color-default">
         Gridlines use border-line. Pair series colors with labels or a legend.
       </p>
     </div>
-    <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">Applying Color</h3>
+    <div class="section-demo grid gap-6 p-8 rounded-control border border-line bg-surface js-component-design-demo">
+      <h3 class="section-demo-title text-xl font-semibold color-strong">Applying Color</h3>
       <?php component('components/design/guide-steps', ['steps' => $design_color_steps]); ?>
     </div>
 
-    <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">
+    <div class="section-demo grid gap-6 p-8 rounded-control border border-line bg-surface js-component-design-demo">
+      <h3 class="section-demo-title text-xl font-semibold color-strong">
         Do &amp; Don&rsquo;t
       </h3>
       <div class="guide-pairs grid gap-6">

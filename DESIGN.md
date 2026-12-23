@@ -192,7 +192,7 @@ a component's typography, padding, radius or colors. Options in **bold** are the
 | Component | Options | Use | Demo |
 |---|---|---|---|
 | `card` | `title`, `description`, `header_icon`, `content`, `actions` (callables); size **`default`** 24px / `medium` 20px (form sections) / `compact` 16px (dense columns); radius `default`/`small`; `content_wrap`, `content_flush`, `actions_flush` | Standalone unit; flat, add `class => 'shadow-raised'` to lift | `card` |
-| `card-product` (+ `-horizontal`, `-compare`, `-cycle`, `-testimonial`, `-treatment`) | `name`, `href`, `image`, `price`, `base_price`, `pill`, `cart` | Shop and marketing cards; product grid: `shop-grid` in `views/pages/shop.php` | `card` |
+| `card-product` (+ `-horizontal`, `-compare`, `-cycle`, `-testimonial`, `-treatment`) | `name`, `href`, `image`, `price`, `base_price`, `pill`, `cart` | Shop and marketing cards; product grid: `shop-grid` in `views/pages/shop.php` | `card-patterns` |
 | `facts` | layout `inline`/**`grid`**/`rows`; `columns` 2/3; `text_size`, `value_tone` | Label–value pairs | `facts` |
 | `badge` | tone **`neutral`**/`info`/`attention`/`positive`/`negative`; variant **`outline`**/`solid` (counts); size **`sm`** 20 / `md` 24 / `lg` 28; `icon`, `icon_only`, `count` | Read-only status or category | `badge` |
 | `thumbnail` | type `avatar`/**`product`**; size `24/32/40/48/64/80/full`; `src`, `icon`, `label` | Avatars and product images | `thumbnail` |
@@ -213,7 +213,7 @@ a component's typography, padding, radius or colors. Options in **bold** are the
 
 | Component | Options | Use | Demo |
 |---|---|---|---|
-| `alert` | tone `neutral`/**`info`**/`attention`/`positive`/`negative`; `text` (omit for one line); `action` (button config); `role` only after a user action | Important messages | `alert` |
+| `alert` | tone `neutral`/**`info`**/`attention`/`positive`/`negative`; `text` (omit for one line); `action` (button config) or `link` (`label`, `href`; tone color); `dismissible` (info only, not errors); `role` only after a user action | Important messages | `alert` |
 | `progress` | `value`, `max`, `value_text`; tone `default`/`attention` | Progress bars | `progress` |
 | `empty-state` | `id`, `title`, `text`, `icon`, up to two `actions` | Empty list or page | `empty-state` |
 | Loading | `button` `loading`; skeletons with `tone-*` fills | Busy states | `loading` |

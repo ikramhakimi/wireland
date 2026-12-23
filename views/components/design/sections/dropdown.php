@@ -45,20 +45,20 @@ $design_dropdown_examples = [
 ];
 
 ?>
-<section id="design-dropdown" aria-labelledby="design-dropdown-title" class="section border-t border-line">
-  <header class="section-header">
-    <h2 id="design-dropdown-title" class="section-title text-title-md font-semibold color-strong">Dropdown</h2>
-    <p class="section-description mt-3 leading-relaxed">
-      Use dropdowns for actions and links. Open below or above the trigger, with automatic fallback when space is limited.
-      Use arrow keys, Home and End to navigate; Escape closes the menu and returns focus.
-      Set trigger_icon to replace the chevron, e.g. add-line for a Create menu. Use Select for form values. Demo actions only report your selection; they do not change records.
-    </p>
-    <p class="section-source mt-3 color-muted">
-      Source: <code>views/components/dropdown.php</code> · <code>assets/js/overlays.js</code>
-    </p>
-  </header>
-  <div class="section-content mt-6">
-    <div class="section-demo flex flex-wrap items-center gap-4 p-5 rounded-control border border-line bg-surface-muted">
+<section id="design-dropdown" aria-labelledby="design-dropdown-title"
+  class="design-section py-10 border-t border-line scroll-mt-6 js-component-design-section">
+  <?php component('components/design/section-header', [
+    'id'          => 'design-dropdown',
+    'title'       => 'Dropdown',
+    'description' => 'Use dropdowns for actions and links; use Select for form values. Opens below or above the '
+                   . 'trigger, with automatic fallback when space is limited. Arrow keys, Home and End navigate; '
+                   . 'Escape closes the menu and returns focus. Set `trigger_icon` to replace the chevron, such as '
+                   . '`add-line` for a Create menu. Demo actions only report your selection.',
+    'sources'     => ['views/components/dropdown.php', 'assets/js/overlays.js'],
+  ]); ?>
+  <div class="section-content grid gap-8 mt-8">
+    <div class="section-demo flex flex-wrap items-center gap-4 p-8 rounded-control border border-line bg-surface-muted
+      js-component-design-demo">
       <?php foreach ($design_dropdown_examples as $dropdown_config): ?>
         <?php component('dropdown', $dropdown_config); ?>
       <?php endforeach; ?>

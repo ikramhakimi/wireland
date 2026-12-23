@@ -48,41 +48,44 @@ $design_radius_rules = [
 ];
 
 ?>
-<section id="design-borders" aria-labelledby="design-borders-title" class="section border-t border-line">
+<section id="design-borders" aria-labelledby="design-borders-title"
+  class="design-section py-10 border-t border-line scroll-mt-6 js-component-design-section">
   <?php component('components/design/section-header', [
     'id'          => 'design-borders',
     'title'       => 'Borders & Radius',
-    'description' => 'Use borders to define edges and pick the corner radius by role, never by size. '
-                   . '12px (surface) is the largest radius; pills and circles use rounded-full. '
-                   . 'Nested elements go one step down: surface, panel, control, inset.',
+    'description' => 'Use borders to define edges and pick the corner radius by role, never by size. 12px '
+                   . '(surface) is the largest radius; pills and circles use rounded-full. Nested elements go one '
+                   . 'step down: surface, panel, control, inset.',
     'sources'     => ['assets/css/foundations.css', 'docs/radius-tokens.md'],
   ]); ?>
-  <div class="section-content grid gap-10 mt-6 leading-relaxed">
-    <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">
+  <div class="section-content grid gap-8 mt-8">
+    <div class="section-demo grid gap-6 p-8 rounded-control border border-line bg-surface js-component-design-demo">
+      <h3 class="section-demo-title text-xl font-semibold color-strong">
         Borders &amp; Radius
       </h3>
-      <div class="shape-examples grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-6">
-        <?php foreach ($design_radius_roles as $design_radius): ?>
-          <div class="shape-example">
-            <span class="shape-sample flex items-center justify-center h-16 px-4 font-medium color-strong
-              <?= $design_radius['class']; ?> border border-line-strong"><?= e($design_radius['label']); ?></span>
-            <code class="shape-code block mt-3 text-xs color-strong"><?= e($design_radius['class']); ?></code>
-            <p class="shape-value mt-1 text-xs color-muted"><?= e($design_radius['value']); ?></p>
-            <p class="shape-use mt-1 text-xs color-muted"><?= e($design_radius['use']); ?></p>
-          </div>
-        <?php endforeach; ?>
+      <div class="section-demo-body">
+        <div class="shape-examples grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-6">
+          <?php foreach ($design_radius_roles as $design_radius): ?>
+            <div class="shape-example">
+              <span class="shape-sample flex items-center justify-center h-16 px-4 font-medium color-strong
+                <?= $design_radius['class']; ?> border border-line-strong"><?= e($design_radius['label']); ?></span>
+              <code class="shape-code block mt-3 text-xs color-strong"><?= e($design_radius['class']); ?></code>
+              <p class="shape-value mt-1 text-xs color-muted"><?= e($design_radius['value']); ?></p>
+              <p class="shape-use mt-1 text-xs color-muted"><?= e($design_radius['use']); ?></p>
+            </div>
+          <?php endforeach; ?>
+        </div>
+        <code class="shape-code block mt-8 text-xs color-muted">border border-line-strong</code>
       </div>
-      <code class="shape-code block mt-8 text-xs color-muted">border border-line-strong</code>
     </div>
 
-    <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">Applying Radius</h3>
+    <div class="section-demo grid gap-6 p-8 rounded-control border border-line bg-surface js-component-design-demo">
+      <h3 class="section-demo-title text-xl font-semibold color-strong">Applying Radius</h3>
       <?php component('components/design/guide-steps', ['steps' => $design_radius_steps]); ?>
     </div>
 
-    <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">
+    <div class="section-demo grid gap-6 p-8 rounded-control border border-line bg-surface js-component-design-demo">
+      <h3 class="section-demo-title text-xl font-semibold color-strong">
         Do &amp; Don&rsquo;t
       </h3>
       <div class="guide-pairs grid gap-6">

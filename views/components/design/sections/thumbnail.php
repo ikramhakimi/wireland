@@ -24,7 +24,8 @@ $design_thumbnail_hover_items = [
 ];
 
 ?>
-<section id="design-thumbnails" aria-labelledby="design-thumbnails-title" class="section border-t border-line">
+<section id="design-thumbnails" aria-labelledby="design-thumbnails-title"
+  class="design-section py-10 border-t border-line scroll-mt-6 js-component-design-section">
   <?php component('components/design/section-header', [
     'id'          => 'design-thumbnails',
     'title'       => 'Thumbnails',
@@ -32,10 +33,10 @@ $design_thumbnail_hover_items = [
                    . 'same radius, background and icon tone, so pick a size instead of styling one by hand.',
     'sources'     => ['views/components/thumbnail.php'],
   ]); ?>
-  <div class="section-content grid gap-10 mt-6 leading-relaxed">
+  <div class="section-content grid gap-8 mt-8">
     <?php foreach ($design_thumbnail_examples as $design_example): ?>
-      <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-        <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">
+      <div class="section-demo grid gap-6 p-8 rounded-control border border-line bg-surface js-component-design-demo">
+        <h3 class="section-demo-title text-xl font-semibold color-strong">
           <?= e($design_example['title']); ?>
         </h3>
         <div class="section-demo-row flex flex-wrap items-end gap-6">
@@ -52,11 +53,11 @@ $design_thumbnail_hover_items = [
             </div>
           <?php endif; ?>
         </div>
-        <p class="section-demo-note mt-6 color-default"><?= e($design_example['note']); ?></p>
+        <p class="section-demo-note max-w-3xl leading-relaxed color-default"><?= e($design_example['note']); ?></p>
       </div>
     <?php endforeach; ?>
-    <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">Hover</h3>
+    <div class="section-demo grid gap-6 p-8 rounded-control border border-line bg-surface js-component-design-demo">
+      <h3 class="section-demo-title text-xl font-semibold color-strong">Hover</h3>
       <div class="section-demo-row grid gap-3 max-w-sm">
         <?php foreach ($design_thumbnail_hover_items as $design_item): ?>
           <a href="#design-thumbnails" class="group flex items-center gap-4 p-2 rounded-panel bg-surface color-strong">
@@ -72,7 +73,7 @@ $design_thumbnail_hover_items = [
           </a>
         <?php endforeach; ?>
       </div>
-      <p class="section-demo-note mt-6 color-default">
+      <p class="section-demo-note max-w-3xl leading-relaxed color-default">
         Set hover to true when the thumbnail sits inside a link or card. The parent needs the group class, so the
         thumbnail darkens when anywhere on the row is hovered.
       </p>

@@ -71,8 +71,24 @@ $button_icon_examples = [
   ],
 ];
 
+
+$design_button_rules = [
+  'do'   => [
+    'Use one primary button for the main action in a view; use secondary or default for the rest.',
+    'Set element to a with an href for navigation, and button for actions on the page.',
+    'Give icon-only buttons a label; it becomes the accessible name and the native tooltip.',
+    'Use loading while an action runs; it keeps the label and the width.',
+  ],
+  'dont' => [
+    'Place two primary buttons side by side.',
+    'Use ghost for a main action; it is for quiet row actions.',
+    'Override button padding, radius, colors or font size with extra classes.',
+    'Disable a button without saying nearby what the person needs to do.',
+  ],
+];
 ?>
-<section id="design-buttons" aria-labelledby="design-buttons-title" class="section border-t border-line">
+<section id="design-buttons" aria-labelledby="design-buttons-title"
+  class="design-section py-10 border-t border-line scroll-mt-6 js-component-design-section">
   <?php component('components/design/section-header', [
     'id'          => 'design-buttons',
     'title'       => 'Buttons',
@@ -80,11 +96,12 @@ $button_icon_examples = [
                    . 'action, and show when a button is disabled or loading.',
     'sources'     => ['views/components/button.php'],
   ]); ?>
-  <div class="section-content grid gap-10 mt-6 leading-relaxed">
+  <div class="section-content grid gap-8 mt-8">
     <?php foreach ($button_colors as $button_color => $button_color_label): ?>
-      <section class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-        <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong"><?= e($button_color_label); ?></h3>
-        <div class="button-sizes grid gap-10 mt-5">
+      <section class="section-demo grid gap-6 p-8 rounded-control border border-line bg-surface
+        js-component-design-demo">
+        <h3 class="section-demo-title text-xl font-semibold color-strong"><?= e($button_color_label); ?></h3>
+        <div class="button-sizes grid gap-10">
           <?php foreach ($button_sizes as $button_size => $button_size_label): ?>
             <section class="button-size" aria-label="<?= e($button_color_label . ' / ' . $button_size_label); ?>">
               <h4 class="button-size-title font-medium color-default"><?= e($button_size_label); ?></h4>
@@ -101,12 +118,14 @@ $button_icon_examples = [
         </div>
       </section>
     <?php endforeach; ?>
-    <section class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">Button Icon</h3>
-      <p class="section-demo-description mb-6 color-default">
-        Use the icon-only variant with an icon and a descriptive label. The label stays available to
-        screen readers and appears as a native tooltip.
-      </p>
+    <section class="section-demo grid gap-6 p-8 rounded-control border border-line bg-surface js-component-design-demo">
+      <header class="section-demo-header">
+        <h3 class="section-demo-title text-xl font-semibold color-strong">Button Icon</h3>
+        <p class="section-demo-description max-w-3xl mt-2 leading-relaxed color-default">
+          Use the icon-only variant with an icon and a descriptive label. The label stays available to
+          screen readers and appears as a native tooltip.
+        </p>
+      </header>
       <div class="button-sizes grid gap-10">
         <?php foreach ($button_sizes as $button_size => $button_size_label): ?>
           <section class="button-size" aria-label="<?= e('Button Icon / ' . $button_size_label); ?>">
@@ -127,5 +146,9 @@ $button_icon_examples = [
         <?php endforeach; ?>
       </div>
     </section>
+    <div class="section-demo grid gap-6 p-8 rounded-control border border-line bg-surface js-component-design-demo">
+      <h3 class="section-demo-title text-xl font-semibold color-strong">Do &amp; Don&rsquo;t</h3>
+      <?php component('components/design/guide-rules', $design_button_rules); ?>
+    </div>
   </div>
 </section>

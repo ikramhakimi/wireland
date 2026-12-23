@@ -23,13 +23,14 @@ $design_collapse_box = [
 
 ?>
 <section id="design-toggle-collapse" aria-labelledby="design-toggle-collapse-title"
-  class="section border-t border-line">
-  <header class="section-header">
-    <h2 id="design-toggle-collapse-title" class="section-title text-title-md font-semibold color-strong">Toggle Collapse</h2>
-    <p class="section-description mt-2 color-muted">Show or hide a content group with an optional count.</p>
-    <p class="section-source mt-3 color-default">Source: <code>views/components/toggle-collapse.php</code></p>
-  </header>
-  <div class="section-content grid gap-5 mt-6">
+  class="design-section py-10 border-t border-line scroll-mt-6 js-component-design-section">
+  <?php component('components/design/section-header', [
+    'id'          => 'design-toggle-collapse',
+    'title'       => 'Toggle Collapse',
+    'description' => 'Show or hide a content group with an optional count.',
+    'sources'     => ['views/components/toggle-collapse.php', 'assets/js/toggle-collapse.js'],
+  ]); ?>
+  <div class="section-content grid gap-8 mt-8">
     <div class="collapse-example">
       <div class="collapse-heading">
         <?php component('toggle-collapse', $design_collapse_expanded); ?>

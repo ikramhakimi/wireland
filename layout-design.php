@@ -12,6 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="<?= asset_url('assets/build/app.css'); ?>?v=<?= filemtime(__DIR__ . '/assets/build/app.css'); ?>">
   <script src="<?= asset_url('assets/js/toggle-collapse.js'); ?>?v=<?= filemtime(__DIR__ . '/assets/js/toggle-collapse.js'); ?>" defer></script>
+  <script src="<?= asset_url('assets/js/alert.js'); ?>?v=<?= filemtime(__DIR__ . '/assets/js/alert.js'); ?>" defer></script>
   <script src="<?= asset_url('assets/js/file-upload.js'); ?>?v=<?= filemtime(__DIR__ . '/assets/js/file-upload.js'); ?>" defer></script>
   <script src="<?= asset_url('assets/js/image-field.js'); ?>?v=<?= filemtime(__DIR__ . '/assets/js/image-field.js'); ?>" defer></script>
   <script src="<?= asset_url('assets/js/drawer.js'); ?>?v=<?= filemtime(__DIR__ . '/assets/js/drawer.js'); ?>" defer></script>
@@ -33,8 +34,22 @@
     <aside class="dashboard-sidebar hidden lg:fixed lg:inset-y-0 lg:left-0 lg:w-64 lg:block lg:overflow-y-auto">
       <?php component('components/design/sidebar', ['page_current' => $page_current ?? '']); ?>
     </aside>
+    <div class="design-topbar sticky top-0 z-20 flex-split gap-4 h-14 px-5 border-b border-line bg-surface-muted
+      lg:hidden">
+      <a href="<?= asset_url('design'); ?>" class="design-topbar-brand font-medium color-strong
+        focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">Design Reference</a>
+      <?php component('button', [
+        'label'         => 'Sections',
+        'element'       => 'button',
+        'size'          => 'small',
+        'color'         => 'default',
+        'icon'          => 'menu-line',
+        'icon_position' => 'start',
+        'aria_controls' => 'dashboard-navigation',
+        'js_hook'       => 'js-component-dashboard-open',
+      ]); ?>
+    </div>
     <main id="dashboard-content" tabindex="-1" class="dashboard-content min-w-0 max-w-6xl p-5 lg:ml-64">
-      <?php component('components/dashboard/header'); ?>
       <?= $content ?? ''; ?>
     </main>
   </div>
@@ -45,7 +60,7 @@
     <div class="drawer-controls flex justify-end px-3 pt-3">
       <button type="button" aria-label="Close navigation"
         class="drawer-close flex items-center justify-center size-11 rounded-panel color-strong
-          hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-focus js-component-dashboard-close">
+          hover:bg-tone-200 focus-visible:outline-2 focus-visible:outline-focus js-component-dashboard-close">
         <?php svg('close-line', 'drawer-icon size-5'); ?>
       </button>
     </div>

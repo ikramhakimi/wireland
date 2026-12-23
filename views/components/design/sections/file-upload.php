@@ -27,11 +27,15 @@ $design_image_field_existing = [
 ];
 
 ?>
-<section id="design-file-upload" aria-labelledby="design-file-upload-title" class="section border-t border-line">
-  <header class="section-header">
-    <h2 id="design-file-upload-title" class="section-title text-title-md font-semibold color-strong">File Upload</h2>
-    <p class="section-description mt-2 color-muted">Local selection, previews, removal and ordering. The consuming page handles saving or uploading.</p>
-  </header>
+<section id="design-file-upload" aria-labelledby="design-file-upload-title"
+  class="design-section py-10 border-t border-line scroll-mt-6 js-component-design-section">
+  <?php component('components/design/section-header', [
+    'id'          => 'design-file-upload',
+    'title'       => 'File Upload',
+    'description' => 'Local selection, previews, removal and ordering. The consuming page handles saving or '
+                   . 'uploading.',
+    'sources'     => ['views/components/forms/file-upload.php', 'assets/js/file-upload.js'],
+  ]); ?>
   <div class="upload-examples grid gap-8 mt-6">
     <div class="upload-example rounded-panel bg-surface p-5">
       <p class="upload-description mb-4 color-muted">Up to 4 images · JPEG, PNG or WebP · 1 MB each.</p>

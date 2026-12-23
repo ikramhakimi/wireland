@@ -120,24 +120,39 @@ $design_tabs_form = [
   ],
 ];
 
+
+$design_tabs_rules = [
+  'do'   => [
+    'Use tabs to switch between related panels or views at the same level.',
+    'Use links mode when each tab has its own URL.',
+    'Keep labels short; show item numbers with count.',
+    'Put the most useful panel first.',
+  ],
+  'dont' => [
+    'Use tabs for steps that must happen in order.',
+    'Animate the switch between panels.',
+    'Hide information the person needs to compare across panels.',
+  ],
+];
 ?>
-<section id="design-tabs" aria-labelledby="design-tabs-title" class="section border-t border-line">
+<section id="design-tabs" aria-labelledby="design-tabs-title"
+  class="design-section py-10 border-t border-line scroll-mt-6 js-component-design-section">
   <?php component('components/design/section-header', [
     'id'          => 'design-tabs',
     'title'       => 'Tabs',
     'description' => 'Use tabs to switch between related panels. Underline is the default; Segmented and Pill '
-                   . '(fully rounded) are optional variants. Choose default (14px, 40px tall) or small (12px, '
-                   . '32px tall). Tabs stay on one horizontally scrolling row. Use arrow keys, Home, and End '
-                   . 'to move between tabs. Set icon_before, icon_after, or count per item in either mode. '
-                   . 'Set marker to a background utility for a status square that doubles as a table legend. '
-                   . 'Set count_variant to plain for muted counts without a background. In panels mode, '
-                   . 'set split_at_divider with one divider_before item to align the second group to the end. '
-                   . 'Set full_width to stretch the row and give every tab the same width. Set mode to links '
-                   . 'when each tab is its own URL (items need href; the page renders the active view). '
-                   . 'Set tone to inverse for Underline tabs on a dark surface.',
+                   . '(fully rounded) are optional variants. Choose default (14px, 40px tall) or small (12px, 32px '
+                   . 'tall). Tabs stay on one horizontally scrolling row. Use arrow keys, Home, and End to move '
+                   . 'between tabs. Set icon_before, icon_after, or count per item in either mode. Set marker to a '
+                   . 'background utility for a status square that doubles as a table legend. Set count_variant to '
+                   . 'plain for muted counts without a background. In panels mode, set split_at_divider with one '
+                   . 'divider_before item to align the second group to the end. Set full_width to stretch the row '
+                   . 'and give every tab the same width. Set mode to links when each tab is its own URL (items '
+                   . 'need href; the page renders the active view). Set tone to inverse for Underline tabs on a '
+                   . 'dark surface.',
     'sources'     => ['views/components/tabs.php'],
   ]); ?>
-  <div class="section-content grid gap-10 mt-6 leading-relaxed">
+  <div class="section-content grid gap-8 mt-8">
     <?php foreach ($design_tab_examples as $tab_example): ?>
       <?php
 
@@ -149,13 +164,12 @@ $design_tabs_form = [
       ];
 
       ?>
-      <div class="section-demo p-10 text-base
-        rounded-control border border-line bg-surface
-        js-component-design-tabs-demo">
-        <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">
+      <div class="section-demo grid gap-6 p-8 rounded-control border border-line bg-surface
+        js-component-design-demo js-component-design-tabs-demo">
+        <h3 class="section-demo-title text-xl font-semibold color-strong">
           <?= e($tab_example['title']); ?>
         </h3>
-        <div class="tabs-demo-controls grid gap-4 mb-6
+        <div class="tabs-demo-controls grid gap-4
           sm:grid-cols-3">
           <?php foreach ($design_tab_controls as $control_key => $control_config): ?>
             <?php component('forms/field', array_merge($control_config, [
@@ -174,22 +188,26 @@ $design_tabs_form = [
         </div>
       </div>
     <?php endforeach; ?>
-    <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-4 text-title-sm font-semibold color-strong">Links, Inverse</h3>
-      <p class="section-demo-description mb-6 color-muted">
-        Links mode with tone inverse, as in the app header: one URL per view, the current view marked with
-        aria-current. Inverse is Underline only; the dark surface edge replaces the divider.
-      </p>
+    <div class="section-demo grid gap-6 p-8 rounded-control border border-line bg-surface js-component-design-demo">
+      <header class="section-demo-header">
+        <h3 class="section-demo-title text-xl font-semibold color-strong">Links, Inverse</h3>
+        <p class="section-demo-description max-w-3xl mt-2 leading-relaxed color-default">
+          Links mode with tone inverse, as in the app header: one URL per view, the current view marked with
+          aria-current. Inverse is Underline only; the dark surface edge replaces the divider.
+        </p>
+      </header>
       <div class="tabs-demo-inverse px-6 pt-4 rounded-control bg-surface-inverse-strong">
         <?php component('tabs', $design_tabs_inverse); ?>
       </div>
     </div>
-    <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-4 text-title-sm font-semibold color-strong">Form Panels</h3>
-      <p class="section-demo-description mb-6 color-muted">
-        Pass content to render fields in a panel. All panels submit with one form. On submit, the panel with
-        the first missing required field opens.
-      </p>
+    <div class="section-demo grid gap-6 p-8 rounded-control border border-line bg-surface js-component-design-demo">
+      <header class="section-demo-header">
+        <h3 class="section-demo-title text-xl font-semibold color-strong">Form Panels</h3>
+        <p class="section-demo-description max-w-3xl mt-2 leading-relaxed color-default">
+          Pass content to render fields in a panel. All panels submit with one form. On submit, the panel with
+          the first missing required field opens.
+        </p>
+      </header>
       <form method="dialog" class="tabs-demo-form">
         <?php component('tabs', $design_tabs_form); ?>
         <?php component('button', [
@@ -199,6 +217,10 @@ $design_tabs_form = [
           'color'   => 'primary',
         ]); ?>
       </form>
+    </div>
+    <div class="section-demo grid gap-6 p-8 rounded-control border border-line bg-surface js-component-design-demo">
+      <h3 class="section-demo-title text-xl font-semibold color-strong">Do &amp; Don&rsquo;t</h3>
+      <?php component('components/design/guide-rules', $design_tabs_rules); ?>
     </div>
   </div>
 </section>

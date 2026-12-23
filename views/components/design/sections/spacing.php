@@ -109,7 +109,8 @@ $design_spacing_rules = [
 ];
 
 ?>
-<section id="design-spacing" aria-labelledby="design-spacing-title" class="section border-t border-line">
+<section id="design-spacing" aria-labelledby="design-spacing-title"
+  class="design-section py-10 border-t border-line scroll-mt-6 js-component-design-section">
   <?php component('components/design/section-header', [
     'id'          => 'design-spacing',
     'title'       => 'Spacing & Layout',
@@ -117,9 +118,9 @@ $design_spacing_rules = [
                    . 'text, between UI elements and between media and text, vertically and horizontally.',
     'sources'     => ['assets/css/foundations.css', 'docs/handover-spacing-line-height.md'],
   ]); ?>
-  <div class="section-content grid gap-10 mt-6 leading-relaxed">
-    <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">Spacing Tiers</h3>
+  <div class="section-content grid gap-8 mt-8">
+    <div class="section-demo grid gap-6 p-8 rounded-control border border-line bg-surface js-component-design-demo">
+      <h3 class="section-demo-title text-xl font-semibold color-strong">Spacing Tiers</h3>
       <div class="spacing-tiers overflow-x-auto">
         <table class="w-full min-w-2xl text-left">
           <thead class="text-sm color-muted">
@@ -149,14 +150,14 @@ $design_spacing_rules = [
           </tbody>
         </table>
       </div>
-      <p class="section-demo-note mt-6 leading-normal color-default">
+      <p class="section-demo-note max-w-3xl leading-relaxed color-default">
         5 (20px) is kept for card padding (medium) and the container gutter. Padding follows the component: card
         p-6, p-5 or p-4 by size; controls by their CSS.
       </p>
     </div>
 
-    <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">Text Rhythm</h3>
+    <div class="section-demo grid gap-6 p-8 rounded-control border border-line bg-surface js-component-design-demo">
+      <h3 class="section-demo-title text-xl font-semibold color-strong">Text Rhythm</h3>
       <div class="text-rhythm grid gap-8 md:grid-cols-2">
         <div class="text-rhythm-sample p-6 rounded-panel border border-line">
           <p class="text-xs font-medium uppercase tracking-wide color-muted">Plan</p>
@@ -182,8 +183,8 @@ $design_spacing_rules = [
       </div>
     </div>
 
-    <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">UI Elements</h3>
+    <div class="section-demo grid gap-6 p-8 rounded-control border border-line bg-surface js-component-design-demo">
+      <h3 class="section-demo-title text-xl font-semibold color-strong">UI Elements</h3>
       <div class="spacing-ui grid gap-8 md:grid-cols-2">
         <div class="spacing-ui-example">
           <div class="grid gap-4 p-6 rounded-panel border border-line">
@@ -220,8 +221,8 @@ $design_spacing_rules = [
       </div>
     </div>
 
-    <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">Media and Text</h3>
+    <div class="section-demo grid gap-6 p-8 rounded-control border border-line bg-surface js-component-design-demo">
+      <h3 class="section-demo-title text-xl font-semibold color-strong">Media and Text</h3>
       <div class="spacing-media grid gap-6 sm:grid-cols-2">
         <?php foreach ($design_media_gaps as $design_media): ?>
           <div class="spacing-media-example">
@@ -250,28 +251,30 @@ $design_spacing_rules = [
       </div>
     </div>
 
-    <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">Container</h3>
-      <div class="layout-preview py-5 rounded-control border border-line bg-surface">
-        <div class="layout-container container">
-          <div class="layout-content p-5 rounded-control bg-surface-muted">
-            <p class="layout-label font-medium color-strong">Aligned Content</p>
-            <p class="layout-description mt-2 leading-relaxed color-default">
-              The container stays centered and fills the available space up to its maximum width.
-            </p>
+    <div class="section-demo grid gap-6 p-8 rounded-control border border-line bg-surface js-component-design-demo">
+      <h3 class="section-demo-title text-xl font-semibold color-strong">Container</h3>
+      <div class="section-demo-body">
+        <div class="layout-preview py-5 rounded-control border border-line bg-surface">
+          <div class="layout-container container">
+            <div class="layout-content p-5 rounded-control bg-surface-muted">
+              <p class="layout-label font-medium color-strong">Aligned Content</p>
+              <p class="layout-description mt-2 leading-relaxed color-default">
+                The container stays centered and fills the available space up to its maximum width.
+              </p>
+            </div>
           </div>
         </div>
+        <code class="layout-code block mt-4 text-xs color-muted">container / mx-auto max-w-6xl px-5 lg:px-0</code>
       </div>
-      <code class="layout-code block mt-4 text-xs color-muted">container / mx-auto max-w-6xl px-5 lg:px-0</code>
     </div>
 
-    <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">Applying Spacing</h3>
+    <div class="section-demo grid gap-6 p-8 rounded-control border border-line bg-surface js-component-design-demo">
+      <h3 class="section-demo-title text-xl font-semibold color-strong">Applying Spacing</h3>
       <?php component('components/design/guide-steps', ['steps' => $design_spacing_steps]); ?>
     </div>
 
-    <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">
+    <div class="section-demo grid gap-6 p-8 rounded-control border border-line bg-surface js-component-design-demo">
+      <h3 class="section-demo-title text-xl font-semibold color-strong">
         Do &amp; Don&rsquo;t
       </h3>
       <div class="guide-pairs grid gap-6">

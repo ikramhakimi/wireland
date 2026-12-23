@@ -34,20 +34,21 @@ $design_chip_examples = [
 ];
 
 ?>
-<section id="design-chips" aria-labelledby="design-chips-title" class="section border-t border-line">
+<section id="design-chips" aria-labelledby="design-chips-title"
+  class="design-section py-10 border-t border-line scroll-mt-6 js-component-design-section">
   <?php component('components/design/section-header', [
     'id'          => 'design-chips',
     'title'       => 'Chips',
     'description' => 'Use chips for short selections inside a form, such as the answers a doctor’s question is '
-                   . 'about or an applied filter. A removable chip is one button that removes its selection. '
-                   . 'Show several chips in a wrapping list. For read-only status or category labels, use a '
-                   . 'badge instead.',
+                   . 'about or an applied filter. A removable chip is one button that removes its selection. Show '
+                   . 'several chips in a wrapping list. For read-only status or category labels, use a badge '
+                   . 'instead.',
     'sources'     => ['views/components/chip.php'],
   ]); ?>
-  <div class="section-content grid gap-10 mt-6 leading-relaxed">
+  <div class="section-content grid gap-8 mt-8">
     <?php foreach ($design_chip_examples as $design_example): ?>
-      <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-        <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">
+      <div class="section-demo grid gap-6 p-8 rounded-control border border-line bg-surface js-component-design-demo">
+        <h3 class="section-demo-title text-xl font-semibold color-strong">
           <?= e($design_example['title']); ?>
         </h3>
         <ul class="section-demo-row flex flex-wrap gap-2" role="list">
@@ -55,7 +56,7 @@ $design_chip_examples = [
             <li><?php component('chip', $design_chip); ?></li>
           <?php endforeach; ?>
         </ul>
-        <p class="section-demo-note mt-6 color-default"><?= e($design_example['note']); ?></p>
+        <p class="section-demo-note max-w-3xl leading-relaxed color-default"><?= e($design_example['note']); ?></p>
       </div>
     <?php endforeach; ?>
   </div>

@@ -100,22 +100,25 @@ $design_layering_rules = [
 ];
 
 ?>
-<section id="design-grouping" aria-labelledby="design-grouping-title" class="section border-t border-line">
+<section id="design-grouping" aria-labelledby="design-grouping-title"
+  class="design-section py-10 border-t border-line scroll-mt-6 js-component-design-section">
   <?php component('components/design/section-header', [
     'id'          => 'design-grouping',
     'title'       => 'Layering & Grouping',
-    'description' => 'Surface, border, radius and padding move together as content nests. Group with the '
-                   . 'weakest signal that works: space, then heading, divider, fill and border box.',
+    'description' => 'Surface, border, radius and padding move together as content nests. Group with the weakest '
+                   . 'signal that works: space, then heading, divider, fill and border box.',
     'sources'     => ['docs/conventions-classes.md', 'views/components/design/grouping-sample.php'],
   ]); ?>
-  <div class="section-content grid gap-10 mt-6 leading-relaxed">
-    <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">Layering</h3>
-      <p class="foundation-description">
-        Surface, border, radius and padding move together. Each layer in changes the surface, drops one radius role
-        and drops one padding tier, so the corners stay parallel and every level reads as one step deeper.
-      </p>
-      <div class="layering-examples grid mt-6 divide-y divide-line">
+  <div class="section-content grid gap-8 mt-8">
+    <div class="section-demo grid gap-6 p-8 rounded-control border border-line bg-surface js-component-design-demo">
+      <header class="section-demo-header">
+        <h3 class="section-demo-title text-xl font-semibold color-strong">Layering</h3>
+        <p class="section-demo-description max-w-3xl mt-2 leading-relaxed color-default">
+          Surface, border, radius and padding move together. Each layer in changes the surface, drops one radius role
+          and drops one padding tier, so the corners stay parallel and every level reads as one step deeper.
+        </p>
+      </header>
+      <div class="layering-examples grid divide-y divide-line">
         <figure class="layering-example grid items-start gap-6 py-8 first:pt-0 last:pb-0 lg:grid-cols-2 lg:gap-10">
           <div class="layering-stage p-5 rounded-control bg-surface-muted">
             <div class="layering-panel grid gap-6 p-5 rounded-panel border border-line bg-surface">
@@ -199,13 +202,15 @@ $design_layering_rules = [
       </div>
     </div>
 
-    <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">Grouping Ladder</h3>
-      <p class="foundation-description">
-        The same two groups, five ways. Start at space and move up one step only when the step below does not
-        show which items belong together.
-      </p>
-      <ol class="grouping-steps grid mt-6 divide-y divide-line">
+    <div class="section-demo grid gap-6 p-8 rounded-control border border-line bg-surface js-component-design-demo">
+      <header class="section-demo-header">
+        <h3 class="section-demo-title text-xl font-semibold color-strong">Grouping Ladder</h3>
+        <p class="section-demo-description max-w-3xl mt-2 leading-relaxed color-default">
+          The same two groups, five ways. Start at space and move up one step only when the step below does not
+          show which items belong together.
+        </p>
+      </header>
+      <ol class="grouping-steps grid divide-y divide-line">
         <?php foreach ($design_grouping_steps as $design_step_index => $design_grouping_step): ?>
           <li class="grouping-step grid items-start gap-6 py-8 first:pt-0 last:pb-0 lg:grid-cols-2 lg:gap-10">
             <div inert>
@@ -223,7 +228,7 @@ $design_layering_rules = [
         <?php endforeach; ?>
       </ol>
 
-      <div class="guide-pairs grid gap-6 mt-10">
+      <div class="guide-pairs grid gap-6">
         <div class="guide-pair grid gap-4 sm:grid-cols-2">
           <figure class="guide-example">
             <div aria-hidden="true" class="guide-example-stage h-40 p-6 rounded-control bg-surface-muted">

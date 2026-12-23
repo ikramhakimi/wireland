@@ -31,7 +31,7 @@ $overview_table_pages = [
 ];
 $tabs_pages           = ['assessments', 'treatments', 'ui-overview'];
 
-$scripts = array_merge(['toggle-collapse', 'file-upload', 'image-field'], $layout_scripts ?? []);
+$scripts = array_merge(['toggle-collapse', 'alert', 'file-upload', 'image-field'], $layout_scripts ?? []);
 if ($script_page === 'assessment-workflow') {
   $scripts[] = 'workflow-review';
 }

@@ -33,26 +33,40 @@ $design_drawer = [
   },
 ];
 
+
+$design_drawer_rules = [
+  'do'   => [
+    'Use a drawer for a preview or supporting details while the page stays in place.',
+    'Keep the header and any footer actions visible while the content scrolls.',
+  ],
+  'dont' => [
+    'Use a drawer for a decision that must block the flow; use a modal.',
+    'Move the main task of a page into a drawer.',
+    'Open a drawer over another dialog.',
+  ],
+];
 ?>
-<section id="design-drawer" aria-labelledby="design-drawer-title" class="section border-t border-line">
-  <header class="section-header">
-    <h2 id="design-drawer-title" class="section-title text-title-md font-semibold color-strong">Drawer</h2>
-    <p class="section-description mt-3 leading-relaxed">
-      Use a right-side drawer for a short preview while keeping the current page in place.
-      The header and optional footer stay visible while longer content scrolls.
-      Close with the close button, Escape, or the backdrop. Focus returns to the opening control.
-    </p>
-    <p class="section-source mt-3 color-muted">
-      Source: <code>views/components/drawer.php</code> · <code>assets/js/drawer.js</code>
-    </p>
-  </header>
-  <div class="section-content mt-6">
-    <div class="section-demo p-5 rounded-control border border-line bg-surface-muted">
+<section id="design-drawer" aria-labelledby="design-drawer-title"
+  class="design-section py-10 border-t border-line scroll-mt-6 js-component-design-section">
+  <?php component('components/design/section-header', [
+    'id'          => 'design-drawer',
+    'title'       => 'Drawer',
+    'description' => 'Use a right-side drawer for a short preview while keeping the current page in place. The '
+                   . 'header and optional footer stay visible while longer content scrolls. Close with the close '
+                   . 'button, Escape, or the backdrop. Focus returns to the opening control.',
+    'sources'     => ['views/components/drawer.php', 'assets/js/drawer.js'],
+  ]); ?>
+  <div class="section-content grid gap-8 mt-8">
+    <div class="section-demo p-8 rounded-control border border-line bg-surface-muted js-component-design-demo">
       <button type="button" aria-haspopup="dialog" aria-controls="design-preview-drawer"
         class="drawer-trigger button button-medium button-default js-component-drawer-open">
         <span class="button-label">Open Preview</span>
       </button>
       <?php component('drawer', $design_drawer); ?>
+    </div>
+    <div class="section-demo grid gap-6 p-8 rounded-control border border-line bg-surface js-component-design-demo">
+      <h3 class="section-demo-title text-xl font-semibold color-strong">Do &amp; Don&rsquo;t</h3>
+      <?php component('components/design/guide-rules', $design_drawer_rules); ?>
     </div>
   </div>
 </section>

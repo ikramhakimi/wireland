@@ -104,22 +104,37 @@ $design_badge_examples = [
   ],
 ];
 
+
+$design_badge_rules = [
+  'do'   => [
+    'Use a badge for a read-only status or category.',
+    'Start with neutral outline; add a tone only when the status carries meaning.',
+    'Use solid for counts.',
+    'Keep the label to one or two words that name the status.',
+  ],
+  'dont' => [
+    'Make a badge clickable; use a button or link.',
+    'Use a badge for a selection or applied filter; use a chip.',
+    'Rely on the tone alone to say what the status is.',
+  ],
+];
 ?>
-<section id="design-badges" aria-labelledby="design-badges-title" class="section border-t border-line">
+<section id="design-badges" aria-labelledby="design-badges-title"
+  class="design-section py-10 border-t border-line scroll-mt-6 js-component-design-section">
   <?php component('components/design/section-header', [
     'id'          => 'design-badges',
     'title'       => 'Badges',
-    'description' => 'Use badges for short category or status labels. Keep the wording brief and make the '
-                   . 'meaning clear without relying on color: the label always names the status, and an icon '
-                   . 'can support it. Outline is the default; Solid is for counts and labels that must stand '
-                   . 'out. Every badge uses rounded-control corners. Small is the default; Medium, Large, '
-                   . 'trailing icons and icon-only badges are opt-in.',
+    'description' => 'Use badges for short category or status labels. Keep the wording brief and make the meaning '
+                   . 'clear without relying on color: the label always names the status, and an icon can support '
+                   . 'it. Outline is the default; Solid is for counts and labels that must stand out. Every badge '
+                   . 'uses rounded-control corners. Small is the default; Medium, Large, trailing icons and '
+                   . 'icon-only badges are opt-in.',
     'sources'     => ['views/components/badge.php'],
   ]); ?>
-  <div class="section-content grid gap-10 mt-6 leading-relaxed">
+  <div class="section-content grid gap-8 mt-8">
     <?php foreach ($design_badge_examples as $design_example): ?>
-      <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-        <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">
+      <div class="section-demo grid gap-6 p-8 rounded-control border border-line bg-surface js-component-design-demo">
+        <h3 class="section-demo-title text-xl font-semibold color-strong">
           <?= e($design_example['title']); ?>
         </h3>
         <div class="section-demo-row flex flex-wrap items-center gap-3">
@@ -127,8 +142,12 @@ $design_badge_examples = [
             <?php component('badge', $design_badge); ?>
           <?php endforeach; ?>
         </div>
-        <p class="section-demo-note mt-6 color-default"><?= e($design_example['note']); ?></p>
+        <p class="section-demo-note max-w-3xl leading-relaxed color-default"><?= e($design_example['note']); ?></p>
       </div>
     <?php endforeach; ?>
+    <div class="section-demo grid gap-6 p-8 rounded-control border border-line bg-surface js-component-design-demo">
+      <h3 class="section-demo-title text-xl font-semibold color-strong">Do &amp; Don&rsquo;t</h3>
+      <?php component('components/design/guide-rules', $design_badge_rules); ?>
+    </div>
   </div>
 </section>

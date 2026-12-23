@@ -114,7 +114,8 @@ $design_motion_rules = [
 ];
 
 ?>
-<section id="design-motion" aria-labelledby="design-motion-title" class="section border-t border-line">
+<section id="design-motion" aria-labelledby="design-motion-title"
+  class="design-section py-10 border-t border-line scroll-mt-6 js-component-design-section">
   <?php component('components/design/section-header', [
     'id'          => 'design-motion',
     'title'       => 'Motion',
@@ -122,10 +123,11 @@ $design_motion_rules = [
                    . 'direction, keep it under 300ms, and plan the reduced-motion version first.',
     'sources'     => ['assets/css/foundations.css', 'docs/motion-tokens.md'],
   ]); ?>
-  <div class="section-content grid gap-10 mt-6 leading-relaxed">
-    <div class="section-demo p-10 text-base rounded-control border border-line bg-surface js-component-design-motion"
+  <div class="section-content grid gap-8 mt-8">
+    <div class="section-demo grid gap-6 p-8 rounded-control border border-line bg-surface
+      js-component-design-demo js-component-design-motion"
       data-open="false">
-      <div class="section-demo-header flex-split gap-4 -ml-5 -mt-5 mb-10">
+      <header class="section-demo-header flex-split gap-4">
         <h3 class="section-demo-title text-xl font-semibold color-strong">Duration Tiers</h3>
         <?php component('button', [
           'label'         => 'Play',
@@ -135,7 +137,7 @@ $design_motion_rules = [
           'icon_position' => 'start',
           'js_hook'       => 'js-component-design-motion-toggle',
         ]); ?>
-      </div>
+      </header>
       <div class="type-specimens divide-y divide-line">
         <?php foreach ($design_motion_tiers as $design_tier): ?>
           <div class="type-specimen grid gap-6 py-6 first:pt-0 last:pb-0
@@ -159,9 +161,10 @@ $design_motion_rules = [
       </div>
     </div>
 
-    <div class="section-demo p-10 text-base rounded-control border border-line bg-surface js-component-design-motion"
+    <div class="section-demo grid gap-6 p-8 rounded-control border border-line bg-surface
+      js-component-design-demo js-component-design-motion"
       data-open="false">
-      <div class="section-demo-header flex-split gap-4 -ml-5 -mt-5 mb-10">
+      <header class="section-demo-header flex-split gap-4">
         <h3 class="section-demo-title text-xl font-semibold color-strong">Easing Roles</h3>
         <?php component('button', [
           'label'         => 'Play',
@@ -171,8 +174,8 @@ $design_motion_rules = [
           'icon_position' => 'start',
           'js_hook'       => 'js-component-design-motion-toggle',
         ]); ?>
-      </div>
-      <p class="section-demo-note -mt-6 mb-8 leading-relaxed">
+      </header>
+      <p class="section-demo-note max-w-3xl leading-relaxed color-default">
         Every track runs at <code>duration-slow</code> so the curves can be compared.
       </p>
       <div class="type-specimens divide-y divide-line">
@@ -215,12 +218,14 @@ $design_motion_rules = [
       </div>
     </div>
 
-    <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">Recipes</h3>
-      <p class="section-demo-note -mt-6 mb-8 leading-relaxed">
-        Live versions of the common recipes. Overlays enter on the base or slow tier and leave one tier faster.
-        With reduced motion on, they fade instead of moving.
-      </p>
+    <div class="section-demo grid gap-6 p-8 rounded-control border border-line bg-surface js-component-design-demo">
+      <header class="section-demo-header">
+        <h3 class="section-demo-title text-xl font-semibold color-strong">Recipes</h3>
+        <p class="section-demo-description max-w-3xl mt-2 leading-relaxed color-default">
+          Live versions of the common recipes. Overlays enter on the base or slow tier and leave one tier faster.
+          With reduced motion on, they fade instead of moving.
+        </p>
+      </header>
       <div class="motion-recipes grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         <?php foreach ($design_motion_recipes as $design_recipe_key => $design_recipe): ?>
           <?php $design_recipe_toggle = in_array($design_recipe_key, ['dropdown', 'modal', 'drawer'], true); ?>
@@ -315,13 +320,13 @@ $design_motion_rules = [
       </div>
     </div>
 
-    <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">Applying Motion</h3>
+    <div class="section-demo grid gap-6 p-8 rounded-control border border-line bg-surface js-component-design-demo">
+      <h3 class="section-demo-title text-xl font-semibold color-strong">Applying Motion</h3>
       <?php component('components/design/guide-steps', ['steps' => $design_motion_steps]); ?>
     </div>
 
-    <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">
+    <div class="section-demo grid gap-6 p-8 rounded-control border border-line bg-surface js-component-design-demo">
+      <h3 class="section-demo-title text-xl font-semibold color-strong">
         Do &amp; Don&rsquo;t
       </h3>
       <?php component('components/design/guide-rules', $design_motion_rules); ?>

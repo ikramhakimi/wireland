@@ -31,26 +31,41 @@ $design_modal = [
   },
 ];
 
+
+$design_modal_rules = [
+  'do'   => [
+    'Use a modal for a short review or a decision.',
+    'Write a title that names the decision.',
+    'Put Cancel before the main action, and close the modal when either is chosen.',
+  ],
+  'dont' => [
+    'Put long forms or reading content in a modal; use a page or a drawer.',
+    'Open a modal on page load or over another dialog.',
+  ],
+];
 ?>
-<section id="design-modal" aria-labelledby="design-modal-title" class="section border-t border-line">
-  <header class="section-header">
-    <h2 id="design-modal-title" class="section-title text-title-md font-semibold color-strong">Modal</h2>
-    <p class="section-description mt-3 leading-relaxed">
-      Use a centered modal for a short review or decision. One size, with a maximum width of 32rem.
-      Close with the close button, Cancel, Escape, or the backdrop. Focus returns to the opening control.
-      Longer content scrolls while the header and optional footer stay visible. Open one dialog at a time.
-    </p>
-    <p class="section-source mt-3 color-muted">
-      Source: <code>views/components/modal.php</code> · <code>assets/js/modal.js</code>
-    </p>
-  </header>
-  <div class="section-content mt-6">
-    <div class="section-demo p-5 rounded-control border border-line bg-surface-muted">
+<section id="design-modal" aria-labelledby="design-modal-title"
+  class="design-section py-10 border-t border-line scroll-mt-6 js-component-design-section">
+  <?php component('components/design/section-header', [
+    'id'          => 'design-modal',
+    'title'       => 'Modal',
+    'description' => 'Use a centered modal for a short review or decision. One size, with a maximum width of '
+                   . '32rem. Close with the close button, Cancel, Escape, or the backdrop; focus returns to the '
+                   . 'opening control. Longer content scrolls while the header and optional footer stay visible. '
+                   . 'Open one dialog at a time.',
+    'sources'     => ['views/components/modal.php', 'assets/js/modal.js'],
+  ]); ?>
+  <div class="section-content grid gap-8 mt-8">
+    <div class="section-demo p-8 rounded-control border border-line bg-surface-muted js-component-design-demo">
       <button type="button" aria-haspopup="dialog" aria-controls="design-review-modal"
         class="modal-trigger button button-medium button-default js-component-modal-open">
         <span class="button-label">Open Modal</span>
       </button>
       <?php component('modal', $design_modal); ?>
+    </div>
+    <div class="section-demo grid gap-6 p-8 rounded-control border border-line bg-surface js-component-design-demo">
+      <h3 class="section-demo-title text-xl font-semibold color-strong">Do &amp; Don&rsquo;t</h3>
+      <?php component('components/design/guide-rules', $design_modal_rules); ?>
     </div>
   </div>
 </section>

@@ -56,18 +56,33 @@ $design_fields = [
   ],
 ];
 
+
+$design_input_rules = [
+  'do'   => [
+    'Give every field a visible label; use label_hidden only when the context names it, such as a finder.',
+    'Put format hints in helper text, not in the placeholder.',
+    'Show the error under the field and say how to fix it.',
+    'Use the small size only in compact toolbars and filters.',
+  ],
+  'dont' => [
+    'Use the placeholder as the label.',
+    'Mix default and small fields in one form.',
+    'Write raw input markup; render forms/field.',
+  ],
+];
 ?>
-<section id="design-input" aria-labelledby="design-input-title" class="section border-t border-line">
+<section id="design-input" aria-labelledby="design-input-title"
+  class="design-section py-10 border-t border-line scroll-mt-6 js-component-design-section">
   <?php component('components/design/section-header', [
     'id'          => 'design-input',
     'title'       => 'Input',
-    'description' => 'Use inputs for short, single-line values such as names, email addresses, and passwords. '
-                   . 'Keep filled, read-only, disabled, and error states easy to distinguish.',
+    'description' => 'Use inputs for short, single-line values such as names, email addresses, and passwords. Keep '
+                   . 'filled, read-only, disabled, and error states easy to distinguish.',
     'sources'     => ['views/components/forms/field.php'],
   ]); ?>
-  <div class="section-content grid gap-10 mt-6 leading-relaxed">
-    <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">Input States</h3>
+  <div class="section-content grid gap-8 mt-8">
+    <div class="section-demo grid gap-6 p-8 rounded-control border border-line bg-surface js-component-design-demo">
+      <h3 class="section-demo-title text-xl font-semibold color-strong">Input States</h3>
       <div class="form-examples grid gap-6 md:grid-cols-2">
         <div class="form-example">
           <h4 class="form-example-title mb-3 font-medium color-default">Default &amp; Required</h4>
@@ -105,6 +120,10 @@ $design_fields = [
           ])); ?>
         </div>
       </div>
+    </div>
+    <div class="section-demo grid gap-6 p-8 rounded-control border border-line bg-surface js-component-design-demo">
+      <h3 class="section-demo-title text-xl font-semibold color-strong">Do &amp; Don&rsquo;t</h3>
+      <?php component('components/design/guide-rules', $design_input_rules); ?>
     </div>
   </div>
 </section>

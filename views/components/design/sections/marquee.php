@@ -38,22 +38,21 @@ $design_marquees = [
 ];
 
 ?>
-<section id="design-marquee" aria-labelledby="design-marquee-title" class="section border-t border-line">
-  <header class="section-header">
-    <h2 id="design-marquee-title" class="section-title text-title-md font-semibold color-strong">Marquee</h2>
-    <p class="section-description mt-3 leading-relaxed">
-      Highlights scroll manually on mobile and autoplay on desktop. Testimonials autoplay on both.
-      Use Pause to stop autoplay or Previous and Next to browse items. Hover and keyboard focus pause motion;
-      reduced-motion preferences use manual scrolling.
-    </p>
-    <p class="section-source mt-3 color-muted">
-      Source: <code>views/components/marquee.php</code>
-    </p>
-  </header>
-  <div class="section-content grid gap-10 mt-6">
+<section id="design-marquee" aria-labelledby="design-marquee-title"
+  class="design-section py-10 border-t border-line scroll-mt-6 js-component-design-section">
+  <?php component('components/design/section-header', [
+    'id'          => 'design-marquee',
+    'title'       => 'Marquee',
+    'description' => 'Highlights scroll manually on mobile and autoplay on desktop; testimonials autoplay on both. '
+                   . 'Pause stops autoplay and Previous and Next browse items. Hover and keyboard focus pause '
+                   . 'motion; reduced-motion preferences use manual scrolling.',
+    'sources'     => ['views/components/marquee.php', 'assets/js/marquee.js'],
+  ]); ?>
+  <div class="section-content grid gap-8 mt-8">
     <?php foreach ($design_marquees as $marquee_config): ?>
-      <div class="section-demo min-w-0 p-5 rounded-control border border-line bg-surface-muted">
-        <h3 class="section-demo-title mb-5 text-title-sm font-semibold color-strong">
+      <div class="section-demo grid gap-6 min-w-0 p-8 rounded-control border border-line bg-surface-muted
+        js-component-design-demo">
+        <h3 class="section-demo-title text-xl font-semibold color-strong">
           <?= e($marquee_config['label']); ?>
         </h3>
         <?php component('marquee', $marquee_config); ?>

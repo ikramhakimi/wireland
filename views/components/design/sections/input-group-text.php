@@ -22,31 +22,31 @@ $input_group_text_examples = [
 
 ?>
 <section id="design-input-group-text" aria-labelledby="design-input-group-text-title"
-  class="section border-t border-line">
-  <header class="section-header">
-    <h2 id="design-input-group-text-title" class="section-title text-title-md font-semibold color-strong">Input Group Text</h2>
-    <p class="section-description mt-3 leading-relaxed">
-      Keep currency, units or reference values visible before or after an input. The surrounding text cannot be edited.
-    </p>
-    <p class="section-source mt-3">Source: <code>views/components/forms/input-group.php</code></p>
-  </header>
-  <div class="section-content grid gap-8 mt-6">
-    <div class="section-demo grid min-w-0 gap-8 p-5 rounded-control border border-line bg-surface-muted
-      sm:p-10">
+  class="design-section py-10 border-t border-line scroll-mt-6 js-component-design-section">
+  <?php component('components/design/section-header', [
+    'id'          => 'design-input-group-text',
+    'title'       => 'Input Group Text',
+    'description' => 'Keep currency, units or reference values visible before or after an input. The surrounding '
+                   . 'text cannot be edited.',
+    'sources'     => ['views/components/forms/input-group.php'],
+  ]); ?>
+  <div class="section-content grid gap-8 mt-8">
+    <div class="section-demo grid min-w-0 gap-8 p-8 rounded-control border border-line bg-surface-muted
+      js-component-design-demo">
       <?php foreach ($input_group_text_examples as $example): ?>
         <div class="input-group-example min-w-0 max-w-xl">
           <?php component('forms/input-group', $example); ?>
         </div>
       <?php endforeach; ?>
-      <p class="section-demo-note text-xs color-muted">
+      <p class="section-demo-note max-w-3xl leading-relaxed color-default">
         Set <code>before</code> for a prefix, <code>after</code> for a suffix, or both for combined.
         Only the input value is submitted; text stays visible while typing. Use short affixes.
         Add <code>'size' => 'small'</code> for a 32px group.
       </p>
     </div>
-    <div class="section-demo grid min-w-0 gap-8 p-5 rounded-control border border-line bg-surface-muted
-      sm:p-10">
-      <h3 class="section-demo-title text-title-sm font-semibold color-strong">Small (32 px)</h3>
+    <div class="section-demo grid gap-6 grid min-w-0 gap-8 p-8 rounded-control border border-line bg-surface-muted
+      js-component-design-demo">
+      <h3 class="section-demo-title text-xl font-semibold color-strong">Small (32 px)</h3>
       <?php foreach ($input_group_text_examples as $example): ?>
         <?php
 

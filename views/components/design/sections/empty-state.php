@@ -43,7 +43,8 @@ $design_empty_states = [
 ];
 
 ?>
-<section id="design-empty-states" aria-labelledby="design-empty-states-title" class="section border-t border-line">
+<section id="design-empty-states" aria-labelledby="design-empty-states-title"
+  class="design-section py-10 border-t border-line scroll-mt-6 js-component-design-section">
   <?php component('components/design/section-header', [
     'id'          => 'design-empty-states',
     'title'       => 'Empty States',
@@ -51,14 +52,14 @@ $design_empty_states = [
                    . 'offer one clear next step, or two when there are two real paths.',
     'sources'     => ['views/components/empty-state.php'],
   ]); ?>
-  <div class="section-content grid gap-10 mt-6 leading-relaxed">
+  <div class="section-content grid gap-8 mt-8">
     <?php foreach ($design_empty_states as $design_example): ?>
-      <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-        <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">
+      <div class="section-demo grid gap-6 p-8 rounded-control border border-line bg-surface js-component-design-demo">
+        <h3 class="section-demo-title text-xl font-semibold color-strong">
           <?= e($design_example['title']); ?>
         </h3>
         <?php component('empty-state', $design_example['data']); ?>
-        <p class="section-demo-note mt-6 color-default"><?= e($design_example['note']); ?></p>
+        <p class="section-demo-note max-w-3xl leading-relaxed color-default"><?= e($design_example['note']); ?></p>
       </div>
     <?php endforeach; ?>
   </div>

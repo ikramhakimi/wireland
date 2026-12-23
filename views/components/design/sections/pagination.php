@@ -42,20 +42,21 @@ $design_pages = [
 ];
 
 ?>
-<section id="design-pagination" aria-labelledby="design-pagination-title" class="section border-t border-line">
+<section id="design-pagination" aria-labelledby="design-pagination-title"
+  class="design-section py-10 border-t border-line scroll-mt-6 js-component-design-section">
   <?php component('components/design/section-header', [
     'id'          => 'design-pagination',
     'title'       => 'Pagination',
     'description' => 'Use pagination to move through a collection in smaller groups. Show the current page and '
-                   . 'disable Prev or Next when there are no more pages in that direction. '
-                   . 'On narrow screens, show the page position between Prev and Next. '
-                   . 'Use the small size (32 px) in compact table footers. The default size is medium (40 px). '
-                   . 'Pass guide_note to show the visible item range on the left, including for a single page.',
+                   . 'disable Prev or Next when there are no more pages in that direction. On narrow screens, show '
+                   . 'the page position between Prev and Next. Use the small size (32 px) in compact table '
+                   . 'footers. The default size is medium (40 px). Pass guide_note to show the visible item range '
+                   . 'on the left, including for a single page.',
     'sources'     => ['views/components/pagination.php', 'views/components/design/sections/pagination.php'],
   ]); ?>
-  <div class="section-content grid gap-10 mt-6 leading-relaxed">
-    <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">Small Pagination</h3>
+  <div class="section-content grid gap-8 mt-8">
+    <div class="section-demo grid gap-6 p-8 rounded-control border border-line bg-surface js-component-design-demo">
+      <h3 class="section-demo-title text-xl font-semibold color-strong">Small Pagination</h3>
       <div class="pagination-example js-component-design-pagination">
         <div class="pagination-content" aria-live="polite" aria-atomic="true">
           <?php foreach ($design_pages as $page_number => $page_items): ?>
@@ -88,13 +89,13 @@ $design_pages = [
         </nav>
       </div>
     </div>
-    <div id="design-pagination-responsive" class="section-demo p-10 text-base
-      rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">Responsive Pagination</h3>
+    <div id="design-pagination-responsive" class="section-demo grid gap-6 p-8 rounded-control border border-line bg-surface
+      js-component-design-demo">
+      <h3 class="section-demo-title text-xl font-semibold color-strong">Responsive Pagination</h3>
       <?php component('pagination', $design_pagination_responsive); ?>
     </div>
-    <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">Range Note</h3>
+    <div class="section-demo grid gap-6 p-8 rounded-control border border-line bg-surface js-component-design-demo">
+      <h3 class="section-demo-title text-xl font-semibold color-strong">Range Note</h3>
       <?php component('pagination', $design_pagination_guide); ?>
     </div>
   </div>

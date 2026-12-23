@@ -82,7 +82,8 @@ $design_shadow_rules = [
 ];
 
 ?>
-<section id="design-shadows" aria-labelledby="design-shadows-title" class="section border-t border-line">
+<section id="design-shadows" aria-labelledby="design-shadows-title"
+  class="design-section py-10 border-t border-line scroll-mt-6 js-component-design-section">
   <?php component('components/design/section-header', [
     'id'          => 'design-shadows',
     'title'       => 'Shadows',
@@ -90,9 +91,9 @@ $design_shadow_rules = [
                    . 'does, pair raised and overlay with a line, and keep one shadow per stack.',
     'sources'     => ['assets/css/foundations.css', 'docs/shadow-tokens.md'],
   ]); ?>
-  <div class="section-content grid gap-10 mt-6 leading-relaxed">
-    <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">Elevation Roles</h3>
+  <div class="section-content grid gap-8 mt-8">
+    <div class="section-demo grid gap-6 p-8 rounded-control border border-line bg-surface js-component-design-demo">
+      <h3 class="section-demo-title text-xl font-semibold color-strong">Elevation Roles</h3>
       <div class="type-specimens divide-y divide-line">
         <?php foreach ($design_shadow_roles as $design_role_key => $design_role): ?>
           <div class="type-specimen grid gap-6 py-8 first:pt-0 last:pb-0
@@ -175,13 +176,13 @@ $design_shadow_rules = [
       </div>
     </div>
 
-    <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">Applying Shadows</h3>
+    <div class="section-demo grid gap-6 p-8 rounded-control border border-line bg-surface js-component-design-demo">
+      <h3 class="section-demo-title text-xl font-semibold color-strong">Applying Shadows</h3>
       <?php component('components/design/guide-steps', ['steps' => $design_shadow_steps]); ?>
     </div>
 
-    <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">
+    <div class="section-demo grid gap-6 p-8 rounded-control border border-line bg-surface js-component-design-demo">
+      <h3 class="section-demo-title text-xl font-semibold color-strong">
         Do &amp; Don&rsquo;t
       </h3>
       <div class="guide-pairs grid gap-6">

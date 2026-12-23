@@ -73,7 +73,8 @@ $design_line_height_rules = [
 ];
 
 ?>
-<section id="design-line-height" aria-labelledby="design-line-height-title" class="section border-t border-line">
+<section id="design-line-height" aria-labelledby="design-line-height-title"
+  class="design-section py-10 border-t border-line scroll-mt-6 js-component-design-section">
   <?php component('components/design/section-header', [
     'id'          => 'design-line-height',
     'title'       => 'Line Height',
@@ -81,13 +82,15 @@ $design_line_height_rules = [
                    . 'overrides. Text that wraps opts in to a reading ratio.',
     'sources'     => ['assets/css/foundations.css', 'docs/handover-spacing-line-height.md'],
   ]); ?>
-  <div class="section-content grid gap-10 mt-6 leading-relaxed">
-    <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">UI Line Height</h3>
-      <p class="foundation-note max-w-3xl">
-        Every size utility sets a line height on the 4px grid. The tinted box below each sample is its line box.
-      </p>
-      <div class="type-specimens mt-5 divide-y divide-line">
+  <div class="section-content grid gap-8 mt-8">
+    <div class="section-demo grid gap-6 p-8 rounded-control border border-line bg-surface js-component-design-demo">
+      <header class="section-demo-header">
+        <h3 class="section-demo-title text-xl font-semibold color-strong">UI Line Height</h3>
+        <p class="section-demo-description max-w-3xl mt-2 leading-relaxed color-default">
+          Every size utility sets a line height on the 4px grid. The tinted box below each sample is its line box.
+        </p>
+      </header>
+      <div class="type-specimens divide-y divide-line">
         <?php foreach ($design_ui_line_heights as $design_ui_line): ?>
           <div class="type-specimen grid gap-4 py-5
             md:grid-cols-3">
@@ -109,8 +112,8 @@ $design_line_height_rules = [
       </div>
     </div>
 
-    <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">Reading Text</h3>
+    <div class="section-demo grid gap-6 p-8 rounded-control border border-line bg-surface js-component-design-demo">
+      <h3 class="section-demo-title text-xl font-semibold color-strong">Reading Text</h3>
       <div class="type-specimens divide-y divide-line">
         <?php foreach ($design_reading_line_heights as $design_line_height): ?>
           <div class="type-specimen grid gap-4 py-6
@@ -136,8 +139,8 @@ $design_line_height_rules = [
       </div>
     </div>
 
-    <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">Letter Spacing</h3>
+    <div class="section-demo grid gap-6 p-8 rounded-control border border-line bg-surface js-component-design-demo">
+      <h3 class="section-demo-title text-xl font-semibold color-strong">Letter Spacing</h3>
       <div class="type-specimens divide-y divide-line">
         <div class="type-specimen grid gap-4 py-6
           md:grid-cols-3">
@@ -164,13 +167,13 @@ $design_line_height_rules = [
       </div>
     </div>
 
-    <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">Applying Line Height</h3>
+    <div class="section-demo grid gap-6 p-8 rounded-control border border-line bg-surface js-component-design-demo">
+      <h3 class="section-demo-title text-xl font-semibold color-strong">Applying Line Height</h3>
       <?php component('components/design/guide-steps', ['steps' => $design_line_height_steps]); ?>
     </div>
 
-    <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">
+    <div class="section-demo grid gap-6 p-8 rounded-control border border-line bg-surface js-component-design-demo">
+      <h3 class="section-demo-title text-xl font-semibold color-strong">
         Do &amp; Don&rsquo;t
       </h3>
       <div class="guide-pairs grid gap-6">
