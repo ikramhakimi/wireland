@@ -1,6 +1,6 @@
 # Handover: Spacing system and UI line height
 
-Date: 2026-12-23. Status: **approved 2026-12-23 (S1–S4 as proposed), in progress.**
+Date: 2026-12-23. Status: **done.** S1–S4 approved 2026-12-23; T1–T5 committed on `feat/semantic-color-tokens`.
 
 Goal: one structured way to pick spacing (vertical and horizontal, between text, UI elements and media) and a
 base-4 line height for UI text, so components stop hardcoding `leading-*`. Scope: default UI, components and
@@ -137,3 +137,24 @@ uses are not migrated now; they are fixed when touched.
 | T3 | Remove fixed `leading-*` that now equal the default (`button.css`, `forms.css`, views); keep the ones that set a control line box on purpose |
 | T4 | `/design`: Spacing & Layout and Line Height sections, conventions-classes, design-reference |
 | T5 | Verification: `php -l`, curl every page, `php_error.log`, grep for fixed `leading-*` left, list of half steps left |
+
+## Result (2026-12-23)
+
+- T1: base-4 line heights on `.app-body, .site-body` in `foundations.css` (prototypes keep Tailwind's ratios).
+- T2: `leading-normal` added to 196 wrapping text elements (and `product-paragraph` in `products.js`), so they
+  keep the 1.5 line height they had.
+- T3: 11 fixed `leading-*` removed where they equalled the new default.
+- T4: `/design` Spacing & Layout rewritten; Text Spacing renamed to Line Height; Font Size metrics updated;
+  conventions-classes and design-reference updated.
+- T5: `php -l` clean, 75 requests (every page plus detail pages with an id) return 200 or the expected
+  redirect, no new `php_error.log` entries, every new class present in the build.
+
+### Left as is (fix when touched)
+
+| What | Count | Why it stays |
+|---|---:|---|
+| Fixed `leading-*` | 45 | Control line boxes (`button.css`, `forms.css`), row heights (`leading-12`, `leading-14`), deliberately tight names (`leading-4`), one `leading-[18px]` |
+| `text-lg/7`, `text-xs/4` shorthand | 3 | Same reason; review when the component is touched |
+| Half steps (`0.5`, `1.5`, `2.5`, `3.5`) | 148 | S3: no migration now |
+| `space-y-*` | 12 | Replace with `gap` when touched |
+
