@@ -38,6 +38,8 @@ Section files are named after the component they document: `components/badge.php
    For colors, use the semantic tokens in [color-tokens.md](color-tokens.md), not raw palette shades.
    For corners, use the radius roles in [radius-tokens.md](radius-tokens.md) (`rounded-control`, `rounded-panel`,
    ...), not `rounded-md`/`rounded-lg`. 12px (`rounded-surface`) is the largest radius.
+   For spacing and line height, follow the tiers in Spacing & Layout and the rules in Line Height
+   (summary in [conventions-classes.md](conventions-classes.md)).
 4. If a pattern is missing, propose the smallest extension before implementing it (see AGENTS.md).
 
 Items with `'target' => null` in the registry are not documented yet: Shadows, Motion, Sidebar, Header,

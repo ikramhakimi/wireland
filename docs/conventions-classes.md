@@ -88,3 +88,31 @@ Use the role tokens from `assets/css/foundations.css`; roles, values and excepti
 - Pills and circles: `rounded-full`. Nothing goes above 12px; no `rounded-2xl` or `rounded-3xl`.
 - No raw `rounded`, `rounded-xs` … `rounded-xl`.
 - Nested radius goes one step down: surface → panel → control → inset.
+
+## Spacing
+
+Pick the step by relation, on the 4px scale; the same tier applies vertically and horizontally.
+Full guide: `/design` → Spacing & Layout.
+
+| Tier | Step | Use |
+|---|---|---|
+| Attached | `1` (4px) | Label and value, eyebrow and heading, icon and text in badges and chips |
+| Close | `2` (8px) | Heading and description, field label and input, buttons or chips in a row, icon and text |
+| Related | `3` (12px) | Compact list rows, media 32–48px and its text, toolbar items |
+| Group | `4` (16px) | Form fields, content after a heading block, media 64px+ and its text |
+| Block | `6` (24px) | Cards in a grid, heading block and the content below |
+| Region | `8`–`10` | Groups within a section, page columns |
+| Section | `15`–`20` | `.section` padding only |
+
+- Stacks and rows: `gap` on the parent. `mt-*` only for a one-off; no `mb-*` between siblings; no `space-y-*`.
+- The gap between groups is at least one tier larger than the gap inside them.
+- Half steps (`0.5`, `1.5`, `2.5`, `3.5`) only for optical alignment inside a component.
+- `5` (20px) is for card padding and the container gutter, not for relations.
+
+## Line Height
+
+- UI text takes its line height from the size (4px grid): xs/sm 16px, base 20px, lg 24px, xl 28px. Add nothing.
+- Text that wraps: `leading-normal`; long reading text: `leading-relaxed`; stat values: `leading-tight`.
+- No `leading-4`/`leading-5` or `text-sm/4` in views to fit a control; fixed line boxes live in control CSS.
+- Tracking comes from the layout; `tracking-wide` only on uppercase `text-xs` labels.
+

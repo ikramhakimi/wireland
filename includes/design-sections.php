@@ -11,7 +11,7 @@ return [
     ['label' => 'Font Size', 'target' => 'design-font-size', 'file' => 'font-size'],
     ['label' => 'Font Color', 'target' => 'design-font-color', 'file' => 'font-color'],
     ['label' => 'Font Weight', 'target' => 'design-font-weight', 'file' => 'font-weight'],
-    ['label' => 'Text Spacing', 'target' => 'design-text-spacing', 'file' => 'text-spacing'],
+    ['label' => 'Line Height', 'target' => 'design-line-height', 'file' => 'line-height'],
     ['label' => 'Spacing & Layout', 'target' => 'design-spacing', 'file' => 'spacing'],
     ['label' => 'Borders & Radius', 'target' => 'design-borders', 'file' => 'borders'],
     ['label' => 'Shadows', 'target' => null, 'file' => null],

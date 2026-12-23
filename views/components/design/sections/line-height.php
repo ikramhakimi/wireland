@@ -1,17 +1,27 @@
 <?php
 
-$design_line_heights = [
+// Line box classes stay literal so Tailwind can find them.
+$design_ui_line_heights = [
+  ['size' => 'text-xs',   'font' => '10px', 'line' => '16px', 'use' => 'Badges, metadata, helper text'],
+  ['size' => 'text-sm',   'font' => '12px', 'line' => '16px', 'use' => 'Labels, navigation, compact rows'],
+  ['size' => 'text-base', 'font' => '14px', 'line' => '20px', 'use' => 'Default text, buttons, inputs, rows'],
+  ['size' => 'text-lg',   'font' => '16px', 'line' => '24px', 'use' => 'Emphasised labels, large buttons'],
+  ['size' => 'text-xl',   'font' => '20px', 'line' => '28px', 'use' => 'Headings inside components'],
+  ['size' => 'text-2xl',  'font' => '24px', 'line' => '32px', 'use' => 'Stat values'],
+];
+
+$design_reading_line_heights = [
   [
-    'label'  => 'Default',
-    'code'   => 'no class',
-    'metric' => '1.5 for text-xs to text-base · 1.25–1.3 for titles',
-    'usage'  => 'Most text. The size utility already sets a readable line height.',
-    'class'  => '',
+    'label'  => 'Normal',
+    'code'   => 'leading-normal',
+    'metric' => '1.5 · 14px text on a 21px line',
+    'usage'  => 'Any text that wraps: descriptions, helper text, notes, chat bubbles.',
+    'class'  => 'leading-normal',
   ],
   [
     'label'  => 'Relaxed',
     'code'   => 'leading-relaxed',
-    'metric' => '1.625',
+    'metric' => '1.625 · 14px text on a 22.75px line',
     'usage'  => 'Long reading text: articles, plan notes, doctor replies, section descriptions.',
     'class'  => 'leading-relaxed',
   ],
@@ -24,66 +34,91 @@ $design_line_heights = [
   ],
 ];
 
-$design_text_spacing_steps = [
+$design_line_height_steps = [
   [
-    'title' => 'Keep the default line height',
-    'text'  => 'Size utilities set the line height. Add leading-relaxed only for long reading text and '
-             . 'leading-tight only for large numbers.',
+    'title' => 'UI text: add nothing',
+    'text'  => 'Labels, buttons, rows, badges and headings take the line height from their size. It sits on '
+             . 'the 4px grid, so a 14px label in a 40px control is a 20px line with 10px padding.',
+  ],
+  [
+    'title' => 'Text that wraps: add a ratio',
+    'text'  => 'Descriptions, notes and messages that can run to more than one line get leading-normal. '
+             . 'Long reading text gets leading-relaxed.',
+  ],
+  [
+    'title' => 'Big numbers: tighten',
+    'text'  => 'Stat values and display numbers on a single line use leading-tight with tabular-nums.',
   ],
   [
     'title' => 'Leave tracking to the layout',
     'text'  => 'The app and design layouts set tracking-tight on the body; the public site sets -2%. '
              . 'Add tracking-wide only to short uppercase labels.',
   ],
-  [
-    'title' => 'Space text by relation',
-    'text'  => 'A label and its value sit mt-1 apart, a heading and its description mt-2. Content after a '
-             . 'heading block starts mt-4 to mt-6. Separate groups with gap-8 on the parent.',
-  ],
-  [
-    'title' => 'Limit the line length',
-    'text'  => 'Cap paragraphs at max-w-2xl or max-w-3xl and add text-pretty so lines do not end on one word. '
-             . 'Short headings can use text-balance.',
-  ],
 ];
 
-$design_text_spacing_rules = [
+$design_line_height_rules = [
   'do'   => [
-    'Let the size utility set the line height.',
-    'Use leading-relaxed for long reading text and leading-tight for stat values.',
+    'Let the size set the line height for UI text: labels, buttons, rows, badges, headings.',
+    'Add leading-normal to text that wraps, leading-relaxed to long reading text.',
+    'Use leading-tight only for stat values and display numbers.',
     'Use tracking-wide only with uppercase text-xs labels.',
-    'Keep related text close (mt-1, mt-2) and separate groups clearly (mt-6, gap-8).',
-    'Cap paragraphs at max-w-2xl or max-w-3xl and add text-pretty.',
   ],
   'dont' => [
-    'Use leading-4 or leading-5 on text to fix alignment. Align with flex; keep fixed line boxes for controls.',
+    'Hardcode leading-4, leading-5 or text-sm/4 to fit text into a control. The size already sits on the grid; '
+      . 'a fixed line box belongs in the control CSS (button.css, forms.css) only.',
+    'Leave a wrapping description on the UI line height. Lines crowd after the second line.',
     'Use leading-tight on paragraphs.',
     'Add tracking to sentence-case text, or use arbitrary tracking such as tracking-[2px].',
-    'Use the same gap between a heading and its text as between two sections.',
-    'Let paragraphs run the full width of a wide container.',
   ],
 ];
 
 ?>
-<section id="design-text-spacing" aria-labelledby="design-text-spacing-title" class="section border-t border-line">
+<section id="design-line-height" aria-labelledby="design-line-height-title" class="section border-t border-line">
   <?php component('components/design/section-header', [
-    'id'          => 'design-text-spacing',
-    'title'       => 'Text Spacing',
-    'description' => 'Line height, letter spacing and the space between text blocks. Keep the defaults from the '
-                   . 'size utilities and the layout, and use spacing to show which text belongs together.',
-    'sources'     => ['assets/css/foundations.css', 'layout.php', 'layout-app.php'],
+    'id'          => 'design-line-height',
+    'title'       => 'Line Height',
+    'description' => 'UI text sits on a 4px grid that comes with each size, so controls and rows line up without '
+                   . 'overrides. Text that wraps opts in to a reading ratio.',
+    'sources'     => ['assets/css/foundations.css', 'docs/handover-spacing-line-height.md'],
   ]); ?>
   <div class="section-content grid gap-10 mt-6 leading-relaxed">
     <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">Line Height</h3>
+      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">UI Line Height</h3>
+      <p class="foundation-note max-w-3xl">
+        Every size utility sets a line height on the 4px grid. The tinted box below each sample is its line box.
+      </p>
+      <div class="type-specimens mt-5 divide-y divide-line">
+        <?php foreach ($design_ui_line_heights as $design_ui_line): ?>
+          <div class="type-specimen grid gap-4 py-5
+            md:grid-cols-3">
+            <div class="type-details min-w-0">
+              <code class="type-code block font-medium color-strong"><?= e($design_ui_line['size']); ?></code>
+              <p class="type-metrics mt-1 text-xs color-muted">
+                <?= e($design_ui_line['font']); ?> / <?= e($design_ui_line['line']); ?>
+              </p>
+              <p class="type-usage mt-1 text-sm"><?= e($design_ui_line['use']); ?></p>
+            </div>
+            <div class="type-sample
+              md:col-span-2">
+              <span class="inline-block <?= $design_ui_line['size']; ?> bg-primary-surface color-strong">
+                Book your consultation
+              </span>
+            </div>
+          </div>
+        <?php endforeach; ?>
+      </div>
+    </div>
+
+    <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
+      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">Reading Text</h3>
       <div class="type-specimens divide-y divide-line">
-        <?php foreach ($design_line_heights as $design_line_height): ?>
+        <?php foreach ($design_reading_line_heights as $design_line_height): ?>
           <div class="type-specimen grid gap-4 py-6
             md:grid-cols-3">
             <div class="type-details min-w-0">
               <p class="type-label font-medium color-strong"><?= e($design_line_height['label']); ?></p>
               <p class="type-metrics mt-2 text-xs color-muted"><?= e($design_line_height['metric']); ?></p>
-              <p class="type-usage mt-2"><?= e($design_line_height['usage']); ?></p>
+              <p class="type-usage mt-2 leading-normal"><?= e($design_line_height['usage']); ?></p>
               <code class="type-code block mt-3 text-xs color-default"><?= e($design_line_height['code']); ?></code>
             </div>
             <?php if ($design_line_height['class'] === 'leading-tight'): ?>
@@ -130,35 +165,8 @@ $design_text_spacing_rules = [
     </div>
 
     <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">Text Rhythm</h3>
-      <div class="text-rhythm grid gap-8 md:grid-cols-2">
-        <div class="text-rhythm-sample p-6 rounded-panel border border-line">
-          <p class="text-xs font-medium uppercase tracking-wide color-muted">Plan</p>
-          <h4 class="mt-1 text-xl font-semibold color-strong">Hair loss plan</h4>
-          <p class="mt-2 max-w-2xl color-default text-pretty">
-            Two products, reviewed by your doctor every eight weeks.
-          </p>
-          <div class="grid gap-1 mt-6">
-            <p class="text-sm color-muted">Next review</p>
-            <p class="font-medium color-strong">14 February 2027</p>
-          </div>
-        </div>
-        <dl class="text-rhythm-legend grid content-start gap-3 text-sm">
-          <div class="flex gap-3"><dt class="w-16 shrink-0 font-mono color-strong">mt-1</dt>
-            <dd class="color-default">Label and value, eyebrow and heading</dd></div>
-          <div class="flex gap-3"><dt class="w-16 shrink-0 font-mono color-strong">mt-2</dt>
-            <dd class="color-default">Heading and its description</dd></div>
-          <div class="flex gap-3"><dt class="w-16 shrink-0 font-mono color-strong">mt-4–6</dt>
-            <dd class="color-default">Heading block and the content below it</dd></div>
-          <div class="flex gap-3"><dt class="w-16 shrink-0 font-mono color-strong">gap-8</dt>
-            <dd class="color-default">Between groups; set on the parent grid</dd></div>
-        </dl>
-      </div>
-    </div>
-
-    <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">Applying Text Spacing</h3>
-      <?php component('components/design/guide-steps', ['steps' => $design_text_spacing_steps]); ?>
+      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">Applying Line Height</h3>
+      <?php component('components/design/guide-steps', ['steps' => $design_line_height_steps]); ?>
     </div>
 
     <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
@@ -169,26 +177,26 @@ $design_text_spacing_rules = [
         <div class="guide-pair grid gap-4 sm:grid-cols-2">
           <figure class="guide-example">
             <div class="guide-example-stage p-6 rounded-control bg-surface-muted">
-              <p class="font-semibold color-strong">Delivery</p>
-              <p class="mt-1 text-sm color-default">Arrives in 2 to 3 working days.</p>
-              <p class="mt-6 font-semibold color-strong">Payment</p>
-              <p class="mt-1 text-sm color-default">Card, FPX or e-wallet.</p>
+              <p class="max-w-md leading-normal color-default text-pretty">
+                Your doctor reviewed your photos and adjusted the plan. Keep using the serum every night and
+                send new photos in four weeks.
+              </p>
             </div>
             <?php component('components/design/guide-caption', [
               'type' => 'do',
-              'text' => 'small gaps inside a group, a larger gap between groups.',
+              'text' => 'leading-normal on a description that wraps.',
             ]); ?>
           </figure>
           <figure class="guide-example">
             <div class="guide-example-stage p-6 rounded-control bg-surface-muted">
-              <p class="font-semibold color-strong">Delivery</p>
-              <p class="mt-4 text-sm color-default">Arrives in 2 to 3 working days.</p>
-              <p class="mt-4 font-semibold color-strong">Payment</p>
-              <p class="mt-4 text-sm color-default">Card, FPX or e-wallet.</p>
+              <p class="max-w-md color-default text-pretty">
+                Your doctor reviewed your photos and adjusted the plan. Keep using the serum every night and
+                send new photos in four weeks.
+              </p>
             </div>
             <?php component('components/design/guide-caption', [
               'type' => 'dont',
-              'text' => 'equal gaps everywhere. Nothing shows which text belongs to which heading.',
+              'text' => 'the UI line height on wrapping text. It is built for single lines.',
             ]); ?>
           </figure>
         </div>
@@ -196,19 +204,19 @@ $design_text_spacing_rules = [
         <div class="guide-pair grid gap-4 sm:grid-cols-2">
           <figure class="guide-example">
             <div class="guide-example-stage p-6 rounded-control bg-surface-muted">
-              <p class="max-w-2xl leading-relaxed color-default text-pretty">
+              <p class="max-w-md leading-relaxed color-default text-pretty">
                 Your doctor reviewed your photos and adjusted the plan. Keep using the serum every night and
                 send new photos in four weeks.
               </p>
             </div>
             <?php component('components/design/guide-caption', [
               'type' => 'do',
-              'text' => 'leading-relaxed and text-pretty for reading text.',
+              'text' => 'leading-relaxed and text-pretty for long reading text.',
             ]); ?>
           </figure>
           <figure class="guide-example">
             <div class="guide-example-stage p-6 rounded-control bg-surface-muted">
-              <p class="leading-tight tracking-wide color-default">
+              <p class="max-w-md leading-tight tracking-wide color-default">
                 Your doctor reviewed your photos and adjusted the plan. Keep using the serum every night and
                 send new photos in four weeks.
               </p>
@@ -220,7 +228,7 @@ $design_text_spacing_rules = [
           </figure>
         </div>
       </div>
-      <?php component('components/design/guide-rules', $design_text_spacing_rules); ?>
+      <?php component('components/design/guide-rules', $design_line_height_rules); ?>
     </div>
   </div>
 </section>

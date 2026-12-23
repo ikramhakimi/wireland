@@ -8,8 +8,8 @@ $design_font_size_steps = [
   ],
   [
     'title' => 'Let the size set the line height',
-    'text'  => 'Every size utility brings its own line height. Add leading-* only for long reading text or a '
-             . 'control that needs a fixed line box. See Text Spacing.',
+    'text'  => 'Every size utility brings a line height on the 4px grid. Add leading-normal or leading-relaxed '
+             . 'only for reading text that wraps. See Line Height.',
   ],
   [
     'title' => 'Build hierarchy with size, weight and color',
@@ -60,7 +60,7 @@ $design_font_size_rules = [
           md:grid-cols-3">
           <div class="type-details min-w-0">
             <p class="type-label font-medium color-strong">Title / Large</p>
-            <p class="type-metrics mt-2 text-xs color-muted">36px / 44px · Line-height 1.25</p>
+            <p class="type-metrics mt-2 text-xs color-muted">36px / 44px · Line height 44px / 52px</p>
             <p class="type-usage mt-2">
               Hero and single-page titles.
             </p>
@@ -73,7 +73,7 @@ $design_font_size_rules = [
           md:grid-cols-3">
           <div class="type-details min-w-0">
             <p class="type-label font-medium color-strong">Title / Medium</p>
-            <p class="type-metrics mt-2 text-xs color-muted">28px / 36px · Line-height 1.25</p>
+            <p class="type-metrics mt-2 text-xs color-muted">28px / 36px · Line height 36px / 44px</p>
             <p class="type-usage mt-2">
               Section headings and consultation banners. The default headline variant uses this token.
             </p>
@@ -86,7 +86,7 @@ $design_font_size_rules = [
           md:grid-cols-3">
           <div class="type-details min-w-0">
             <p class="type-label font-medium color-strong">Title / Small</p>
-            <p class="type-metrics mt-2 text-xs color-muted">20px / 24px · Line-height 1.3</p>
+            <p class="type-metrics mt-2 text-xs color-muted">20px / 24px · Line height 28px / 32px</p>
             <p class="type-usage mt-2">
               Subheadings, testimonial quotes, and assessment titles. For headings inside fixed-size
               components, use text-xl.
@@ -104,15 +104,15 @@ $design_font_size_rules = [
       <p class="foundation-note max-w-3xl mt-3">
         Fixed sizes stay the same at every breakpoint. The site and the app use a denser scale than Tailwind's
         default: base is 14px, sm 12px, xs 10px and lg 16px. Use text-xl and text-lg for component headings and
-        emphasised labels. Body text inherits text-base; there is no text-body token. Avoid leading-* overrides
-        unless a control needs specific alignment.
+        emphasised labels. Body text inherits text-base; there is no text-body token. Line heights sit on the 4px
+        grid; see Line Height for reading text.
       </p>
       <div class="type-specimens mt-5 divide-y divide-line">
         <div class="type-specimen grid gap-4 py-6
           md:grid-cols-3">
           <div class="type-details min-w-0">
             <p class="type-label font-medium color-strong">X-Large</p>
-            <p class="type-metrics mt-2 text-xs color-muted">20px · Line-height 1.4</p>
+            <p class="type-metrics mt-2 text-xs color-muted">20px · Line height 28px</p>
             <p class="type-usage mt-2">
               Headings inside fixed-size components: timeline steps, drawers, modals, and report cards.
             </p>
@@ -125,7 +125,7 @@ $design_font_size_rules = [
           md:grid-cols-3">
           <div class="type-details min-w-0">
             <p class="type-label font-medium color-strong">Large</p>
-            <p class="type-metrics mt-2 text-xs color-muted">16px · Line-height 1.55</p>
+            <p class="type-metrics mt-2 text-xs color-muted">16px · Line height 24px</p>
             <p class="type-usage mt-2">
               Emphasised labels, step numbers, brand marks, and lead text in fixed containers.
             </p>
@@ -138,7 +138,7 @@ $design_font_size_rules = [
           md:grid-cols-3">
           <div class="type-details min-w-0">
             <p class="type-label font-medium color-strong">Body / Default</p>
-            <p class="type-metrics mt-2 text-xs color-muted">14px · Line-height 1.5</p>
+            <p class="type-metrics mt-2 text-xs color-muted">14px · Line height 20px</p>
             <p class="type-usage mt-2">
               Reading content and compact titles. Inherit 14px where the parent already provides it;
               use text-base when an explicit size is needed.
@@ -152,7 +152,7 @@ $design_font_size_rules = [
           md:grid-cols-3">
           <div class="type-details min-w-0">
             <p class="type-label font-medium color-strong">Small</p>
-            <p class="type-metrics mt-2 text-xs color-muted">12px · Line-height 1.5</p>
+            <p class="type-metrics mt-2 text-xs color-muted">12px · Line height 16px</p>
             <p class="type-usage mt-2">
               Supporting descriptions, navigation, field labels, and compact interface text.
             </p>
@@ -165,7 +165,7 @@ $design_font_size_rules = [
           md:grid-cols-3">
           <div class="type-details min-w-0">
             <p class="type-label font-medium color-strong">X-Small</p>
-            <p class="type-metrics mt-2 text-xs color-muted">10px · Line-height 1.5</p>
+            <p class="type-metrics mt-2 text-xs color-muted">10px · Line height 16px</p>
             <p class="type-usage mt-2">
               Metadata, badges, helper text, and short supporting notes.
             </p>
