@@ -197,7 +197,7 @@ $queue_list = [
       'list'     => $queue_list,
     ]); ?>
   <?php else: ?>
-    <div class="follow-ups-panel rounded-lg">
+    <div class="follow-ups-panel rounded-panel">
       <?php component('dashboard/queue-list', $queue_list + ['rows' => $items]); ?>
     </div>
   <?php endif; ?>

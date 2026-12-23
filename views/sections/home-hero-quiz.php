@@ -85,7 +85,7 @@ $hc_doctor_steps = [
     'facts' => false,
   ],
 ];
-$hc_focus = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700';
+$hc_focus = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus';
 
 $kits = [];
 foreach ($hc_concerns as $key => $concern) {
@@ -140,12 +140,12 @@ $hc_kit_config = [
     </header>
 
     <div class="hc-quiz-layout grid gap-4 mt-10 lg:grid-cols-5 lg:items-stretch">
-      <div class="hc-quiz-stage flex flex-col p-5 rounded-lg bg-tone-100 md:p-8 lg:col-span-3">
+      <div class="hc-quiz-stage flex flex-col p-5 rounded-panel bg-surface-muted md:p-8 lg:col-span-3">
         <div class="hc-quiz-bar flex flex-wrap items-center gap-x-4 gap-y-3">
           <button
             type="button"
             class="hc-back inline-flex items-center gap-1 min-h-11 pr-4 pl-3 font-medium
-              border border-tone-300 rounded-lg bg-white color-strong cursor-pointer
+              border border-line-strong rounded-panel bg-surface color-strong cursor-pointer
               <?= $hc_focus; ?>
               js-component-hc-back"
             hidden
@@ -159,7 +159,7 @@ $hc_kit_config = [
             <span class="js-component-hc-progress">Question 1 of 3</span>
           </p>
           <span class="hc-progress-track block w-full h-1 rounded-full bg-tone-300 overflow-hidden" aria-hidden="true">
-            <span class="hc-progress-fill block w-0 h-full bg-tone-800 js-component-hc-fill"></span>
+            <span class="hc-progress-fill block w-0 h-full bg-surface-inverse js-component-hc-fill"></span>
           </span>
         </div>
 
@@ -230,20 +230,21 @@ $hc_kit_config = [
             Here's where to start.
           </h2>
           <?php component('hero-quiz/summary', ['hook' => 'hc']); ?>
-          <p class="hc-done-text mt-2 text-pretty color-default">
+          <p class="hc-done-text mt-2 leading-normal text-pretty color-default">
             These everyday care products are a good place to start.
           </p>
-          <p class="hc-disclaimer mt-1 color-default">
+          <p class="hc-disclaimer mt-1 leading-normal color-default">
             This is not a diagnosis. Only a doctor can recommend treatment.
           </p>
           <div class="hc-kit-doctor mt-auto pt-3 js-component-hc-kit-doctor" hidden>
-            <p class="hc-kit-doctor-note mb-1 font-medium color-strong js-component-hc-note" hidden>
+            <p class="hc-kit-doctor-note mb-1 font-medium leading-normal color-strong js-component-hc-note" hidden>
               You mentioned changes over more than a year.
             </p>
             <?php foreach ($hc_doctor_steps as $goal => $doctor_step): ?>
               <div class="hc-kit-doctor-step flex flex-col items-start js-component-hc-doctor-step" data-goal="<?= e($goal); ?>" hidden>
                 <p class="hc-kit-doctor-title text-title-sm font-semibold color-strong"><?= e($doctor_step['title']); ?></p>
-                <p class="hc-kit-doctor-text mt-1 text-pretty color-default"><?= e($doctor_step['text']); ?></p>
+                <p class="hc-kit-doctor-text mt-1 leading-normal text-pretty
+                  color-default"><?= e($doctor_step['text']); ?></p>
                 <div class="hc-kit-doctor-action flex flex-wrap items-center gap-x-3 gap-y-1 mt-2">
                   <?php component('button', [
                     'label'   => 'Start Full Assessment',

@@ -38,7 +38,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
         <p class="order-received-payment color-muted">Payment method: <?= e($order['payment']); ?></p>
       <?php endif; ?>
       <?php component('store/summary', ['lines' => $order['lines'], 'total' => $order['total']]); ?>
-      <p class="order-received-note">We’ve sent a confirmation to your email address.</p>
+      <p class="order-received-note leading-normal">We’ve sent a confirmation to your email address.</p>
       <?php component('button', $continue_button); ?>
     </div>
   </div>

@@ -117,7 +117,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
                 <span class="routine-step-number color-muted tabular-nums"><?= $step_index + 1; ?></span>
                 <span class="routine-step-title font-medium color-strong text-title-sm"><?= e($step['title']); ?></span>
               </legend>
-              <p class="routine-step-text mt-1 color-muted text-pretty js-shop-routine-step-text">
+              <p class="routine-step-text mt-1 leading-normal color-muted text-pretty js-shop-routine-step-text">
                 <?= e($step['text']); ?>
               </p>
 
@@ -125,11 +125,11 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
                 <?php foreach ($step['items'] as $item): ?>
                   <?php $has_sale = (float) ($item['base_price'] ?? 0) > (float) $item['price']; ?>
                   <label
-                    class="routine-option group relative flex items-center gap-4 p-3 rounded-lg border border-tone-200 bg-white
+                    class="routine-option group relative flex items-center gap-4 p-3 rounded-panel border border-line bg-surface
                       cursor-pointer transition-colors duration-150 ease-out
                       hover:border-tone-400
-                      has-checked:border-tone-900 has-checked:bg-tone-50
-                      has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-tone-900
+                      has-checked:border-selected has-checked:bg-surface-subtle
+                      has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus
                       has-disabled:cursor-not-allowed has-disabled:opacity-50"
                   >
                     <input
@@ -160,9 +160,9 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
                       </span>
                     </span>
                     <span
-                      class="routine-option-check flex-center shrink-0 size-6 ml-auto rounded-full border border-tone-300
+                      class="routine-option-check flex-center shrink-0 size-6 ml-auto rounded-full border border-line-strong
                         color-invert-strong
-                        group-has-checked:border-tone-900 group-has-checked:bg-tone-900"
+                        group-has-checked:border-selected group-has-checked:bg-selected"
                       aria-hidden="true"
                     >
                       <?php svg('check-line', 'size-4'); ?>
@@ -172,12 +172,12 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
 
                 <?php if ($step['type'] === 'radio'): ?>
                   <label
-                    class="routine-option routine-option-skip flex items-center gap-3 p-3 rounded-lg
-                      border border-dashed border-tone-300 color-muted cursor-pointer
+                    class="routine-option routine-option-skip flex items-center gap-3 p-3 rounded-panel
+                      border border-dashed border-line-strong color-muted cursor-pointer
                       transition-colors duration-150 ease-out
                       hover:border-tone-400
-                      has-checked:border-tone-900 has-checked:color-strong
-                      has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-tone-900"
+                      has-checked:border-selected has-checked:color-strong
+                      has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus"
                   >
                     <input
                       class="routine-option-input sr-only js-shop-routine-input"
@@ -195,8 +195,8 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
         </form>
 
         <aside
-          class="routine-summary fixed inset-x-0 bottom-0 z-30 p-4 border-t border-tone-200 bg-white
-            lg:sticky lg:top-24 lg:self-start lg:w-80 lg:shrink-0 lg:p-6 lg:rounded-xl lg:border"
+          class="routine-summary fixed inset-x-0 bottom-0 z-30 p-4 border-t border-line bg-surface
+            lg:sticky lg:top-24 lg:self-start lg:w-80 lg:shrink-0 lg:p-6 lg:rounded-surface lg:border"
           aria-labelledby="routine-summary-title"
         >
           <h2 id="routine-summary-title" class="routine-summary-title hidden font-medium color-strong lg:block">
@@ -208,7 +208,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
           </p>
           <div
             class="routine-summary-total flex items-baseline justify-between gap-4
-              lg:mt-5 lg:pt-4 lg:border-t lg:border-tone-200"
+              lg:mt-5 lg:pt-4 lg:border-t lg:border-line"
             aria-live="polite"
           >
             <span class="routine-summary-count color-muted js-shop-routine-count">Nothing picked yet</span>
@@ -224,17 +224,18 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
             'js_hook'  => 'js-shop-routine-add',
           ]); ?>
           <p class="routine-summary-error mt-3 color-negative js-shop-routine-error" role="alert" hidden></p>
-          <p class="routine-summary-note hidden mt-3 color-muted lg:block">Free delivery in 1–2 working days.</p>
+          <p class="routine-summary-note hidden mt-3 leading-normal color-muted
+            lg:block">Free delivery in 1–2 working days.</p>
         </aside>
       </div>
 
-      <section class="routine-browse mt-20 pt-8 border-t border-tone-200" aria-labelledby="routine-browse-title">
+      <section class="routine-browse mt-20 pt-8 border-t border-line" aria-labelledby="routine-browse-title">
         <h2 id="routine-browse-title" class="routine-browse-title font-medium color-strong text-title-sm text-balance">
           Prefer to browse? Everything by category
         </h2>
         <?php foreach (array_keys($routine_groups) as $group_index => $category): ?>
           <?php $panel_id = $routine_category_id($group_index); ?>
-          <div class="routine-category border-b border-tone-200">
+          <div class="routine-category border-b border-line">
             <h3 class="routine-category-title">
               <?php component('toggle-collapse', [
                 'label'       => $category,

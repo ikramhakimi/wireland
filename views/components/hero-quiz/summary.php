@@ -10,7 +10,7 @@ $hook = $hook ?? 'hc';
 ?>
 <ul class="hc-summary flex flex-wrap gap-1.5 mt-3 js-component-<?= e($hook); ?>-summary" aria-label="Your answers"></ul>
 <template class="js-component-<?= e($hook); ?>-summary-item">
-  <li class="hc-summary-item inline-flex items-center gap-1.5 py-0.5 pr-3 pl-1 font-medium rounded-full bg-white
+  <li class="hc-summary-item inline-flex items-center gap-1.5 py-0.5 pr-3 pl-1 font-medium rounded-full bg-surface
     color-strong">
     <span class="hc-summary-icon flex shrink-0 items-center justify-center size-5 rounded-full bg-tone-500
       color-invert-strong" aria-hidden="true">

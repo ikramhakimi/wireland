@@ -20,9 +20,9 @@ $aspect   = $aspects[$aspect ?? '5/3'] ?? $aspects['5/3'];
 $before   = array_merge(['src' => '', 'alt' => '', 'label' => 'Before'], $before);
 $after    = array_merge(['src' => '', 'alt' => '', 'label' => 'After'], $after);
 ?>
-<div class="media-comparison relative isolate <?= $aspect; ?> overflow-hidden rounded-lg select-none uppercase
+<div class="media-comparison relative isolate <?= $aspect; ?> overflow-hidden rounded-panel select-none uppercase
   <?= e($class); ?> js-component-media-comparison" style="--position: <?= e($position); ?>%;">
-  <div class="layer-after absolute inset-0 bg-tone-200 rounded-lg js-component-media-comparison-after">
+  <div class="layer-after absolute inset-0 bg-tone-200 rounded-panel js-component-media-comparison-after">
     <?php if ($after['src'] !== ''): ?>
       <img src="<?= e($after['src']); ?>" alt="<?= e($after['alt']); ?>"
         class="absolute inset-0 h-full w-full object-cover" loading="lazy" decoding="async" draggable="false">
@@ -31,7 +31,7 @@ $after    = array_merge(['src' => '', 'alt' => '', 'label' => 'After'], $after);
       <?= e($after['label']); ?>
     </span>
   </div>
-  <div class="layer-before absolute inset-0 bg-tone-300 rounded-lg
+  <div class="layer-before absolute inset-0 bg-tone-300 rounded-panel
     [clip-path:inset(0_calc(100%_-_var(--position))_0_0)]">
     <?php if ($before['src'] !== ''): ?>
       <img src="<?= e($before['src']); ?>" alt="<?= e($before['alt']); ?>"
@@ -51,11 +51,11 @@ $after    = array_merge(['src' => '', 'alt' => '', 'label' => 'After'], $after);
   <div class="pointer-events-none absolute inset-y-0 left-[var(--position)] z-10 w-px -translate-x-1/2
     bg-tone-900/10" aria-hidden="true">
     <span class="absolute left-1/2 top-1/2 flex-center size-11 -translate-x-1/2 -translate-y-1/2
- rounded-full bg-white   color-strong
+ rounded-full bg-surface   color-strong
       shadow-lg shadow-tone-900/50 ring-4 ring-tone-900/50">
       <?php svg('expand-left-right-fill', 'size-6'); ?>
     </span>
   </div>
-  <div class="pointer-events-none absolute inset-0 z-30 hidden rounded-lg border-2 border-tone-800
+  <div class="pointer-events-none absolute inset-0 z-30 hidden rounded-panel border-2 border-line-inverse
     peer-focus-visible:block" aria-hidden="true"></div>
 </div>

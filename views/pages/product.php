@@ -160,7 +160,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
     </div>
     <?php if ($product === null): ?>
       <h1 id="product-title" class="product-title text-title-md font-medium color-strong">Product Not Found</h1>
-      <p class="product-message mt-4">This product is not available. Please return to the home page.</p>
+      <p class="product-message mt-4 leading-normal">This product is not available. Please return to the home page.</p>
       <?php http_response_code(404); ?>
     <?php else: ?>
       <div class="product-layout grid items-start gap-10
@@ -170,7 +170,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
           <ul class="product-photos flex gap-2 overflow-x-auto snap-x snap-mandatory scroll-px-5 -mx-5 px-5
             lg:grid lg:grid-cols-2 lg:overflow-visible lg:mx-0 lg:px-0" aria-label="Product photos">
             <?php foreach ($product_photos as $index => $photo): ?>
-              <li class="product-photo relative flex-center shrink-0 w-70 aspect-square snap-start rounded-lg bg-tone-300 color-muted
+              <li class="product-photo relative flex-center shrink-0 w-70 aspect-square snap-start rounded-panel bg-tone-300 color-muted
                 lg:w-auto <?= $index === 0 ? 'lg:col-span-2' : ''; ?>">
                 <?php svg('image-line', 'product-photo-placeholder size-6'); ?>
                 <span class="sr-only">Photo <?= $photo; ?> placeholder</span>
@@ -178,7 +178,8 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
                   <ul class="product-format product-format-overlay absolute bottom-3 left-3 flex flex-wrap gap-1
                     md:top-3 md:right-3 md:bottom-auto md:left-auto" aria-label="Product format">
                     <?php foreach ($format_pills as $pill): ?>
-                      <li class="badge inline-flex px-2.5 py-0.5 text-xs font-medium rounded-full border border-tone-300 bg-white color-default">
+                      <li class="badge inline-flex px-2 py-0.5 text-xs font-normal
+                        rounded-control border border-line-strong bg-surface color-default">
                         <?= e($pill); ?>
                       </li>
                     <?php endforeach; ?>
@@ -229,7 +230,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
               <span class="sr-only">Atome</span>
             </p>
           </div>
-          <div class="product-delivery grid mt-5 divide-y divide-dashed divide-tone-300">
+          <div class="product-delivery grid mt-5 divide-y divide-dashed divide-line-strong">
             <?php foreach ($delivery_facts as $fact): ?>
               <div class="product-delivery-row grid grid-cols-2 items-baseline justify-between gap-4 py-1.5">
                 <div class="product-delivery-label color-muted"><?= e($fact['label']); ?></div>
@@ -263,16 +264,17 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
             <div class="product-follow-up flex items-start gap-5 mt-10">
               <div class="product-follow-up-content min-w-0">
                 <p class="product-follow-up-title font-medium color-strong"><?= e($product_follow_up['title']); ?></p>
-                <p class="product-follow-up-text mt-1 color-muted"><?= e($product_follow_up['text']); ?></p>
+                <p class="product-follow-up-text mt-1 leading-normal
+                  color-muted"><?= e($product_follow_up['text']); ?></p>
               </div>
-              <div class="rounded-lg bg-tone-200 size-12 aspect-square flex-center">
+              <div class="rounded-panel bg-tone-200 size-12 aspect-square flex-center">
                 <?php svg($product_follow_up['icon'], 'product-follow-up-icon size-5 shrink-0 color-muted'); ?>
               </div>
             </div>
           <?php endif; ?>
-          <div id="product-information" class="product-details mt-8 border-t border-tone-200">
+          <div id="product-information" class="product-details mt-8 border-t border-line">
             <?php foreach ($detail_items as $detail): ?>
-              <div id="product-detail-<?= e($detail['id']); ?>" class="product-detail scroll-mt-24 border-b border-tone-200">
+              <div id="product-detail-<?= e($detail['id']); ?>" class="product-detail scroll-mt-24 border-b border-line">
                 <h2 class="product-detail-heading">
                   <?php component('toggle-collapse', [
                     'label'    => $detail['label'],
@@ -297,10 +299,10 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
                       <?php endforeach; ?>
                     </ul>
                   <?php else: ?>
-                    <p class="product-detail-text whitespace-pre-line"><?= e($detail['text']); ?></p>
+                    <p class="product-detail-text leading-normal whitespace-pre-line"><?= e($detail['text']); ?></p>
                   <?php endif; ?>
                   <?php if (($detail['note'] ?? '') !== ''): ?>
-                    <p class="product-detail-note mt-3 color-muted"><?= e($detail['note']); ?></p>
+                    <p class="product-detail-note mt-3 leading-normal color-muted"><?= e($detail['note']); ?></p>
                   <?php endif; ?>
                 </div>
               </div>
@@ -322,7 +324,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
     </section>
   <?php endif; ?>
   <div class="product-sticky fixed inset-x-0 bottom-0 z-30 translate-y-full pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]
-    border-t border-tone-200 bg-white transition-transform duration-300 ease-out
+    border-t border-line bg-surface transition-transform duration-300 ease-out
     data-[visible]:translate-y-0 motion-reduce:transition-none
     js-component-product-sticky" aria-hidden="true" inert>
     <div class="product-sticky-content container flex items-center justify-between gap-4">

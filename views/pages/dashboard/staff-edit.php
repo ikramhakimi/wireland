@@ -245,11 +245,11 @@ $doctor_section = [
 ];
 // The doctor section sits in #staff-doctor-profile so staff-access.js can hide it with the Doctor role.
 $staff_card = [
-  'class'        => 'ring-tone-200',
+  'class'        => 'ring-line',
   'content_wrap' => false,
   'content'      => static function () use ($account_section, $access_section, $doctor_section, $is_doctor): void {
     ?>
-    <div class="form-sections grid min-w-0 divide-y divide-tone-200">
+    <div class="form-sections grid min-w-0 divide-y divide-line">
       <?php component('forms/form-section', $account_section); ?>
       <?php component('forms/form-section', $access_section); ?>
       <div id="staff-doctor-profile" class="staff-doctor-profile min-w-0" <?= $is_doctor ? '' : 'hidden'; ?>>

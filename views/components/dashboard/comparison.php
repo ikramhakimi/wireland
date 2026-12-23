@@ -15,14 +15,14 @@ $label   = $label ?? null;
 <span class="comparison inline-flex flex-wrap items-center gap-x-1 gap-y-1 text-sm color-muted">
   <?php if (strpos($value, '-') === 0): ?>
     <span class="comparison-change inline-flex items-center gap-1 font-medium color-negative">
-      <span aria-hidden="true" class="comparison-mark flex items-center justify-center size-5 shrink-0 rounded-sm bg-red-200">
+      <span aria-hidden="true" class="comparison-mark flex items-center justify-center size-5 shrink-0 rounded-inset bg-negative-line">
         <?php svg('arrow-right-down-line', 'comparison-icon size-4 shrink-0'); ?>
       </span>
       <span class="comparison-value"><?= e($label); ?></span>
     </span>
   <?php elseif (strpos($value, '+') === 0): ?>
     <span class="comparison-change inline-flex items-center gap-1 font-medium color-positive">
-      <span aria-hidden="true" class="comparison-mark flex items-center justify-center size-5 shrink-0 rounded-sm bg-emerald-200">
+      <span aria-hidden="true" class="comparison-mark flex items-center justify-center size-5 shrink-0 rounded-inset bg-positive-line">
         <?php svg('arrow-right-up-line', 'comparison-icon size-4 shrink-0'); ?>
       </span>
       <span class="comparison-value"><?= e($label); ?></span>
@@ -34,7 +34,7 @@ $label   = $label ?? null;
 </span>
 <?php elseif (strpos($value, '-') === 0): ?>
 <span class="comparison inline-flex items-center gap-1 text-sm font-medium color-negative">
-  <span aria-hidden="true" class="comparison-mark flex items-center justify-center size-5 shrink-0 rounded-sm bg-red-200">
+  <span aria-hidden="true" class="comparison-mark flex items-center justify-center size-5 shrink-0 rounded-inset bg-negative-line">
     <?php svg('arrow-right-down-line', 'comparison-icon size-4 shrink-0'); ?>
   </span>
   <span class="comparison-value"><?= e($value); ?></span>
@@ -42,7 +42,7 @@ $label   = $label ?? null;
 </span>
 <?php elseif (strpos($value, '+') === 0): ?>
 <span class="comparison inline-flex items-center gap-1 text-sm font-medium color-positive">
-  <span aria-hidden="true" class="comparison-mark flex items-center justify-center size-5 shrink-0 rounded-sm bg-emerald-200">
+  <span aria-hidden="true" class="comparison-mark flex items-center justify-center size-5 shrink-0 rounded-inset bg-positive-line">
     <?php svg('arrow-right-up-line', 'comparison-icon size-4 shrink-0'); ?>
   </span>
   <span class="comparison-value"><?= e($value); ?></span>

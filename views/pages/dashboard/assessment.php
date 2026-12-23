@@ -658,7 +658,8 @@ if ($record !== null) {
                 <li class="assessment-plan-summary-item text-base">
                   <span class="font-medium color-strong"><?= e($item['name']); ?></span>
                   <?php if ($item['detail'] !== ''): ?>
-                    <span class="block mt-0.5 text-xs text-pretty color-muted"><?= e($item['detail']); ?></span>
+                    <span class="block mt-0.5 text-xs leading-normal text-pretty
+                      color-muted"><?= e($item['detail']); ?></span>
                   <?php endif; ?>
                 </li>
               <?php endforeach; ?>
@@ -683,7 +684,8 @@ if ($record !== null) {
                 <li class="assessment-follow-ups-item flex items-start justify-between gap-2 text-base">
                   <span class="min-w-0">
                     <span class="font-medium color-strong"><?= e($item['name']); ?></span>
-                    <span class="block mt-0.5 text-xs text-pretty color-muted"><?= e($item['detail']); ?></span>
+                    <span class="block mt-0.5 text-xs leading-normal text-pretty
+                      color-muted"><?= e($item['detail']); ?></span>
                   </span>
                   <?php if ($item['badge'] !== []): ?>
                     <?php component('badge', $item['badge'] + ['class' => 'shrink-0']); ?>
@@ -713,18 +715,18 @@ if ($record !== null) {
         ]);
         foreach ($messages as $message_label => $message_text) {
           ?>
-          <div class="assessment-message mt-4 p-3 rounded-lg bg-tone-50">
+          <div class="assessment-message mt-4 p-3 rounded-panel bg-surface-subtle">
             <p class="assessment-message-label text-xs color-muted"><?= e($message_label); ?></p>
-            <p class="assessment-message-text mt-1 text-base text-pretty whitespace-pre-line color-strong"><?= e($message_text); ?></p>
+            <p class="assessment-message-text mt-1 text-base leading-normal text-pretty whitespace-pre-line color-strong"><?= e($message_text); ?></p>
           </div>
           <?php
         }
         if ($is_mine && assessment_consultation_pending($record)) {
           ?>
-          <div class="assessment-outcome grid gap-4 mt-5 pt-5 border-t border-dashed border-tone-300">
+          <div class="assessment-outcome grid gap-4 mt-5 pt-5 border-t border-dashed border-line-strong">
             <div class="assessment-outcome-header">
               <h4 class="assessment-outcome-title text-lg font-semibold color-strong">Consultation Outcome</h4>
-              <p class="assessment-outcome-text mt-1 text-base text-pretty color-default">
+              <p class="assessment-outcome-text mt-1 text-base leading-normal text-pretty color-default">
                 After the <?= e(strtolower($config['consultation']['modes'][$consultation['mode']])); ?>, record what
                 you found. Add a prescription or products if the client needs them.
               </p>
@@ -747,7 +749,7 @@ if ($record !== null) {
 
       if ($is_open) {
         ?>
-        <p class="assessment-decision-text text-base text-pretty color-default">
+        <p class="assessment-decision-text text-base leading-normal text-pretty color-default">
           <?= $record['status'] === 'awaiting'
             ? 'Not claimed yet. The client hasn’t replied to the last question. Claim it to get their reply and decide.'
             : 'Not claimed yet. Claim it to review and decide.'; ?>
@@ -764,7 +766,7 @@ if ($record !== null) {
 
       if (!$is_mine) {
         ?>
-        <p class="assessment-decision-text text-base text-pretty color-default">
+        <p class="assessment-decision-text text-base leading-normal text-pretty color-default">
           Claimed by <?= e($doctor_name); ?>. Only they can decide on this assessment.
         </p>
         <?php
@@ -775,8 +777,9 @@ if ($record !== null) {
         $last_round = $record['thread'] !== [] ? $record['thread'][count($record['thread']) - 1] : null;
         ?>
         <?php if ($last_round !== null): ?>
-          <div class="assessment-waiting p-3 rounded-lg bg-tone-50">
-            <p class="assessment-waiting-question text-base text-pretty whitespace-pre-line color-strong">
+          <div class="assessment-waiting p-3 rounded-panel bg-surface-subtle">
+            <p class="assessment-waiting-question text-base leading-normal text-pretty whitespace-pre-line
+              color-strong">
               <?= e($last_round['question']); ?>
             </p>
             <p class="assessment-waiting-date mt-1 font-mono text-xs tabular-nums color-muted">
@@ -784,12 +787,12 @@ if ($record !== null) {
             </p>
           </div>
         <?php endif; ?>
-        <p class="assessment-decision-text mt-4 text-base text-pretty color-default">
+        <p class="assessment-decision-text mt-4 text-base leading-normal text-pretty color-default">
           You can decide once the client replies.
         </p>
         <div class="assessment-decision-actions mt-4">
           <?php $action_form('demo_reply', ['label' => 'Add Demo Reply', 'color' => 'default']); ?>
-          <p class="assessment-decision-helper mt-2 text-xs text-pretty color-muted">
+          <p class="assessment-decision-helper mt-2 text-xs leading-normal text-pretty color-muted">
             Demo only. Stands in for the client’s reply from their account.
           </p>
         </div>
@@ -831,7 +834,7 @@ if ($record !== null) {
     <ul class="assessment-photos grid grid-cols-3 gap-3" role="list">
       <?php foreach ($views as $view): ?>
         <li class="assessment-photo grid gap-2">
-          <div class="assessment-photo-frame flex-center aspect-square rounded-lg bg-tone-200 color-muted">
+          <div class="assessment-photo-frame flex-center aspect-square rounded-panel bg-tone-200 color-muted">
             <?php svg('image-line', 'size-6'); ?>
           </div>
           <p class="assessment-photo-label text-xs color-muted"><?= e($view); ?></p>
@@ -847,7 +850,7 @@ if ($record !== null) {
       <div class="assessment-renewal grid gap-5">
         <?php if ($renewal_view['source'] !== []): ?>
           <div class="assessment-renewal-source flex flex-wrap items-center justify-between gap-2">
-            <p class="assessment-renewal-source-text text-base text-pretty color-muted">
+            <p class="assessment-renewal-source-text text-base leading-normal text-pretty color-muted">
               Requested from follow-up <?= e($renewal_view['source']['id']); ?>
               on <?= e($renewal_view['source']['order']); ?>.
             </p>
@@ -868,7 +871,7 @@ if ($record !== null) {
           ]); ?>
         <?php endif; ?>
         <?php if ($renewal_view['prescription'] !== []): ?>
-          <div class="assessment-renewal-prescription grid gap-3 p-4 rounded-lg bg-tone-50">
+          <div class="assessment-renewal-prescription grid gap-3 p-4 rounded-panel bg-surface-subtle">
             <p class="assessment-renewal-id text-base font-medium tabular-nums color-strong">
               Renewing <?= e($renewal_view['prescription']['id']); ?>
             </p>
@@ -876,7 +879,8 @@ if ($record !== null) {
               <?php foreach ($renewal_view['prescription']['items'] as $item): ?>
                 <li class="assessment-renewal-item text-base">
                   <span class="font-medium color-strong"><?= e($item['name']); ?></span>
-                  <span class="block mt-0.5 text-xs text-pretty color-muted"><?= e($item['detail']); ?></span>
+                  <span class="block mt-0.5 text-xs leading-normal text-pretty
+                    color-muted"><?= e($item['detail']); ?></span>
                 </li>
               <?php endforeach; ?>
             </ul>
@@ -905,7 +909,8 @@ if ($record !== null) {
           <?php endif; ?>
         </div>
         <?php if ($renewal_view['note'] !== ''): ?>
-          <p class="assessment-renewal-note text-xs text-pretty color-muted"><?= e($renewal_view['note']); ?></p>
+          <p class="assessment-renewal-note text-xs leading-normal text-pretty
+            color-muted"><?= e($renewal_view['note']); ?></p>
         <?php endif; ?>
       </div>
       <?php
@@ -966,7 +971,7 @@ if ($record !== null) {
           </div>
         <?php endforeach; ?>
       </div>
-      <p class="assessment-photos-note mt-4 text-xs text-pretty color-muted">
+      <p class="assessment-photos-note mt-4 text-xs leading-normal text-pretty color-muted">
         Photo previews aren’t stored in the demo.
       </p>
       <?php
@@ -986,7 +991,7 @@ if ($record !== null) {
       ?>
       <ol class="assessment-rounds grid gap-3" role="list">
         <?php foreach ($round_items as $round): ?>
-          <li class="assessment-round grid gap-1 p-4 rounded-lg bg-tone-50">
+          <li class="assessment-round grid gap-1 p-4 rounded-panel bg-surface-subtle">
             <div class="assessment-round-header flex flex-wrap items-center gap-2">
               <p class="assessment-round-title text-base font-medium color-strong"><?= e($round['title']); ?></p>
               <?php if ($round['current']): ?>
@@ -1002,7 +1007,8 @@ if ($record !== null) {
               </div>
             <?php endif; ?>
             <?php if ($round['message'] !== ''): ?>
-              <p class="assessment-round-message mt-1 text-xs text-pretty color-muted"><?= e($round['message']); ?></p>
+              <p class="assessment-round-message mt-1 text-xs leading-normal text-pretty
+                color-muted"><?= e($round['message']); ?></p>
             <?php endif; ?>
           </li>
         <?php endforeach; ?>
@@ -1252,7 +1258,8 @@ if ($record !== null) {
     'content' => static function () use ($headline, $timeline_items): void {
       ?>
       <p class="assessment-headline text-base font-medium text-balance color-strong"><?= e($headline['title']); ?></p>
-      <p class="assessment-headline-text mt-1 text-sm text-pretty color-muted"><?= e($headline['text']); ?></p>
+      <p class="assessment-headline-text mt-1 text-sm leading-normal text-pretty
+        color-muted"><?= e($headline['text']); ?></p>
       <?php component('timeline', [
         'items' => $timeline_items,
         'size'  => 'compact',
@@ -1325,7 +1332,7 @@ $record_view = [
     <aside class="app-record-section assessment-pad p-5" aria-label="<?= e($decision_pad['title']); ?>">
       <div class="assessment-pad-content"><?php $decision_pad['content'](); ?></div>
       <?php if (is_callable($decision_pad['actions'])): ?>
-        <div class="assessment-pad-actions flex flex-wrap items-center gap-2 mt-5 pt-5 border-t border-tone-200">
+        <div class="assessment-pad-actions flex flex-wrap items-center gap-2 mt-5 pt-5 border-t border-line">
           <?php $decision_pad['actions'](); ?>
         </div>
       <?php endif; ?>

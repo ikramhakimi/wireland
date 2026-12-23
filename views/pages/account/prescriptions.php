@@ -111,7 +111,7 @@ $account_layout = [
       data-quiz-config="<?= e(json_encode($quiz_config)); ?>">
       <header class="account-header">
         <h1 class="account-title text-title-md font-semibold text-pretty color-strong">Prescriptions</h1>
-        <p class="account-description mt-2 max-w-lg text-pretty color-muted">
+        <p class="account-description mt-2 max-w-lg leading-normal text-pretty color-muted">
           Treatment our doctors prescribed for you. Prescription products can be ordered while the
           prescription is valid.
         </p>
@@ -132,7 +132,7 @@ $account_layout = [
             $first_item = $prescription['items'][0]['product_id'] ?? '';
             ?>
             <li class="account-prescriptions-item">
-              <article class="account-prescription rounded-xl border border-tone-200 bg-white p-5 sm:p-6"
+              <article class="account-prescription rounded-surface border border-line bg-surface p-5 sm:p-6"
                 aria-labelledby="prescription-<?= e($prescription['id']); ?>">
                 <div class="account-prescription-header flex flex-wrap items-start justify-between gap-3">
                   <div class="account-prescription-heading">
@@ -159,7 +159,7 @@ $account_layout = [
                 <?php component('facts', [
                   'items'     => $prescription_facts($prescription, $is_valid),
                   'text_size' => 'small',
-                  'class'     => 'account-prescription-meta mt-6 pt-5 border-t border-tone-100',
+                  'class'     => 'account-prescription-meta mt-6 pt-5 border-t border-line-subtle',
                 ]); ?>
 
                 <div class="account-prescription-actions flex flex-col gap-3 mt-6 sm:flex-row sm:items-center">
@@ -167,7 +167,7 @@ $account_layout = [
                     <?php component('button', $order_button($first_item, $prescription['status'] === 'active')); ?>
                   <?php else: ?>
                     <?php component('button', $renew_button); ?>
-                    <p class="account-prescription-hint text-pretty color-muted">
+                    <p class="account-prescription-hint leading-normal text-pretty color-muted">
                       A doctor needs to review you again before you can reorder.
                     </p>
                   <?php endif; ?>

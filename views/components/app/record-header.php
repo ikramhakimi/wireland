@@ -31,7 +31,7 @@ $extra    = $extra ?? null;
       <?= e($title); ?>
     </h1>
     <?php if ($meta !== []): ?>
-      <p class="app-record-meta text-sm text-pretty color-muted">
+      <p class="app-record-meta text-sm leading-normal text-pretty color-muted">
         <?php foreach ($meta as $index => $part): ?>
           <?php if ($index > 0): ?>
             <span class="app-record-meta-divider" aria-hidden="true">·</span>
@@ -49,7 +49,7 @@ $extra    = $extra ?? null;
       </div>
     <?php endif; ?>
     <?php if ($note !== ''): ?>
-      <p class="app-record-note mt-2 text-xs color-muted"><?= e($note); ?></p>
+      <p class="app-record-note mt-2 text-xs leading-normal color-muted"><?= e($note); ?></p>
     <?php endif; ?>
     <?php if ($missing !== ''): ?>
       <p class="app-record-missing text-sm color-muted"><?= e($missing); ?></p>

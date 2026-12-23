@@ -39,9 +39,9 @@ $design_badge_examples = [
   ],
   [
     'title' => 'Sizes',
-    'note'  => 'Small (text-xs) is the default for tables, lists and cards. Medium (text-sm) sits beside '
-      . 'text-sm headings, page headers and summary rows. Large (text-base) is for filter rows and other '
-      . 'badges that sit in text-base content. Match the size of the text around the badge.',
+    'note'  => 'Match the badge height to the line height of the text beside it. Small (20px) is the default '
+      . 'and sits on a text-base line in tables, lists and cards. Medium (24px) sits beside text-lg labels, '
+      . 'page headers and summary rows. Large (28px) sits beside text-xl headings and in filter rows.',
     'items' => [
       ['label' => 'Approved', 'tone' => 'positive'],
       ['label' => 'Approved', 'tone' => 'positive', 'size' => 'md'],
@@ -52,19 +52,6 @@ $design_badge_examples = [
       ['label' => 'Approved', 'tone' => 'positive', 'size' => 'lg'],
       ['label' => 'Packing', 'tone' => 'info', 'icon' => 'box-3-line', 'size' => 'lg'],
       ['label' => '3 overdue', 'tone' => 'attention', 'variant' => 'solid', 'size' => 'lg'],
-    ],
-  ],
-  [
-    'title' => 'Radius',
-    'note'  => 'Full (pill) is the default for status. Use md for categories, tags and attributes, so they '
-      . 'read differently from status when both appear on one row. Keep one radius per role on a screen.',
-    'items' => [
-      ['label' => 'Awaiting review', 'tone' => 'neutral', 'icon' => 'time-line'],
-      ['label' => 'Skin care', 'radius' => 'md'],
-      ['label' => 'Subscription', 'tone' => 'info', 'radius' => 'md'],
-      ['label' => 'Bestseller', 'tone' => 'attention', 'radius' => 'md', 'icon' => 'star-s-fill'],
-      ['label' => 'In stock', 'tone' => 'positive', 'radius' => 'md', 'size' => 'md'],
-      ['label' => 'New', 'tone' => 'info', 'variant' => 'solid', 'radius' => 'md'],
     ],
   ],
   [
@@ -85,7 +72,7 @@ $design_badge_examples = [
     'items' => [
       ['label' => 'Prescription sent', 'tone' => 'positive', 'icon' => 'checkbox-circle-line'],
       ['label' => 'Shipped', 'tone' => 'info', 'icon' => 'arrow-right-up-line', 'icon_position' => 'trailing'],
-      ['label' => 'Next refill', 'icon' => 'arrow-right-line', 'icon_position' => 'trailing', 'radius' => 'md'],
+      ['label' => 'Next refill', 'icon' => 'arrow-right-line', 'icon_position' => 'trailing'],
       [
         'label'         => 'Ready to ship',
         'tone'          => 'positive',
@@ -104,7 +91,7 @@ $design_badge_examples = [
       ['label' => 'Packing', 'tone' => 'info', 'icon' => 'box-3-line', 'icon_only' => true],
       ['label' => 'Low stock', 'tone' => 'attention', 'icon' => 'error-warning-line', 'icon_only' => true],
       ['label' => 'Approved', 'tone' => 'positive', 'icon' => 'check-line', 'icon_only' => true],
-      ['label' => 'Expired', 'tone' => 'negative', 'icon' => 'close-line', 'icon_only' => true, 'radius' => 'md'],
+      ['label' => 'Expired', 'tone' => 'negative', 'icon' => 'close-line', 'icon_only' => true],
       [
         'label'     => 'Approved',
         'tone'      => 'positive',
@@ -118,21 +105,21 @@ $design_badge_examples = [
 ];
 
 ?>
-<section id="design-badges" aria-labelledby="design-badges-title" class="section border-t border-tone-200">
+<section id="design-badges" aria-labelledby="design-badges-title" class="section border-t border-line">
   <?php component('components/design/section-header', [
     'id'          => 'design-badges',
     'title'       => 'Badges',
     'description' => 'Use badges for short category or status labels. Keep the wording brief and make the '
                    . 'meaning clear without relying on color: the label always names the status, and an icon '
                    . 'can support it. Outline is the default; Solid is for counts and labels that must stand '
-                   . 'out. Small and full radius are the defaults; Medium, md radius, trailing icons and '
-                   . 'icon-only badges are opt-in.',
+                   . 'out. Every badge uses rounded-control corners. Small is the default; Medium, Large, '
+                   . 'trailing icons and icon-only badges are opt-in.',
     'sources'     => ['views/components/badge.php'],
   ]); ?>
-  <div class="section-content grid gap-10 mt-6 text-sm leading-relaxed">
+  <div class="section-content grid gap-10 mt-6 leading-relaxed">
     <?php foreach ($design_badge_examples as $design_example): ?>
-      <div class="section-demo p-10 text-base rounded-md border border-tone-200 bg-white">
-        <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">
+      <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
+        <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">
           <?= e($design_example['title']); ?>
         </h3>
         <div class="section-demo-row flex flex-wrap items-center gap-3">
@@ -140,7 +127,7 @@ $design_badge_examples = [
             <?php component('badge', $design_badge); ?>
           <?php endforeach; ?>
         </div>
-        <p class="section-demo-note mt-6 text-sm color-default"><?= e($design_example['note']); ?></p>
+        <p class="section-demo-note mt-6 color-default"><?= e($design_example['note']); ?></p>
       </div>
     <?php endforeach; ?>
   </div>

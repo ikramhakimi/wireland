@@ -54,12 +54,12 @@
         const remove = document.createElement('button');
 
         item.className   = 'chat-composer-preview relative size-16';
-        image.className  = 'size-full rounded-lg object-cover';
+        image.className  = 'size-full rounded-panel object-cover';
         image.src        = src;
         image.alt        = `Photo ${index + 1}`;
         remove.type      = 'button';
         remove.className = 'chat-composer-remove absolute -top-1.5 -right-1.5 flex-center size-6 rounded-full '
-          + 'bg-tone-900 text-white text-xs cursor-pointer';
+          + 'bg-surface-inverse-strong text-white text-xs cursor-pointer';
         remove.textContent = '×';
         remove.setAttribute('aria-label', `Remove photo ${index + 1}`);
         remove.addEventListener('click', () => {

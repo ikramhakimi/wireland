@@ -75,7 +75,7 @@ $account_layout = [
       <header class="account-header flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div class="account-header-text">
           <h1 class="account-title text-title-md font-semibold text-pretty color-strong">Assessments</h1>
-          <p class="account-description mt-2 text-pretty color-muted">
+          <p class="account-description mt-2 leading-normal text-pretty color-muted">
             Your answers and what our doctor said about them.
           </p>
         </div>
@@ -91,7 +91,7 @@ $account_layout = [
           <?php foreach ($assessments as $assessment): ?>
             <?php $status = $statuses[$assessment['status']] ?? ['label' => '', 'icon' => '']; ?>
             <li class="account-assessments-item">
-              <article class="account-assessment rounded-xl border border-tone-200 bg-white"
+              <article class="account-assessment rounded-surface border border-line bg-surface"
                 aria-labelledby="assessment-<?= e($assessment['id']); ?>">
                 <div class="account-assessment-body p-5 sm:p-6">
                   <div class="account-assessment-header flex flex-wrap items-start justify-between gap-3">
@@ -115,7 +115,7 @@ $account_layout = [
                       <?php component('account/status-pill', $status); ?>
                     <?php endif; ?>
                   </div>
-                  <p class="account-assessment-note mt-4 max-w-lg text-pretty color-default">
+                  <p class="account-assessment-note mt-4 max-w-lg leading-normal text-pretty color-default">
                     <?= e($assessment['note']); ?>
                   </p>
                   <?php if ($assessment['status'] === 'needs_info'): ?>

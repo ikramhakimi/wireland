@@ -155,11 +155,11 @@ $address_section = [
 ];
 $form_sections = [$client_section, $contact_section, $address_section];
 $registration_card = [
-  'class'        => 'ring-tone-200',
+  'class'        => 'ring-line',
   'content_wrap' => false,
   'content'      => static function () use ($form_sections): void {
     ?>
-    <div class="form-sections grid min-w-0 divide-y divide-tone-200">
+    <div class="form-sections grid min-w-0 divide-y divide-line">
       <?php foreach ($form_sections as $form_section): ?>
         <?php component('forms/form-section', $form_section); ?>
       <?php endforeach; ?>

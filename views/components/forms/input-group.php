@@ -37,10 +37,12 @@ $control_tone = $inverse
   ? 'color-invert-strong placeholder:color-invert-muted disabled:color-invert-muted'
   : 'color-strong placeholder:color-muted disabled:color-muted';
 $outline_tone = $inverse
-  ? 'border-tone-700 bg-tone-800 focus-within:border-blue-400 focus-within:ring-2 focus-within:ring-blue-400/40
-      data-[disabled=true]:border-tone-800 data-[disabled=true]:bg-tone-900 data-[readonly=true]:bg-tone-900'
-  : 'focus-within:border-blue-600 focus-within:ring-2 focus-within:ring-blue-600/40
-      data-[disabled=true]:border-tone-200 data-[disabled=true]:bg-tone-100 data-[readonly=true]:bg-tone-100';
+  ? 'border-tone-700 bg-surface-inverse
+      focus-within:border-primary-inverse focus-within:ring-2 focus-within:ring-primary-inverse/40
+      data-[disabled=true]:border-line-inverse data-[disabled=true]:bg-surface-inverse-strong
+      data-[readonly=true]:bg-surface-inverse-strong'
+  : 'focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/40
+      data-[disabled=true]:border-line data-[disabled=true]:bg-surface-muted data-[readonly=true]:bg-surface-muted';
 $button_label = $button_label ?? ($finder || ($before === '' && $after === '' && $select === null) ? 'Search' : '');
 $input_type   = $finder ? 'search' : 'text';
 $has_button   = $button_label !== '';

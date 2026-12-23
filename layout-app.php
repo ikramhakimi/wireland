@@ -96,8 +96,8 @@ $page_fit           = !empty($page_fit);
 $page_width_class   = !empty($page_full_width) ? '' : 'max-w-6xl mx-auto';
 $page_padding_class = !empty($page_flush) ? '' : ($page_panel ? 'px-6 py-5' : 'px-6 pt-5 pb-50');
 $content_class      = $page_fit
-  ? 'flex overflow-hidden bg-white'
-  : 'overflow-auto ' . ($page_panel ? 'bg-white' : 'bg-tone-50');
+  ? 'flex overflow-hidden bg-surface'
+  : 'overflow-auto ' . ($page_panel ? 'bg-surface' : 'bg-surface-subtle');
 
 ?>
 <!doctype html>
@@ -119,28 +119,29 @@ $content_class      = $page_fit
   <?php include __DIR__ . '/includes/dashboard-scripts.php'; ?>
 </head>
 <?php // app-body applies the app type scale (13px base; assets/css/foundations.css). ?>
-<body class="app-body h-dvh w-full overflow-hidden font-sans tracking-tight bg-tone-100 text-base color-default">
+<body class="app-body h-dvh w-full overflow-hidden font-sans tracking-tight bg-surface-muted text-base color-default">
   <?php // Scrollbars hidden in the shell; regions still scroll by wheel, touch and keyboard. ?>
   <div class="app-core flex h-full w-full [&_*]:[scrollbar-width:none] [&_*::-webkit-scrollbar]:hidden">
     <nav aria-label="<?= e($app_nav['nav_label']); ?>" class="app-side w-55 shrink-0 flex flex-col gap-4 overflow-y-auto p-3">
       <a href="<?= e($app_nav['brand']['href']); ?>" aria-label="<?= e($app_nav['brand']['label']); ?>"
-        class="app-side-brand flex items-center gap-2 px-2 py-1 rounded-md color-strong
-          focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800">
-        <span class="app-side-mark flex-center size-8 font-semibold rounded-md bg-tone-900 text-white">
+        class="app-side-brand flex items-center gap-2 px-2 py-1 rounded-control color-strong
+          focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
+        <span class="app-side-mark flex-center size-8 font-semibold
+          rounded-control bg-surface-inverse-strong text-white">
           <?= e($app_nav['brand']['mark']); ?>
         </span>
       </a>
       <?php foreach ($app_nav['sections'] as $side_section): ?>
         <?php // Groups are split by dividers; a group title stays as the list's accessible name. ?>
-        <div class="app-side-group border-t border-tone-200 pt-4 first-of-type:border-t-0 first-of-type:pt-0">
+        <div class="app-side-group border-t border-line pt-4 first-of-type:border-t-0 first-of-type:pt-0">
           <ul <?php if ($side_section['title'] !== ''): ?>aria-label="<?= e($side_section['title']); ?>"<?php endif; ?>
             class="app-side-list grid">
             <?php foreach ($side_section['links'] as $side_link): ?>
               <li>
                 <a href="<?= e($side_link['href']); ?>"
                   <?= in_array($app_nav['page_current'], $side_link['current'], true) ? 'aria-current="page"' : ''; ?>
-                  class="app-side-link flex items-center gap-2 h-7 px-2 rounded-md color-default
-                    hover:bg-tone-200 focus-visible:outline-2 focus-visible:outline-blue-800
+                  class="app-side-link flex items-center gap-2 h-7 px-2 rounded-control color-default
+                    hover:bg-tone-200 focus-visible:outline-2 focus-visible:outline-focus
                     aria-[current=page]:bg-tone-200 aria-[current=page]:color-strong">
                   <?php if ($side_link['icon'] !== ''): ?>
                     <?php svg($side_link['icon'], 'size-4 shrink-0 opacity-50'); ?>
@@ -153,8 +154,8 @@ $content_class      = $page_fit
         </div>
       <?php endforeach; ?>
     </nav>
-    <div class="app-main border border-tone-200 flex-1 flex flex-col min-w-0 rounded-lg overflow-hidden m-2 ml-0">
-      <div class="app-toolbar bg-white border-b border-tone-200 grid grid-cols-3 items-center gap-4 py-2 px-5">
+    <div class="app-main border border-line flex-1 flex flex-col min-w-0 rounded-panel overflow-hidden m-2 ml-0">
+      <div class="app-toolbar bg-surface border-b border-line grid grid-cols-3 items-center gap-4 py-2 px-5">
         <div class="app-toolbar-start flex items-center gap-3 min-w-0
           [&_.breadcrumbs-link]:color-strong [&_.breadcrumbs-current]:font-normal">
           <?php if ($page_breadcrumbs !== []): ?>
@@ -177,7 +178,7 @@ $content_class      = $page_fit
         </div>
       </div>
       <?php if ($page_tabs !== [] || $page_tabs_aside !== [] || $page_filters !== []): ?>
-        <div class="app-subtoolbar flex items-end gap-x-6 h-11 px-5 bg-white border-b border-tone-200
+        <div class="app-subtoolbar flex items-end gap-x-6 h-11 px-5 bg-surface border-b border-line
           [&_.tabs-list]:shadow-none [&_.tabs-trigger]:font-normal">
           <?php if ($page_tabs !== []): ?>
             <div class="app-tabs -mb-px min-w-0">

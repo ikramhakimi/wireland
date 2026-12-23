@@ -13,11 +13,11 @@
     ring ring-white/20
     lg:hidden
     js-component-button-getstart" aria-hidden="true" inert>
-  <a href="<?= asset_url('assessment'); ?>" class="button-getstart-link flex items-center justify-center rounded-full bg-tone-800 color-invert-strong
-    focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-800 px-8">
+  <a href="<?= asset_url('assessment'); ?>" class="button-getstart-link flex items-center justify-center rounded-full bg-surface-inverse color-invert-strong
+    focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus px-8">
     <span class="button-getstart-content inline-flex items-center gap-8 whitespace-nowrap font-medium">
       <span>Start Free Hair Assessment</span>
-      <span class="bg-white size-7 rounded-full flex-center color-muted -mr-4"><?php svg('arrow-right-line', 'size-4 shrink-0'); ?></span>
+      <span class="bg-surface size-7 rounded-full flex-center color-muted -mr-4"><?php svg('arrow-right-line', 'size-4 shrink-0'); ?></span>
     </span>
   </a>
 </div>

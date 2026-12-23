@@ -99,7 +99,7 @@ $account_layout = [
     <div class="account-orders">
       <header class="account-header">
         <h1 class="account-title text-title-md font-semibold text-pretty color-strong">Orders</h1>
-        <p class="account-description mt-2 max-w-lg text-pretty color-muted">
+        <p class="account-description mt-2 max-w-lg leading-normal text-pretty color-muted">
           Track deliveries and buy your care products again.
         </p>
       </header>
@@ -111,7 +111,7 @@ $account_layout = [
           <?php foreach ($orders as $order): ?>
             <?php $status = $statuses[$order['status']] ?? ['label' => '', 'icon' => '']; ?>
             <li class="account-orders-item">
-              <article class="account-order rounded-xl border border-tone-200 bg-white p-5 sm:p-6"
+              <article class="account-order rounded-surface border border-line bg-surface p-5 sm:p-6"
                 aria-labelledby="order-<?= e($order['id']); ?>">
                 <div class="account-order-header flex flex-wrap items-start justify-between gap-3">
                   <div class="account-order-heading">
@@ -126,7 +126,7 @@ $account_layout = [
                   </div>
                   <div class="account-order-status flex flex-col items-start gap-1 sm:items-end">
                     <?php component('account/status-pill', $status); ?>
-                    <p class="account-order-status-note color-muted"><?= e($order['status_note']); ?></p>
+                    <p class="account-order-status-note leading-normal color-muted"><?= e($order['status_note']); ?></p>
                   </div>
                 </div>
 
@@ -142,7 +142,7 @@ $account_layout = [
                   'items'     => $order_facts($order),
                   'columns'   => 3,
                   'text_size' => 'small',
-                  'class'     => 'account-order-meta mt-6 pt-5 border-t border-tone-100',
+                  'class'     => 'account-order-meta mt-6 pt-5 border-t border-line-subtle',
                 ]); ?>
 
                 <?php if ($order['buy_again'] !== '' || $order['has_prescription']): ?>
@@ -151,7 +151,7 @@ $account_layout = [
                       <?php component('button', $buy_again_button($order['buy_again'])); ?>
                     <?php endif; ?>
                     <?php if ($order['has_prescription']): ?>
-                      <p class="account-order-hint text-pretty color-muted">
+                      <p class="account-order-hint leading-normal text-pretty color-muted">
                         Prescription items from <?= e($order['prescription']); ?> need a valid prescription to reorder.
                       </p>
                     <?php endif; ?>

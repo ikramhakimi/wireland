@@ -52,8 +52,8 @@ if ($thread === []) {
               <?php endforeach; ?>
             </ul>
           <?php endif; ?>
-          <p class="assessment-thread-bubble mt-1 px-4 py-3 rounded-2xl rounded-tr-sm bg-tone-800 text-base
-            text-pretty whitespace-pre-line color-invert-strong"><?= e($item['text']); ?></p>
+          <p class="assessment-thread-bubble mt-1 px-4 py-3 text-base leading-normal text-pretty whitespace-pre-line
+            rounded-surface rounded-tr-inset bg-surface-inverse color-invert-strong"><?= e($item['text']); ?></p>
           <?php if (!empty($item['photo'])): ?>
             <p class="assessment-thread-photo flex items-center gap-1 mt-1 text-sm color-muted">
               <?php svg('image-line', 'size-3.5'); ?>
@@ -71,7 +71,8 @@ if ($thread === []) {
             <span class="font-medium color-strong"><?= e($client_name); ?></span>
             · <?= e(assessment_label_date($entry['replied_on'])); ?>
           </p>
-          <p class="assessment-thread-bubble mt-1 px-4 py-3 rounded-2xl rounded-tl-sm bg-tone-100 text-base
+          <p class="assessment-thread-bubble mt-1 px-4 py-3 rounded-surface rounded-tl-inset bg-surface-muted text-base
+            leading-normal
             text-pretty whitespace-pre-line color-strong"><?= e($entry['reply']); ?></p>
           <?php if (($entry['reply_photos'] ?? 0) > 0): ?>
             <p class="assessment-thread-photos flex items-center gap-1 mt-1 text-sm color-muted">
@@ -84,8 +85,8 @@ if ($thread === []) {
           <p class="assessment-thread-meta text-sm color-muted">
             <span class="font-medium color-strong"><?= e($client_name); ?></span>
           </p>
-          <p class="assessment-thread-pending mt-1 px-4 py-3 rounded-2xl rounded-tl-sm border border-dashed
-            border-tone-300 text-base color-muted">No reply yet.</p>
+          <p class="assessment-thread-pending mt-1 px-4 py-3 rounded-surface rounded-tl-inset border border-dashed
+            border-line-strong text-base color-muted">No reply yet.</p>
         <?php endif; ?>
       </div>
     </li>

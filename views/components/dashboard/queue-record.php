@@ -118,11 +118,11 @@ $summary_field = [
         Prescription
       </h3>
       <?php if ($prescription === null): ?>
-        <p class="queue-record-prescription-empty mt-3 text-base text-pretty color-muted">
+        <p class="queue-record-prescription-empty mt-3 text-base leading-normal text-pretty color-muted">
           No prescription on record for this product.
         </p>
       <?php else: ?>
-        <div class="queue-record-prescription-card grid gap-3 mt-3 p-3 rounded-lg bg-tone-50">
+        <div class="queue-record-prescription-card grid gap-3 mt-3 p-3 rounded-panel bg-surface-subtle">
           <div class="queue-record-prescription-header flex flex-wrap items-center justify-between gap-2">
             <p class="queue-record-prescription-id text-base font-medium tabular-nums color-strong">
               <?= e($prescription['prescription']['id']); ?>
@@ -135,7 +135,7 @@ $summary_field = [
                 <span class="font-medium color-strong">
                   <?= e($prescription['products'][$rx_item['product_id']]['name'] ?? $rx_item['product_id']); ?>
                 </span>
-                <span class="block mt-0.5 text-sm text-pretty color-muted">
+                <span class="block mt-0.5 text-sm leading-normal text-pretty color-muted">
                   <?= e($rx_item['dosage'] . ' ' . $rx_item['supply_days'] . ' days per order.'); ?>
                 </span>
               </li>
@@ -177,16 +177,16 @@ $summary_field = [
       </h3>
       <ol class="queue-record-history-list grid gap-3 mt-3" role="list">
         <?php foreach ($past as $entry): ?>
-          <li class="queue-record-history-item p-3 rounded-lg bg-tone-50">
+          <li class="queue-record-history-item p-3 rounded-panel bg-surface-subtle">
             <p class="queue-record-history-meta flex flex-wrap items-center gap-2 text-sm color-muted">
               <?php component('badge', $history_badge($entry)); ?>
               <span><?= e(follow_up_label_date($entry['done_on'])); ?> · <?= e($entry['done_by']); ?></span>
             </p>
             <?php if ($entry['note'] !== ''): ?>
-              <p class="queue-record-history-note mt-2 text-base text-pretty whitespace-pre-line color-default"><?= e($entry['note']); ?></p>
+              <p class="queue-record-history-note mt-2 text-base leading-normal text-pretty whitespace-pre-line color-default"><?= e($entry['note']); ?></p>
             <?php endif; ?>
             <?php if ($entry['summary'] !== ''): ?>
-              <p class="queue-record-history-summary mt-2 text-base text-pretty color-default">
+              <p class="queue-record-history-summary mt-2 text-base leading-normal text-pretty color-default">
                 <span class="color-muted">For client:</span> <?= e($entry['summary']); ?>
               </p>
             <?php endif; ?>

@@ -20,7 +20,7 @@ if ($total === 0) {
   return;
 }
 ?>
-<article class="card card-testimonial flex flex-col min-w-0 p-6 rounded-xl bg-tone-100 color-strong
+<article class="card card-testimonial flex flex-col min-w-0 p-6 rounded-surface bg-surface-muted color-strong
   sm:p-8 <?= e($class); ?>
   js-component-testimonial" aria-label="<?= e($label); ?>" aria-roledescription="carousel">
   <header class="card-header flex items-center justify-between gap-4">
@@ -48,7 +48,8 @@ if ($total === 0) {
             <?php endfor; ?>
           </span>
         <?php endif; ?>
-        <blockquote class="testimonial-quote flex-1 mb-9 text-title-sm font-medium tracking-tighter text-pretty">
+        <blockquote class="testimonial-quote flex-1 mb-9 text-title-sm font-medium leading-normal tracking-tighter
+          text-pretty">
           <?= e($testimonial['quote'] ?? ''); ?>
         </blockquote>
         <figcaption class="testimonial-author flex items-center gap-3 mt-auto">
@@ -56,7 +57,8 @@ if ($total === 0) {
           <div class="testimonial-identity">
             <p class="testimonial-name font-medium"><?= e($testimonial['name'] ?? ''); ?></p>
             <?php if (($testimonial['detail'] ?? '') !== ''): ?>
-              <p class="testimonial-detail mt-1 text-xs color-muted"><?= e($testimonial['detail']); ?></p>
+              <p class="testimonial-detail mt-1 text-xs leading-normal
+                color-muted"><?= e($testimonial['detail']); ?></p>
             <?php endif; ?>
           </div>
         </figcaption>
@@ -72,7 +74,7 @@ if ($total === 0) {
             js-component-testimonial-dot" aria-label="Show testimonial <?= $index + 1; ?>"
             aria-current="<?= $index === 0 ? 'true' : 'false'; ?>">
             <span class="testimonial-dot-mark size-1.5 rounded-full bg-tone-300
-              group-aria-[current=true]:bg-tone-800" aria-hidden="true"></span>
+              group-aria-[current=true]:bg-surface-inverse" aria-hidden="true"></span>
           </button>
         <?php endforeach; ?>
       </div>

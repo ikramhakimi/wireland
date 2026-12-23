@@ -27,7 +27,7 @@ $has_refill_order = $refill_order['href'] !== '' || $refill_order['eligible'] ||
 $gender           = client_avatar($item['client']['sex'] ?? '', '24');
 $link_class       = 'underline decoration-tone-300 underline-offset-4
   hover:decoration-current
-  focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800';
+  focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus';
 $badges           = [];
 // Operations is the default owner, so only Doctor rows carry a team badge.
 if ($show_team && $record['team'] !== 'ops') {
@@ -47,7 +47,7 @@ if ($item['approval'] !== []) {
 }
 
 ?>
-<li class="queue-row group/row bg-white ring-1 ring-tone-300 rounded-md mt-1 hover:bg-tone-50">
+<li class="queue-row group/row bg-surface ring-1 ring-line-strong rounded-control mt-1 hover:bg-surface-subtle">
   <div class="queue-row-content grid gap-y-2 min-w-0 px-4 pt-4 pb-2
     @3xl:flex @3xl:items-start @3xl:gap-4 @3xl:py-3">
     <div class="queue-row-identity flex items-start gap-2 min-w-0 @3xl:basis-1/4 @3xl:shrink-0">
@@ -55,7 +55,7 @@ if ($item['approval'] !== []) {
         <?php svg($gender['icon'] ?? 'user-line', 'size-4 ' . ($gender['icon_class'] ?? 'color-muted')); ?>
       </span>
       <div class="queue-row-details min-w-0">
-        <h3 class="queue-row-name font-medium leading-5 color-strong truncate" title="<?= e($name); ?>">
+        <h3 class="queue-row-name font-medium color-strong truncate" title="<?= e($name); ?>">
           <?php if ($item['client_href'] !== ''): ?>
             <a href="<?= e($item['client_href']); ?>" class="queue-row-name-link link link-subtle"><?= e($name); ?></a>
           <?php else: ?>
@@ -69,7 +69,7 @@ if ($item['approval'] !== []) {
     </div>
     <div class="queue-row-product grid gap-2 min-w-0 @3xl:flex-1">
       <div class="queue-row-product-details min-w-0">
-        <p class="queue-row-product-name leading-5 color-default">
+        <p class="queue-row-product-name color-default">
           <?= e($item['product']['name']); ?><?php if ($item['is_prescription']): ?><sup
             class="queue-row-rx ml-0.5 text-sm font-normal color-primary"><span aria-hidden="true">Rx</span><span
             class="sr-only"> (prescription)</span></sup><?php endif; ?>
@@ -88,14 +88,14 @@ if ($item['approval'] !== []) {
       <?php if ($badges !== []): ?>
         <div class="queue-row-badges flex flex-wrap gap-1">
           <?php foreach ($badges as $badge): ?>
-            <?php component('badge', $badge + ['radius' => 'md']); ?>
+            <?php component('badge', $badge); ?>
           <?php endforeach; ?>
         </div>
       <?php endif; ?>
       <?php if ($item['handover_note'] !== ''): ?>
-        <div class="queue-row-note pl-3 border-l border-tone-300">
+        <div class="queue-row-note pl-3 border-l border-line-strong">
           <p class="queue-row-note-label text-sm color-muted"><?= e($item['handover_label']); ?></p>
-          <p class="queue-row-note-text leading-5 line-clamp-2 whitespace-pre-line color-default"><?= e(
+          <p class="queue-row-note-text line-clamp-2 whitespace-pre-line color-default"><?= e(
             trim($item['handover_note']),
           ); ?></p>
         </div>
@@ -107,7 +107,7 @@ if ($item['approval'] !== []) {
         </div>
       <?php endif; ?>
     </div>
-    <div class="queue-row-actions flex flex-wrap items-center gap-x-4 gap-y-2 mt-1 pt-2 border-t border-tone-200
+    <div class="queue-row-actions flex flex-wrap items-center gap-x-4 gap-y-2 mt-1 pt-2 border-t border-line
       @3xl:flex-nowrap @3xl:items-start @3xl:w-60 @3xl:shrink-0 @3xl:mt-0 @3xl:pt-0 @3xl:border-t-0">
       <?php // From @3xl open rows hold the age in a fixed right-aligned column, so ages line up across rows. ?>
       <div class="queue-row-status mr-auto<?= $is_open ? ' @3xl:flex @3xl:justify-end @3xl:w-20 @3xl:mr-0' : ''; ?>">
@@ -127,7 +127,7 @@ if ($item['approval'] !== []) {
         <?php if ($contact_href !== ''): ?>
           <a href="<?= e($contact_href); ?>" aria-label="<?= e($contact_label . ' for ' . $name); ?>"
             class="queue-row-contact link"><?= e($contact_label); ?></a>
-          <span class="queue-row-action-divider w-px h-4 bg-tone-200" aria-hidden="true"></span>
+          <span class="queue-row-action-divider w-px h-4 bg-line" aria-hidden="true"></span>
         <?php endif; ?>
         <button type="button" aria-controls="<?= e($item['drawer_id']); ?>"
           aria-label="<?= e($action_label . ' for ' . $name . ' (' . $record['id'] . ')'); ?>"

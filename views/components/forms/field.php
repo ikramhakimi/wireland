@@ -108,8 +108,8 @@ $described_by  = trim(($helper !== '' ? $id . '-help' : '') . ' ' . ($error !== 
       <?php if ($value !== '' && $name !== ''): ?>
         <input type="hidden" name="<?= e($name); ?>_remove" value="0" class="js-component-image-field-remove-flag">
       <?php endif; ?>
-      <div class="field-image-preview flex shrink-0 items-center justify-center <?= $small ? 'size-20 sm:size-12' : 'size-28 sm:size-16'; ?> rounded-md border-overlay
-        bg-tone-50 color-muted overflow-hidden">
+      <div class="field-image-preview flex shrink-0 items-center justify-center <?= $small ? 'size-20 sm:size-12' : 'size-28 sm:size-16'; ?> rounded-control border-overlay
+        bg-surface-subtle color-muted overflow-hidden">
         <img alt="" <?php if ($value !== ''): ?>src="<?= e($value); ?>"<?php else: ?>hidden<?php endif; ?>
           class="field-image-thumb size-full object-cover js-component-image-field-thumb">
         <span aria-hidden="true" <?php if ($value !== ''): ?>hidden<?php endif; ?>

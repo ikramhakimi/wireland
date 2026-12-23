@@ -75,7 +75,8 @@ if ($order !== null) {
     'content' => static function () use ($order_state, $client_id, $client, $ship_to): void {
       if ($ship_to === []) {
         ?>
-        <p class="order-ship-to-empty text-base text-pretty color-muted">No delivery address recorded.</p>
+        <p class="order-ship-to-empty text-base leading-normal text-pretty
+          color-muted">No delivery address recorded.</p>
         <?php
         return;
       }
@@ -180,14 +181,14 @@ if ($order !== null) {
 
   $follow_ups_url = asset_url('dashboard/follow-ups/') . '?order=' . rawurlencode($order_id);
   $link_classes   = 'underline decoration-tone-300 underline-offset-4 wrap-anywhere hover:decoration-current '
-    . 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800';
+    . 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus';
 
   $items_section = [
     'id'      => 'order-items',
     'title'   => 'Items',
     'content' => static function () use ($items, $label_total, $link_classes): void {
       ?>
-      <ul class="order-items grid divide-y divide-tone-200" role="list">
+      <ul class="order-items grid divide-y divide-line" role="list">
         <?php foreach ($items as $item): ?>
           <?php $rx = $item['prescription']; ?>
           <li class="order-item flex items-start gap-4 py-4 first:pt-0 last:pb-0">
@@ -234,7 +235,7 @@ if ($order !== null) {
   $delivery_content = static function () use ($timeline, $shipment, $order, $delivery_form): void {
     ?>
     <div class="order-delivery grid gap-5">
-      <div class="order-timeline py-10 rounded-md bg-tone-100">
+      <div class="order-timeline py-10 rounded-control bg-surface-muted">
         <?php component('timeline', [
           'size'      => 'compact',
           'inline'    => true,
@@ -272,7 +273,8 @@ if ($order !== null) {
           </div>
           <div class="order-update-actions grid gap-2">
             <?php if ($delivery_form['action'] === 'deliver'): ?>
-              <p class="order-update-note text-base color-muted">Opens the first follow-up for each item.</p>
+              <p class="order-update-note text-base leading-normal
+                color-muted">Opens the first follow-up for each item.</p>
             <?php endif; ?>
             <?php component('button', $delivery_form['button']); ?>
           </div>
@@ -303,7 +305,7 @@ if ($order !== null) {
             <?php if ($item['history'] === []): ?>
               <p class="order-chain-empty text-base color-muted">No follow-ups yet.</p>
             <?php else: ?>
-              <ol class="order-attempts grid divide-y divide-tone-200">
+              <ol class="order-attempts grid divide-y divide-line">
                 <?php foreach ($item['history'] as $attempt): ?>
                   <?php
                   $recorded  = $attempt['outcome'] !== '';
@@ -335,7 +337,8 @@ if ($order !== null) {
                     ]); ?>
                     <?php if ($attempt['note'] !== ''): ?>
                       <p class="order-attempt-label mt-4 text-base color-muted">Note</p>
-                      <p class="order-attempt-note mt-1 text-base color-strong whitespace-pre-line wrap-anywhere">
+                      <p class="order-attempt-note mt-1 text-base leading-normal color-strong whitespace-pre-line
+                        wrap-anywhere">
                         <?= e($attempt['note']); ?>
                       </p>
                     <?php endif; ?>
@@ -356,16 +359,16 @@ if ($order !== null) {
   ];
 }
 ?>
-<section class="section-order grid min-w-0 divide-y divide-tone-200" aria-labelledby="order-title">
+<section class="section-order grid min-w-0 divide-y divide-line" aria-labelledby="order-title">
   <header class="order-header grid min-w-0 gap-5 p-5">
     <div class="order-heading grid gap-1">
       <h1 id="order-title" class="order-title text-2xl font-semibold color-strong leading-7 wrap-anywhere">
         <?= e($order_heading); ?>
       </h1>
       <?php if ($order === null): ?>
-        <p class="order-meta leading-5 color-muted mt-1">Return to Orders and select another order.</p>
+        <p class="order-meta color-muted mt-1">Return to Orders and select another order.</p>
       <?php else: ?>
-        <p class="order-meta leading-5 color-muted mt-1">
+        <p class="order-meta color-muted mt-1">
           <?php foreach ($order_meta as $index => $meta): ?>
             <?php if ($index > 0): ?><span aria-hidden="true"> · </span><?php endif; ?>
             <span class="order-meta-item"><?= e($meta['label']); ?>:
@@ -388,9 +391,9 @@ if ($order !== null) {
     <?php if ($delivery_flash !== null): ?>
       <div class="order-flash p-5"><?php component('alert', $delivery_flash); ?></div>
     <?php endif; ?>
-    <div class="order-content grid min-w-0 divide-y divide-tone-200">
+    <div class="order-content grid min-w-0 divide-y divide-line">
       <?php foreach ($order_rows as $row): ?>
-        <div class="order-row grid min-w-0 divide-y divide-tone-200
+        <div class="order-row grid min-w-0 divide-y divide-line
           <?= count($row) > 1 ? 'md:grid-cols-2 md:divide-y-0 md:divide-x' : ''; ?>">
           <?php foreach ($row as $section): ?>
             <section id="<?= e($section['id']); ?>" class="order-section grid content-start min-w-0 gap-4 p-5"
@@ -411,7 +414,7 @@ if ($order !== null) {
         'title'   => 'Mark ' . $order_id . ' as delivered?',
         'content' => static function (): void {
           ?>
-          <p class="order-confirm-note">This delivery update cannot be undone.</p>
+          <p class="order-confirm-note leading-normal">This delivery update cannot be undone.</p>
           <?php
         },
         'actions' => static function () use ($delivery_form): void {

@@ -22,16 +22,16 @@ $image     = $image ?? '';
 $icon      = $icon ?? '';
 ?>
 <a href="<?= e($href); ?>"
-  class="hc-tile flex flex-col items-start justify-between gap-3 p-3 border border-transparent rounded-lg bg-white
+  class="hc-tile flex flex-col items-start justify-between gap-3 p-3 border border-transparent rounded-panel bg-surface
     color-strong
-    hover:border-tone-800 aria-[current=true]:border-tone-800
-    focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700
+    hover:border-line-inverse aria-[current=true]:border-line-inverse
+    focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus
     lg:min-h-24
     js-component-<?= e($hook); ?>-answer"
   data-name="<?= e($name); ?>" data-value="<?= e($value); ?>" data-label="<?= e($label); ?>"
   <?php if ($short !== ''): ?>data-short="<?= e($short); ?>"<?php endif; ?>
   <?php if (is_bool($hair_loss)): ?>data-hair-loss="<?= $hair_loss ? 'true' : 'false'; ?>"<?php endif; ?>>
-  <span class="hc-tile-icon flex shrink-0 items-center justify-center size-12 rounded-full bg-tone-100 lg:size-14"
+  <span class="hc-tile-icon flex shrink-0 items-center justify-center size-12 rounded-full bg-surface-muted lg:size-14"
     aria-hidden="true">
     <?php if ($image !== ''): ?>
       <img src="<?= e(asset_url($image)); ?>" alt="" width="56" height="56" class="hc-tile-image size-full">

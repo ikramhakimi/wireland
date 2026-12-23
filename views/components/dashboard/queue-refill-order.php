@@ -30,5 +30,5 @@ $refill_order = $item['refill_order'];
     ]); ?>
   </form>
 <?php elseif ($refill_order['label'] !== ''): ?>
-  <p class="queue-refill-blocked text-sm text-pretty color-muted"><?= e($refill_order['label']); ?></p>
+  <p class="queue-refill-blocked text-sm leading-normal text-pretty color-muted"><?= e($refill_order['label']); ?></p>
 <?php endif; ?>

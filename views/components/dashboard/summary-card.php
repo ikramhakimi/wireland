@@ -31,7 +31,7 @@ $card_config = [
           ?>
         </div>
       </div>
-      <dl class="card-details grid gap-4 min-w-0 divide-y divide-tone-100 @sm:col-span-5">
+      <dl class="card-details grid gap-4 min-w-0 divide-y divide-line-subtle @sm:col-span-5">
         <?php foreach ($card['details'] as $detail): ?>
           <div class="card-detail min-w-0 pt-4 first:pt-0">
             <dt class="card-detail-label text-sm color-muted"><?= e($detail['label']); ?></dt>
@@ -46,8 +46,8 @@ $card_config = [
   'actions'       => function () use ($card): void {
     ?>
     <a href="<?= e($card['href']); ?>" aria-label="<?= e($card['action'] . ': ' . $card['label']); ?>"
-      class="card-action inline-flex items-center justify-between gap-3 w-full min-h-9 px-5 py-3 text-base font-medium rounded-b-lg color-strong transition-colors duration-150
-        hover:bg-tone-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800
+      class="card-action inline-flex items-center justify-between gap-3 w-full min-h-9 px-5 py-3 text-base font-medium rounded-b-panel color-strong transition-colors duration-150
+        hover:bg-surface-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus
         motion-reduce:transition-none">
       <span class="card-action-label capitalize"><?= e($card['action']); ?></span>
       <?php svg('arrow-right-line', 'card-action-icon size-4 shrink-0'); ?>

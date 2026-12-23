@@ -116,10 +116,10 @@ $sort_field         = [
 // the label, so the square is decorative. The delivery views reuse it as a legend; All has no square.
 $status_squares = [
   'neutral'   => 'bg-tone-600',
-  'info'      => 'bg-blue-600',
-  'attention' => 'bg-amber-600',
-  'positive'  => 'bg-emerald-600',
-  'negative'  => 'bg-red-600',
+  'info'      => 'bg-primary',
+  'attention' => 'bg-warning',
+  'positive'  => 'bg-positive',
+  'negative'  => 'bg-negative',
 ];
 // Views sit in the layout subtoolbar, which stays put while the table scrolls.
 $page_tabs          = [
@@ -173,15 +173,15 @@ $columns    = [
 // Delivery label shows as colored text (column and mobile card), in the same shade as the square.
 $status_texts = [
   'neutral'   => 'color-default',
-  'info'      => 'text-blue-600',
-  'attention' => 'text-amber-600',
-  'positive'  => 'text-emerald-600',
-  'negative'  => 'text-red-600',
+  'info'      => 'color-primary',
+  'attention' => 'color-warning',
+  'positive'  => 'color-positive',
+  'negative'  => 'color-negative',
 ];
 $order_url    = asset_url('dashboard/order/');
-$link_class    = 'data-table-link hover:underline focus-visible:outline-2 focus-visible:outline-blue-800';
+$link_class    = 'data-table-link hover:underline focus-visible:outline-2 focus-visible:outline-focus';
 $id_link_class = 'data-table-reference shrink-0 tabular-nums color-muted hover:underline hover:color-strong '
-  . 'focus-visible:outline-2 focus-visible:outline-blue-800';
+  . 'focus-visible:outline-2 focus-visible:outline-focus';
 ?>
 <section class="@container min-w-0" aria-labelledby="orders-title">
   <div id="orders-table"
@@ -191,15 +191,15 @@ $id_link_class = 'data-table-reference shrink-0 tabular-nums color-muted hover:u
         Product: <?= e($product_label); ?> ·
         <a href="<?= e($clear_product); ?>" class="data-table-clear underline decoration-tone-300 underline-offset-4
           hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-2
-          focus-visible:outline-blue-800">Clear</a>
+          focus-visible:outline-focus">Clear</a>
       </p>
     <?php endif; ?>
 
     <?php // The page scrolls in the window; the column header sticks to the top of the viewport from lg. ?>
     <div class="data-table-scroll">
-      <div class="data-table-header hidden @3xl:flex lg:sticky lg:top-0 lg:z-1 bg-tone-50 border-b border-tone-200">
+      <div class="data-table-header hidden @3xl:flex lg:sticky lg:top-0 lg:z-1 bg-surface-subtle border-b border-line">
         <div class="data-table-header-row flex items-center w-full px-2 text-sm font-medium color-muted">
-          <div aria-hidden="true" class="data-table-headings hidden flex-1 min-w-0 divide-x divide-tone-200 @3xl:flex">
+          <div aria-hidden="true" class="data-table-headings hidden flex-1 min-w-0 divide-x divide-line @3xl:flex">
             <?php foreach ($columns as $label => $class): ?>
               <span class="data-table-heading <?= e($cell_class . ' py-2 ' . $class); ?>"><?= e($label); ?></span>
             <?php endforeach; ?>
@@ -211,7 +211,7 @@ $id_link_class = 'data-table-reference shrink-0 tabular-nums color-muted hover:u
         <p class="data-table-empty px-4 py-4 color-muted md:px-6">No matching orders. Try a different search or filter.</p>
       <?php endif; ?>
 
-      <ul class="data-table-list px-4 @3xl:px-0 @3xl:divide-y @3xl:divide-tone-200" role="list">
+      <ul class="data-table-list px-4 @3xl:px-0 @3xl:divide-y @3xl:divide-line" role="list">
         <?php foreach ($page_rows as $index => $order): ?>
           <?php
           $id          = $order['id'];
@@ -226,7 +226,7 @@ $id_link_class = 'data-table-reference shrink-0 tabular-nums color-muted hover:u
           ?>
           <li class="data-table-row">
             <div class="data-table-record<?= $index === 0 ? '' : ' mt-3'; ?> grid gap-2 p-4
-              rounded-lg border border-tone-200 bg-white @3xl:hidden">
+              rounded-panel border border-line bg-surface @3xl:hidden">
               <p class="data-table-name font-medium color-strong wrap-anywhere">
                 <?php if ($client_href !== ''): ?>
                   <a href="<?= e($client_href); ?>" class="<?= $link_class; ?>"><?= e($client); ?></a>
@@ -252,12 +252,12 @@ $id_link_class = 'data-table-reference shrink-0 tabular-nums color-muted hover:u
               </div>
             </div>
 
-            <div class="data-table-columns hidden min-w-0 px-2 hover:bg-tone-50 @3xl:flex">
-              <div class="data-table-content hidden flex-1 min-w-0 min-h-10 divide-x divide-tone-200 @3xl:flex">
+            <div class="data-table-columns hidden min-w-0 px-2 hover:bg-surface-subtle @3xl:flex">
+              <div class="data-table-content hidden flex-1 min-w-0 min-h-10 divide-x divide-line @3xl:flex">
                 <?php // Order ID, status square and client name share one cell, like the Clients table. ?>
                 <div class="data-table-cell data-table-cell-order gap-2 <?= $cell_class; ?> <?= $columns['Order']; ?>">
                   <a href="<?= e($order_href); ?>" class="<?= e($id_link_class); ?>"><?= e($id); ?></a>
-                  <span aria-hidden="true" class="data-table-status-square size-2 shrink-0 rounded-xs
+                  <span aria-hidden="true" class="data-table-status-square size-2 shrink-0 rounded-mark
                     <?= $status_squares[$badge['tone'] ?? 'neutral'] ?? $status_squares['neutral']; ?>"></span>
                   <p class="data-table-name min-w-0 font-medium color-strong wrap-anywhere">
                     <?php if ($client_href !== ''): ?>
@@ -297,7 +297,7 @@ $id_link_class = 'data-table-reference shrink-0 tabular-nums color-muted hover:u
       </ul>
     </div>
   </div>
-  <div class="data-table-footer shrink-0 p-4 border-t border-tone-200">
+  <div class="data-table-footer shrink-0 p-4 border-t border-line">
     <?php component('pagination', $pagination); ?>
   </div>
 </section>

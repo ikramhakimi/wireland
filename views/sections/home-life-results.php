@@ -39,7 +39,7 @@ $testimonials_marquee = [
   'render_items'    => function (): void {
     ?>
     <?php for ($c = 0; $c < 5; $c++): ?>
-      <div class="bg-tone-100 rounded-lg p-5 w-80">
+      <div class="bg-surface-muted rounded-panel p-5 w-80">
         <div class="flex flex-col items-stretch justify-between">
           <div class="flex items-start justify-between">
             <div class="color-muted flex justify-start">
@@ -49,11 +49,11 @@ $testimonials_marquee = [
               <?php svg('star-s-fill', 'size-5 fill-tone-500'); ?>
               <?php svg('star-s-fill', 'size-5 fill-tone-500'); ?>
             </div>
-            <div class="bg-tone-300 w-12 aspect-square rounded-md"></div>
+            <div class="bg-tone-300 w-12 aspect-square rounded-control"></div>
           </div>
           <div>
-            <div class="text-pretty mt-10 sm:mt-20">The consultation gave me a clearer picture of my options and what to expect from treatment.</div>
-            <div class="mt-4 pt-4 border-t border-tone-200">
+            <div class="text-pretty mt-10 leading-normal sm:mt-20">The consultation gave me a clearer picture of my options and what to expect from treatment.</div>
+            <div class="mt-4 pt-4 border-t border-line">
               <div class="font-semibold   color-strong">Faizal Nordin</div>
               <div class="color-muted mt-0.5">Bangsar, Kuala Lumpur</div>
             </div>

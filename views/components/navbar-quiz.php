@@ -43,13 +43,13 @@ $menu_drawer = [
     <div class="quiz-menu-actions flex flex-col gap-3 pb-[env(safe-area-inset-bottom)]">
       <?php component('button', $support_button); ?>
       <?php component('button', $exit_button); ?>
-      <p class="quiz-menu-note text-center color-muted">Exiting clears your answers.</p>
+      <p class="quiz-menu-note leading-normal text-center color-muted">Exiting clears your answers.</p>
     </div>
     <?php
   },
 ];
 ?>
-<header class="quiz-header sticky top-0 z-30 bg-tone-100">
+<header class="quiz-header sticky top-0 z-30 bg-surface-muted">
   <div class="quiz-header-container container grid grid-cols-[1fr_auto] items-center gap-2 h-18 px-4
     lg:grid-cols-[1fr_minmax(0,32rem)_1fr] lg:gap-3 lg:px-6">
     <a href="<?= asset_url(''); ?>" class="quiz-logo hidden items-center text-lg color-strong lg:flex"
@@ -60,15 +60,15 @@ $menu_drawer = [
 
     <div class="quiz-status flex items-center gap-2 min-w-0">
       <a href="<?= e($back_href); ?>"
-        class="quiz-back shrink-0 flex-center size-11 rounded-xl bg-tone-200/70 color-strong transition-colors
+        class="quiz-back shrink-0 flex-center size-11 rounded-surface bg-tone-200/70 color-strong transition-colors
           hover:bg-tone-200
-          focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tone-900
+          focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus
           js-quiz-back"
         aria-label="Go back">
         <?php svg('arrow-left-line', 'size-5'); ?>
       </a>
       <div class="quiz-progress flex flex-1 items-center justify-between gap-3 min-w-0 h-11 px-4
-        rounded-xl bg-tone-200/70">
+        rounded-surface bg-tone-200/70">
         <p class="quiz-progress-step truncate color-muted">
           <span class="js-quiz-step-label"><?= e($step_label); ?></span>
         </p>
@@ -88,9 +88,9 @@ $menu_drawer = [
     </div>
 
     <a href="<?= e($whatsapp_href); ?>" target="_blank" rel="noopener"
-      class="quiz-help hidden justify-self-end items-center gap-1.5 h-11 px-2 font-medium color-strong rounded-xl
+      class="quiz-help hidden justify-self-end items-center gap-1.5 h-11 px-2 font-medium color-strong rounded-surface
         hover:bg-tone-200/70
-        focus-visible:outline-2 focus-visible:outline-tone-900
+        focus-visible:outline-2 focus-visible:outline-focus
         lg:flex">
       <?php svg('whatsapp-line', 'size-5'); ?>
       Help
@@ -98,9 +98,10 @@ $menu_drawer = [
     </a>
 
     <button type="button" aria-controls="<?= e($menu_id); ?>" aria-haspopup="dialog" aria-label="More options"
-      class="quiz-more flex items-center justify-center size-11 rounded-xl bg-tone-200/70 color-strong transition-colors
+      class="quiz-more flex items-center justify-center size-11 rounded-surface bg-tone-200/70 color-strong
+        transition-colors
         hover:bg-tone-200
-        focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tone-900
+        focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus
         lg:hidden
         js-component-drawer-open">
       <?php svg('more-2-fill', 'size-5'); ?>

@@ -65,7 +65,7 @@ $design_follow_up_rows = [
 ];
 
 ?>
-<section id="design-queue-row" aria-labelledby="design-queue-row-title" class="section border-t border-tone-200">
+<section id="design-queue-row" aria-labelledby="design-queue-row-title" class="section border-t border-line">
   <?php component('components/design/section-header', [
     'id'          => 'design-queue-row',
     'title'       => 'Queue Row',
@@ -80,9 +80,9 @@ $design_follow_up_rows = [
       'views/components/dashboard/queue-row.php (assessments)',
     ],
   ]); ?>
-  <div class="section-content grid gap-10 mt-6 text-sm leading-relaxed">
-    <div class="section-demo p-10 text-base rounded-md border border-tone-200 bg-tone-100 @container">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Follow-up</h3>
+  <div class="section-content grid gap-10 mt-6 leading-relaxed">
+    <div class="section-demo p-10 text-base rounded-control border border-line bg-surface-muted @container">
+      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">Follow-up</h3>
       <?php component('dashboard/queue-sections', [
         'sections' => ['Action Needed' => array_slice($design_follow_up_rows, 0, 2)],
         'noun'     => ['follow-up', 'follow-ups'],

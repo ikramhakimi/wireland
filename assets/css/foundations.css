@@ -34,21 +34,91 @@
   --color-tone-950: var(--color-zinc-950);
 }
 
+/* Semantic color tokens. Markup uses these, not raw tone/blue/emerald/amber/red shades.
+ * Roles and the migration map: docs/color-tokens.md. */
+@theme {
+  /* Neutral surfaces and lines. */
+  --color-surface:                var(--color-white);
+  --color-surface-subtle:         var(--color-tone-50);
+  --color-surface-muted:          var(--color-tone-100);
+  --color-surface-inverse:        var(--color-tone-800);
+  --color-surface-inverse-strong: var(--color-tone-900);
+  --color-surface-media:          var(--color-tone-950);
+  --color-overlay:                var(--color-tone-950);
+  --color-line-subtle:            var(--color-tone-100);
+  --color-line:                   var(--color-tone-200);
+  --color-line-strong:            var(--color-tone-300);
+  --color-line-inverse:           var(--color-tone-800);
+  --color-selected:               var(--color-tone-900);
+
+  /* Primary (brand, also used for info). */
+  --color-primary:             var(--color-blue-600);
+  --color-primary-hover:       var(--color-blue-700);
+  --color-primary-pressed:     var(--color-blue-800);
+  --color-primary-ink:         var(--color-blue-700);
+  --color-primary-light:       var(--color-blue-500);
+  --color-primary-dark:        var(--color-blue-900);
+  --color-primary-inverse:     var(--color-blue-400);
+  --color-primary-surface:     var(--color-blue-50);
+  --color-primary-line-subtle: var(--color-blue-100);
+  --color-primary-line:        var(--color-blue-200);
+
+  /* Status. */
+  --color-positive:             var(--color-emerald-600);
+  --color-positive-ink:         var(--color-emerald-700);
+  --color-positive-surface:     var(--color-emerald-50);
+  --color-positive-line-subtle: var(--color-emerald-100);
+  --color-positive-line:        var(--color-emerald-200);
+
+  --color-warning:             var(--color-amber-600);
+  --color-warning-ink:         var(--color-amber-700);
+  --color-warning-surface:     var(--color-amber-50);
+  --color-warning-line-subtle: var(--color-amber-100);
+  --color-warning-line:        var(--color-amber-200);
+
+  --color-negative:             var(--color-red-600);
+  --color-negative-ink:         var(--color-red-700);
+  --color-negative-surface:     var(--color-red-50);
+  --color-negative-line-subtle: var(--color-red-100);
+  --color-negative-line:        var(--color-red-200);
+
+  /* Focus outlines. */
+  --color-focus:         var(--color-blue-800);
+  --color-focus-inverse: var(--color-white);
+
+  /* Chart series. */
+  --color-chart-1: var(--color-tone-800);
+  --color-chart-2: var(--color-tone-400);
+  --color-chart-3: var(--color-blue-600);
+  --color-chart-4: var(--color-amber-500);
+  --color-chart-5: var(--color-emerald-600);
+}
+
+/* Radius tokens by role. Markup uses `rounded-<role>`, not raw xs–3xl. 12px (`surface`) is the ceiling.
+ * Pills and circles keep `rounded-full`. Roles and exceptions: docs/radius-tokens.md. */
+@theme {
+  --radius-mark:    var(--radius-xs);
+  --radius-inset:   var(--radius-sm);
+  --radius-control: var(--radius-md);
+  --radius-panel:   var(--radius-lg);
+  --radius-surface: var(--radius-xl);
+}
+
 /* Semantic text colors for light and dark surfaces. */
 @utility color-primary {
-  color: var(--color-blue-700);
+  color: var(--color-primary-ink);
 }
 
 @utility color-positive {
-  color: var(--color-emerald-700);
+  color: var(--color-positive-ink);
 }
 
 @utility color-negative {
-  color: var(--color-red-700);
+  color: var(--color-negative-ink);
 }
 
 @utility color-warning {
-  color: var(--color-amber-700);
+  color: var(--color-warning-ink);
 }
 
 @utility color-strong {
@@ -86,24 +156,38 @@
   }
 }
 
-/* The app (dashboard and design reference) uses a denser type scale: lg 16px, base 14px (default text and
-   controls), sm 12px, xs 10px. */
+/* The app (dashboard and design reference) and the public site use a denser type scale: lg 16px,
+   base 14px (default text and controls), sm 12px, xs 10px.
+   Line heights are fixed on the 4px grid so UI text fits controls without leading-* overrides. Reading text
+   opts in to a ratio with leading-normal or leading-relaxed. Spec: docs/handover-spacing-line-height.md. */
 @layer base {
-  .app-body {
-    --text-lg:   1rem;
-    --text-base: 0.875rem;
-    --text-sm:   0.75rem;
-    --text-xs:   0.625rem;
-  }
-}
-
-/* The public site follows the same type scale as the app (see .app-body above). */
-@layer base {
+  .app-body,
   .site-body {
     --text-lg:   1rem;
     --text-base: 0.875rem;
     --text-sm:   0.75rem;
     --text-xs:   0.625rem;
+
+    --text-xs--line-height:       1rem;
+    --text-sm--line-height:       1rem;
+    --text-base--line-height:     1.25rem;
+    --text-lg--line-height:       1.5rem;
+    --text-xl--line-height:       1.75rem;
+    --text-2xl--line-height:      2rem;
+    --text-3xl--line-height:      2.25rem;
+    --text-4xl--line-height:      2.5rem;
+    --text-title-sm--line-height: 1.75rem;
+    --text-title-md--line-height: 2.25rem;
+    --text-title-lg--line-height: 2.75rem;
+  }
+
+  @media (min-width: 48rem) {
+    .app-body,
+    .site-body {
+      --text-title-sm--line-height: 2rem;
+      --text-title-md--line-height: 2.75rem;
+      --text-title-lg--line-height: 3.25rem;
+    }
   }
 }
 

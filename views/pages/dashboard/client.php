@@ -245,9 +245,10 @@ $client_checkins      = $client_activity['checkins'];
 // Empty state shared by the cards: what is missing (title) and when it appears (description).
 $render_empty = static function (string $class, string $title, string $description): void {
   ?>
-  <div class="<?= e($class); ?> py-10 text-center rounded-md border border-dashed border-tone-300">
+  <div class="<?= e($class); ?> py-10 text-center rounded-control border border-dashed border-line-strong">
     <p class="<?= e($class); ?>-title text-base color-default"><?= e($title); ?></p>
-    <p class="<?= e($class); ?>-description mt-1 text-sm text-pretty color-muted"><?= e($description); ?></p>
+    <p class="<?= e($class); ?>-description mt-1 text-sm leading-normal text-pretty
+      color-muted"><?= e($description); ?></p>
   </div>
   <?php
 };
@@ -262,7 +263,7 @@ $orders_card = [
     ?>
     <ol class="client-orders grid gap-3" role="list">
       <?php foreach ($client_orders as $item): ?>
-        <li class="client-order flex flex-wrap items-center justify-between gap-3 p-4 rounded-lg bg-tone-50">
+        <li class="client-order flex flex-wrap items-center justify-between gap-3 p-4 rounded-panel bg-surface-subtle">
           <div class="client-order-heading min-w-0">
             <p class="client-order-id text-base font-medium tabular-nums color-strong"><?= e($item['id']); ?></p>
             <p class="client-order-meta mt-1 text-sm color-muted"><?= e($item['meta']); ?></p>
@@ -294,7 +295,8 @@ $follow_ups_card = [
     ?>
     <ol class="client-follow-ups grid gap-3" role="list">
       <?php foreach ($client_follow_ups as $item): ?>
-        <li class="client-follow-up flex flex-wrap items-center justify-between gap-3 p-4 rounded-lg bg-tone-50">
+        <li class="client-follow-up flex flex-wrap items-center justify-between gap-3 p-4
+          rounded-panel bg-surface-subtle">
           <div class="client-follow-up-heading min-w-0">
             <p class="client-follow-up-product text-base font-medium color-strong"><?= e($item['product']); ?></p>
             <p class="client-follow-up-meta mt-1 text-xs color-muted"><?= e($item['meta']); ?></p>
@@ -360,7 +362,8 @@ $assessments_card = [
     ?>
     <ol class="client-assessments grid gap-3 <?= $client_story !== null ? 'mt-4' : ''; ?>" role="list">
       <?php foreach ($client_rounds as $item): ?>
-        <li class="client-assessment flex flex-wrap items-center justify-between gap-3 p-4 rounded-lg bg-tone-50">
+        <li class="client-assessment flex flex-wrap items-center justify-between gap-3 p-4 rounded-panel
+          bg-surface-subtle">
           <div class="client-assessment-heading min-w-0">
             <p class="client-assessment-id text-base font-medium color-strong"><?= e($item['title']); ?></p>
             <p class="client-assessment-meta mt-1 text-sm color-muted"><?= e($item['meta']); ?></p>
@@ -392,7 +395,7 @@ $prescriptions_card = [
     ?>
     <ol class="client-prescriptions grid gap-3" role="list">
       <?php foreach ($client_prescriptions as $item): ?>
-        <li class="client-prescription grid gap-3 p-4 rounded-lg bg-tone-50">
+        <li class="client-prescription grid gap-3 p-4 rounded-panel bg-surface-subtle">
           <div class="client-prescription-header flex flex-wrap items-center justify-between gap-2">
             <p class="client-prescription-id text-base font-medium tabular-nums color-strong"><?= e($item['id']); ?></p>
             <?php component('badge', $item['status']); ?>
@@ -401,7 +404,8 @@ $prescriptions_card = [
             <?php foreach ($item['items'] as $product): ?>
               <li class="client-prescription-item text-base">
                 <span class="font-medium color-strong"><?= e($product['name']); ?></span>
-                <span class="block mt-0.5 text-xs text-pretty color-muted"><?= e($product['detail']); ?></span>
+                <span class="block mt-0.5 text-xs leading-normal text-pretty
+                  color-muted"><?= e($product['detail']); ?></span>
               </li>
             <?php endforeach; ?>
           </ul>

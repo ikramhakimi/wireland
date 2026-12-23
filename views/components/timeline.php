@@ -31,7 +31,9 @@ $show_label  = !empty($show_label);
 $class       = $class ?? '';
 $inline      = !empty($inline) && $size === 'compact';
 $is_muted    = ($dot ?? 'outline') === 'muted';
-$dot_idle    = $is_muted ? 'border-tone-100 bg-tone-100 color-strong' : 'border-tone-500 bg-white color-strong';
+$dot_idle    = $is_muted
+  ? 'border-line-subtle bg-surface-muted color-strong'
+  : 'border-tone-500 bg-surface color-strong';
 $label_class = $is_muted ? 'font-normal' : 'font-medium';
 $inset_class = !empty($inset) && $size === 'default' ? ($alignment === 'center' ? ' lg:px-20' : ' lg:pr-40') : '';
 $columns     = [
@@ -50,7 +52,7 @@ $styles      = [
     'step'  => 'gap-x-4 ' . $align_class . '
       not-last:after:top-12 not-last:after:-bottom-8 not-last:after:left-6
       lg:not-last:after:top-6 lg:not-last:after:bottom-auto lg:not-last:after:border-l-0 lg:not-last:after:border-t',
-    'dot'   => 'size-12 text-lg rounded-lg',
+    'dot'   => 'size-12 text-lg rounded-panel',
     'body'  => 'pt-3 lg:pt-0',
     'title' => 'text-xl font-semibold lg:mt-6',
     'text'  => 'max-w-64 mt-2' . ($alignment === 'center' ? ' lg:mx-auto' : ''),
@@ -58,7 +60,7 @@ $styles      = [
   'compact' => [
     'list'  => 'gap-5',
     'step'  => 'gap-x-3 not-last:after:top-8 not-last:after:-bottom-5 not-last:after:left-4',
-    'dot'   => 'size-8 text-sm rounded-md',
+    'dot'   => 'size-8 text-sm rounded-control',
     'body'  => 'pt-1.5',
     'title' => 'text-sm font-semibold',
     'text'  => 'max-w-lg mt-0.5',
@@ -93,11 +95,11 @@ if ($items === []) {
       $gap     = $size === 'compact' && $index < count($items) - 1 ? ($item['gap'] ?? '') : '';
       ?>
       <li class="timeline-step relative flex <?= $style['step']; ?>
-        not-last:after:absolute not-last:after:border-l not-last:after:border-dashed not-last:after:border-tone-300
+        not-last:after:absolute not-last:after:border-l not-last:after:border-dashed not-last:after:border-line-strong
         not-last:after:content-['']">
         <span class="timeline-dot relative z-1 flex-center shrink-0 font-medium border <?= $style['dot']; ?>
-          <?= $is_done ? 'border-tone-900 bg-tone-900 text-white'
-            : ($is_now ? 'border-amber-400 bg-amber-50 text-amber-600' : $dot_idle); ?>"
+          <?= $is_done ? 'border-selected bg-selected text-white'
+            : ($is_now ? 'border-amber-400 bg-warning-surface color-warning' : $dot_idle); ?>"
           aria-hidden="true">
           <?php if ($is_done): ?>
             <?php svg('check-line', $size === 'compact' ? 'size-4' : 'size-5'); ?>
@@ -129,12 +131,13 @@ if ($items === []) {
             <?php endif; ?>
           </h3>
           <?php if (($item['text'] ?? '') !== ''): ?>
-            <p class="timeline-text <?= $style['text']; ?> text-sm text-pretty color-muted"><?= e($item['text']); ?></p>
+            <p class="timeline-text <?= $style['text']; ?> text-sm leading-normal text-pretty
+              color-muted"><?= e($item['text']); ?></p>
           <?php endif; ?>
         </div>
         <?php if ($gap !== ''): ?>
           <span class="timeline-gap absolute z-1 left-4 -bottom-2.5 -translate-x-1/2 translate-y-1/2<?= $gap_class; ?>
-            px-1.5 rounded-full font-mono text-xs/4 tabular-nums whitespace-nowrap bg-white ring-1 ring-tone-200 color-muted">
+            px-1.5 rounded-full font-mono text-xs/4 tabular-nums whitespace-nowrap bg-surface ring-1 ring-line color-muted">
             <span class="sr-only">Next step after </span><?= e($gap); ?>
           </span>
         <?php endif; ?>

@@ -142,9 +142,9 @@ $edit_url   = asset_url('dashboard/treatment-edit/');
     class="data-table @container text-base js-component-ui-overview-table">
     <?php // The page scrolls in the window; the column header sticks to the top of the viewport from lg. ?>
     <div class="data-table-scroll">
-      <div class="data-table-header hidden @3xl:flex lg:sticky lg:top-0 lg:z-1 bg-tone-50 border-b border-tone-200">
+      <div class="data-table-header hidden @3xl:flex lg:sticky lg:top-0 lg:z-1 bg-surface-subtle border-b border-line">
         <div class="data-table-header-row flex items-center w-full px-2 text-sm font-medium color-muted">
-          <div aria-hidden="true" class="data-table-headings hidden flex-1 min-w-0 divide-x divide-tone-200 @3xl:flex">
+          <div aria-hidden="true" class="data-table-headings hidden flex-1 min-w-0 divide-x divide-line @3xl:flex">
             <?php foreach ($columns as $label => $class): ?>
               <span class="data-table-heading <?= e($cell_class . ' py-2 ' . $class); ?>"><?= e($label); ?></span>
             <?php endforeach; ?>
@@ -156,7 +156,7 @@ $edit_url   = asset_url('dashboard/treatment-edit/');
         <p class="data-table-empty px-4 py-4 color-muted md:px-6">No matching treatments. Try a different search or filter.</p>
       <?php endif; ?>
 
-      <ul class="data-table-list px-4 @3xl:px-0 @3xl:divide-y @3xl:divide-tone-200" role="list">
+      <ul class="data-table-list px-4 @3xl:px-0 @3xl:divide-y @3xl:divide-line" role="list">
         <?php foreach ($page_rows as $index => $treatment): ?>
           <?php
           $name        = $treatment['name'];
@@ -175,7 +175,7 @@ $edit_url   = asset_url('dashboard/treatment-edit/');
           ?>
           <li class="data-table-row">
             <div class="data-table-record<?= $index === 0 ? '' : ' mt-3'; ?> grid gap-2 p-4
-              rounded-lg border border-tone-200 bg-white @3xl:hidden">
+              rounded-panel border border-line bg-surface @3xl:hidden">
               <div class="data-table-heading flex items-start justify-between gap-3">
                 <div class="data-table-identity flex items-center gap-3 min-w-0">
                   <?php component('thumbnail', ['size' => '40'] + $thumbnail); ?>
@@ -196,13 +196,13 @@ $edit_url   = asset_url('dashboard/treatment-edit/');
               </div>
             </div>
 
-            <div class="data-table-columns hidden min-w-0 px-2 hover:bg-tone-50 @3xl:flex">
-              <div class="data-table-content hidden flex-1 min-w-0 min-h-10 divide-x divide-tone-200 @3xl:flex">
+            <div class="data-table-columns hidden min-w-0 px-2 hover:bg-surface-subtle @3xl:flex">
+              <div class="data-table-content hidden flex-1 min-w-0 min-h-10 divide-x divide-line @3xl:flex">
                 <div class="data-table-cell data-table-cell-treatment gap-3 <?= $cell_class; ?> <?= $columns['Treatment']; ?>">
                   <?php component('thumbnail', $thumbnail); ?>
                   <h4 class="data-table-name min-w-0 font-medium color-strong wrap-anywhere">
                     <a href="<?= e($edit_href); ?>"
-                      class="data-table-link hover:underline focus-visible:outline-2 focus-visible:outline-blue-800">
+                      class="data-table-link hover:underline focus-visible:outline-2 focus-visible:outline-focus">
                       <?= e($name); ?>
                     </a>
                   </h4>
@@ -236,7 +236,7 @@ $edit_url   = asset_url('dashboard/treatment-edit/');
       </ul>
     </div>
   </div>
-  <div class="data-table-footer shrink-0 p-4 border-t border-tone-200">
+  <div class="data-table-footer shrink-0 p-4 border-t border-line">
     <?php component('pagination', $pagination); ?>
   </div>
 </section>

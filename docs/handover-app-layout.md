@@ -14,7 +14,7 @@ breadcrumbs and the page h1, finder, page actions and Create menu), an optional 
 `<main id="app-content">`, which scrolls on its own. The heading band (`app-header`) with subtitle and avatar was
 removed on 2026-12-19: `$page_subtitle`, `$page_avatar` and the `description`/`avatar` keys of `$page_header` are
 gone; `$page_app_header` is now `$page_app_title`; list pages set `$page_full_width`. History below describes the earlier dark-header layout.
-Content renders below it, on a white panel by default, on `bg-tone-100`. `/dashboard/assessments/` runs the full Workflow List
+Content renders below it, on a white panel by default, on `bg-surface-muted`. `/dashboard/assessments/` runs the full Workflow List
 without a panel.
 
 Routing: [index.php](../index.php) sends `dashboard` and `dashboard/*` to `layout-app.php`; `doctor` redirects to `dashboard/assessments/`.
@@ -95,7 +95,7 @@ including record pages. It searches clients, assessments, follow-ups, staff, ord
   - The topbar default (Clients title, clients finder, Register Client) is not carried over.
   - `$page_breadcrumbs` (2026-12-19): optional breadcrumbs items at the start of the toolbar (`size => medium`).
     None by default. `$page_back` stays removed.
-- Layout flags: `$page_flush`, `$page_panel` (white content area; false = `bg-tone-50`), `$page_app_header`,
+- Layout flags: `$page_flush`, `$page_panel` (white content area; false = `bg-surface-subtle`), `$page_app_header`,
   `$page_fit` (2026-12-19: the page fills the content area and scrolls its own regions, e.g. Client Details).
   Other pages use the same centred width (`max-w-6xl`);
   `$page_full_width` was removed on 2026-12-17. Pages scroll inside `<main>` (2026-12-19; before that, in the window). `$page_fit_viewport` was removed
@@ -124,7 +124,7 @@ including record pages. It searches clients, assessments, follow-ups, staff, ord
 - Settings is a regular nav link after Treatments.
 - Nav: links come from `includes/dashboard-nav.php` (task 5). Overview → `dashboard/`; Assessments → `dashboard/assessments/`.
 - Tab counts use `color-muted` (3.75:1 on tone-900). The user chose this knowingly.
-- Workflow view panels have no `bg-white`: rows are white cards on the tone-100 page (`$page_panel = false`).
+- Workflow view panels have no `bg-surface`: rows are white cards on the tone-100 page (`$page_panel = false`).
   Other pages get the white content panel by default (task 8).
 
 ### Deferred by the user (do not touch unless asked)
@@ -225,7 +225,7 @@ Gap today: `layout-dashboard.php` provides these, and `layout-app.php` does not 
      - `lg:top-2.5` sticky on client
      - `lg:min-h-dvh` on the queue, settings and assessment pages
    - Surface, decided by the user: a white content panel by default.
-     - `$page_panel`, default `true`, wraps the content in `.app-panel` (`bg-white border border-tone-200
+     - `$page_panel`, default `true`, wraps the content in `.app-panel` (`bg-surface border border-line
        rounded-md overflow-clip`). `overflow-clip` keeps the corners without breaking sticky elements.
      - The page padding (`px-4 py-5 md:p-5`, dropped when flush) moved into the panel, as in `dashboard-page`.
        `<main>` keeps the gutter plus `py-6`.

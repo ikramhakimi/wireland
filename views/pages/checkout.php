@@ -109,9 +109,9 @@ $checkout_steps = [
   ['label' => 'Confirmation', 'status' => 'upcoming'],
 ];
 $step_marker_class = [
-  'done'     => 'bg-tone-900 color-invert-strong',
-  'current'  => 'border-2 border-tone-900 color-strong',
-  'upcoming' => 'border border-tone-300 color-muted',
+  'done'     => 'bg-selected color-invert-strong',
+  'current'  => 'border-2 border-selected color-strong',
+  'upcoming' => 'border border-line-strong color-muted',
 ];
 $error_anchors = ['payment' => 'checkout-payment-card'];
 $back_button = [
@@ -131,7 +131,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
     <?php endif; ?>
     <?php if ($errors !== []): ?>
       <div role="alert" class="checkout-errors mt-5 color-negative">
-        <p class="checkout-error-message">Check the highlighted fields before continuing.</p>
+        <p class="checkout-error-message leading-normal">Check the highlighted fields before continuing.</p>
         <ul class="checkout-error-list mt-2 pl-5 list-disc">
           <?php foreach ($errors as $key => $error): ?>
             <li class="checkout-error-item">
@@ -143,7 +143,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
     <?php endif; ?>
     <?php if ($store_lines === []): ?>
       <div class="checkout-empty grid justify-items-start gap-5 mt-10">
-        <p class="checkout-empty-message">Add a product to your cart before checking out.</p>
+        <p class="checkout-empty-message leading-normal">Add a product to your cart before checking out.</p>
         <?php component('button', ['label' => 'View Product', 'href' => asset_url('product/?id=PR-001')]); ?>
       </div>
     <?php else: ?>
@@ -154,7 +154,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
             <li class="checkout-step flex items-center gap-2
               sm:gap-3" <?= $step['status'] === 'current' ? 'aria-current="step"' : ''; ?>>
               <?php if ($index > 0): ?>
-                <span class="checkout-step-line h-px w-6 bg-tone-300
+                <span class="checkout-step-line h-px w-6 bg-line-strong
                   sm:w-12" aria-hidden="true"></span>
               <?php endif; ?>
               <span class="checkout-step-marker flex-center size-6 shrink-0 text-xs font-medium tabular-nums rounded-full
@@ -188,7 +188,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
             <?php foreach ($field_groups as $group => $group_label): ?>
               <fieldset class="checkout-fields grid gap-y-4 gap-x-3
                 sm:grid-cols-2">
-                <legend class="checkout-legend block w-full text-base bg-tone-100 px-5 leading-12 mb-5 rounded-lg font-medium color-strong
+                <legend class="checkout-legend block w-full text-base bg-surface-muted px-5 leading-12 mb-5 rounded-panel font-medium color-strong
                   sm:col-span-2"><?= e($group_label); ?></legend>
                 <?php if ($group === 'contact'): ?>
                   <p class="checkout-login color-muted
@@ -213,7 +213,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
               </fieldset>
             <?php endforeach; ?>
             <fieldset class="checkout-payment grid gap-4">
-              <legend class="checkout-legend block w-full text-base bg-tone-100 px-5 leading-12 mb-5 rounded-lg font-medium color-strong">Payment</legend>
+              <legend class="checkout-legend block w-full text-base bg-surface-muted px-5 leading-12 mb-5 rounded-panel font-medium color-strong">Payment</legend>
               <div class="checkout-payment-options flex flex-col items-start gap-1">
                 <?php foreach ($payment_methods as $method => $method_label): ?>
                   <?php component('forms/choice', [
@@ -242,7 +242,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
               </li>
             <?php endforeach; ?>
           </ul>
-          <dl class="checkout-delivery grid mt-6 divide-y divide-dashed divide-tone-300">
+          <dl class="checkout-delivery grid mt-6 divide-y divide-dashed divide-line-strong">
             <?php foreach ($store_delivery_facts as $fact): ?>
               <div class="checkout-delivery-row grid grid-cols-2 items-baseline gap-4 py-1.5">
                 <dt class="checkout-delivery-label color-muted"><?= e($fact['label']); ?></dt>

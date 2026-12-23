@@ -32,14 +32,14 @@ $renewal    = $item['renewal'] ?? '';
 $changes    = $renewal === '' ? $item['changes'] : $renewal . ' : ' . $item['changes'];
 $context    = trim($item['context'] ?? '');
 $row_style  = ($datatable ?? false)
-  ? 'group/row bg-white hover:bg-tone-50 ring-1 ring-tone-300 rounded-md mt-1'
-  : 'border-t border-dashed border-tone-200 first:border-t-0 first:rounded-t-md last:rounded-b-md';
+  ? 'group/row bg-surface hover:bg-surface-subtle ring-1 ring-line-strong rounded-control mt-1'
+  : 'border-t border-dashed border-line first:border-t-0 first:rounded-t-control last:rounded-b-control';
 // Update icons mark what changed (client reply, pending consultation); the group heading already gives the status.
 // Replied uses the Workflow Brief sidebar icon (Client Replies).
 $update_icons = [
-  'replied' => ['chat-history-line', 'text-blue-600 bg-blue-50'],
-  'clinic'  => ['map-pin-2-line', 'color-warning bg-amber-100'],
-  'video'   => ['vidicon-line', 'color-warning bg-amber-100'],
+  'replied' => ['chat-history-line', 'color-primary bg-primary-surface'],
+  'clinic'  => ['map-pin-2-line', 'color-warning bg-warning-surface'],
+  'video'   => ['vidicon-line', 'color-warning bg-warning-surface'],
 ];
 $updates = [];
 if ($datatable ?? false) {
@@ -125,7 +125,7 @@ $action = [
                   ?>
                   <span tabindex="0"
                     class="tooltip-trigger queue-row-update-icon flex-center size-6 rounded-full <?= e($colors); ?>
-                      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800
+                      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus
                       js-component-tooltip-trigger">
                     <?php svg($icon, 'size-4'); ?>
                     <span class="sr-only"><?= e($badge['label']); ?></span>
@@ -161,7 +161,7 @@ $action = [
               <button type="button" aria-expanded="false" aria-controls="<?= e($flags_id); ?>"
                 class="queue-row-changes group inline-block
                   text-left align-top font-normal leading-5 text-pretty color-default cursor-pointer
-                  focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800
+                  focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus
                   js-component-toggle-collapse js-component-tooltip-trigger">
                 <?php // Inline chevron and count follow the last word when the reported changes wrap. ?>
                 <span><?= e($changes); ?><?= $context !== '' ? '.' : ''; ?></span><?php if ($context !== ''): ?>
@@ -176,7 +176,7 @@ $action = [
             },
           ]); ?>
         <?php else: ?>
-          <p class="queue-row-changes font-normal leading-5 text-pretty color-default">
+          <p class="queue-row-changes font-normal text-pretty color-default">
             <?= e($changes); ?><?php if ($context !== ''): ?>.
               <span class="queue-row-context color-muted"><?= e($context); ?></span>
             <?php endif; ?>
@@ -184,7 +184,7 @@ $action = [
         <?php endif; ?>
         <?php if ($item['flags'] !== []): ?>
           <ul <?php if ($has_flags_toggle): ?>id="<?= e($flags_id); ?>" hidden<?php endif; ?>
-            class="queue-row-flags my-1 pl-8 leading-5 list-[square] color-default border-l border-tone-300"
+            class="queue-row-flags my-1 pl-8 list-[square] color-default border-l border-line-strong"
             role="list">
             <?php foreach ($item['flags'] as $flag): ?>
               <li><?= e($flag); ?></li>
@@ -203,7 +203,7 @@ $action = [
           </p>
         <?php endif; ?>
       <?php else: ?>
-        <p class="queue-row-changes font-medium text-pretty color-strong"><?= e($item['changes']); ?></p>
+        <p class="queue-row-changes font-medium leading-normal text-pretty color-strong"><?= e($item['changes']); ?></p>
         <p class="queue-row-duration mt-0.5 text-sm color-muted"><?= e($item['duration']); ?></p>
         <?php if ($item['flags'] !== []): ?>
           <div class="queue-row-flags flex flex-wrap gap-1 mt-2">
@@ -233,13 +233,13 @@ $action = [
           <?= e($item['date_value']); ?>
         </p>
         <?php if ($item['date_hint'] !== ''): ?>
-          <p class="queue-row-hint mt-1 text-sm color-muted"><?= e($item['date_hint']); ?></p>
+          <p class="queue-row-hint mt-1 text-sm leading-normal color-muted"><?= e($item['date_hint']); ?></p>
         <?php endif; ?>
       </div>
     <?php endif; ?>
     <div class="queue-row-actions flex flex-wrap items-center gap-3 @3xl:justify-end @3xl:shrink-0
       <?= ($datatable ?? false) ? 'justify-end @3xl:flex-nowrap' : '@3xl:w-60'; ?>
-      <?= ($datatable ?? false) ? 'mt-1.5 pt-2 border-t border-tone-200 @3xl:mt-0 @3xl:pt-0 @3xl:border-t-0' : ''; ?>">
+      <?= ($datatable ?? false) ? 'mt-1.5 pt-2 border-t border-line @3xl:mt-0 @3xl:pt-0 @3xl:border-t-0' : ''; ?>">
       <?php // Phones: age or pending consultation on the left; mr-auto pushes Release and the action to the end. ?>
       <?php if ($consult_label !== ''): ?>
         <p class="queue-row-consult mr-auto font-medium color-warning @3xl:hidden">

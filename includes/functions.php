@@ -156,7 +156,7 @@ if (!function_exists('client_avatar')) {
   function client_avatar(string $sex, string $size, string $class = ''): array
   {
     $icons = [
-      'male'   => ['icon' => 'men-line', 'icon_class' => 'text-blue-600'],
+      'male'   => ['icon' => 'men-line', 'icon_class' => 'color-primary'],
       'female' => ['icon' => 'women-line', 'icon_class' => 'text-pink-500'],
     ];
 

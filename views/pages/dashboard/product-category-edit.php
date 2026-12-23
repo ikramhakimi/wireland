@@ -158,18 +158,19 @@ $preview_section = [
         <?= e($shop_url); ?><span class="js-component-categories-preview-slug"></span>/
       </p>
       <p class="category-preview-title font-medium color-strong wrap-anywhere js-component-categories-preview-title"></p>
-      <p class="category-preview-description text-base color-muted js-component-categories-preview-description"></p>
+      <p class="category-preview-description text-base leading-normal color-muted
+        js-component-categories-preview-description"></p>
       <p class="category-preview-status text-base color-muted js-component-categories-preview-status"></p>
     </div>
     <?php
   },
 ];
 $category_card = [
-  'class'        => 'ring-tone-200',
+  'class'        => 'ring-line',
   'content_wrap' => false,
   'content'      => static function () use ($category_section, $photo_section, $seo_section, $preview_section): void {
     ?>
-    <div class="form-sections grid min-w-0 divide-y divide-tone-200">
+    <div class="form-sections grid min-w-0 divide-y divide-line">
       <?php component('forms/form-section', $category_section); ?>
       <?php component('forms/form-section', $photo_section); ?>
       <?php component('forms/form-section', $seo_section); ?>

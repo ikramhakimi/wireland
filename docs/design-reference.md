@@ -25,7 +25,7 @@ Section files are named after the component they document: `components/badge.php
 | Card | `views/components/design/sections/card.php` (`component('card', ...)`). `size`: `default` (24px padding), `medium` (20px, dashboard form sections), `compact` (16px, dense dashboard columns). |
 | Dashboard Queue Row | [Queue components](queue-components.md) and the Queue Row demo in `queue-row.php` (`dashboard/queue-list`, `dashboard/queue-sections`, `dashboard/follow-up-row`) |
 | Form Field | `views/components/design/sections/field.php` (`component('forms/field', ...)`) |
-| Form Section | `views/components/design/sections/form-section.php` (`component('forms/form-section', ...)`). Heading 1/3, fields 2/3 from `lg`; group sections in one card with `form-sections divide-y divide-tone-200`. |
+| Form Section | `views/components/design/sections/form-section.php` (`component('forms/form-section', ...)`). Heading 1/3, fields 2/3 from `lg`; group sections in one card with `form-sections divide-y divide-line`. |
 | Description List | `views/components/design/sections/facts.php` (`component('facts', ...)`). Rows default to `text-sm`; pass `text_size => 'inherit'` to follow the parent. |
 | Headline | `views/components/headline.php` and `views/pages/shop.php` (`component('headline', ...)`) |
 | Product Card / Grid | Demo `card.php` (`component('card-product', ...)`). For the grid, see `shop-grid` in `views/pages/shop.php`. |
@@ -35,6 +35,11 @@ Section files are named after the component they document: `components/badge.php
 2. Read the relevant demo header for usage guidance and examples for supported sizes and variants.
 3. Build with `component(...)` using only documented options. Do not invent a variant or override its
    typography, padding, radius, or colors.
+   For colors, use the semantic tokens in [color-tokens.md](color-tokens.md), not raw palette shades.
+   For corners, use the radius roles in [radius-tokens.md](radius-tokens.md) (`rounded-control`, `rounded-panel`,
+   ...), not `rounded-md`/`rounded-lg`. 12px (`rounded-surface`) is the largest radius.
+   For spacing and line height, follow the tiers in Spacing & Layout and the rules in Line Height
+   (summary in [conventions-classes.md](conventions-classes.md)).
 4. If a pattern is missing, propose the smallest extension before implementing it (see AGENTS.md).
 
 Items with `'target' => null` in the registry are not documented yet: Shadows, Motion, Sidebar, Header,
@@ -62,7 +67,7 @@ $badge_examples = [
 ];
 
 ?>
-<section id="design-badges" aria-labelledby="design-badges-title" class="section border-t border-zinc-200">
+<section id="design-badges" aria-labelledby="design-badges-title" class="section border-t border-line">
   <?php component('components/design/section-header', [
     'id'          => 'design-badges',
     'title'       => 'Badges',
@@ -70,7 +75,7 @@ $badge_examples = [
     'sources'     => ['views/components/badge.php'],
   ]); ?>
   <div class="section-content grid gap-10 mt-6 text-sm leading-relaxed">
-    <div class="section-demo p-10 text-base rounded-md border border-zinc-200 bg-zinc-100">
+    <div class="section-demo p-10 text-base rounded-md border border-line bg-surface-muted">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Outline</h3>
       <!-- demo -->
     </div>

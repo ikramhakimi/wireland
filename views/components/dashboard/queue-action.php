@@ -56,7 +56,7 @@ if ($item['action'] === 'claim'):
     ?>
     <a href="<?= e($href); ?>" aria-label="<?= e($aria); ?>"
       class="queue-action-open link link-subtle inline-flex items-center gap-0.5 min-h-8 leading-8 -mr-1 font-medium
-        group-hover/row:text-blue-700">
+        group-hover/row:color-primary">
       <?= e($label); ?>
       <?php svg('arrow-right-s-line', 'queue-action-open-icon size-4'); ?>
     </a>

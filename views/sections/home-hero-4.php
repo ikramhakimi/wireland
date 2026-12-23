@@ -63,9 +63,9 @@ $hero_marquee = [
     ?>
     <?php foreach ([false, true] as $is_repeat): ?>
       <?php foreach ($hero_facts as $fact): ?>
-        <p class="hero-fact flex items-center gap-2 whitespace-nowrap leading-5 color-strong"<?=
+        <p class="hero-fact flex items-center gap-2 whitespace-nowrap color-strong"<?=
           $is_repeat ? ' aria-hidden="true"' : ''; ?>>
-          <span class="hero-fact-icon size-5 shrink-0 rounded-sm bg-tone-100" aria-hidden="true"></span>
+          <span class="hero-fact-icon size-5 shrink-0 rounded-inset bg-surface-muted" aria-hidden="true"></span>
           <span class="hero-fact-text"><?= e($fact); ?></span>
         </p>
       <?php endforeach; ?>
@@ -82,7 +82,7 @@ $hero_marquee = [
         <h1 class="hero-title my-10 text-pretty font-semibold text-title-lg color-strong">
           <?= e($hero_title); ?>
         </h1>
-        <p class="hero-subtitle mt-5 text-base color-muted text-pretty"><?= e($hero_subtitle); ?></p>
+        <p class="hero-subtitle mt-5 text-base leading-normal color-muted text-pretty"><?= e($hero_subtitle); ?></p>
       </header>
 
       <div class="hero-aside lg:col-span-2">
@@ -102,16 +102,17 @@ $hero_marquee = [
     </div>
 
     <div class="flex gap-3 h-120 mt-10">
-      <div class="call hidden md:block relative w-100 h-full rounded-xl bg-tone-200" aria-hidden="true">
-        <div class="call-self absolute top-3 left-3 w-1/3 aspect-3/4 rounded-lg bg-tone-300"></div>
-        <div class="call-controls absolute bottom-5 left-1/2 flex gap-1 -translate-x-1/2 p-1 bg-tone-50 rounded-full">
+      <div class="call hidden md:block relative w-100 h-full rounded-surface bg-tone-200" aria-hidden="true">
+        <div class="call-self absolute top-3 left-3 w-1/3 aspect-3/4 rounded-panel bg-tone-300"></div>
+        <div class="call-controls absolute bottom-5 left-1/2 flex gap-1 -translate-x-1/2 p-1 bg-surface-subtle
+          rounded-full">
           <span class="call-control flex-center size-11 rounded-full bg-tone-300 color-strong">
             <?php svg('volume-up-line', 'size-5'); ?>
           </span>
           <span class="call-control flex-center size-11 rounded-full bg-tone-300 color-strong">
             <?php svg('mic-off-line', 'size-5'); ?>
           </span>
-          <span class="call-control flex-center size-11 rounded-full bg-red-600 text-white">
+          <span class="call-control flex-center size-11 rounded-full bg-negative text-white">
             <?php svg('close-line', 'size-5'); ?>
           </span>
         </div>

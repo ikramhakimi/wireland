@@ -17,10 +17,11 @@ $base_price  = (float) ($base_price ?? 0);
 $money       = static fn (float $amount): string => 'RM ' . number_format($amount, 2);
 
 ?>
-<article class="card-product card-product-horizontal product-item relative flex items-start gap-4 min-w-0 p-1 rounded-lg
+<article class="card-product card-product-horizontal product-item relative flex items-start gap-4 min-w-0
+  p-1 rounded-panel
   has-[.product-link:focus-visible]:outline-2 has-[.product-link:focus-visible]:outline-offset-2
-  has-[.product-link:focus-visible]:outline-tone-950">
-  <div class="product-image relative shrink-0 flex-center w-30 aspect-square rounded-lg bg-tone-300 color-muted"
+  has-[.product-link:focus-visible]:outline-focus">
+  <div class="product-image relative shrink-0 flex-center w-30 aspect-square rounded-panel bg-tone-300 color-muted"
     aria-hidden="true">
     <?php if ($image !== ''): ?>
       <img src="<?= e(asset_url($image)); ?>" alt="" width="96" height="96" loading="lazy"
@@ -35,7 +36,7 @@ $money       = static fn (float $amount): string => 'RM ' . number_format($amoun
         hover:underline focus-visible:outline-none"><?= e($name); ?></a>
     </h3>
     <?php if ($description !== ''): ?>
-      <p class="product-desc mt-1 mb-2 text-pretty color-muted line-clamp-2"><?= e($description); ?></p>
+      <p class="product-desc mt-1 mb-2 leading-normal text-pretty color-muted line-clamp-2"><?= e($description); ?></p>
     <?php endif; ?>
     <p class="product-price mt-0.5">
       <span class="product-price-current"><?= e($money($price)); ?></span>

@@ -80,7 +80,7 @@ $classes  = 'google-review google-review-' . $variant . ($class !== '' ? ' ' . e
   <?php $seal_content = ob_get_clean(); ?>
   <?php if ($href !== ''): ?>
     <a href="<?= e($href); ?>" target="_blank" rel="noopener" class="<?= $classes; ?> inline-flex items-center gap-3
-      min-h-11 py-1.5 px-3 rounded-lg transition-colors duration-150 ease-out hover:bg-tone-100
+      min-h-11 py-1.5 px-3 rounded-panel transition-colors duration-150 ease-out hover:bg-surface-muted
       focus-visible:outline-2 focus-visible:outline-offset-2">
       <?= $seal_content; ?>
       <span class="sr-only">(opens in a new tab)</span>
@@ -89,7 +89,7 @@ $classes  = 'google-review google-review-' . $variant . ($class !== '' ? ' ' . e
     <div class="<?= $classes; ?> inline-flex items-center gap-3"><?= $seal_content; ?></div>
   <?php endif; ?>
 <?php else: ?>
-  <div class="<?= $classes; ?> inline-flex items-center gap-4 px-5 py-4 rounded-lg border border-tone-200 bg-white">
+  <div class="<?= $classes; ?> inline-flex items-center gap-4 px-5 py-4 rounded-panel border border-line bg-surface">
     <?php svg('google-fill', 'size-8 shrink-0 color-default'); ?>
     <div class="google-review-score text-title-md font-semibold color-strong" aria-hidden="true"><?= e($rating); ?></div>
     <div class="google-review-meta">

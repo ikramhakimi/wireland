@@ -110,7 +110,7 @@ $hq_kit_config = [
     </header>
 
     <div class="hc-quiz-layout flex flex-col gap-4 max-w-2xl mx-auto mt-10">
-      <div class="hc-quiz-stage flex flex-col p-5 rounded-lg bg-tone-100 md:p-8">
+      <div class="hc-quiz-stage flex flex-col p-5 rounded-panel bg-surface-muted md:p-8">
         <!-- Step 1: concern -->
         <fieldset class="hc-step min-w-0 js-component-hq-step" data-step="concern">
           <legend class="hc-step-title text-title-sm font-semibold color-strong focus:outline-none" tabindex="-1">
@@ -157,8 +157,8 @@ $hq_kit_config = [
             Here's where to start.
           </h2>
           <?php component('hero-quiz/summary', ['hook' => 'hq']); ?>
-          <p class="hc-done-text mt-2 text-pretty color-default js-component-hq-reply"></p>
-          <p class="hc-disclaimer mt-1 color-default">
+          <p class="hc-done-text mt-2 leading-normal text-pretty color-default js-component-hq-reply"></p>
+          <p class="hc-disclaimer mt-1 leading-normal color-default">
             This is not a diagnosis. Only a doctor can recommend treatment.
           </p>
           <div class="hc-kit-doctor flex flex-wrap items-center gap-x-3 gap-y-1 pt-5">

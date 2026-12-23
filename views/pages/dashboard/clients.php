@@ -54,7 +54,7 @@ foreach ($assessment_views as $view) {
 
 // Gender shows as a small coloured icon beside the name; the sr-only label carries it for screen readers.
 $sex_icons        = [
-  'male'   => ['icon' => 'men-line',   'class' => 'text-blue-600', 'label' => 'Male'],
+  'male'   => ['icon' => 'men-line',   'class' => 'color-primary', 'label' => 'Male'],
   'female' => ['icon' => 'women-line', 'class' => 'text-pink-500', 'label' => 'Female'],
 ];
 // Assessment as coloured text, not a badge. Desktop shows Not Submitted as a muted dash; mobile records name it
@@ -88,7 +88,7 @@ $pagination       = [
 ];
 $client_url      = asset_url('dashboard/client/');
 $id_link_class    = 'data-table-reference shrink-0 tabular-nums color-muted hover:underline hover:color-strong '
-  . 'focus-visible:outline-2 focus-visible:outline-blue-800';
+  . 'focus-visible:outline-2 focus-visible:outline-focus';
 $doctors          = require __DIR__ . '/../../../includes/doctors-data.php';
 ?>
 <section class="@container min-w-0" aria-labelledby="clients-title">
@@ -100,9 +100,9 @@ $doctors          = require __DIR__ . '/../../../includes/doctors-data.php';
     class="data-table @container text-base">
     <?php // The page scrolls in the window; the column header sticks to the top of the viewport from lg. ?>
     <div class="data-table-scroll">
-      <div class="data-table-header hidden @3xl:flex lg:sticky lg:top-0 lg:z-1 bg-tone-50 border-b border-tone-200">
+      <div class="data-table-header hidden @3xl:flex lg:sticky lg:top-0 lg:z-1 bg-surface-subtle border-b border-line">
         <div class="data-table-header-row flex items-center w-full px-2 text-sm font-medium color-muted">
-          <div aria-hidden="true" class="data-table-headings hidden flex-1 min-w-0 divide-x divide-tone-200 @3xl:flex">
+          <div aria-hidden="true" class="data-table-headings hidden flex-1 min-w-0 divide-x divide-line @3xl:flex">
             <?php foreach ($columns as $label => $class): ?>
               <span class="data-table-heading <?= e($cell_class . ' py-2 ' . $class); ?>"><?= e($label); ?></span>
             <?php endforeach; ?>
@@ -114,7 +114,7 @@ $doctors          = require __DIR__ . '/../../../includes/doctors-data.php';
         <p class="data-table-empty px-4 py-4 color-muted md:px-6">No matching clients. Try a different search or filter.</p>
       <?php endif; ?>
 
-      <ul class="data-table-list px-4 @3xl:px-0 @3xl:divide-y @3xl:divide-tone-200" role="list">
+      <ul class="data-table-list px-4 @3xl:px-0 @3xl:divide-y @3xl:divide-line" role="list">
         <?php foreach ($directory['rows'] as $index => $client): ?>
           <?php
           $name            = $client['name'];
@@ -150,7 +150,7 @@ $doctors          = require __DIR__ . '/../../../includes/doctors-data.php';
           ?>
           <li class="data-table-row">
             <div class="data-table-record<?= $index === 0 ? '' : ' mt-3'; ?> grid gap-2 p-4
-              rounded-lg border border-tone-200 bg-white @3xl:hidden">
+              rounded-panel border border-line bg-surface @3xl:hidden">
               <div class="data-table-heading flex items-start justify-between gap-3">
                 <p class="data-table-identity flex items-center gap-2 min-w-0">
                   <a href="<?= e($view_href); ?>" class="<?= e($id_link_class); ?>"><?= e($client['id']); ?></a>
@@ -174,8 +174,8 @@ $doctors          = require __DIR__ . '/../../../includes/doctors-data.php';
               </div>
             </div>
 
-            <div class="data-table-columns hidden min-w-0 px-2 hover:bg-tone-50 @3xl:flex">
-              <div class="data-table-content hidden flex-1 min-w-0 min-h-10 divide-x divide-tone-200 @3xl:flex">
+            <div class="data-table-columns hidden min-w-0 px-2 hover:bg-surface-subtle @3xl:flex">
+              <div class="data-table-content hidden flex-1 min-w-0 min-h-10 divide-x divide-line @3xl:flex">
                 <div class="data-table-cell data-table-cell-client gap-2 <?= $cell_class; ?> <?= $columns['Client']; ?>">
                   <a href="<?= e($view_href); ?>" class="<?= e($id_link_class); ?>"><?= e($client['id']); ?></a>
                   <?php if ($sex_icon !== null): ?>
@@ -184,7 +184,7 @@ $doctors          = require __DIR__ . '/../../../includes/doctors-data.php';
                   <?php endif; ?>
                   <h4 class="data-table-name min-w-0 font-medium color-strong wrap-anywhere">
                     <a href="<?= e($view_href); ?>"
-                      class="data-table-link hover:underline focus-visible:outline-2 focus-visible:outline-blue-800">
+                      class="data-table-link hover:underline focus-visible:outline-2 focus-visible:outline-focus">
                       <?= e($name); ?>
                     </a>
                   </h4>
@@ -236,7 +236,7 @@ $doctors          = require __DIR__ . '/../../../includes/doctors-data.php';
       </ul>
     </div>
   </div>
-  <div class="data-table-footer shrink-0 p-4 border-t border-tone-200">
+  <div class="data-table-footer shrink-0 p-4 border-t border-line">
     <?php component('pagination', $pagination); ?>
   </div>
 </section>

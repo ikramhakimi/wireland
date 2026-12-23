@@ -16,11 +16,31 @@ $action = $action ?? [];
 $class  = $class ?? '';
 $role   = in_array($role ?? '', ['status', 'alert'], true) ? $role : '';
 $tones  = [
-  'neutral'   => ['box' => 'border-tone-100 bg-tone-50', 'title' => 'color-strong', 'icon' => 'information-line'],
-  'info'      => ['box' => 'border-blue-100 bg-blue-50', 'title' => 'color-primary', 'icon' => 'information-line'],
-  'attention' => ['box' => 'border-amber-100 bg-amber-50', 'title' => 'color-warning', 'icon' => 'error-warning-line'],
-  'positive'  => ['box' => 'border-emerald-100 bg-emerald-50', 'title' => 'color-positive', 'icon' => 'checkbox-circle-line'],
-  'negative'  => ['box' => 'border-red-100 bg-red-50', 'title' => 'color-negative', 'icon' => 'close-line'],
+  'neutral' => [
+    'box'   => 'border-line-subtle bg-surface-subtle',
+    'title' => 'color-strong',
+    'icon'  => 'information-line',
+  ],
+  'info' => [
+    'box'   => 'border-primary-line-subtle bg-primary-surface',
+    'title' => 'color-primary',
+    'icon'  => 'information-line',
+  ],
+  'attention' => [
+    'box'   => 'border-warning-line-subtle bg-warning-surface',
+    'title' => 'color-warning',
+    'icon'  => 'error-warning-line',
+  ],
+  'positive' => [
+    'box'   => 'border-positive-line-subtle bg-positive-surface',
+    'title' => 'color-positive',
+    'icon'  => 'checkbox-circle-line',
+  ],
+  'negative' => [
+    'box'   => 'border-negative-line-subtle bg-negative-surface',
+    'title' => 'color-negative',
+    'icon'  => 'close-line',
+  ],
 ];
 $tone  = isset($tones[$tone ?? '']) ? $tone : 'info';
 $style = $tones[$tone];
@@ -30,7 +50,7 @@ if ($title === '') {
   return;
 }
 ?>
-<div class="alert alert-<?= e($tone); ?> flex items-start gap-3 px-5 py-4 rounded-md border <?= $style['box']; ?><?= $class !== '' ? ' ' . e($class) : ''; ?>"
+<div class="alert alert-<?= e($tone); ?> flex items-start gap-3 px-5 py-4 rounded-control border <?= $style['box']; ?><?= $class !== '' ? ' ' . e($class) : ''; ?>"
   <?= $role !== '' ? 'role="' . $role . '"' : ''; ?>>
   <?php svg($icon, 'alert-icon size-5 shrink-0 ' . $style['title']); ?>
   <div class="alert-content min-w-0">

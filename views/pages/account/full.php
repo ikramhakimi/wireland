@@ -579,7 +579,7 @@ $account_layout = [
                 'id'    => 'account-products-title',
                 'title' => $products_headings[$mode]['title'],
               ]); ?>
-              <p class="account-section-text mt-4 text-pretty color-muted">
+              <p class="account-section-text mt-4 leading-normal text-pretty color-muted">
                 <?= e($products_headings[$mode]['text']); ?>
               </p>
               <ul class="account-products-list grid grid-cols-2 gap-x-4 gap-y-2 mt-5 sm:grid-cols-3" role="list">

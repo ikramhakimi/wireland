@@ -41,7 +41,7 @@ if ($action === '') {
   <div id="<?= e($id); ?>-listbox" role="listbox" aria-label="Suggestions" hidden
     class="app-finder-panel absolute left-1/2 top-full z-30
       w-[min(34rem,calc(100vw-2rem))] max-h-[calc(100dvh-6rem)] mt-2 p-1 -translate-x-1/2
-      rounded-lg border border-tone-200 bg-white color-default overflow-y-auto overscroll-contain
+      rounded-panel border border-line bg-surface color-default overflow-y-auto overscroll-contain
       js-component-app-finder-panel"></div>
   <p role="status" class="app-finder-status sr-only js-component-app-finder-status"></p>
 </form>

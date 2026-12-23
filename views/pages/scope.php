@@ -198,12 +198,12 @@ $scope_page_exists = static function (string $path): bool {
 <section class="pt-50">
   <div class="container">
     <div>
-      <div class="bg-tone-400 rounded-md size-20 mb-10"></div>
+      <div class="bg-tone-400 rounded-control size-20 mb-10"></div>
       <h1 class="font-display text-4xl leading-12 text-pretty color-strong" style="font-weight: 700 !important;">
         Project Scope
       </h1>
 
-      <div class="mt-6 pt-6 border-t border-tone-200">
+      <div class="mt-6 pt-6 border-t border-line">
         <h2 class="text-2xl font-semibold color-strong">Scope of Work</h2>
         <?php foreach ($scope_groups as $group) : ?>
           <div class="mt-8 overflow-x-auto">
@@ -211,12 +211,12 @@ $scope_page_exists = static function (string $path): bool {
               <caption class="pb-4 text-left text-lg font-semibold color-strong">
                 <?= htmlspecialchars($group['label']); ?>
               </caption>
-              <thead class="bg-tone-100 color-strong">
+              <thead class="bg-surface-muted color-strong">
                 <tr>
-                  <th scope="col" class="w-56 border border-tone-200 px-4 py-3 font-semibold">Page</th>
-                  <th scope="col" class="border border-tone-200 px-4 py-3 font-semibold">Description</th>
-                  <th scope="col" class="w-72 border border-tone-200 px-4 py-3 font-semibold">Pages</th>
-                  <th scope="col" class="w-28 border border-tone-200 px-4 py-3 font-semibold">Status</th>
+                  <th scope="col" class="w-56 border border-line px-4 py-3 font-semibold">Page</th>
+                  <th scope="col" class="border border-line px-4 py-3 font-semibold">Description</th>
+                  <th scope="col" class="w-72 border border-line px-4 py-3 font-semibold">Pages</th>
+                  <th scope="col" class="w-28 border border-line px-4 py-3 font-semibold">Status</th>
                 </tr>
               </thead>
               <tbody>
@@ -226,13 +226,13 @@ $scope_page_exists = static function (string $path): bool {
                   $is_done     = count($built_pages) === count($row['pages']);
                   ?>
                   <tr>
-                    <th scope="row" class="border border-tone-200 px-4 py-4 align-top font-medium color-strong">
+                    <th scope="row" class="border border-line px-4 py-4 align-top font-medium color-strong">
                       <?= htmlspecialchars($row['title']); ?>
                     </th>
-                    <td class="border border-tone-200 px-4 py-4 align-top">
+                    <td class="border border-line px-4 py-4 align-top">
                       <?= htmlspecialchars($row['description']); ?>
                     </td>
-                    <td class="border border-tone-200 px-4 py-4 align-top">
+                    <td class="border border-line px-4 py-4 align-top">
                       <?php foreach ($row['pages'] as $page_path) : ?>
                         <?php $page_uri = trim($page_path, '/'); ?>
                         <?php if (in_array($page_path, $built_pages, true)) : ?>
@@ -259,7 +259,7 @@ $scope_page_exists = static function (string $path): bool {
                         <?php endforeach; ?>
                       <?php endif; ?>
                     </td>
-                    <td class="border border-tone-200 px-4 py-4 align-top">
+                    <td class="border border-line px-4 py-4 align-top">
                       <?php component('badge', [
                         'label' => $is_done ? 'Done' : 'Pending',
                         'tone'  => $is_done ? 'positive' : 'attention',
@@ -279,7 +279,7 @@ $scope_page_exists = static function (string $path): bool {
         <div class="mt-6 grid gap-8 sm:grid-cols-2">
           <div>
             <h3 class="text-lg font-semibold color-strong">Product Design</h3>
-            <p class="mt-2 text-pretty color-default">
+            <p class="mt-2 leading-normal text-pretty color-default">
               Bringing ideas into focus. From wireframes to interactive prototypes, shaping how a product feels and flows.
             </p>
             <p class="mt-3 color-default">Wireframing · Prototyping</p>
@@ -287,7 +287,7 @@ $scope_page_exists = static function (string $path): bool {
 
           <div>
             <h3 class="text-lg font-semibold color-strong">Design Systems</h3>
-            <p class="mt-2 text-pretty color-default">
+            <p class="mt-2 leading-normal text-pretty color-default">
               Creating a shared design language. Thoughtful, reusable components that keep every experience consistent.
             </p>
             <p class="mt-3 color-default">Design Systems · Figma · Sketch</p>
@@ -295,7 +295,7 @@ $scope_page_exists = static function (string $path): bool {
 
           <div>
             <h3 class="text-lg font-semibold color-strong">Frontend Development</h3>
-            <p class="mt-2 text-pretty color-default">
+            <p class="mt-2 leading-normal text-pretty color-default">
               Bringing design to the browser. Building responsive interfaces with care for structure, style, and interaction.
             </p>
             <p class="mt-3 color-default">HTML · CSS · JavaScript</p>
@@ -303,7 +303,7 @@ $scope_page_exists = static function (string $path): bool {
 
           <div>
             <h3 class="text-lg font-semibold color-strong">Version Control</h3>
-            <p class="mt-2 text-pretty color-default">
+            <p class="mt-2 leading-normal text-pretty color-default">
               Keeping progress clear. Tracking changes and collaborating through each iteration.
             </p>
             <p class="mt-3 color-default">Git</p>

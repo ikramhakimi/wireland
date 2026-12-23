@@ -19,10 +19,10 @@ if ($title === '') {
   return;
 }
 ?>
-<section class="empty-state px-5 py-10 rounded-xl border border-dashed border-tone-300 text-center sm:px-10<?= $class !== '' ? ' ' . e($class) : ''; ?>"
+<section class="empty-state px-5 py-10 rounded-surface border border-dashed border-line-strong text-center sm:px-10<?= $class !== '' ? ' ' . e($class) : ''; ?>"
   <?= $id !== '' ? 'aria-labelledby="' . e($id) . '"' : ''; ?>>
   <?php if ($icon !== ''): ?>
-    <span class="empty-state-icon flex-center size-12 mx-auto mb-4 rounded-full bg-tone-100 color-muted" aria-hidden="true">
+    <span class="empty-state-icon flex-center size-12 mx-auto mb-4 rounded-full bg-surface-muted color-muted" aria-hidden="true">
       <?php svg($icon, 'size-6'); ?>
     </span>
   <?php endif; ?>
@@ -30,7 +30,8 @@ if ($title === '') {
     <?= e($title); ?>
   </h2>
   <?php if ($text !== ''): ?>
-    <p class="empty-state-text max-w-md mx-auto mt-2 text-sm text-pretty color-default"><?= e($text); ?></p>
+    <p class="empty-state-text max-w-md mx-auto mt-2 text-sm leading-normal text-pretty
+      color-default"><?= e($text); ?></p>
   <?php endif; ?>
   <?php if ($actions !== []): ?>
     <div class="empty-state-actions flex flex-col justify-center gap-3 mt-6 sm:flex-row">

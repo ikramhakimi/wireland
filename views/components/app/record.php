@@ -21,7 +21,7 @@ $after    = $after ?? null;
 ?>
 <section class="app-record flex-1 flex flex-col min-w-0 min-h-0 overflow-y-auto lg:flex-row lg:overflow-hidden"
   aria-labelledby="<?= e($header['title_id'] ?? ''); ?>">
-  <div class="app-record-side shrink-0 border-b border-tone-200 divide-y divide-tone-200
+  <div class="app-record-side shrink-0 border-b border-line divide-y divide-line
     lg:w-100 lg:border-r lg:border-b-0 lg:overflow-y-auto">
     <?php component('app/record-header', $header); ?>
     <?php if (is_callable($side)): ?>

@@ -38,7 +38,7 @@
   }
 
   .tabs :is(.tabs-trigger, .tabs-panel):focus-visible {
-    @apply outline-2 outline-blue-700 -outline-offset-2;
+    @apply outline-2 outline-focus -outline-offset-2;
   }
 
   /* Underline is the default; Segmented and Pill are optional variants. */
@@ -53,19 +53,19 @@
   }
 
   .tabs-underline .tabs-trigger:is([aria-selected="true"], [aria-pressed="true"], [aria-current="page"]) {
-    @apply border-tone-800;
+    @apply border-selected;
   }
 
   .tabs-segmented .tabs-list {
-    @apply gap-1 w-fit p-1 rounded-lg bg-tone-200;
+    @apply gap-1 w-fit p-1 rounded-panel bg-tone-200;
   }
 
   .tabs-segmented .tabs-trigger {
-    @apply rounded-md;
+    @apply rounded-control;
   }
 
   .tabs-segmented .tabs-trigger:is([aria-selected="true"], [aria-pressed="true"], [aria-current="page"]) {
-    @apply bg-white shadow-sm;
+    @apply bg-surface shadow-sm;
   }
 
   .tabs-pill .tabs-list {
@@ -73,11 +73,11 @@
   }
 
   .tabs-pill .tabs-trigger {
-    @apply rounded-md bg-tone-200;
+    @apply rounded-control bg-tone-200;
   }
 
   .tabs-pill .tabs-trigger:is([aria-selected="true"], [aria-pressed="true"], [aria-current="page"]) {
-    @apply color-invert-strong bg-tone-800;
+    @apply color-invert-strong bg-surface-inverse;
   }
 
   /* Inverse (underline only) sits on a dark surface; the surface edge replaces the tab list divider. */
@@ -94,7 +94,7 @@
   }
 
   .tabs-inverse :is(.tabs-trigger, .tabs-panel):focus-visible {
-    @apply outline-white;
+    @apply outline-focus-inverse;
   }
 
   @media (hover: hover) {

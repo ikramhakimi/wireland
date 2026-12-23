@@ -10,7 +10,7 @@
   }
 
   .field .field-control {
-    @apply w-full text-base rounded-md border border-tone-300 bg-white color-strong;
+    @apply w-full text-base rounded-control border border-line-strong bg-surface color-strong;
   }
 
   .field .field-input {
@@ -38,15 +38,15 @@
   }
 
   .field .field-control[aria-invalid="true"] {
-    @apply border-red-600;
+    @apply border-negative;
   }
 
   .field .field-control:is([readonly], :disabled) {
-    @apply bg-tone-100;
+    @apply bg-surface-muted;
   }
 
   .field .field-control:is(:focus, :active) {
-    @apply border-blue-600 ring-2 ring-blue-600/40;
+    @apply border-primary ring-2 ring-primary/40;
   }
 
   .field .field-control:focus {
@@ -54,7 +54,7 @@
   }
 
   .field .field-control:disabled {
-    @apply border-tone-200 color-muted cursor-not-allowed;
+    @apply border-line color-muted cursor-not-allowed;
   }
 
   .field .field-select-icon {
@@ -108,7 +108,7 @@
   }
 
   .choice-wrapper :is(.switch-track, .radio-circle, .checkbox-box) {
-    @apply border border-tone-300 pointer-events-none;
+    @apply border border-line-strong pointer-events-none;
   }
 
   .choice-wrapper .switch-track {
@@ -116,12 +116,12 @@
   }
 
   .choice-wrapper .switch-track::after {
-    @apply absolute top-0.5 left-0.5 size-4.5 rounded-full bg-white;
+    @apply absolute top-0.5 left-0.5 size-4.5 rounded-full bg-surface;
     content: "";
   }
 
   .choice-wrapper :is(.radio-circle, .checkbox-box) {
-    @apply flex items-center justify-center size-5 bg-white;
+    @apply flex items-center justify-center size-5 bg-surface;
   }
 
   .choice-wrapper .radio-circle {
@@ -129,12 +129,12 @@
   }
 
   .choice-wrapper .radio-circle::after {
-    @apply size-2 rounded-full bg-white opacity-0;
+    @apply size-2 rounded-full bg-surface opacity-0;
     content: "";
   }
 
   .choice-wrapper .checkbox-box {
-    @apply rounded-md text-transparent;
+    @apply rounded-control text-transparent;
   }
 
   .choice-label .choice-icon {
@@ -142,7 +142,7 @@
   }
 
   .choice-control:checked ~ :is(.switch-track, .radio-circle, .checkbox-box) {
-    @apply border-blue-600 bg-blue-600;
+    @apply border-primary bg-primary;
   }
 
   .choice-control:checked ~ .switch-track::after {
@@ -158,11 +158,11 @@
   }
 
   .choice-control:focus-visible ~ :is(.switch-track, .radio-circle, .checkbox-box) {
-    @apply outline-2 outline-offset-2 outline-blue-600;
+    @apply outline-2 outline-offset-2 outline-focus;
   }
 
   .choice-control:active ~ :is(.switch-track, .radio-circle, .checkbox-box) {
-    @apply border-blue-600 ring-2 ring-blue-600/10;
+    @apply border-primary ring-2 ring-primary/10;
   }
 
   .choice-control:disabled ~ :is(.switch-track, .radio-circle, .checkbox-box) {
@@ -171,7 +171,7 @@
 
   /* Image choices retain the assessment selection treatment. */
   .choice-label.choice-image-option {
-    @apply relative flex flex-col items-center justify-center gap-2 min-h-30 px-2 py-3 text-center text-sm font-medium rounded-md border-2 border-transparent bg-white shadow-sm cursor-pointer;
+    @apply relative flex flex-col items-center justify-center gap-2 min-h-30 px-2 py-3 text-center text-sm font-medium rounded-control border-2 border-transparent bg-surface shadow-sm cursor-pointer;
   }
 
   .choice-image-option:has(:checked) {
@@ -179,7 +179,7 @@
   }
 
   .choice-image-option:has(:focus-visible) {
-    @apply outline-2 outline-offset-2 outline-tone-700;
+    @apply outline-2 outline-offset-2 outline-focus;
   }
 
   .choice-image-option:has(:disabled) {
@@ -206,7 +206,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     .choice-wrapper .switch-track::before {
-      @apply absolute top-0.5 right-0.5 size-4.5 rounded-full bg-white opacity-0;
+      @apply absolute top-0.5 right-0.5 size-4.5 rounded-full bg-surface opacity-0;
       content: "";
     }
     .choice-wrapper .switch-track::before,

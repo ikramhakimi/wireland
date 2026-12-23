@@ -46,12 +46,12 @@ $reply_id = $current['id'] ?? '';
       <h2 id="account-status-title" class="account-status-title text-title-sm font-semibold text-pretty
         color-strong"><?= e($section['title']); ?></h2>
       <?php if (isset($section['sent'])): ?>
-        <p class="account-status-text mt-2 max-w-lg text-pretty color-default"
+        <p class="account-status-text mt-2 max-w-lg leading-normal text-pretty color-default"
           data-reply-for="<?= e($reply_id); ?>" data-reply-show="open"><?= e($section['text']); ?></p>
-        <p class="account-status-text mt-2 max-w-lg text-pretty color-default"
+        <p class="account-status-text mt-2 max-w-lg leading-normal text-pretty color-default"
           data-reply-for="<?= e($reply_id); ?>" data-reply-show="sent" hidden><?= e($section['sent']); ?></p>
       <?php else: ?>
-        <p class="account-status-text mt-2 max-w-lg text-pretty color-default">
+        <p class="account-status-text mt-2 max-w-lg leading-normal text-pretty color-default">
           <?= e($section['text']); ?>
         </p>
       <?php endif; ?>
@@ -88,7 +88,7 @@ $reply_id = $current['id'] ?? '';
       <?php component('progress', $supply_progress); ?>
       <div class="account-checkins">
         <h3 class="account-checkins-title font-semibold color-strong">Your check-ins</h3>
-        <p class="account-checkins-text mt-1 text-pretty color-muted">
+        <p class="account-checkins-text mt-1 leading-normal text-pretty color-muted">
           Your doctor checks your progress and adjusts your plan if needed.
         </p>
         <?php component('timeline', [
@@ -124,7 +124,7 @@ $reply_id = $current['id'] ?? '';
       <?php component('alert', $plan_changes_alert); ?>
       <div class="account-checkins">
         <h3 class="account-checkins-title font-semibold color-strong">Your check-ins</h3>
-        <p class="account-checkins-text mt-1 text-pretty color-muted">
+        <p class="account-checkins-text mt-1 leading-normal text-pretty color-muted">
           Your doctor checks your progress and adjusts your plan if needed.
         </p>
         <?php component('timeline', [
@@ -135,14 +135,15 @@ $reply_id = $current['id'] ?? '';
         ]); ?>
       </div>
     <?php elseif ($mode === 'plan_ready' && $plan_items !== []): ?>
-      <ul class="account-plan-list grid divide-y divide-dashed divide-tone-200" role="list">
+      <ul class="account-plan-list grid divide-y divide-dashed divide-line" role="list">
         <?php foreach ($plan_items as $plan_item): ?>
           <li class="account-plan-item py-4 first:pt-0">
             <?php component('card-product-horizontal', $plan_card($plan_item)); ?>
           </li>
         <?php endforeach; ?>
       </ul>
-      <div class="account-plan-summary flex flex-col gap-4 p-4 rounded-lg bg-tone-100 sm:flex-row sm:items-center
+      <div class="account-plan-summary flex flex-col gap-4 p-4
+        rounded-panel bg-surface-muted sm:flex-row sm:items-center
         sm:justify-between">
         <p class="account-plan-total">
           <span class="block color-muted"><?= count($plan_items); ?> products</span>
@@ -195,6 +196,6 @@ $reply_id = $current['id'] ?? '';
     'items'     => $status_facts,
     'layout'    => 'inline',
     'text_size' => 'xs',
-    'class'     => 'account-status-facts pt-4 border-t border-dashed border-tone-300',
+    'class'     => 'account-status-facts pt-4 border-t border-dashed border-line-strong',
   ]); ?>
 </section>

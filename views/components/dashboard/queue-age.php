@@ -12,8 +12,8 @@
 $heat_styles = [
   'calm'     => ['bar' => 'w-1/4 bg-tone-400', 'text' => 'color-strong'],
   'warm'     => ['bar' => 'w-1/2 bg-amber-400', 'text' => 'color-strong'],
-  'late'     => ['bar' => 'w-3/4 bg-amber-600', 'text' => 'color-warning'],
-  'critical' => ['bar' => 'w-full bg-red-600', 'text' => 'color-negative'],
+  'late'     => ['bar' => 'w-3/4 bg-warning', 'text' => 'color-warning'],
+  'critical' => ['bar' => 'w-full bg-negative', 'text' => 'color-negative'],
 ];
 $heat       = $heat_styles[$heat_level ?? ''] ?? null;
 $sr_suffix  = $sr_suffix ?? ' waiting';

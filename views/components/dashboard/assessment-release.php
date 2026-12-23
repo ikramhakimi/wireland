@@ -29,7 +29,7 @@ component('modal', [
   'title'   => 'Release the assessment for ' . $item['client']['name'] . '?',
   'content' => static function () use ($outcome): void {
     ?>
-    <p class="assessment-release-text text-pretty color-default">
+    <p class="assessment-release-text leading-normal text-pretty color-default">
       <?= e($outcome); ?> Your notes stay with the case.
     </p>
     <?php

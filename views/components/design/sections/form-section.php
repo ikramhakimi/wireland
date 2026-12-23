@@ -22,11 +22,11 @@ $design_form_sections = [
   ],
 ];
 $design_form_card = [
-  'class'        => 'ring-tone-200',
+  'class'        => 'ring-line',
   'content_wrap' => false,
   'content'      => static function () use ($design_form_sections): void {
     ?>
-    <div class="form-sections grid min-w-0 divide-y divide-tone-200">
+    <div class="form-sections grid min-w-0 divide-y divide-line">
       <?php foreach ($design_form_sections as $section): ?>
         <?php component('forms/form-section', [
           'id'          => $section['id'],
@@ -51,23 +51,23 @@ $design_form_card = [
 ];
 
 ?>
-<section id="design-form-section" aria-labelledby="design-form-section-title" class="section border-t border-tone-200">
+<section id="design-form-section" aria-labelledby="design-form-section-title" class="section border-t border-line">
   <header class="section-header">
     <h2 id="design-form-section-title" class="section-title text-title-md font-semibold color-strong">Form Section</h2>
-    <p class="section-description mt-3 text-sm leading-relaxed">
+    <p class="section-description mt-3 leading-relaxed">
       Group related fields under a heading. From <code>lg</code>, the heading and optional description take the
       first third and the fields take two thirds; below <code>lg</code> they stack. Put several sections in one
       card (<code>'content_wrap' => false</code>) inside <code>form-sections</code> with
-      <code>divide-y divide-tone-200</code>. Wrap fields in a <code>form-fields</code> grid. The Address section
+      <code>divide-y divide-line</code>. Wrap fields in a <code>form-fields</code> grid. The Address section
       shows a section without a description.
     </p>
-    <p class="section-source mt-3 text-sm">
+    <p class="section-source mt-3">
       Source: <code>views/components/forms/form-section.php</code>. Used in
       <code>views/pages/dashboard/client-register.php</code>.
     </p>
   </header>
   <div class="section-content mt-6">
-    <div class="section-demo p-5 rounded-md border border-tone-200 bg-tone-100
+    <div class="section-demo p-5 rounded-control border border-line bg-surface-muted
       sm:p-10">
       <?php component('card', $design_form_card); ?>
     </div>

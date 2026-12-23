@@ -292,7 +292,7 @@ $breadcrumb_items = array_values(array_filter([
 // Open detail section: heading + facts, list or text. Shared by Key Benefits and the sections under the gallery.
 $render_detail = static function (array $detail): void {
   ?>
-  <div id="product-detail-<?= e($detail['id']); ?>" class="product-detail scroll-mt-24 border-b border-tone-200">
+  <div id="product-detail-<?= e($detail['id']); ?>" class="product-detail scroll-mt-24 border-b border-line">
     <h2 class="product-detail-heading pt-5 pb-3 font-medium color-strong"><?= e($detail['label']); ?></h2>
     <div class="product-detail-content pb-5 leading-relaxed">
       <?php if (($detail['facts'] ?? []) !== []): ?>
@@ -310,10 +310,10 @@ $render_detail = static function (array $detail): void {
           <?php endforeach; ?>
         </ul>
       <?php else: ?>
-        <p class="product-detail-text whitespace-pre-line"><?= e($detail['text']); ?></p>
+        <p class="product-detail-text leading-normal whitespace-pre-line"><?= e($detail['text']); ?></p>
       <?php endif; ?>
       <?php if (($detail['note'] ?? '') !== ''): ?>
-        <p class="product-detail-note mt-3 color-muted"><?= e($detail['note']); ?></p>
+        <p class="product-detail-note mt-3 leading-normal color-muted"><?= e($detail['note']); ?></p>
       <?php endif; ?>
     </div>
   </div>
@@ -329,7 +329,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
     </div>
     <?php if ($product === null): ?>
       <h1 id="product-title" class="product-title text-title-md font-medium color-strong">Product Not Found</h1>
-      <p class="product-message mt-4">This product is not available. Please return to the home page.</p>
+      <p class="product-message mt-4 leading-normal">This product is not available. Please return to the home page.</p>
       <?php http_response_code(404); ?>
     <?php else: ?>
       <div class="product-layout grid gap-10
@@ -339,7 +339,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
           <ul class="product-photos flex gap-2 overflow-x-auto snap-x snap-mandatory scroll-px-5 -mx-5 px-5
             lg:grid lg:grid-cols-4 lg:overflow-visible lg:mx-0 lg:px-0" aria-label="Product photos">
             <?php foreach ($product_photos as $index => $photo): ?>
-              <li class="product-photo relative flex-center shrink-0 w-70 aspect-square snap-start rounded-lg bg-tone-300 color-muted
+              <li class="product-photo relative flex-center shrink-0 w-70 aspect-square snap-start rounded-panel bg-tone-300 color-muted
                 lg:w-auto <?= $index === 0 ? 'lg:col-span-4' : ''; ?>">
                 <?php svg('image-line', 'product-photo-placeholder size-6'); ?>
                 <span class="sr-only">Photo <?= $photo; ?> placeholder</span>
@@ -347,7 +347,8 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
                   <ul class="product-format product-format-overlay absolute bottom-3 left-3 flex flex-wrap gap-1
                     md:top-3 md:right-3 md:bottom-auto md:left-auto" aria-label="Product format">
                     <?php foreach ($format_pills as $pill): ?>
-                      <li class="badge inline-flex px-2.5 py-0.5 text-xs font-medium rounded-full border border-tone-300 bg-white color-default">
+                      <li class="badge inline-flex px-2 py-0.5 text-xs font-normal
+                        rounded-control border border-line-strong bg-surface color-default">
                         <?= e($pill); ?>
                       </li>
                     <?php endforeach; ?>
@@ -366,7 +367,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
             </h1>
             <?php if ($review_count > 0): ?>
               <a href="#product-reviews" class="product-rating inline-flex items-center gap-2 mt-2 color-muted
-                hover:color-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800">
+                hover:color-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
                 <span class="product-rating-stars flex gap-0.5" aria-hidden="true">
                   <?php $render_stars($review_average, 'size-4'); ?>
                 </span>
@@ -408,7 +409,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
                 <span class="sr-only">Atome</span>
               </p>
             </div>
-            <div class="product-delivery grid mt-5 divide-y divide-dashed divide-tone-300">
+            <div class="product-delivery grid mt-5 divide-y divide-dashed divide-line-strong">
               <?php foreach ($delivery_facts as $fact): ?>
                 <div class="product-delivery-row grid grid-cols-2 items-baseline justify-between gap-4 py-1.5">
                   <div class="product-delivery-label color-muted"><?= e($fact['label']); ?></div>
@@ -439,7 +440,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
               </ul>
             </form>
             
-            <div class="product-benefits mt-8 border-t border-tone-200">
+            <div class="product-benefits mt-8 border-t border-line">
               <?php foreach ($benefit_items as $detail): ?>
                 <?php $render_detail($detail); ?>
               <?php endforeach; ?>
@@ -455,11 +456,11 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
           <?php if ($note_doctor !== null): ?>
             <figure class="product-doctor-note">
               <h2 class="product-doctor-note-label text-xs font-medium uppercase color-muted">Doctor’s Note</h2>
-              <blockquote class="product-doctor-note-quote mt-4 text-base leading-relaxed text-pretty border-b border-dashed border-tone-200 pb-5 mb-5
+              <blockquote class="product-doctor-note-quote mt-4 text-base leading-relaxed text-pretty border-b border-dashed border-line pb-5 mb-5
                 sm:text-lg">
                 <p class="italic"><?= e($doctor_note); ?></p>
               </blockquote>
-              <div id="product-detail-suitability" class="product-detail product-suitability border-b border-tone-200">
+              <div id="product-detail-suitability" class="product-detail product-suitability border-b border-line">
                 <!-- <h2 class="product-detail-heading pt-5 pb-3 font-medium color-strong">Is It Right for You?</h2> -->
                 <div class="product-detail-content pb-5 leading-relaxed">
                   <div class="product-suitability-groups grid gap-4
@@ -487,7 +488,8 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
                       </ul>
                     </div>
                   </div>
-                  <p class="product-suitability-note mt-4 color-muted bg-tone-100 py-3 px-5 rounded-md">
+                  <p class="product-suitability-note mt-4 leading-normal color-muted bg-surface-muted py-3 px-5
+                    rounded-control">
                     Not sure what suits your scalp?
                     <a href="<?= e(asset_url('assessment/')); ?>"
                       class="product-suitability-link link font-medium">Start Free Assessment</a>
@@ -515,9 +517,9 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
             </figure>
 
             <a href="<?= e($whatsapp_href); ?>" target="_blank" rel="noopener noreferrer"
-              class="product-ask flex items-center gap-4 mt-5 p-4 rounded-lg bg-tone-100
-                hover:bg-tone-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800">
-              <span class="product-ask-icon flex-center shrink-0 size-10 rounded-full bg-white color-muted">
+              class="product-ask flex items-center gap-4 mt-5 p-4 rounded-panel bg-surface-muted
+                hover:bg-tone-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
+              <span class="product-ask-icon flex-center shrink-0 size-10 rounded-full bg-surface color-muted">
                 <?php svg('whatsapp-line', 'size-5 shrink-0'); ?>
               </span>
               <span class="product-ask-content min-w-0">
@@ -532,7 +534,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
             
           <?php endif; ?>
           <?php if ($detail_items !== []): ?>
-            <div class="product-details mt-8 border-t border-tone-200">
+            <div class="product-details mt-8 border-t border-line">
               <?php foreach ($detail_items as $detail): ?>
                 <?php $render_detail($detail); ?>
               <?php endforeach; ?>
@@ -561,7 +563,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
         <ul class="product-reviews-list grid gap-3 mt-8
           md:grid-cols-3">
           <?php foreach ($product_reviews as $review): ?>
-            <li class="product-review flex flex-col p-5 rounded-lg border border-tone-200 bg-white">
+            <li class="product-review flex flex-col p-5 rounded-panel border border-line bg-surface">
               <div class="product-review-rating flex gap-0.5">
                 <?php $render_stars($review['rating'], 'size-4'); ?>
                 <span class="sr-only">Rated <?= (int) $review['rating']; ?> out of 5</span>
@@ -585,7 +587,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
         <ol class="product-routine-steps grid gap-3 mt-8
           md:grid-cols-3">
           <?php foreach ($routine_steps as $step): ?>
-            <li class="product-routine-step p-3 rounded-lg border border-tone-200 bg-white">
+            <li class="product-routine-step p-3 rounded-panel border border-line bg-surface">
               <p class="product-routine-label px-1 mb-2 text-xs font-medium color-muted">
                 <?= e($step['label']); ?>
                 <?php if ($step['id'] === $product_id): ?>
@@ -604,13 +606,13 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
           <?php endforeach; ?>
         </ol>
         <?php if ($show_duo): ?>
-          <div class="product-duo flex flex-col gap-4 mt-3 p-5 rounded-lg bg-tone-100
+          <div class="product-duo flex flex-col gap-4 mt-3 p-5 rounded-panel bg-surface-muted
             sm:flex-row sm:items-center sm:justify-between">
             <div class="product-duo-content min-w-0">
               <p class="product-duo-title font-medium color-strong">
                 Save <?= e(store_money((int) round($duo_saving * 100))); ?> with the <?= e($duo_product['name']); ?>
               </p>
-              <p class="product-duo-text mt-1 color-muted">
+              <p class="product-duo-text mt-1 leading-normal color-muted">
                 Shampoo and conditioner together for <?= e(store_money((int) round($duo_product['price'] * 100))); ?>,
                 instead of <?= e(store_money((int) round($duo_separate * 100))); ?> bought separately.
               </p>
@@ -624,7 +626,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
   <section class="section product-faq" aria-label="Questions about this product">
     <div class="section-content container">
       <?php component('headline', $faq_headline); ?>
-      <div class="product-faq-list grid max-w-3xl mt-8 divide-y divide-dashed divide-tone-200">
+      <div class="product-faq-list grid max-w-3xl mt-8 divide-y divide-dashed divide-line">
         <?php foreach ($product_faqs as $key => $faq): ?>
           <div class="product-faq-item py-2 first:pt-0 last:pb-0">
             <h3 class="product-faq-heading">
@@ -655,7 +657,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
     </section>
   <?php endif; ?>
   <div class="product-sticky fixed inset-x-0 bottom-0 z-30 translate-y-full pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]
-    border-t border-tone-200 bg-white transition-transform duration-300 ease-out
+    border-t border-line bg-surface transition-transform duration-300 ease-out
     data-[visible]:translate-y-0 motion-reduce:transition-none
     js-component-product-sticky" aria-hidden="true" inert>
     <div class="product-sticky-content container flex items-center justify-between gap-4">

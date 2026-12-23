@@ -13,10 +13,10 @@ $js_hook  = $js_hook ?? '';
 
 ?>
 <div <?= $hidden ? 'hidden' : ''; ?> <?= $bordered ? 'role="status"' : ''; ?>
-  class="directory-empty px-5 py-10 text-center <?= $bordered ? 'rounded-lg border border-dashed border-tone-300' : ''; ?> <?= e($js_hook); ?>">
+  class="directory-empty px-5 py-10 text-center <?= $bordered ? 'rounded-panel border border-dashed border-line-strong' : ''; ?> <?= e($js_hook); ?>">
   <?php if ($icon !== ''): ?>
     <?php svg($icon, 'directory-empty-icon size-8 mx-auto mb-4 color-muted'); ?>
   <?php endif; ?>
   <h3 class="directory-empty-title <?= $bordered ? 'text-lg' : 'text-base'; ?> font-medium color-strong"><?= e($title); ?></h3>
-  <p class="directory-empty-description mt-2 <?= $bordered ? 'text-base' : 'text-sm'; ?> color-muted"><?= e($description); ?></p>
+  <p class="directory-empty-description mt-2 leading-normal <?= $bordered ? 'text-base' : 'text-sm'; ?> color-muted"><?= e($description); ?></p>
 </div>

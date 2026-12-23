@@ -24,8 +24,8 @@ $current_tone  = $inverse ? 'color-invert-strong' : ($size === 'medium' ? 'color
 $current_class = ($size === 'medium' ? 'font-semibold ' : '') . $current_tone;
 $items_tone    = $inverse ? 'color-invert-muted' : 'color-muted';
 $link_tone     = $inverse
-  ? 'hover:text-white focus-visible:outline-white'
-  : 'hover:color-strong focus-visible:outline-blue-800';
+  ? 'hover:text-white focus-visible:outline-focus-inverse'
+  : 'hover:color-strong focus-visible:outline-focus';
 
 if ($items === []) {
   return;
@@ -43,7 +43,7 @@ if ($items === []) {
         <?php if ($is_current): ?>
           <span aria-current="page" class="breadcrumbs-current <?= $current_class; ?> wrap-anywhere"><?= e($item['label']); ?></span>
         <?php elseif (!empty($item['href'])): ?>
-          <a href="<?= e($item['href']); ?>" class="breadcrumbs-link wrap-anywhere rounded-sm
+          <a href="<?= e($item['href']); ?>" class="breadcrumbs-link wrap-anywhere rounded-inset
             focus-visible:outline-2 focus-visible:outline-offset-2 <?= $link_tone; ?>"><?= e($item['label']); ?></a>
         <?php else: ?>
           <span class="breadcrumbs-label wrap-anywhere"><?= e($item['label']); ?></span>

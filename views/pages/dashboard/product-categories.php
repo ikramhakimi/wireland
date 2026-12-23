@@ -31,18 +31,18 @@ $columns    = [
   'Visibility' => 'flex w-40 shrink-0',
   'Actions'    => 'flex w-20 shrink-0 justify-end text-right',
 ];
-$link_class = 'data-table-link hover:underline focus-visible:outline-2 focus-visible:outline-blue-800';
+$link_class = 'data-table-link hover:underline focus-visible:outline-2 focus-visible:outline-focus';
 $edit_class = 'data-table-action font-medium color-default hover:underline hover:color-strong '
-  . 'focus-visible:outline-2 focus-visible:outline-blue-800';
+  . 'focus-visible:outline-2 focus-visible:outline-focus';
 
 // Search and visibility show as colored text, in the badge's text shade for the same tone. Both states are
 // rendered and toggled with hidden, so assets/js/products.js can redraw a row from browser-saved changes.
 $render_search = static function (bool $search_ready): void {
   ?>
   <span <?= $search_ready ? '' : 'hidden'; ?>
-    class="category-search font-normal text-emerald-600 js-component-categories-search-ready">Ready</span>
+    class="category-search font-normal color-positive js-component-categories-search-ready">Ready</span>
   <span <?= $search_ready ? 'hidden' : ''; ?>
-    class="category-search font-normal text-amber-600 js-component-categories-search-missing">Missing Description</span>
+    class="category-search font-normal color-warning js-component-categories-search-missing">Missing Description</span>
   <?php
 };
 $render_visibility = static function (bool $is_hidden): void {
@@ -64,9 +64,9 @@ $render_visibility = static function (bool $is_hidden): void {
 
     <?php // The page scrolls in the window; the column header sticks to the top of the viewport from lg. ?>
     <div class="data-table-scroll">
-      <div class="data-table-header hidden @3xl:flex lg:sticky lg:top-0 lg:z-1 bg-tone-50 border-y border-tone-200">
+      <div class="data-table-header hidden @3xl:flex lg:sticky lg:top-0 lg:z-1 bg-surface-subtle border-y border-line">
         <div class="data-table-header-row flex items-center w-full px-2 text-sm font-medium color-muted">
-          <div aria-hidden="true" class="data-table-headings hidden flex-1 min-w-0 divide-x divide-tone-200 @3xl:flex">
+          <div aria-hidden="true" class="data-table-headings hidden flex-1 min-w-0 divide-x divide-line @3xl:flex">
             <?php foreach ($columns as $label => $class): ?>
               <span class="data-table-heading <?= e($cell_class . ' py-2 ' . $class); ?>"><?= e($label); ?></span>
             <?php endforeach; ?>
@@ -74,7 +74,7 @@ $render_visibility = static function (bool $is_hidden): void {
         </div>
       </div>
 
-      <ul class="data-table-list grid gap-3 px-4 pb-4 @3xl:block @3xl:px-0 @3xl:pb-0 @3xl:divide-y @3xl:divide-tone-200
+      <ul class="data-table-list grid gap-3 px-4 pb-4 @3xl:block @3xl:px-0 @3xl:pb-0 @3xl:divide-y @3xl:divide-line
         js-component-categories-list" role="list">
         <?php foreach ($product_categories as $category): ?>
           <?php
@@ -85,7 +85,7 @@ $render_visibility = static function (bool $is_hidden): void {
           $edit_label   = 'Edit Category: ' . $category['name'];
           ?>
           <li class="data-table-row">
-            <div class="data-table-record grid gap-2 p-4 rounded-lg border border-tone-200 bg-white @3xl:hidden">
+            <div class="data-table-record grid gap-2 p-4 rounded-panel border border-line bg-surface @3xl:hidden">
               <div class="data-table-heading flex items-start justify-between gap-3">
                 <div class="data-table-identity-content min-w-0">
                   <p class="data-table-name font-medium color-strong wrap-anywhere js-component-categories-name">
@@ -109,8 +109,8 @@ $render_visibility = static function (bool $is_hidden): void {
               </div>
             </div>
 
-            <div class="data-table-columns hidden min-w-0 px-2 hover:bg-tone-50 @3xl:flex">
-              <div class="data-table-content hidden flex-1 min-w-0 min-h-10 divide-x divide-tone-200 @3xl:flex">
+            <div class="data-table-columns hidden min-w-0 px-2 hover:bg-surface-subtle @3xl:flex">
+              <div class="data-table-content hidden flex-1 min-w-0 min-h-10 divide-x divide-line @3xl:flex">
                 <div class="data-table-cell data-table-cell-category <?= $cell_class; ?> <?= $columns['Category']; ?>">
                   <h4 class="data-table-name min-w-0 font-medium color-strong wrap-anywhere">
                     <a href="<?= e($edit_href); ?>"

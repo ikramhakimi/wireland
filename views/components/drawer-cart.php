@@ -31,7 +31,7 @@ $checkout_button = [
   'label'   => 'Continue to Checkout',
   'element' => 'button',
   'size'    => 'large',
-  'class'   => 'cart-checkout w-full mt-5 bg-tone-800 color-invert-strong hover:bg-tone-700',
+  'class'   => 'cart-checkout w-full mt-5 bg-surface-inverse color-invert-strong hover:bg-tone-700',
   'js_hook' => 'js-component-cart-checkout',
 ];
 ?>
@@ -39,7 +39,7 @@ $checkout_button = [
 <div id="site-cart" class="drawer-cart pointer-events-none fixed inset-0 z-50" aria-hidden="true" inert>
   <button
     type="button"
-    class="cart-backdrop absolute inset-0 cursor-pointer bg-tone-950/50 backdrop-blur-xs opacity-0
+    class="cart-backdrop absolute inset-0 cursor-pointer bg-overlay/50 backdrop-blur-xs opacity-0
       transition-opacity duration-200 ease-out motion-reduce:transition-none js-component-navbar-drawer-backdrop"
     aria-label="Close cart"
     tabindex="-1"
@@ -47,21 +47,21 @@ $checkout_button = [
   ></button>
 
   <aside
-    class="cart-panel absolute inset-y-0 right-0 flex w-full max-w-lg translate-x-full flex-col overflow-hidden bg-white
-      shadow-xl transition-transform duration-300 ease-[cubic-bezier(0.2,0,0,1)]
+    class="cart-panel absolute inset-y-0 right-0 flex w-full max-w-lg translate-x-full flex-col overflow-hidden
+      bg-surface shadow-xl transition-transform duration-300 ease-[cubic-bezier(0.2,0,0,1)]
       motion-reduce:transition-none js-component-navbar-drawer-panel"
     role="dialog"
     aria-modal="true"
     aria-labelledby="cart-title"
     tabindex="-1"
   >
-    <div class="cart-header flex-split min-h-18 shrink-0 gap-3 border-b border-tone-200 px-5
+    <div class="cart-header flex-split min-h-18 shrink-0 gap-3 border-b border-line px-5
       pt-[env(safe-area-inset-top)]">
       <h2 id="cart-title" class="cart-title font-semibold color-strong">Your Cart</h2>
       <button
         type="button"
-        class="cart-close flex-center size-11 cursor-pointer rounded-full color-strong hover:bg-tone-100
-          focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tone-950"
+        class="cart-close flex-center size-11 cursor-pointer rounded-full color-strong hover:bg-surface-muted
+          focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
         aria-label="Close cart"
         data-drawer-close
       >
@@ -70,7 +70,7 @@ $checkout_button = [
     </div>
 
     <div class="cart-content min-h-0 flex-1 overflow-y-auto overscroll-contain">
-      <ul class="cart-items divide-y divide-tone-200 border-b border-tone-200 px-5 js-component-cart-items" aria-label="Cart items">
+      <ul class="cart-items divide-y divide-line border-b border-line px-5 js-component-cart-items" aria-label="Cart items">
         <?php foreach ($cart_items as $item): ?>
           <li class="cart-item flex items-start gap-4 py-5 js-component-cart-item"
             data-unit-price="<?= e(str_replace(['RM ', ','], '', $item['price'])); ?>">
@@ -86,18 +86,19 @@ $checkout_button = [
                 <h3 class="cart-item-title min-w-0 font-medium color-strong"><?= e($item['name']); ?></h3>
                 <button type="button"
                   class="cart-item-remove-icon flex-center size-6 shrink-0 cursor-pointer
-                    rounded-md bg-tone-100 color-default focus-visible:outline-2 js-component-cart-remove"
+                    rounded-control bg-surface-muted color-default focus-visible:outline-2 js-component-cart-remove"
                   aria-label="Remove <?= e($item['name']); ?> from cart">
                   <?php svg('close-line', 'cart-item-remove-svg size-4'); ?>
                 </button>
               </div>
               <p class="cart-item-brief mt-1 color-muted"><?= e($item['brief']); ?></p>
               <div class="cart-item-actions mt-auto flex items-center gap-4 pt-3">
-                <div class="cart-item-stepper inline-flex items-center rounded-md border border-tone-300
+                <div class="cart-item-stepper inline-flex items-center rounded-control border border-line-strong
                   js-component-cart-stepper">
                   <button type="button"
-                    class="cart-item-decrease flex-center size-10 cursor-pointer rounded-l-md hover:bg-tone-100
-                      focus-visible:outline-2 disabled:cursor-default disabled:opacity-40 js-component-cart-decrease"
+                    class="cart-item-decrease flex-center size-10 cursor-pointer rounded-l-control
+                      hover:bg-surface-muted focus-visible:outline-2 disabled:cursor-default disabled:opacity-40
+                      js-component-cart-decrease"
                     aria-label="Decrease quantity for <?= e($item['name']); ?>" disabled>−</button>
                   <input type="number" min="1" step="1" value="1" readonly tabindex="-1"
                     class="cart-item-quantity w-10 appearance-none bg-transparent text-center outline-none
@@ -106,8 +107,8 @@ $checkout_button = [
                       js-component-cart-quantity"
                     aria-label="Quantity for <?= e($item['name']); ?>">
                   <button type="button"
-                    class="cart-item-increase flex-center size-10 cursor-pointer rounded-r-md hover:bg-tone-100
-                      focus-visible:outline-2 js-component-cart-increase"
+                    class="cart-item-increase flex-center size-10 cursor-pointer rounded-r-control
+                      hover:bg-surface-muted focus-visible:outline-2 js-component-cart-increase"
                     aria-label="Increase quantity for <?= e($item['name']); ?>">+</button>
                 </div>
                 <div class="cart-item-pricing shrink-0">
@@ -120,7 +121,7 @@ $checkout_button = [
             </div>
             <template class="cart-item-undo-template js-component-cart-undo-template">
               <li class="cart-item-notice flex-split gap-4 py-5">
-                <p class="cart-item-notice-text color-muted" role="status">
+                <p class="cart-item-notice-text leading-normal color-muted" role="status">
                   <?= e($item['name']); ?> removed from your cart.
                 </p>
                 <button type="button"
@@ -134,7 +135,7 @@ $checkout_button = [
         <?php endforeach; ?>
       </ul>
 
-      <div class="cart-promo border-b border-tone-200 p-5">
+      <div class="cart-promo border-b border-line p-5">
         <div class="cart-promo-field flex items-end gap-2">
           <div class="cart-promo-control flex-1 min-w-0">
             <?php component('forms/field', $promo_field); ?>
@@ -148,14 +149,14 @@ $checkout_button = [
           <h3 id="cart-pairing-title" class="cart-pairing-title font-semibold color-strong">More for your routine</h3>
           <div class="cart-pairing-controls hidden gap-1 md:flex">
             <button type="button"
-              class="cart-pairing-prev flex-center size-9 cursor-pointer rounded-full border border-tone-300 hover:bg-tone-100
+              class="cart-pairing-prev flex-center size-9 cursor-pointer rounded-full border border-line-strong hover:bg-surface-muted
                 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-default disabled:opacity-40
                 js-component-drawer-cart-prev"
               aria-label="Previous recommended products" aria-controls="cart-pairing-track" disabled>
               <?php svg('arrow-left-line', 'size-4'); ?>
             </button>
             <button type="button"
-              class="cart-pairing-next flex-center size-9 cursor-pointer rounded-full border border-tone-300 hover:bg-tone-100
+              class="cart-pairing-next flex-center size-9 cursor-pointer rounded-full border border-line-strong hover:bg-surface-muted
                 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-default disabled:opacity-40
                 js-component-drawer-cart-next"
               aria-label="Next recommended products" aria-controls="cart-pairing-track">
@@ -169,7 +170,7 @@ $checkout_button = [
             focus-visible:outline-offset-2 js-component-drawer-cart-track"
           role="group" aria-roledescription="carousel" aria-label="Recommended products" tabindex="0">
           <?php foreach ($paired_products as $product): ?>
-            <article class="cart-product flex min-w-0 snap-start flex-col rounded-lg bg-tone-200 p-3 text-center first:scroll-ml-5">
+            <article class="cart-product flex min-w-0 snap-start flex-col rounded-panel bg-tone-200 p-3 text-center first:scroll-ml-5">
               <?php component('thumbnail', [
                 'type'  => 'product',
                 'size'  => 'full',
@@ -182,7 +183,7 @@ $checkout_button = [
                 'label'      => 'Add to Cart',
                 'element'    => 'button',
                 'aria_label' => 'Add ' . $product['name'] . ' to cart',
-                'class'      => 'cart-product-action w-full bg-tone-800 color-invert-strong hover:bg-tone-700 md:mt-auto',
+                'class'      => 'cart-product-action w-full bg-surface-inverse color-invert-strong hover:bg-tone-700 md:mt-auto',
               ]); ?>
             </article>
           <?php endforeach; ?>
@@ -190,9 +191,9 @@ $checkout_button = [
       </section>
     </div>
 
-    <div class="cart-footer relative z-10 shrink-0 shadow-[0_-4px_16px_rgba(0,0,0,0.08)] border-t border-tone-900/20 bg-white px-5 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+    <div class="cart-footer relative z-10 shrink-0 shadow-[0_-4px_16px_rgba(0,0,0,0.08)] border-t border-tone-900/20 bg-surface px-5 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
       <div id="cart-breakdown" class="cart-breakdown hidden js-component-cart-breakdown">
-        <dl class="cart-summary divide-y divide-dashed divide-tone-200 color-default border-b-2 border-tone-300 pb-5 mb-5">
+        <dl class="cart-summary divide-y divide-dashed divide-line color-default border-b-2 border-line-strong pb-5 mb-5">
           <div class="cart-subtotal flex justify-between gap-4 py-2">
             <dt class="cart-summary-label js-component-cart-count">Subtotal (2 items)</dt>
             <dd class="cart-summary-value font-medium color-strong js-component-cart-subtotal">RM 435.00</dd>

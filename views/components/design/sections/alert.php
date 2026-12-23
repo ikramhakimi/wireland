@@ -49,7 +49,7 @@ $design_alert_examples = [
 ];
 
 ?>
-<section id="design-alerts" aria-labelledby="design-alerts-title" class="section border-t border-tone-200">
+<section id="design-alerts" aria-labelledby="design-alerts-title" class="section border-t border-line">
   <?php component('components/design/section-header', [
     'id'          => 'design-alerts',
     'title'       => 'Alerts',
@@ -59,10 +59,10 @@ $design_alert_examples = [
                    . 'appear after a user action.',
     'sources'     => ['views/components/alert.php'],
   ]); ?>
-  <div class="section-content grid gap-10 mt-6 text-sm leading-relaxed">
+  <div class="section-content grid gap-10 mt-6 leading-relaxed">
     <?php foreach ($design_alert_examples as $design_example): ?>
-      <div class="section-demo p-10 text-base rounded-md border border-tone-200 bg-white">
-        <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">
+      <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
+        <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">
           <?= e($design_example['title']); ?>
         </h3>
         <div class="section-demo-stack grid gap-3">
@@ -70,7 +70,7 @@ $design_alert_examples = [
             <?php component('alert', $design_alert); ?>
           <?php endforeach; ?>
         </div>
-        <p class="section-demo-note mt-6 text-sm color-default"><?= e($design_example['note']); ?></p>
+        <p class="section-demo-note mt-6 color-default"><?= e($design_example['note']); ?></p>
       </div>
     <?php endforeach; ?>
   </div>

@@ -53,13 +53,13 @@ if ($questions === []) {
       <?= e($template['before']); ?><?php foreach ($options as $index => $option): ?><?= $index > 0 ? ', ' : ''; ?><?php
         $text  = $keep_cap && $index === 0 ? $option['value'] : $lowercase($option['value']);
         $flag  = $option['flag'] !== ''
-          ? ' underline decoration-wavy decoration-amber-600 decoration-1 underline-offset-[6px]' : '';
+          ? ' underline decoration-wavy decoration-warning decoration-1 underline-offset-[6px]' : '';
         ?><?php if ($ask_form !== ''): ?><label
-          class="assessment-story-phrase relative inline px-1 py-0.5 color-strong bg-tone-50 border-b border-dashed
-            border-tone-300 cursor-pointer transition-colors duration-150 ease-out<?= $flag; ?>
-            hover:bg-tone-100
-            has-checked:border-solid has-checked:border-blue-600 has-checked:bg-blue-50 has-checked:text-blue-700
-            has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-blue-600"
+          class="assessment-story-phrase relative inline px-1 py-0.5 color-strong bg-surface-subtle border-b
+            border-dashed border-line-strong cursor-pointer transition-colors duration-150 ease-out<?= $flag; ?>
+            hover:bg-surface-muted
+            has-checked:border-solid has-checked:border-primary has-checked:bg-primary-surface has-checked:color-primary
+            has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus"
           title="<?= e($option['short'] . ': ' . $option['label']); ?>"><input
             type="checkbox" class="peer sr-only js-assessment-ask-about" form="<?= e($ask_form); ?>"
             value="<?= e($option['id']); ?>" <?= !empty($option['selected']) ? 'checked' : ''; ?>><span
@@ -71,7 +71,7 @@ if ($questions === []) {
   </p>
 
   <?php if ($hint !== ''): ?>
-    <p class="assessment-story-hint text-sm text-pretty color-muted"><?= e($hint); ?></p>
+    <p class="assessment-story-hint text-sm leading-normal text-pretty color-muted"><?= e($hint); ?></p>
   <?php endif; ?>
 
   <?php foreach ($flagged as $item): ?>
