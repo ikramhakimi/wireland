@@ -366,9 +366,9 @@ if ($order !== null) {
         <?= e($order_heading); ?>
       </h1>
       <?php if ($order === null): ?>
-        <p class="order-meta leading-5 color-muted mt-1">Return to Orders and select another order.</p>
+        <p class="order-meta color-muted mt-1">Return to Orders and select another order.</p>
       <?php else: ?>
-        <p class="order-meta leading-5 color-muted mt-1">
+        <p class="order-meta color-muted mt-1">
           <?php foreach ($order_meta as $index => $meta): ?>
             <?php if ($index > 0): ?><span aria-hidden="true"> · </span><?php endif; ?>
             <span class="order-meta-item"><?= e($meta['label']); ?>:

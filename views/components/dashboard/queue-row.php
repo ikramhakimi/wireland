@@ -176,7 +176,7 @@ $action = [
             },
           ]); ?>
         <?php else: ?>
-          <p class="queue-row-changes font-normal leading-5 text-pretty color-default">
+          <p class="queue-row-changes font-normal text-pretty color-default">
             <?= e($changes); ?><?php if ($context !== ''): ?>.
               <span class="queue-row-context color-muted"><?= e($context); ?></span>
             <?php endif; ?>
@@ -184,7 +184,7 @@ $action = [
         <?php endif; ?>
         <?php if ($item['flags'] !== []): ?>
           <ul <?php if ($has_flags_toggle): ?>id="<?= e($flags_id); ?>" hidden<?php endif; ?>
-            class="queue-row-flags my-1 pl-8 leading-5 list-[square] color-default border-l border-line-strong"
+            class="queue-row-flags my-1 pl-8 list-[square] color-default border-l border-line-strong"
             role="list">
             <?php foreach ($item['flags'] as $flag): ?>
               <li><?= e($flag); ?></li>

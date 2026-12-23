@@ -73,7 +73,7 @@ $money       = static fn (float $amount): string => 'RM ' . number_format($amoun
   </div>
   <div class="product-brief flex-1 flex flex-col py-4 <?= $brief_pad; ?>">
     <?php if ($pill !== ''): ?>
-      <p class="product-pill text-xs color-muted leading-4 mb-1">
+      <p class="product-pill text-xs color-muted mb-1">
         <?= e($pill); ?>
       </p>
     <?php endif; ?>

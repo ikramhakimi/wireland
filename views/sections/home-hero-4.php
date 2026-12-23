@@ -63,7 +63,7 @@ $hero_marquee = [
     ?>
     <?php foreach ([false, true] as $is_repeat): ?>
       <?php foreach ($hero_facts as $fact): ?>
-        <p class="hero-fact flex items-center gap-2 whitespace-nowrap leading-5 color-strong"<?=
+        <p class="hero-fact flex items-center gap-2 whitespace-nowrap color-strong"<?=
           $is_repeat ? ' aria-hidden="true"' : ''; ?>>
           <span class="hero-fact-icon size-5 shrink-0 rounded-inset bg-surface-muted" aria-hidden="true"></span>
           <span class="hero-fact-text"><?= e($fact); ?></span>

@@ -55,7 +55,7 @@ if ($item['approval'] !== []) {
         <?php svg($gender['icon'] ?? 'user-line', 'size-4 ' . ($gender['icon_class'] ?? 'color-muted')); ?>
       </span>
       <div class="queue-row-details min-w-0">
-        <h3 class="queue-row-name font-medium leading-5 color-strong truncate" title="<?= e($name); ?>">
+        <h3 class="queue-row-name font-medium color-strong truncate" title="<?= e($name); ?>">
           <?php if ($item['client_href'] !== ''): ?>
             <a href="<?= e($item['client_href']); ?>" class="queue-row-name-link link link-subtle"><?= e($name); ?></a>
           <?php else: ?>
@@ -69,7 +69,7 @@ if ($item['approval'] !== []) {
     </div>
     <div class="queue-row-product grid gap-2 min-w-0 @3xl:flex-1">
       <div class="queue-row-product-details min-w-0">
-        <p class="queue-row-product-name leading-5 color-default">
+        <p class="queue-row-product-name color-default">
           <?= e($item['product']['name']); ?><?php if ($item['is_prescription']): ?><sup
             class="queue-row-rx ml-0.5 text-sm font-normal color-primary"><span aria-hidden="true">Rx</span><span
             class="sr-only"> (prescription)</span></sup><?php endif; ?>
@@ -95,7 +95,7 @@ if ($item['approval'] !== []) {
       <?php if ($item['handover_note'] !== ''): ?>
         <div class="queue-row-note pl-3 border-l border-line-strong">
           <p class="queue-row-note-label text-sm color-muted"><?= e($item['handover_label']); ?></p>
-          <p class="queue-row-note-text leading-5 line-clamp-2 whitespace-pre-line color-default"><?= e(
+          <p class="queue-row-note-text line-clamp-2 whitespace-pre-line color-default"><?= e(
             trim($item['handover_note']),
           ); ?></p>
         </div>

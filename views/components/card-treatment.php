@@ -46,7 +46,7 @@ $learn_button = [
   </div>
   <div class="card-content flex-1 flex flex-col py-4 <?= $content_pad; ?>">
     <?php if ($pill !== ''): ?>
-      <p class="card-label text-xs leading-4 mb-1"><?= e($pill); ?></p>
+      <p class="card-label text-xs mb-1"><?= e($pill); ?></p>
     <?php endif; ?>
     <h3 class="treatment-title text-pretty font-semibold color-strong">
       <a href="<?= e($href); ?>" class="card-link underline-offset-4

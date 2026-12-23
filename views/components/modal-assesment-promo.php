@@ -33,7 +33,7 @@ $hair_loss_options = [
       Let us know which image best matches your hair loss and check if you’re eligible for treatment
     </p>
     <fieldset class="mt-6">
-      <legend class="mb-4 w-full text-center text-xl leading-7">
+      <legend class="mb-4 w-full text-center text-xl">
         Which image best matches your hair loss?
       </legend>
       <div class="grid grid-cols-3 gap-2.5">
