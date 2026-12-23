@@ -41,31 +41,31 @@ $design_fields = [
                    . 'Browsers without native field sizing use the configured row count and manual resizing.',
     'sources'     => ['views/components/forms/field.php'],
   ]); ?>
-  <div class="section-content grid gap-10 mt-6  leading-relaxed">
-    <div class="section-demo p-10 text-base rounded-md border border-line bg-surface">
+  <div class="section-content grid gap-10 mt-6 leading-relaxed">
+    <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Textarea States</h3>
       <div class="form-examples grid gap-6 md:grid-cols-2">
         <div class="form-example">
-          <h4 class="form-example-title mb-3  font-medium color-default">Default</h4>
+          <h4 class="form-example-title mb-3 font-medium color-default">Default</h4>
           <?php component('forms/field', $design_fields['state-notes']); ?>
         </div>
         <div class="form-example">
-          <h4 class="form-example-title mb-3  font-medium color-default">Disabled</h4>
+          <h4 class="form-example-title mb-3 font-medium color-default">Disabled</h4>
           <?php component('forms/field', $design_fields['state-notes-disabled']); ?>
         </div>
         <div class="form-example">
-          <h4 class="form-example-title mb-3  font-medium color-default">Error</h4>
+          <h4 class="form-example-title mb-3 font-medium color-default">Error</h4>
           <?php component('forms/field', $design_fields['state-notes-error']); ?>
         </div>
         <div class="form-example">
-          <h4 class="form-example-title mb-3  font-medium color-default">Square Bullet List</h4>
+          <h4 class="form-example-title mb-3 font-medium color-default">Square Bullet List</h4>
           <?php component('forms/field', $design_fields['state-list']); ?>
-          <p class="form-description mt-3  color-muted">
+          <p class="form-description mt-3 color-muted">
             Press Enter to add an item. Square bullets are muted and wrapped text aligns with the item text.
           </p>
         </div>
         <div class="form-example">
-          <h4 class="form-example-title mb-3  font-medium color-default">Small</h4>
+          <h4 class="form-example-title mb-3 font-medium color-default">Small</h4>
           <?php component('forms/field', array_merge($design_fields['state-notes'], [
             'id'   => 'state-notes-small',
             'size' => 'small',

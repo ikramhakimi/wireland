@@ -35,17 +35,17 @@ $design_modal = [
 <section id="design-modal" aria-labelledby="design-modal-title" class="section border-t border-line">
   <header class="section-header">
     <h2 id="design-modal-title" class="section-title text-title-md font-semibold color-strong">Modal</h2>
-    <p class="section-description mt-3  leading-relaxed">
+    <p class="section-description mt-3 leading-relaxed">
       Use a centered modal for a short review or decision. One size, with a maximum width of 32rem.
       Close with the close button, Cancel, Escape, or the backdrop. Focus returns to the opening control.
       Longer content scrolls while the header and optional footer stay visible. Open one dialog at a time.
     </p>
-    <p class="section-source mt-3  color-muted">
+    <p class="section-source mt-3 color-muted">
       Source: <code>views/components/modal.php</code> · <code>assets/js/modal.js</code>
     </p>
   </header>
   <div class="section-content mt-6">
-    <div class="section-demo p-5 rounded-md border border-line bg-surface-muted">
+    <div class="section-demo p-5 rounded-control border border-line bg-surface-muted">
       <button type="button" aria-haspopup="dialog" aria-controls="design-review-modal"
         class="modal-trigger button button-medium button-default js-component-modal-open">
         <span class="button-label">Open Modal</span>

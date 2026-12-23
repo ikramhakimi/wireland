@@ -6,8 +6,8 @@
                    . 'to keep text consistent.',
     'sources'     => ['assets/css/app.css'],
   ]); ?>
-  <div class="section-content grid gap-10 mt-6  leading-relaxed">
-    <div class="section-demo p-10 text-base rounded-md border border-line bg-surface">
+  <div class="section-content grid gap-10 mt-6 leading-relaxed">
+    <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Poppins</h3>
       <div class="font-specimen">
         <p class="font-sample font-sans">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>

@@ -44,9 +44,9 @@ $design_chip_examples = [
                    . 'badge instead.',
     'sources'     => ['views/components/chip.php'],
   ]); ?>
-  <div class="section-content grid gap-10 mt-6  leading-relaxed">
+  <div class="section-content grid gap-10 mt-6 leading-relaxed">
     <?php foreach ($design_chip_examples as $design_example): ?>
-      <div class="section-demo p-10 text-base rounded-md border border-line bg-surface">
+      <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
         <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">
           <?= e($design_example['title']); ?>
         </h3>
@@ -55,7 +55,7 @@ $design_chip_examples = [
             <li><?php component('chip', $design_chip); ?></li>
           <?php endforeach; ?>
         </ul>
-        <p class="section-demo-note mt-6  color-default"><?= e($design_example['note']); ?></p>
+        <p class="section-demo-note mt-6 color-default"><?= e($design_example['note']); ?></p>
       </div>
     <?php endforeach; ?>
   </div>

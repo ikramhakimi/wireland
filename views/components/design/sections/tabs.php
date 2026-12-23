@@ -137,7 +137,7 @@ $design_tabs_form = [
                    . 'Set tone to inverse for Underline tabs on a dark surface.',
     'sources'     => ['views/components/tabs.php'],
   ]); ?>
-  <div class="section-content grid gap-10 mt-6  leading-relaxed">
+  <div class="section-content grid gap-10 mt-6 leading-relaxed">
     <?php foreach ($design_tab_examples as $tab_example): ?>
       <?php
 
@@ -149,7 +149,9 @@ $design_tabs_form = [
       ];
 
       ?>
-      <div class="section-demo p-10 text-base rounded-md border border-line bg-surface js-component-design-tabs-demo">
+      <div class="section-demo p-10 text-base
+        rounded-control border border-line bg-surface
+        js-component-design-tabs-demo">
         <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">
           <?= e($tab_example['title']); ?>
         </h3>
@@ -172,19 +174,19 @@ $design_tabs_form = [
         </div>
       </div>
     <?php endforeach; ?>
-    <div class="section-demo p-10 text-base rounded-md border border-line bg-surface">
+    <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-4 text-title-sm font-semibold color-strong">Links, Inverse</h3>
-      <p class="section-demo-description mb-6  color-muted">
+      <p class="section-demo-description mb-6 color-muted">
         Links mode with tone inverse, as in the app header: one URL per view, the current view marked with
         aria-current. Inverse is Underline only; the dark surface edge replaces the divider.
       </p>
-      <div class="tabs-demo-inverse px-6 pt-4 rounded-md bg-surface-inverse-strong">
+      <div class="tabs-demo-inverse px-6 pt-4 rounded-control bg-surface-inverse-strong">
         <?php component('tabs', $design_tabs_inverse); ?>
       </div>
     </div>
-    <div class="section-demo p-10 text-base rounded-md border border-line bg-surface">
+    <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-4 text-title-sm font-semibold color-strong">Form Panels</h3>
-      <p class="section-demo-description mb-6  color-muted">
+      <p class="section-demo-description mb-6 color-muted">
         Pass content to render fields in a panel. All panels submit with one form. On submit, the panel with
         the first missing required field opens.
       </p>

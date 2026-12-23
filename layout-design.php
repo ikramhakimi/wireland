@@ -44,7 +44,7 @@
     <div class="drawer-content flex flex-col min-h-full">
     <div class="drawer-controls flex justify-end px-3 pt-3">
       <button type="button" aria-label="Close navigation"
-        class="drawer-close flex items-center justify-center size-11 rounded-lg color-strong
+        class="drawer-close flex items-center justify-center size-11 rounded-panel color-strong
           hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-focus js-component-dashboard-close">
         <?php svg('close-line', 'drawer-icon size-5'); ?>
       </button>

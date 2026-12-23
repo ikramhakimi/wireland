@@ -11,8 +11,8 @@ $design_marquees = [
     'render_items'    => function () use ($highlight_widths): void {
       ?>
       <?php foreach ($highlight_widths as $item_index => $item_width): ?>
-        <article class="card flex items-end <?= e($item_width); ?> h-64 p-5 rounded-xl bg-tone-200">
-          <h3 class="card-title  font-medium color-strong">Highlight <?= e($item_index + 1); ?></h3>
+        <article class="card flex items-end <?= e($item_width); ?> h-64 p-5 rounded-surface bg-tone-200">
+          <h3 class="card-title font-medium color-strong">Highlight <?= e($item_index + 1); ?></h3>
         </article>
       <?php endforeach; ?>
       <?php
@@ -27,8 +27,8 @@ $design_marquees = [
     'render_items'    => function (): void {
       ?>
       <?php for ($item_index = 1; $item_index <= 6; $item_index++): ?>
-        <article class="card flex flex-col justify-between gap-6 w-80 min-h-48 p-5 rounded-lg border border-line bg-surface">
-          <p class="card-text  color-default">Sample testimonial content for reviewing the scrolling layout.</p>
+        <article class="card flex flex-col justify-between gap-6 w-80 min-h-48 p-5 rounded-panel border border-line bg-surface">
+          <p class="card-text color-default">Sample testimonial content for reviewing the scrolling layout.</p>
           <p class="card-label text-xs font-medium color-muted">Sample <?= e($item_index); ?></p>
         </article>
       <?php endfor; ?>
@@ -41,18 +41,18 @@ $design_marquees = [
 <section id="design-marquee" aria-labelledby="design-marquee-title" class="section border-t border-line">
   <header class="section-header">
     <h2 id="design-marquee-title" class="section-title text-title-md font-semibold color-strong">Marquee</h2>
-    <p class="section-description mt-3  leading-relaxed">
+    <p class="section-description mt-3 leading-relaxed">
       Highlights scroll manually on mobile and autoplay on desktop. Testimonials autoplay on both.
       Use Pause to stop autoplay or Previous and Next to browse items. Hover and keyboard focus pause motion;
       reduced-motion preferences use manual scrolling.
     </p>
-    <p class="section-source mt-3  color-muted">
+    <p class="section-source mt-3 color-muted">
       Source: <code>views/components/marquee.php</code>
     </p>
   </header>
   <div class="section-content grid gap-10 mt-6">
     <?php foreach ($design_marquees as $marquee_config): ?>
-      <div class="section-demo min-w-0 p-5 rounded-md border border-line bg-surface-muted">
+      <div class="section-demo min-w-0 p-5 rounded-control border border-line bg-surface-muted">
         <h3 class="section-demo-title mb-5 text-title-sm font-semibold color-strong">
           <?= e($marquee_config['label']); ?>
         </h3>

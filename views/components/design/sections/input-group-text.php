@@ -25,13 +25,13 @@ $input_group_text_examples = [
   class="section border-t border-line">
   <header class="section-header">
     <h2 id="design-input-group-text-title" class="section-title text-title-md font-semibold color-strong">Input Group Text</h2>
-    <p class="section-description mt-3  leading-relaxed">
+    <p class="section-description mt-3 leading-relaxed">
       Keep currency, units or reference values visible before or after an input. The surrounding text cannot be edited.
     </p>
-    <p class="section-source mt-3 ">Source: <code>views/components/forms/input-group.php</code></p>
+    <p class="section-source mt-3">Source: <code>views/components/forms/input-group.php</code></p>
   </header>
   <div class="section-content grid gap-8 mt-6">
-    <div class="section-demo grid min-w-0 gap-8 p-5 rounded-md border border-line bg-surface-muted
+    <div class="section-demo grid min-w-0 gap-8 p-5 rounded-control border border-line bg-surface-muted
       sm:p-10">
       <?php foreach ($input_group_text_examples as $example): ?>
         <div class="input-group-example min-w-0 max-w-xl">
@@ -44,7 +44,7 @@ $input_group_text_examples = [
         Add <code>'size' => 'small'</code> for a 32px group.
       </p>
     </div>
-    <div class="section-demo grid min-w-0 gap-8 p-5 rounded-md border border-line bg-surface-muted
+    <div class="section-demo grid min-w-0 gap-8 p-5 rounded-control border border-line bg-surface-muted
       sm:p-10">
       <h3 class="section-demo-title text-title-sm font-semibold color-strong">Small (32 px)</h3>
       <?php foreach ($input_group_text_examples as $example): ?>

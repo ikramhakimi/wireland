@@ -23,7 +23,7 @@ $navigation_groups = require __DIR__ . '/../../../includes/design-sections.php';
           <?php foreach ($group_items as $item): ?>
             <li class="sidebar-item">
               <?php if ($item['target'] !== null): ?>
-                <a href="#<?= e($item['target']); ?>" class="sidebar-link flex items-center px-2 leading-6 rounded-md color-default
+                <a href="#<?= e($item['target']); ?>" class="sidebar-link flex items-center px-2 leading-6 rounded-control color-default
                   hover:bg-tone-200 hover:color-strong
                   focus-visible:outline-2 focus-visible:outline-focus"><?= e($item['label']); ?></a>
               <?php else: ?>

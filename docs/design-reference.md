@@ -36,6 +36,8 @@ Section files are named after the component they document: `components/badge.php
 3. Build with `component(...)` using only documented options. Do not invent a variant or override its
    typography, padding, radius, or colors.
    For colors, use the semantic tokens in [color-tokens.md](color-tokens.md), not raw palette shades.
+   For corners, use the radius roles in [radius-tokens.md](radius-tokens.md) (`rounded-control`, `rounded-panel`,
+   ...), not `rounded-md`/`rounded-lg`. 12px (`rounded-surface`) is the largest radius.
 4. If a pattern is missing, propose the smallest extension before implementing it (see AGENTS.md).
 
 Items with `'target' => null` in the registry are not documented yet: Shadows, Motion, Sidebar, Header,

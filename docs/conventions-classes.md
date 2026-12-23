@@ -77,3 +77,14 @@ Use the semantic tokens from `assets/css/foundations.css`; roles and the full ma
 - Text: `color-*` utilities (`color-strong`, `color-primary`, ...).
 - Raw `tone-*` only for the exceptions in color-tokens.md (skeletons, tracks, placeholders, illustration).
   No raw `blue/emerald/amber/red`; `pink/orange/violet` are decorative only.
+
+## Radius
+
+Use the role tokens from `assets/css/foundations.css`; roles, values and exceptions are in
+[radius-tokens.md](radius-tokens.md).
+
+- `rounded-mark` 2px, `rounded-inset` 4px, `rounded-control` 6px, `rounded-panel` 8px, `rounded-surface` 12px.
+- Side and corner variants use the same names: `rounded-t-surface`, `rounded-tl-inset`.
+- Pills and circles: `rounded-full`. Nothing goes above 12px; no `rounded-2xl` or `rounded-3xl`.
+- No raw `rounded`, `rounded-xs` … `rounded-xl`.
+- Nested radius goes one step down: surface → panel → control → inset.
