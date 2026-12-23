@@ -26,7 +26,7 @@
   <script src="<?= asset_url('assets/js/app.js'); ?>?v=<?= filemtime(__DIR__ . '/assets/js/app.js'); ?>" defer></script>
   <script src="<?= asset_url('assets/js/card-cycle.js'); ?>?v=<?= filemtime(__DIR__ . '/assets/js/card-cycle.js'); ?>" defer></script>
 </head>
-<body class="app-body min-h-screen font-sans text-sm bg-surface-muted color-default tracking-tight">
+<body class="app-body min-h-screen font-sans text-base bg-surface-muted color-default tracking-tight">
   <a href="#dashboard-content" class="dashboard-skip sr-only
     focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:w-auto focus:h-auto focus:p-3 focus:bg-surface focus:color-strong focus:not-sr-only">Skip to content</a>
   <div class="dashboard-shell min-h-screen">

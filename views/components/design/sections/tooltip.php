@@ -16,13 +16,13 @@ $design_tooltip_examples = [
 <section id="design-tooltip" aria-labelledby="design-tooltip-title" class="section border-t border-line">
   <header class="section-header">
     <h2 id="design-tooltip-title" class="section-title text-title-md font-semibold color-strong">Tooltip</h2>
-    <p class="section-description mt-3 text-sm leading-relaxed">
+    <p class="section-description mt-3  leading-relaxed">
       Desktop only: hover or focus a control for a short label or multiline explanation.
       Label and Multiline open above the trigger.
       Placement adjusts when space is limited. Press Escape to dismiss.
       Keep essential information visible on the page; use a popover for longer or interactive content.
     </p>
-    <p class="section-source mt-3 text-sm color-muted">
+    <p class="section-source mt-3  color-muted">
       Source: <code>views/components/tooltip.php</code> · <code>assets/js/overlays.js</code>
     </p>
   </header>

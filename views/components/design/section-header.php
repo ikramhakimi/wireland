@@ -21,8 +21,8 @@ if ($source_note !== null) {
 ?>
 <header class="section-header">
   <h2 id="<?= e($id); ?>-title" class="section-title text-title-md font-semibold color-strong"><?= e($title); ?></h2>
-  <p class="section-description mt-3 text-sm leading-relaxed"><?= e($description); ?></p>
+  <p class="section-description mt-3  leading-relaxed"><?= e($description); ?></p>
   <?php if ($source_items !== []): ?>
-    <p class="section-source mt-3 text-sm leading-relaxed">Source: <?= implode(', ', $source_items); ?></p>
+    <p class="section-source mt-3  leading-relaxed">Source: <?= implode(', ', $source_items); ?></p>
   <?php endif; ?>
 </header>

@@ -48,26 +48,26 @@ $choice_layouts = [
                    . 'happens when the setting is on.',
     'sources'     => ['views/components/forms/choice.php'],
   ]); ?>
-  <div class="section-content grid gap-10 mt-6 text-sm leading-relaxed">
+  <div class="section-content grid gap-10 mt-6  leading-relaxed">
     <div class="section-demo p-10 text-base rounded-md border border-line bg-surface">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Switch States</h3>
       <fieldset class="choice-group">
         <legend class="choice-title sr-only">Switch toggle states</legend>
         <div class="choice-options flex flex-wrap gap-6">
           <div class="choice-example">
-            <p class="choice-example-label mb-3 text-sm font-medium color-default">Off</p>
+            <p class="choice-example-label mb-3  font-medium color-default">Off</p>
             <?php component('forms/choice', $design_choices['demo-switch-0-9']); ?>
           </div>
           <div class="choice-example">
-            <p class="choice-example-label mb-3 text-sm font-medium color-default">On</p>
+            <p class="choice-example-label mb-3  font-medium color-default">On</p>
             <?php component('forms/choice', $design_choices['demo-switch-1-10']); ?>
           </div>
           <div class="choice-example">
-            <p class="choice-example-label mb-3 text-sm font-medium color-default">Disabled &amp; Off</p>
+            <p class="choice-example-label mb-3  font-medium color-default">Disabled &amp; Off</p>
             <?php component('forms/choice', $design_choices['demo-switch-2-11']); ?>
           </div>
           <div class="choice-example">
-            <p class="choice-example-label mb-3 text-sm font-medium color-default">Disabled &amp; On</p>
+            <p class="choice-example-label mb-3  font-medium color-default">Disabled &amp; On</p>
             <?php component('forms/choice', $design_choices['demo-switch-3-12']); ?>
           </div>
         </div>
@@ -82,7 +82,7 @@ $choice_layouts = [
       <h3 class="section-demo-title mb-6 text-title-sm font-semibold color-strong">Switch Layouts</h3>
       <div class="choice-layouts grid min-w-0 gap-8">
         <fieldset class="choice-group min-w-0">
-          <legend class="choice-title mb-3 text-sm font-medium color-strong">Vertical</legend>
+          <legend class="choice-title mb-3  font-medium color-strong">Vertical</legend>
           <div class="choice-options flex flex-col items-start gap-1">
             <?php foreach ($choice_layouts['switch'] as $index => $option): ?>
               <?php component('forms/choice', [
@@ -94,7 +94,7 @@ $choice_layouts = [
           </div>
         </fieldset>
         <fieldset class="choice-group min-w-0">
-          <legend class="choice-title mb-3 text-sm font-medium color-strong">Horizontal</legend>
+          <legend class="choice-title mb-3  font-medium color-strong">Horizontal</legend>
           <div class="choice-options flex flex-wrap items-start gap-x-6 gap-y-3">
             <?php foreach ($choice_layouts['switch'] as $index => $option): ?>
               <?php component('forms/choice', [

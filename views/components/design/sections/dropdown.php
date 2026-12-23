@@ -48,12 +48,12 @@ $design_dropdown_examples = [
 <section id="design-dropdown" aria-labelledby="design-dropdown-title" class="section border-t border-line">
   <header class="section-header">
     <h2 id="design-dropdown-title" class="section-title text-title-md font-semibold color-strong">Dropdown</h2>
-    <p class="section-description mt-3 text-sm leading-relaxed">
+    <p class="section-description mt-3  leading-relaxed">
       Use dropdowns for actions and links. Open below or above the trigger, with automatic fallback when space is limited.
       Use arrow keys, Home and End to navigate; Escape closes the menu and returns focus.
       Set trigger_icon to replace the chevron, e.g. add-line for a Create menu. Use Select for form values. Demo actions only report your selection; they do not change records.
     </p>
-    <p class="section-source mt-3 text-sm color-muted">
+    <p class="section-source mt-3  color-muted">
       Source: <code>views/components/dropdown.php</code> · <code>assets/js/overlays.js</code>
     </p>
   </header>
@@ -63,6 +63,6 @@ $design_dropdown_examples = [
         <?php component('dropdown', $dropdown_config); ?>
       <?php endforeach; ?>
     </div>
-    <p role="status" class="section-status mt-3 text-sm color-muted js-component-design-dropdown-status">No action selected.</p>
+    <p role="status" class="section-status mt-3  color-muted js-component-design-dropdown-status">No action selected.</p>
   </div>
 </section>

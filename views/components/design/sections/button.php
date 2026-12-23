@@ -80,14 +80,14 @@ $button_icon_examples = [
                    . 'action, and show when a button is disabled or loading.',
     'sources'     => ['views/components/button.php'],
   ]); ?>
-  <div class="section-content grid gap-10 mt-6 text-sm leading-relaxed">
+  <div class="section-content grid gap-10 mt-6  leading-relaxed">
     <?php foreach ($button_colors as $button_color => $button_color_label): ?>
       <section class="section-demo p-10 text-base rounded-md border border-line bg-surface">
         <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong"><?= e($button_color_label); ?></h3>
         <div class="button-sizes grid gap-10 mt-5">
           <?php foreach ($button_sizes as $button_size => $button_size_label): ?>
             <section class="button-size" aria-label="<?= e($button_color_label . ' / ' . $button_size_label); ?>">
-              <h4 class="button-size-title text-sm font-medium color-default"><?= e($button_size_label); ?></h4>
+              <h4 class="button-size-title  font-medium color-default"><?= e($button_size_label); ?></h4>
               <div class="button-examples flex flex-wrap items-center gap-4 mt-3">
                 <?php foreach ($button_examples as $button_example): ?>
                   <?php component('button', array_merge($button_example, [
@@ -103,14 +103,14 @@ $button_icon_examples = [
     <?php endforeach; ?>
     <section class="section-demo p-10 text-base rounded-md border border-line bg-surface">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Button Icon</h3>
-      <p class="section-demo-description mb-6 text-sm color-default">
+      <p class="section-demo-description mb-6  color-default">
         Use the icon-only variant with an icon and a descriptive label. The label stays available to
         screen readers and appears as a native tooltip.
       </p>
       <div class="button-sizes grid gap-10">
         <?php foreach ($button_sizes as $button_size => $button_size_label): ?>
           <section class="button-size" aria-label="<?= e('Button Icon / ' . $button_size_label); ?>">
-            <h4 class="button-size-title text-sm font-medium color-default"><?= e($button_size_label); ?></h4>
+            <h4 class="button-size-title  font-medium color-default"><?= e($button_size_label); ?></h4>
             <div class="button-examples flex flex-wrap items-center gap-4 mt-3">
               <?php foreach ($button_colors as $button_color => $button_color_label): ?>
                 <div class="button-group flex items-center gap-2" role="group" aria-label="<?= e($button_color_label); ?>">

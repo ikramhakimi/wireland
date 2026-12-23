@@ -4,7 +4,7 @@ $design_card = [
   'title'       => 'Related Information',
   'description' => 'A shared card with a header, content, and an action.',
   'content'     => static function () {
-    echo '<p class="card-text text-sm leading-relaxed color-default">'
+    echo '<p class="card-text  leading-relaxed color-default">'
       . 'Keep supporting details together in the card content area.'
       . '</p>';
   },
@@ -115,35 +115,35 @@ $design_card_compare = [
       'views/components/card-compare.php',
     ],
   ]); ?>
-  <div class="section-content grid gap-10 mt-6 text-sm leading-relaxed">
+  <div class="section-content grid gap-10 mt-6  leading-relaxed">
     <div class="section-demo p-10 text-base rounded-md border border-line bg-surface">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Content Card</h3>
       <?php component('card', $design_card); ?>
     </div>
     <div class="section-demo p-10 text-base rounded-md border border-line bg-surface">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Compact Card</h3>
-      <p class="section-demo-note -mt-6 mb-8 text-sm leading-relaxed">
+      <p class="section-demo-note -mt-6 mb-8  leading-relaxed">
         Set <code>size: 'compact'</code> for 16px padding in dense dashboard columns, such as the client record.
       </p>
       <?php component('card', ['size' => 'compact'] + $design_card); ?>
     </div>
     <div class="section-demo p-10 text-base rounded-md border border-line bg-surface">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Medium Card</h3>
-      <p class="section-demo-note -mt-6 mb-8 text-sm leading-relaxed">
+      <p class="section-demo-note -mt-6 mb-8  leading-relaxed">
         Set <code>size: 'medium'</code> for 20px padding in form sections, such as the dashboard edit pages.
       </p>
       <?php component('card', ['size' => 'medium'] + $design_card); ?>
     </div>
     <div class="section-demo p-10 text-base rounded-md border border-line bg-surface">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Small Radius Card</h3>
-      <p class="section-demo-note -mt-6 mb-8 text-sm leading-relaxed">
+      <p class="section-demo-note -mt-6 mb-8  leading-relaxed">
         Set <code>radius: 'small'</code> for rounded-md, such as the compact cards in the staff record.
       </p>
       <?php component('card', ['size' => 'compact', 'radius' => 'small'] + $design_card); ?>
     </div>
     <div class="section-demo p-10 text-base rounded-md border border-line bg-surface">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Treatment Card</h3>
-      <p class="section-demo-note -mt-6 mb-8 text-sm leading-relaxed">
+      <p class="section-demo-note -mt-6 mb-8  leading-relaxed">
         Left aligned (default) and <code>align: 'center'</code>. Hover or focus reveals the Learn more button
         (always visible on touch); the title link covers the whole card.
       </p>
@@ -157,7 +157,7 @@ $design_card_compare = [
     </div>
     <div class="section-demo p-10 text-base rounded-md border border-line bg-surface">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Testimonial Card</h3>
-      <p class="section-demo-note -mt-6 mb-8 text-sm leading-relaxed">
+      <p class="section-demo-note -mt-6 mb-8  leading-relaxed">
         One testimonial at a time with dots, count and prev/next. <code>rating</code> is optional; the author
         avatar is the standard avatar thumbnail.
       </p>
@@ -169,7 +169,7 @@ $design_card_compare = [
     </div>
     <div class="section-demo p-10 text-base rounded-md border border-line bg-surface">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Cycle Card</h3>
-      <p class="section-demo-note -mt-6 mb-8 text-sm leading-relaxed">
+      <p class="section-demo-note -mt-6 mb-8  leading-relaxed">
         Before/after comparison with month pills that swap the after photo and label. Set <code>aspect</code>
         for a fixed ratio, or omit it to fill the parent height. Load <code>assets/js/card-cycle.js</code>.
       </p>

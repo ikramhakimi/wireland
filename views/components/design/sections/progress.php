@@ -34,14 +34,14 @@ $design_progress_examples = [
                    . 'Attention when someone needs to act soon.',
     'sources'     => ['views/components/progress.php'],
   ]); ?>
-  <div class="section-content grid gap-10 mt-6 text-sm leading-relaxed">
+  <div class="section-content grid gap-10 mt-6  leading-relaxed">
     <?php foreach ($design_progress_examples as $design_example): ?>
       <div class="section-demo p-10 text-base rounded-md border border-line bg-surface">
         <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">
           <?= e($design_example['title']); ?>
         </h3>
         <?php component('progress', $design_example['data']); ?>
-        <p class="section-demo-note mt-6 text-sm color-default"><?= e($design_example['note']); ?></p>
+        <p class="section-demo-note mt-6  color-default"><?= e($design_example['note']); ?></p>
       </div>
     <?php endforeach; ?>
   </div>

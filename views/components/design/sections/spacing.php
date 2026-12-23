@@ -6,7 +6,7 @@
                    . 'aligned with the shared container.',
     'sources'     => ['assets/css/app.css'],
   ]); ?>
-  <div class="section-content grid gap-10 mt-6 text-sm leading-relaxed">
+  <div class="section-content grid gap-10 mt-6  leading-relaxed">
     <div class="section-demo p-10 text-base rounded-md border border-line bg-surface">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Spacing Scale</h3>
       <div class="spacing-examples flex flex-wrap items-end gap-6">
@@ -21,8 +21,8 @@
       <div class="layout-preview py-5 rounded-md border border-line bg-surface">
         <div class="layout-container container">
           <div class="layout-content p-5 rounded-md bg-surface-muted">
-            <p class="layout-label text-sm font-medium color-strong">Aligned Content</p>
-            <p class="layout-description mt-2 text-sm leading-relaxed color-default">
+            <p class="layout-label  font-medium color-strong">Aligned Content</p>
+            <p class="layout-description mt-2  leading-relaxed color-default">
               The container stays centered and fills the available space up to its maximum width.
             </p>
           </div>
@@ -34,14 +34,14 @@
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Content Groups</h3>
       <div class="layout-groups grid gap-8">
         <div class="layout-group grid gap-2">
-          <p class="layout-label text-sm font-medium color-strong">Related Content</p>
-          <p class="layout-description text-sm leading-relaxed color-default">
+          <p class="layout-label  font-medium color-strong">Related Content</p>
+          <p class="layout-description  leading-relaxed color-default">
             Keep a heading and its description close together.
           </p>
         </div>
         <div class="layout-group grid gap-2">
-          <p class="layout-label text-sm font-medium color-strong">Next Group</p>
-          <p class="layout-description text-sm leading-relaxed color-default">
+          <p class="layout-label  font-medium color-strong">Next Group</p>
+          <p class="layout-description  leading-relaxed color-default">
             Use a larger gap to separate the next topic.
           </p>
         </div>

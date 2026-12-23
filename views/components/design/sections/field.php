@@ -38,33 +38,33 @@ $design_select_sizes = [
                    . 'required fields, and explain how to fix errors beside the affected control.',
     'sources'     => ['views/components/forms/field.php'],
   ]); ?>
-  <div class="section-content grid gap-10 mt-6 text-sm leading-relaxed">
+  <div class="section-content grid gap-10 mt-6  leading-relaxed">
     <div class="section-demo p-10 text-base rounded-md border border-line bg-surface">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Field Structure</h3>
       <div class="form-examples grid gap-6 md:grid-cols-2">
         <div class="form-example">
-          <h4 class="form-example-title mb-3 text-sm font-medium color-default">Label &amp; Helper Text</h4>
+          <h4 class="form-example-title mb-3  font-medium color-default">Label &amp; Helper Text</h4>
           <?php component('forms/field', $design_fields['design-name']); ?>
         </div>
         <div class="form-example">
-          <h4 class="form-example-title mb-3 text-sm font-medium color-default">Disabled Field</h4>
+          <h4 class="form-example-title mb-3  font-medium color-default">Disabled Field</h4>
           <?php component('forms/field', $design_fields['design-reference']); ?>
         </div>
       </div>
-      <p class="section-demo-note mt-6 text-sm color-default">
+      <p class="section-demo-note mt-6  color-default">
         These are independent state specimens, not a submitted form. Error messages are static examples; runtime
         validation and backend integration are not implemented on this reference page.
       </p>
     </div>
     <div class="section-demo p-10 text-base rounded-md border border-line bg-surface">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-4 text-title-sm font-semibold color-strong">Select Sizes</h3>
-      <p class="section-demo-note mb-6 text-sm color-default">
+      <p class="section-demo-note mb-6  color-default">
         Pass <code>'size' => 'small'</code> for selects in compact toolbars.
       </p>
       <div class="form-examples grid gap-6 md:grid-cols-2">
         <?php foreach ($design_select_sizes as $size => $size_label): ?>
           <div class="form-example">
-            <h4 class="form-example-title mb-3 text-sm font-medium color-default"><?= e($size_label); ?></h4>
+            <h4 class="form-example-title mb-3  font-medium color-default"><?= e($size_label); ?></h4>
             <?php component('forms/field', array_replace($design_select, [
               'id'           => 'design-select-' . $size,
               'size'         => $size,

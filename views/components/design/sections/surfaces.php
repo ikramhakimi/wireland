@@ -56,7 +56,7 @@ $design_status_surfaces = [
     'source_note' => 'Tailwind utilities',
     'sources'     => ['views/components/alert.php', 'views/components/navbar.php'],
   ]); ?>
-  <div class="section-content grid gap-10 mt-6 text-sm leading-relaxed">
+  <div class="section-content grid gap-10 mt-6  leading-relaxed">
     <div class="section-demo p-10 text-base rounded-md border border-line bg-surface">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Surface Backgrounds</h3>
       <div class="surface-examples grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -65,7 +65,7 @@ $design_status_surfaces = [
             <p class="surface-label font-medium <?= $surface['invert'] ? 'color-invert-strong' : 'color-strong'; ?>">
               <?= e($surface['label']); ?>
             </p>
-            <p class="surface-note mt-1 text-sm <?= $surface['invert'] ? 'color-invert-default' : 'color-default'; ?>">
+            <p class="surface-note mt-1  <?= $surface['invert'] ? 'color-invert-default' : 'color-default'; ?>">
               <?= e($surface['note']); ?>
             </p>
             <code class="surface-code block mt-2 text-xs <?= $surface['invert'] ? 'color-invert-muted' : 'color-muted'; ?>">
@@ -77,14 +77,14 @@ $design_status_surfaces = [
     </div>
     <div class="section-demo p-10 text-base rounded-md border border-line bg-surface">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Layering</h3>
-      <p class="foundation-description text-sm">
+      <p class="foundation-description ">
         Consumer and dashboard pages start from opposite backgrounds. Each layer sits inside the one before it,
         and the same text colors work on every layer.
       </p>
       <div class="surface-layering grid gap-6 mt-5 lg:grid-cols-2">
         <?php foreach ($design_layering as $context) : ?>
           <div class="surface-context">
-            <h4 class="surface-context-title text-sm font-semibold color-strong"><?= e($context['title']); ?></h4>
+            <h4 class="surface-context-title  font-semibold color-strong"><?= e($context['title']); ?></h4>
             <p class="surface-context-note mt-1 text-xs"><?= e($context['note']); ?></p>
             <div class="surface-context-demo mt-4">
               <?php foreach ($context['layers'] as $layer) : ?>
@@ -93,11 +93,11 @@ $design_status_surfaces = [
                     <?= e($layer['label']); ?> · <code><?= e($layer['code']); ?></code>
                   </p>
                   <p class="surface-layer-text mt-3 text-base font-semibold color-strong">Your treatment plan</p>
-                  <p class="surface-layer-text mt-1 text-sm color-default">
+                  <p class="surface-layer-text mt-1  color-default">
                     Follow your routine daily for best results.
                   </p>
                   <p class="surface-layer-text mt-1 text-xs color-muted">Updated 2 days ago</p>
-                  <a href="#design-links" class="link inline-block mt-1 text-sm">See full plan</a>
+                  <a href="#design-links" class="link inline-block mt-1 ">See full plan</a>
               <?php endforeach; ?>
               <?php foreach ($context['layers'] as $layer) : ?>
                 </div>
@@ -106,20 +106,20 @@ $design_status_surfaces = [
           </div>
         <?php endforeach; ?>
       </div>
-      <p class="section-demo-note mt-6 text-sm color-default">
+      <p class="section-demo-note mt-6  color-default">
         On bg-surface-muted, color-muted is about 4.4:1, just under the 4.5:1 minimum for small text. Use it there
         for non-essential labels only; use color-default for anything the user must read.
       </p>
     </div>
     <div class="section-demo p-10 text-base rounded-md border border-line bg-surface">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Overlay</h3>
-      <p class="foundation-description text-sm">
+      <p class="foundation-description ">
         Dims and lightly blurs the page behind drawers, menus, and modals. Use the same overlay everywhere. On a
         <code>&lt;dialog&gt;</code>, add the <code>backdrop:</code> prefix to both classes.
       </p>
       <div class="surface-overlay-demo relative mt-5 p-5 rounded-md border border-line bg-surface overflow-hidden">
         <p class="surface-label font-medium color-strong">Page content</p>
-        <p class="surface-note mt-1 text-sm color-default">Content behind the overlay stays visible but inactive.</p>
+        <p class="surface-note mt-1  color-default">Content behind the overlay stays visible but inactive.</p>
         <div class="surface-overlay absolute inset-0 flex items-end p-5 bg-overlay/50 backdrop-blur-xs">
           <code class="surface-code text-xs color-invert-strong">bg-overlay/50 backdrop-blur-xs</code>
         </div>
@@ -127,7 +127,7 @@ $design_status_surfaces = [
     </div>
     <div class="section-demo p-10 text-base rounded-md border border-line bg-surface">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Status Surfaces</h3>
-      <p class="foundation-description text-sm">
+      <p class="foundation-description ">
         Tinted surfaces for messages. Use the alert or badge component rather than these classes directly.
       </p>
       <div class="surface-examples grid gap-6 mt-5 sm:grid-cols-2">

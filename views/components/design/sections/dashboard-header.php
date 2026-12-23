@@ -21,11 +21,11 @@ $design_dashboard_header_avatar = [
   class="section border-t border-line">
   <header class="section-header">
     <h2 id="design-dashboard-header-title" class="section-title text-title-md font-semibold color-strong">Dashboard Header</h2>
-    <p class="section-description mt-3 text-sm leading-relaxed">
+    <p class="section-description mt-3  leading-relaxed">
       Use one page title with optional description and button actions.
       Pass <code>avatar</code> (thumbnail config) for record pages about a person.
     </p>
-    <p class="section-source mt-3 text-sm leading-relaxed">Source: <code>views/components/dashboard/header.php</code></p>
+    <p class="section-source mt-3  leading-relaxed">Source: <code>views/components/dashboard/header.php</code></p>
   </header>
   <div class="section-content mt-6">
     <div class="section-demo p-5 rounded-md border border-line bg-surface-muted">

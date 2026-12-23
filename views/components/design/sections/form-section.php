@@ -54,14 +54,14 @@ $design_form_card = [
 <section id="design-form-section" aria-labelledby="design-form-section-title" class="section border-t border-line">
   <header class="section-header">
     <h2 id="design-form-section-title" class="section-title text-title-md font-semibold color-strong">Form Section</h2>
-    <p class="section-description mt-3 text-sm leading-relaxed">
+    <p class="section-description mt-3  leading-relaxed">
       Group related fields under a heading. From <code>lg</code>, the heading and optional description take the
       first third and the fields take two thirds; below <code>lg</code> they stack. Put several sections in one
       card (<code>'content_wrap' => false</code>) inside <code>form-sections</code> with
       <code>divide-y divide-line</code>. Wrap fields in a <code>form-fields</code> grid. The Address section
       shows a section without a description.
     </p>
-    <p class="section-source mt-3 text-sm">
+    <p class="section-source mt-3 ">
       Source: <code>views/components/forms/form-section.php</code>. Used in
       <code>views/pages/dashboard/client-register.php</code>.
     </p>

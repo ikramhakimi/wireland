@@ -15,7 +15,7 @@ $design_facts_examples = [
   ],
   [
     'title' => 'Inline (Small Text)',
-    'note'  => 'Every layout inherits the parent text size. Set text_size to small for text-sm or xs for text-xs.',
+    'note'  => 'Every layout inherits the parent text size. Set text_size to small for  or xs for text-xs.',
     'data'  => [
       'layout'    => 'inline',
       'text_size' => 'small',
@@ -80,7 +80,7 @@ $design_facts_examples = [
   [
     'title' => 'Rows (Compact, No Dividers)',
     'note'  => 'Use compact rows and set dividers to false for grouped facts such as the client record sidebar. '
-             . 'Rows inherit the parent text size; set text_size to small for text-sm.',
+             . 'Rows inherit the parent text size; set text_size to small for .',
     'data'  => [
       'layout'    => 'rows',
       'size'      => 'compact',
@@ -134,14 +134,14 @@ $design_facts_examples = [
                    . 'Pick one layout per context and keep labels short. Empty values are skipped.',
     'sources'     => ['views/components/facts.php'],
   ]); ?>
-  <div class="section-content grid gap-10 mt-6 text-sm leading-relaxed">
+  <div class="section-content grid gap-10 mt-6  leading-relaxed">
     <?php foreach ($design_facts_examples as $design_example): ?>
       <div class="section-demo p-10 text-base rounded-md border border-line bg-surface">
         <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">
           <?= e($design_example['title']); ?>
         </h3>
         <?php component('facts', $design_example['data']); ?>
-        <p class="section-demo-note mt-6 text-sm color-default"><?= e($design_example['note']); ?></p>
+        <p class="section-demo-note mt-6  color-default"><?= e($design_example['note']); ?></p>
       </div>
     <?php endforeach; ?>
   </div>

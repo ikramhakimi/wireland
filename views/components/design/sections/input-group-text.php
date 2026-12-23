@@ -25,10 +25,10 @@ $input_group_text_examples = [
   class="section border-t border-line">
   <header class="section-header">
     <h2 id="design-input-group-text-title" class="section-title text-title-md font-semibold color-strong">Input Group Text</h2>
-    <p class="section-description mt-3 text-sm leading-relaxed">
+    <p class="section-description mt-3  leading-relaxed">
       Keep currency, units or reference values visible before or after an input. The surrounding text cannot be edited.
     </p>
-    <p class="section-source mt-3 text-sm">Source: <code>views/components/forms/input-group.php</code></p>
+    <p class="section-source mt-3 ">Source: <code>views/components/forms/input-group.php</code></p>
   </header>
   <div class="section-content grid gap-8 mt-6">
     <div class="section-demo grid min-w-0 gap-8 p-5 rounded-md border border-line bg-surface-muted

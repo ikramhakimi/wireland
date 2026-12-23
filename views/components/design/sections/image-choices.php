@@ -29,7 +29,7 @@ $assessment_choices = [
                    . 'clear label and allow one selection per group.',
     'sources'     => ['views/components/forms/choice.php'],
   ]); ?>
-  <div class="section-content grid gap-10 mt-6 text-sm leading-relaxed">
+  <div class="section-content grid gap-10 mt-6  leading-relaxed">
     <div class="section-demo p-10 text-base rounded-md border border-line bg-surface">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Image Choices</h3>
       <fieldset class="choice-group">
@@ -37,7 +37,7 @@ $assessment_choices = [
         <div class="choice-options grid grid-cols-2 gap-2.5 max-w-80">
           <?php foreach ($assessment_choices as $assessment_choice): ?>
             <div class="choice-example min-w-0">
-              <p class="choice-example-label mb-3 text-sm font-medium color-default">
+              <p class="choice-example-label mb-3  font-medium color-default">
                 <?= ($assessment_choice['checked'] ?? false) ? 'Selected' : 'Unselected'; ?>
               </p>
               <?php component('forms/choice', $assessment_choice); ?>

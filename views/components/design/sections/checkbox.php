@@ -48,26 +48,26 @@ $choice_layouts = [
                    . 'clear what selecting it means.',
     'sources'     => ['views/components/forms/choice.php'],
   ]); ?>
-  <div class="section-content grid gap-10 mt-6 text-sm leading-relaxed">
+  <div class="section-content grid gap-10 mt-6  leading-relaxed">
     <div class="section-demo p-10 text-base rounded-md border border-line bg-surface">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Checkbox States</h3>
       <fieldset class="choice-group">
         <legend class="choice-title sr-only">Checkbox states</legend>
         <div class="choice-options flex flex-wrap gap-6">
           <div class="choice-example">
-            <p class="choice-example-label mb-3 text-sm font-medium color-default">Unchecked</p>
+            <p class="choice-example-label mb-3  font-medium color-default">Unchecked</p>
             <?php component('forms/choice', $design_choices['demo-checkbox-0-1']); ?>
           </div>
           <div class="choice-example">
-            <p class="choice-example-label mb-3 text-sm font-medium color-default">Checked</p>
+            <p class="choice-example-label mb-3  font-medium color-default">Checked</p>
             <?php component('forms/choice', $design_choices['demo-checkbox-1-2']); ?>
           </div>
           <div class="choice-example">
-            <p class="choice-example-label mb-3 text-sm font-medium color-default">Disabled &amp; Unchecked</p>
+            <p class="choice-example-label mb-3  font-medium color-default">Disabled &amp; Unchecked</p>
             <?php component('forms/choice', $design_choices['demo-checkbox-2-3']); ?>
           </div>
           <div class="choice-example">
-            <p class="choice-example-label mb-3 text-sm font-medium color-default">Disabled &amp; Checked</p>
+            <p class="choice-example-label mb-3  font-medium color-default">Disabled &amp; Checked</p>
             <?php component('forms/choice', $design_choices['demo-checkbox-3-4']); ?>
           </div>
         </div>
@@ -79,7 +79,7 @@ $choice_layouts = [
       <h3 class="section-demo-title mb-6 text-title-sm font-semibold color-strong">Checkbox Layouts</h3>
       <div class="choice-layouts grid min-w-0 gap-8">
         <fieldset class="choice-group min-w-0">
-          <legend class="choice-title mb-3 text-sm font-medium color-strong">Vertical</legend>
+          <legend class="choice-title mb-3  font-medium color-strong">Vertical</legend>
           <div class="choice-options flex flex-col items-start gap-1">
             <?php foreach ($choice_layouts['checkbox'] as $index => $option): ?>
               <?php component('forms/choice', [
@@ -91,7 +91,7 @@ $choice_layouts = [
           </div>
         </fieldset>
         <fieldset class="choice-group min-w-0">
-          <legend class="choice-title mb-3 text-sm font-medium color-strong">Horizontal</legend>
+          <legend class="choice-title mb-3  font-medium color-strong">Horizontal</legend>
           <div class="choice-options flex flex-wrap items-start gap-x-6 gap-y-3">
             <?php foreach ($choice_layouts['checkbox'] as $index => $option): ?>
               <?php component('forms/choice', [

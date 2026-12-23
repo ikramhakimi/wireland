@@ -95,13 +95,13 @@ $design_icon_groups = [
                    . 'icon-only controls an accessible name.',
     'sources'     => ['includes/svg.php'],
   ]); ?>
-  <div class="section-content grid gap-10 mt-6 text-sm leading-relaxed">
+  <div class="section-content grid gap-10 mt-6  leading-relaxed">
     <div class="section-demo p-10 text-base rounded-md border border-line bg-surface">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Registered Icons</h3>
       <div class="icon-groups grid gap-10">
         <?php foreach ($design_icon_groups as $design_icon_category => $design_category_icons): ?>
           <section class="icon-group">
-            <h4 class="icon-group-title mb-4 text-sm font-semibold color-strong"><?= e($design_icon_category); ?></h4>
+            <h4 class="icon-group-title mb-4  font-semibold color-strong"><?= e($design_icon_category); ?></h4>
             <div class="icon-examples grid gap-6
               sm:grid-cols-2
               lg:grid-cols-3">

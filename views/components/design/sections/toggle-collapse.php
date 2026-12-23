@@ -26,8 +26,8 @@ $design_collapse_box = [
   class="section border-t border-line">
   <header class="section-header">
     <h2 id="design-toggle-collapse-title" class="section-title text-title-md font-semibold color-strong">Toggle Collapse</h2>
-    <p class="section-description mt-2 text-sm color-muted">Show or hide a content group with an optional count.</p>
-    <p class="section-source mt-3 text-sm color-default">Source: <code>views/components/toggle-collapse.php</code></p>
+    <p class="section-description mt-2  color-muted">Show or hide a content group with an optional count.</p>
+    <p class="section-source mt-3  color-default">Source: <code>views/components/toggle-collapse.php</code></p>
   </header>
   <div class="section-content grid gap-5 mt-6">
     <div class="collapse-example">
@@ -42,7 +42,7 @@ $design_collapse_box = [
       <div class="collapse-heading">
         <?php component('toggle-collapse', $design_collapse_closed); ?>
       </div>
-      <div id="design-collapse-closed" hidden class="collapse-content mt-3 p-4 text-sm rounded-lg bg-surface">
+      <div id="design-collapse-closed" hidden class="collapse-content mt-3 p-4  rounded-lg bg-surface">
         <p class="collapse-description">This group starts collapsed and has no count.</p>
       </div>
     </div>
@@ -55,7 +55,7 @@ $design_collapse_box = [
           Used by the home FAQ.</p>
       </div>
     </div>
-    <div class="collapse-documentation text-sm color-default">
+    <div class="collapse-documentation  color-default">
       <p class="collapse-usage">Use <code>component('toggle-collapse', $config)</code> with <code>label</code> and
         <code>controls</code> matching a unique panel ID. Optional: <code>count_label</code> and
         <code>expanded</code> (default <code>true</code>). Use <code>variant: plain</code> (default)

@@ -15,12 +15,12 @@ $design_loading_button = [
                    . 'label, and respect reduced-motion preferences.',
     'sources'     => ['views/pages/design.php'],
   ]); ?>
-  <div class="section-content grid gap-10 mt-6 text-sm leading-relaxed">
+  <div class="section-content grid gap-10 mt-6  leading-relaxed">
     <div class="section-demo p-10 text-base rounded-md border border-line bg-surface">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Spinner</h3>
       <div role="status" class="loading flex items-center gap-3">
         <?php svg('loading-spinner', 'loading-icon size-5 shrink-0 color-primary motion-safe:animate-spin'); ?>
-        <p class="loading-label text-sm color-default">Loading content…</p>
+        <p class="loading-label  color-default">Loading content…</p>
       </div>
     </div>
     <div class="section-demo p-10 text-base rounded-md border border-line bg-surface">

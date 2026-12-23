@@ -19,7 +19,7 @@ $design_breadcrumbs = [
                    . 'surface, such as the app header.',
     'sources'     => ['views/components/breadcrumbs.php'],
   ]); ?>
-  <div class="section-content grid gap-10 mt-6 text-sm leading-relaxed">
+  <div class="section-content grid gap-10 mt-6  leading-relaxed">
     <div class="section-demo p-10 text-base rounded-md border border-line bg-surface">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Page Hierarchy</h3>
       <?php component('breadcrumbs', $design_breadcrumbs); ?>

@@ -130,17 +130,17 @@ $design_status_tones = [
                    . 'with clear text so meaning does not depend on color alone.',
     'sources'     => ['assets/css/foundations.css', 'views/components/badge.php', 'views/components/alert.php'],
   ]); ?>
-  <div class="section-content grid gap-10 mt-6 text-sm leading-relaxed">
+  <div class="section-content grid gap-10 mt-6  leading-relaxed">
     <div class="section-demo p-10 text-base rounded-md border border-line bg-surface">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Neutral Palette</h3>
-      <p class="foundation-description mt-2 text-sm">
+      <p class="foundation-description mt-2 ">
         Surfaces and lines. Use the code label as the class reference; never the raw zinc shade.
       </p>
       <div class="color-swatches grid grid-cols-2 gap-3 mt-5 sm:grid-cols-3 lg:grid-cols-6">
         <?php foreach ($design_neutral_colors as $color) : ?>
           <div class="swatch">
             <div class="swatch-color h-20 rounded-xl <?= e($color['class']); ?>"></div>
-            <p class="swatch-name mt-3 text-sm font-medium color-strong"><?= e($color['name']); ?></p>
+            <p class="swatch-name mt-3  font-medium color-strong"><?= e($color['name']); ?></p>
             <p class="swatch-role mt-1 text-xs"><?= e($color['role']); ?></p>
             <code class="swatch-code block mt-1 text-xs color-muted"><?= e($color['code']); ?></code>
           </div>
@@ -153,7 +153,7 @@ $design_status_tones = [
         <?php foreach ($design_action_colors as $color) : ?>
           <div class="swatch">
             <div class="swatch-color h-20 rounded-xl <?= e($color['class']); ?>"></div>
-            <p class="swatch-name mt-3 text-sm font-medium color-strong"><?= e($color['name']); ?></p>
+            <p class="swatch-name mt-3  font-medium color-strong"><?= e($color['name']); ?></p>
             <p class="swatch-role mt-1 text-xs"><?= e($color['role']); ?></p>
             <code class="swatch-code block mt-1 text-xs color-muted"><?= e($color['code']); ?></code>
           </div>
@@ -165,13 +165,13 @@ $design_status_tones = [
       <div class="status-tones grid gap-8">
         <?php foreach ($design_status_tones as $tone) : ?>
           <div class="status-tone">
-            <h4 class="status-tone-title text-sm font-semibold color-strong"><?= e($tone['title']); ?></h4>
+            <h4 class="status-tone-title  font-semibold color-strong"><?= e($tone['title']); ?></h4>
             <p class="status-tone-note mt-1 text-xs"><?= e($tone['note']); ?></p>
             <div class="color-swatches grid grid-cols-2 gap-3 mt-4 sm:grid-cols-3 lg:grid-cols-5">
               <?php foreach ($tone['colors'] as $color) : ?>
                 <div class="swatch">
                   <div class="swatch-color h-20 rounded-xl <?= e($color['class']); ?>"></div>
-                  <p class="swatch-name mt-3 text-sm font-medium color-strong"><?= e($color['name']); ?></p>
+                  <p class="swatch-name mt-3  font-medium color-strong"><?= e($color['name']); ?></p>
                   <p class="swatch-role mt-1 text-xs"><?= e($color['role']); ?></p>
                   <code class="swatch-code block mt-1 text-xs color-muted"><?= e($color['code']); ?></code>
                 </div>
@@ -180,7 +180,7 @@ $design_status_tones = [
           </div>
         <?php endforeach; ?>
       </div>
-      <p class="section-demo-note mt-6 text-sm color-default">
+      <p class="section-demo-note mt-6  color-default">
         Use the badge and alert components instead of combining these tokens by hand. For status text on light
         surfaces, use color-primary, color-positive, color-warning, or color-negative.
       </p>
@@ -191,13 +191,13 @@ $design_status_tones = [
         <?php foreach ($design_chart_colors as $color) : ?>
           <div class="swatch">
             <div class="swatch-color h-20 rounded-xl <?= e($color['class']); ?>"></div>
-            <p class="swatch-name mt-3 text-sm font-medium color-strong"><?= e($color['name']); ?></p>
+            <p class="swatch-name mt-3  font-medium color-strong"><?= e($color['name']); ?></p>
             <p class="swatch-role mt-1 text-xs"><?= e($color['role']); ?></p>
             <code class="swatch-code block mt-1 text-xs color-muted"><?= e($color['code']); ?></code>
           </div>
         <?php endforeach; ?>
       </div>
-      <p class="section-demo-note mt-6 text-sm color-default">
+      <p class="section-demo-note mt-6  color-default">
         Gridlines use border-line. Pair series colors with labels or a legend.
       </p>
     </div>

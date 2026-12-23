@@ -80,7 +80,7 @@ $design_follow_up_rows = [
       'views/components/dashboard/queue-row.php (assessments)',
     ],
   ]); ?>
-  <div class="section-content grid gap-10 mt-6 text-sm leading-relaxed">
+  <div class="section-content grid gap-10 mt-6  leading-relaxed">
     <div class="section-demo p-10 text-base rounded-md border border-line bg-surface-muted @container">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Follow-up</h3>
       <?php component('dashboard/queue-sections', [
