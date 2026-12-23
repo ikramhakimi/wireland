@@ -2331,6 +2331,9 @@
   .p-0 {
     padding: calc(var(--spacing) * 0);
   }
+  .p-0\.5 {
+    padding: calc(var(--spacing) * 0.5);
+  }
   .p-0\.75 {
     padding: calc(var(--spacing) * 0.75);
   }

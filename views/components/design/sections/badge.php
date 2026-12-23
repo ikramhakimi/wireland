@@ -39,9 +39,9 @@ $design_badge_examples = [
   ],
   [
     'title' => 'Sizes',
-    'note'  => 'Small (text-xs) is the default for tables, lists and cards. Medium (text-sm) sits beside '
-      . 'text-sm headings, page headers and summary rows. Large (text-base) is for filter rows and other '
-      . 'badges that sit in text-base content. Match the size of the text around the badge.',
+    'note'  => 'Match the badge height to the line height of the text beside it. Small (20px) is the default '
+      . 'and sits on a text-base line in tables, lists and cards. Medium (24px) sits beside text-lg labels, '
+      . 'page headers and summary rows. Large (28px) sits beside text-xl headings and in filter rows.',
     'items' => [
       ['label' => 'Approved', 'tone' => 'positive'],
       ['label' => 'Approved', 'tone' => 'positive', 'size' => 'md'],

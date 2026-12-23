@@ -9,10 +9,10 @@
  *            Icon only: the label moves to visually hidden text, so screen readers still announce it.
  * Data: label, tone ('neutral' | 'info' | 'attention' | 'positive' | 'negative'; default 'neutral'),
  *       variant ('outline' | 'solid'; default 'outline'),
- *       size ('sm' = text-sm | 'md' = text-sm | 'lg' = text-base; default 'sm'),
+ *       size ('sm' = 20px, text-sm | 'md' = 24px, text-sm | 'lg' = 28px, text-base; default 'sm'),
  *       radius ('full' | 'md'; default 'full'), icon (registered SVG name, optional),
  *       icon_position ('leading' | 'trailing'; default 'leading'), icon_only (bool; needs icon; default false),
- *       count (int|string, optional; shown after the label in regular weight, for filter counts; muted on
+ *       count (int|string, optional; shown after the label with tabular numbers, for filter counts; muted on
  *       outline, label color on solid so it keeps contrast),
  *       class (extra classes).
  */
@@ -42,29 +42,30 @@ $tones         = [
     'negative'  => 'bg-negative text-white',
   ],
 ];
-// Heights stay on a 4px grid: sm 24px, md 28px, lg 32px. The inset ring draws the outline without adding height.
+// Heights match the line height of the text beside the badge: sm 20px (text-base line), md 24px (text-lg line),
+// lg 28px (text-xl line). Side padding stays on the 4px grid. The inset ring draws the outline without adding height.
 // Icon-only padding and icon size add up to the same height, so text and icon-only badges line up in one row.
 // Leading and trailing icons pull 2px into the side padding so the icon side looks as balanced as the text side.
 $sizes         = [
   'sm' => [
-    'box'       => 'px-2.5 py-1',
+    'box'       => 'px-2 py-0.5',
+    'text'      => 'text-sm leading-4',
+    'icon'      => 'size-4',
+    'icon_only' => 'p-0.5',
+    'only_icon' => 'size-4',
+  ],
+  'md' => [
+    'box'       => 'px-3 py-1',
     'text'      => 'text-sm leading-4',
     'icon'      => 'size-4',
     'icon_only' => 'p-1',
     'only_icon' => 'size-4',
   ],
-  'md' => [
-    'box'       => 'px-3 py-1',
-    'text'      => 'text-sm leading-5',
-    'icon'      => 'size-4',
-    'icon_only' => 'p-1.5',
-    'only_icon' => 'size-4',
-  ],
   'lg' => [
-    'box'       => 'px-3.5 py-1',
-    'text'      => 'text-base leading-6',
+    'box'       => 'px-3 py-1',
+    'text'      => 'text-base leading-5',
     'icon'      => 'size-5',
-    'icon_only' => 'p-1.5',
+    'icon_only' => 'p-1',
     'only_icon' => 'size-5',
   ],
 ];
@@ -82,7 +83,7 @@ if ($label === '') {
 }
 ?>
 <span class="badge badge-<?= $variant; ?> badge-<?= e($tone); ?> inline-flex items-center gap-1 <?= $padding; ?>
-  <?= $sizes[$size]['text']; ?> font-medium <?= $radii[$radius]; ?> <?= $tones[$variant][$tone]; ?>
+  <?= $sizes[$size]['text']; ?> font-normal whitespace-nowrap <?= $radii[$radius]; ?> <?= $tones[$variant][$tone]; ?>
   <?= e($class); ?>">
   <?php if ($icon_only): ?>
     <?php svg($icon, $icon_class); ?>
@@ -93,7 +94,7 @@ if ($label === '') {
     <?php endif; ?>
     <?= e($label); ?>
     <?php if ($count !== ''): ?>
-      <span class="badge-count ml-0.5 font-normal tabular-nums<?= $variant === 'outline' ? ' color-muted' : ''; ?>">
+      <span class="badge-count ml-0.5 tabular-nums<?= $variant === 'outline' ? ' color-muted' : ''; ?>">
         <?= e($count); ?>
       </span>
     <?php endif; ?>
