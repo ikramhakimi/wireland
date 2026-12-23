@@ -8,7 +8,7 @@
   ]); ?>
   <div class="section-content grid gap-10 mt-6 leading-relaxed">
     <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Spacing Scale</h3>
+      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">Spacing Scale</h3>
       <div class="spacing-examples flex flex-wrap items-end gap-6">
         <div class="spacing-example"><div class="spacing-bar w-2 h-8 bg-tone-300"></div><p class="spacing-label mt-2 text-xs">2 / 8px</p></div>
         <div class="spacing-example"><div class="spacing-bar w-4 h-8 bg-tone-400"></div><p class="spacing-label mt-2 text-xs">4 / 16px</p></div>
@@ -17,7 +17,7 @@
       </div>
     </div>
     <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Container</h3>
+      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">Container</h3>
       <div class="layout-preview py-5 rounded-control border border-line bg-surface">
         <div class="layout-container container">
           <div class="layout-content p-5 rounded-control bg-surface-muted">
@@ -31,7 +31,7 @@
       <code class="layout-code block mt-4 text-xs color-muted">container / mx-auto max-w-6xl px-5 lg:px-0</code>
     </div>
     <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Content Groups</h3>
+      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">Content Groups</h3>
       <div class="layout-groups grid gap-8">
         <div class="layout-group grid gap-2">
           <p class="layout-label font-medium color-strong">Related Content</p>

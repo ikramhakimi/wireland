@@ -121,6 +121,46 @@ $design_status_tones = [
   ],
 ];
 
+$design_color_steps = [
+  [
+    'title' => 'Pick the surface first',
+    'text'  => 'Public pages sit on surface, the dashboard on surface-muted. Cards and panels take the other one, '
+             . 'so they stand off the page. Dark blocks use surface-inverse.',
+  ],
+  [
+    'title' => 'Add lines by weight',
+    'text'  => 'line for card borders and dividers, line-strong for inputs and controls, line-subtle for rows in '
+             . 'dense tables, line-inverse on dark surfaces.',
+  ],
+  [
+    'title' => 'Match text to the surface',
+    'text'  => 'On light surfaces use color-strong, color-default and color-muted. On surface-inverse switch to '
+             . 'color-invert-strong, -default and -muted. See Font Color.',
+  ],
+  [
+    'title' => 'Keep primary and status for meaning',
+    'text'  => 'Primary marks actions, links and focus. Status colors mark state and always come with a label '
+             . 'or icon; use the badge and alert components to combine them.',
+  ],
+];
+
+$design_color_rules = [
+  'do'   => [
+    'Use the semantic tokens: bg-surface-*, border-line-*, color-* and the status tokens.',
+    'Use primary only for actions, links, selection and focus.',
+    'Pair every status color with a label or an icon.',
+    'Use color-invert-* text on surface-inverse.',
+    'Use the badge and alert components for status instead of combining tokens by hand.',
+  ],
+  'dont' => [
+    'Use raw shades such as bg-zinc-100, text-blue-600 or border-tone-200. Raw tone-* is only for the '
+      . 'exceptions in docs/color-tokens.md (skeletons, tracks, placeholders).',
+    'Use status colors for decoration or brand accents.',
+    'Use color-muted for content that matters on surface-muted; it falls under 4.5:1 contrast there.',
+    'Use pink, orange or violet outside decorative art.',
+  ],
+];
+
 ?>
 <section id="design-colors" aria-labelledby="design-colors-title" class="section border-t border-line">
   <?php component('components/design/section-header', [
@@ -132,7 +172,7 @@ $design_status_tones = [
   ]); ?>
   <div class="section-content grid gap-10 mt-6 leading-relaxed">
     <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Neutral Palette</h3>
+      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">Neutral Palette</h3>
       <p class="foundation-description mt-2">
         Surfaces and lines. Use the code label as the class reference; never the raw zinc shade.
       </p>
@@ -148,7 +188,7 @@ $design_status_tones = [
       </div>
     </div>
     <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Action Palette</h3>
+      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">Action Palette</h3>
       <div class="color-swatches grid grid-cols-2 gap-3 sm:grid-cols-3">
         <?php foreach ($design_action_colors as $color) : ?>
           <div class="swatch">
@@ -161,7 +201,7 @@ $design_status_tones = [
       </div>
     </div>
     <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Status Palette</h3>
+      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">Status Palette</h3>
       <div class="status-tones grid gap-8">
         <?php foreach ($design_status_tones as $tone) : ?>
           <div class="status-tone">
@@ -186,7 +226,7 @@ $design_status_tones = [
       </p>
     </div>
     <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Chart Palette</h3>
+      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">Chart Palette</h3>
       <div class="color-swatches grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
         <?php foreach ($design_chart_colors as $color) : ?>
           <div class="swatch">
@@ -200,6 +240,94 @@ $design_status_tones = [
       <p class="section-demo-note mt-6 color-default">
         Gridlines use border-line. Pair series colors with labels or a legend.
       </p>
+    </div>
+    <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
+      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">Applying Color</h3>
+      <?php component('components/design/guide-steps', ['steps' => $design_color_steps]); ?>
+    </div>
+
+    <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
+      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">
+        Do &amp; Don&rsquo;t
+      </h3>
+      <div class="guide-pairs grid gap-6">
+        <div class="guide-pair grid gap-4 sm:grid-cols-2">
+          <figure class="guide-example">
+            <div class="guide-example-stage flex flex-wrap items-center gap-2 p-6 rounded-control bg-surface-muted">
+              <?php component('badge', ['label' => 'Approved', 'tone' => 'positive', 'icon' => 'check-line']); ?>
+              <?php component('badge', ['label' => 'Needs review', 'tone' => 'attention']); ?>
+              <?php component('badge', ['label' => 'Rejected', 'tone' => 'negative', 'icon' => 'close-line']); ?>
+            </div>
+            <?php component('components/design/guide-caption', [
+              'type' => 'do',
+              'text' => 'status color with a label, from the badge component.',
+            ]); ?>
+          </figure>
+          <figure class="guide-example">
+            <div aria-hidden="true" class="guide-example-stage flex items-center gap-3 p-6 rounded-control
+              bg-surface-muted">
+              <span class="size-3 rounded-full bg-positive"></span>
+              <span class="size-3 rounded-full bg-warning"></span>
+              <span class="size-3 rounded-full bg-negative"></span>
+            </div>
+            <?php component('components/design/guide-caption', [
+              'type' => 'dont',
+              'text' => 'color as the only cue. People who cannot tell the dots apart lose the meaning.',
+            ]); ?>
+          </figure>
+        </div>
+
+        <div class="guide-pair grid gap-4 sm:grid-cols-2">
+          <figure class="guide-example">
+            <div class="guide-example-stage p-6 rounded-control bg-surface-inverse">
+              <p class="font-medium color-invert-strong">Your doctor replied</p>
+              <p class="mt-1 color-invert-default">Open the thread to read the new plan.</p>
+            </div>
+            <?php component('components/design/guide-caption', [
+              'type' => 'do',
+              'text' => 'color-invert-* text on surface-inverse.',
+            ]); ?>
+          </figure>
+          <figure class="guide-example">
+            <div class="guide-example-stage p-6 rounded-control bg-surface-inverse">
+              <p class="font-medium color-strong">Your doctor replied</p>
+              <p class="mt-1 color-default">Open the thread to read the new plan.</p>
+            </div>
+            <?php component('components/design/guide-caption', [
+              'type' => 'dont',
+              'text' => 'light-surface text colors on a dark surface. The text disappears.',
+            ]); ?>
+          </figure>
+        </div>
+
+        <div class="guide-pair grid gap-4 sm:grid-cols-2">
+          <figure class="guide-example">
+            <div class="guide-example-stage p-6 rounded-control bg-surface-muted">
+              <div class="flex items-center justify-between gap-4 p-4 rounded-panel border border-line bg-surface">
+                <p class="font-medium color-strong">Refill due in 5 days</p>
+                <?php component('button', ['label' => 'Reorder', 'color' => 'primary', 'size' => 'small']); ?>
+              </div>
+            </div>
+            <?php component('components/design/guide-caption', [
+              'type' => 'do',
+              'text' => 'primary on the one action that matters.',
+            ]); ?>
+          </figure>
+          <figure class="guide-example">
+            <div class="guide-example-stage p-6 rounded-control bg-surface-muted">
+              <div class="flex items-center justify-between gap-4 p-4 rounded-panel border border-line bg-surface">
+                <p class="font-medium color-primary">Refill due in 5 days</p>
+                <span class="text-sm font-medium color-positive">Reorder</span>
+              </div>
+            </div>
+            <?php component('components/design/guide-caption', [
+              'type' => 'dont',
+              'text' => 'a primary heading and a green action. Color stops telling people what they can click.',
+            ]); ?>
+          </figure>
+        </div>
+      </div>
+      <?php component('components/design/guide-rules', $design_color_rules); ?>
     </div>
   </div>
 </section>

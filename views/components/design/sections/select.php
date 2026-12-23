@@ -95,7 +95,7 @@ $design_fields = [
   ]); ?>
   <div class="section-content grid gap-10 mt-6 leading-relaxed">
     <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Select States</h3>
+      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">Select States</h3>
       <div class="form-examples grid gap-6 md:grid-cols-2">
         <div class="form-example">
           <h4 class="form-example-title mb-3 font-medium color-default">Empty Prompt</h4>

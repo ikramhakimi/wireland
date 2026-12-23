@@ -35,7 +35,7 @@ $design_thumbnail_hover_items = [
   <div class="section-content grid gap-10 mt-6 leading-relaxed">
     <?php foreach ($design_thumbnail_examples as $design_example): ?>
       <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-        <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">
+        <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">
           <?= e($design_example['title']); ?>
         </h3>
         <div class="section-demo-row flex flex-wrap items-end gap-6">
@@ -56,7 +56,7 @@ $design_thumbnail_hover_items = [
       </div>
     <?php endforeach; ?>
     <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Hover</h3>
+      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">Hover</h3>
       <div class="section-demo-row grid gap-3 max-w-sm">
         <?php foreach ($design_thumbnail_hover_items as $design_item): ?>
           <a href="#design-thumbnails" class="group flex items-center gap-4 p-2 rounded-panel bg-surface color-strong">

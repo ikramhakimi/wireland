@@ -82,7 +82,7 @@ $design_follow_up_rows = [
   ]); ?>
   <div class="section-content grid gap-10 mt-6 leading-relaxed">
     <div class="section-demo p-10 text-base rounded-control border border-line bg-surface-muted @container">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Follow-up</h3>
+      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">Follow-up</h3>
       <?php component('dashboard/queue-sections', [
         'sections' => ['Action Needed' => array_slice($design_follow_up_rows, 0, 2)],
         'noun'     => ['follow-up', 'follow-ups'],

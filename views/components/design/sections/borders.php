@@ -59,7 +59,7 @@ $design_radius_rules = [
   ]); ?>
   <div class="section-content grid gap-10 mt-6 leading-relaxed">
     <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">
+      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">
         Borders &amp; Radius
       </h3>
       <div class="shape-examples grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-6">
@@ -77,105 +77,72 @@ $design_radius_rules = [
     </div>
 
     <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Applying Radius</h3>
-      <ol class="radius-steps grid gap-6 sm:grid-cols-2">
-        <?php foreach ($design_radius_steps as $design_step_index => $design_step): ?>
-          <li class="radius-step flex gap-4">
-            <span class="radius-step-number flex-center shrink-0 size-8 text-sm font-semibold
-              rounded-full bg-surface-muted color-strong"><?= $design_step_index + 1; ?></span>
-            <div class="radius-step-content min-w-0">
-              <h4 class="radius-step-title font-medium color-strong"><?= e($design_step['title']); ?></h4>
-              <p class="radius-step-text mt-1 text-sm color-default"><?= e($design_step['text']); ?></p>
-            </div>
-          </li>
-        <?php endforeach; ?>
-      </ol>
+      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">Applying Radius</h3>
+      <?php component('components/design/guide-steps', ['steps' => $design_radius_steps]); ?>
     </div>
 
     <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">
+      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">
         Do &amp; Don&rsquo;t
       </h3>
-      <div class="radius-pairs grid gap-6">
-        <div class="radius-pair grid gap-4 sm:grid-cols-2">
-          <figure class="radius-example">
+      <div class="guide-pairs grid gap-6">
+        <div class="guide-pair grid gap-4 sm:grid-cols-2">
+          <figure class="guide-example">
             <div aria-hidden="true"
-              class="radius-example-stage flex items-center h-32 p-6 rounded-control bg-surface-muted">
-              <div class="radius-example-panel flex items-center gap-3 w-full p-3 rounded-panel border border-line
+              class="guide-example-stage flex items-center h-32 p-6 rounded-control bg-surface-muted">
+              <div class="guide-example-panel flex items-center gap-3 w-full p-3 rounded-panel border border-line
                 bg-surface">
                 <span class="size-10 rounded-control bg-tone-200"></span>
                 <span class="h-3 w-24 rounded-inset bg-tone-200"></span>
               </div>
             </div>
-            <figcaption class="radius-example-caption flex items-start gap-2 mt-3 text-sm color-default">
-              <?php svg('checkbox-circle-line', 'size-5 shrink-0 color-positive'); ?>
-              <span><strong class="font-medium color-strong">Do:</strong> panel, then control, then inset.</span>
-            </figcaption>
+            <?php component('components/design/guide-caption', [
+              'type' => 'do',
+              'text' => 'panel, then control, then inset.',
+            ]); ?>
           </figure>
-          <figure class="radius-example">
+          <figure class="guide-example">
             <div aria-hidden="true"
-              class="radius-example-stage flex items-center h-32 p-6 rounded-control bg-surface-muted">
-              <div class="radius-example-panel flex items-center gap-3 w-full p-1 rounded-panel border border-line
+              class="guide-example-stage flex items-center h-32 p-6 rounded-control bg-surface-muted">
+              <div class="guide-example-panel flex items-center gap-3 w-full p-1 rounded-panel border border-line
                 bg-surface">
                 <span class="h-14 w-full rounded-surface bg-tone-200"></span>
               </div>
             </div>
-            <figcaption class="radius-example-caption flex items-start gap-2 mt-3 text-sm color-default">
-              <?php svg('close-line', 'size-5 shrink-0 color-negative'); ?>
-              <span><strong class="font-medium color-strong">Don&rsquo;t:</strong> a surface inside a panel.
-                The inner corners bulge past the outer ones.</span>
-            </figcaption>
+            <?php component('components/design/guide-caption', [
+              'type' => 'dont',
+              'text' => 'a surface inside a panel. The inner corners bulge past the outer ones.',
+            ]); ?>
           </figure>
         </div>
 
-        <div class="radius-pair grid gap-4 sm:grid-cols-2">
-          <figure class="radius-example">
-            <div class="radius-example-stage flex items-center gap-2 h-32 p-6 rounded-control bg-surface-muted">
+        <div class="guide-pair grid gap-4 sm:grid-cols-2">
+          <figure class="guide-example">
+            <div class="guide-example-stage flex items-center gap-2 h-32 p-6 rounded-control bg-surface-muted">
               <span class="px-3 py-1 text-sm rounded-full border border-line-strong bg-surface">Skin care</span>
               <span class="px-3 py-1 text-sm rounded-full border border-line-strong bg-surface">Hair care</span>
             </div>
-            <figcaption class="radius-example-caption flex items-start gap-2 mt-3 text-sm color-default">
-              <?php svg('checkbox-circle-line', 'size-5 shrink-0 color-positive'); ?>
-              <span><strong class="font-medium color-strong">Do:</strong> rounded-full for chips and pills.</span>
-            </figcaption>
+            <?php component('components/design/guide-caption', [
+              'type' => 'do',
+              'text' => 'rounded-full for chips and pills.',
+            ]); ?>
           </figure>
-          <figure class="radius-example">
-            <div class="radius-example-stage flex items-center h-32 p-6 rounded-control bg-surface-muted">
+          <figure class="guide-example">
+            <div class="guide-example-stage flex items-center h-32 p-6 rounded-control bg-surface-muted">
               <div class="w-full px-6 py-4 rounded-full border border-line bg-surface">
                 <p class="text-sm font-medium color-strong">Order summary</p>
                 <p class="text-sm color-muted">3 items, RM 240</p>
               </div>
             </div>
-            <figcaption class="radius-example-caption flex items-start gap-2 mt-3 text-sm color-default">
-              <?php svg('close-line', 'size-5 shrink-0 color-negative'); ?>
-              <span><strong class="font-medium color-strong">Don&rsquo;t:</strong> rounded-full on a card.
-                Use rounded-panel.</span>
-            </figcaption>
+            <?php component('components/design/guide-caption', [
+              'type' => 'dont',
+              'text' => 'rounded-full on a card. Use rounded-panel.',
+            ]); ?>
           </figure>
         </div>
       </div>
 
-      <div class="radius-rules grid gap-6 mt-10 sm:grid-cols-2">
-        <?php foreach ($design_radius_rules as $design_rule_type => $design_rules): ?>
-          <div class="radius-rule-group">
-            <h4 class="radius-rule-title font-medium color-strong">
-              <?= $design_rule_type === 'do' ? 'Do' : 'Don&rsquo;t'; ?>
-            </h4>
-            <ul class="radius-rule-list grid gap-2 mt-3">
-              <?php foreach ($design_rules as $design_rule): ?>
-                <li class="radius-rule flex items-start gap-2 text-sm color-default">
-                  <?php if ($design_rule_type === 'do'): ?>
-                    <?php svg('checkbox-circle-line', 'size-5 shrink-0 color-positive'); ?>
-                  <?php else: ?>
-                    <?php svg('close-line', 'size-5 shrink-0 color-negative'); ?>
-                  <?php endif; ?>
-                  <span><?= e($design_rule); ?></span>
-                </li>
-              <?php endforeach; ?>
-            </ul>
-          </div>
-        <?php endforeach; ?>
-      </div>
+      <?php component('components/design/guide-rules', $design_radius_rules); ?>
     </div>
   </div>
 </section>

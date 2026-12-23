@@ -55,7 +55,7 @@ $design_pages = [
   ]); ?>
   <div class="section-content grid gap-10 mt-6 leading-relaxed">
     <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Small Pagination</h3>
+      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">Small Pagination</h3>
       <div class="pagination-example js-component-design-pagination">
         <div class="pagination-content" aria-live="polite" aria-atomic="true">
           <?php foreach ($design_pages as $page_number => $page_items): ?>
@@ -90,11 +90,11 @@ $design_pages = [
     </div>
     <div id="design-pagination-responsive" class="section-demo p-10 text-base
       rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Responsive Pagination</h3>
+      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">Responsive Pagination</h3>
       <?php component('pagination', $design_pagination_responsive); ?>
     </div>
     <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Range Note</h3>
+      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">Range Note</h3>
       <?php component('pagination', $design_pagination_guide); ?>
     </div>
   </div>

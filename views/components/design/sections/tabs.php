@@ -152,7 +152,7 @@ $design_tabs_form = [
       <div class="section-demo p-10 text-base
         rounded-control border border-line bg-surface
         js-component-design-tabs-demo">
-        <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">
+        <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">
           <?= e($tab_example['title']); ?>
         </h3>
         <div class="tabs-demo-controls grid gap-4 mb-6

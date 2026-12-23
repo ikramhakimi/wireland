@@ -97,7 +97,7 @@ $design_icon_groups = [
   ]); ?>
   <div class="section-content grid gap-10 mt-6 leading-relaxed">
     <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Registered Icons</h3>
+      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">Registered Icons</h3>
       <div class="icon-groups grid gap-10">
         <?php foreach ($design_icon_groups as $design_icon_category => $design_category_icons): ?>
           <section class="icon-group">
@@ -117,7 +117,7 @@ $design_icon_groups = [
       </div>
     </div>
     <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Icon Sizes</h3>
+      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">Icon Sizes</h3>
       <div class="icon-examples flex flex-wrap items-end gap-10">
         <div class="icon-example">
           <?php svg('search-line', 'icon-glyph size-4 color-strong'); ?>

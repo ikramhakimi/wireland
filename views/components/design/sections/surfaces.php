@@ -58,7 +58,7 @@ $design_status_surfaces = [
   ]); ?>
   <div class="section-content grid gap-10 mt-6 leading-relaxed">
     <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Surface Backgrounds</h3>
+      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">Surface Backgrounds</h3>
       <div class="surface-examples grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         <?php foreach ($design_surfaces as $surface) : ?>
           <div class="surface-sample p-5 rounded-control <?= e($surface['class']); ?>">
@@ -76,7 +76,7 @@ $design_status_surfaces = [
       </div>
     </div>
     <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Layering</h3>
+      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">Layering</h3>
       <p class="foundation-description">
         Consumer and dashboard pages start from opposite backgrounds. Each layer sits inside the one before it,
         and the same text colors work on every layer.
@@ -112,7 +112,7 @@ $design_status_surfaces = [
       </p>
     </div>
     <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Overlay</h3>
+      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">Overlay</h3>
       <p class="foundation-description">
         Dims and lightly blurs the page behind drawers, menus, and modals. Use the same overlay everywhere. On a
         <code>&lt;dialog&gt;</code>, add the <code>backdrop:</code> prefix to both classes.
@@ -126,7 +126,7 @@ $design_status_surfaces = [
       </div>
     </div>
     <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Status Surfaces</h3>
+      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">Status Surfaces</h3>
       <p class="foundation-description">
         Tinted surfaces for messages. Use the alert or badge component rather than these classes directly.
       </p>

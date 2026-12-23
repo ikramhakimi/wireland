@@ -83,7 +83,7 @@ $button_icon_examples = [
   <div class="section-content grid gap-10 mt-6 leading-relaxed">
     <?php foreach ($button_colors as $button_color => $button_color_label): ?>
       <section class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-        <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong"><?= e($button_color_label); ?></h3>
+        <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong"><?= e($button_color_label); ?></h3>
         <div class="button-sizes grid gap-10 mt-5">
           <?php foreach ($button_sizes as $button_size => $button_size_label): ?>
             <section class="button-size" aria-label="<?= e($button_color_label . ' / ' . $button_size_label); ?>">
@@ -102,7 +102,7 @@ $button_icon_examples = [
       </section>
     <?php endforeach; ?>
     <section class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Button Icon</h3>
+      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">Button Icon</h3>
       <p class="section-demo-description mb-6 color-default">
         Use the icon-only variant with an icon and a descriptive label. The label stays available to
         screen readers and appears as a native tooltip.

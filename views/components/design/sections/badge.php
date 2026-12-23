@@ -132,7 +132,7 @@ $design_badge_examples = [
   <div class="section-content grid gap-10 mt-6 leading-relaxed">
     <?php foreach ($design_badge_examples as $design_example): ?>
       <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-        <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">
+        <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">
           <?= e($design_example['title']); ?>
         </h3>
         <div class="section-demo-row flex flex-wrap items-center gap-3">

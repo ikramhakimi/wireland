@@ -8,7 +8,7 @@
   ]); ?>
   <div class="section-content grid gap-10 mt-6 leading-relaxed">
     <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
-      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-title-sm font-semibold color-strong">Weight Scale</h3>
+      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">Weight Scale</h3>
       <p class="type-description mt-2 leading-relaxed">
         Use regular (400) for reading and input values, and medium (500) for labels, buttons, and metrics.
         Use semibold (600) for section headings or selected emphasis, and bold (700) for deliberate emphasis.
