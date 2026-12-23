@@ -63,7 +63,8 @@ if ($items === []) {
               <ul class="assessment-answer-options grid divide-y divide-dashed divide-line-strong" role="list">
                 <?php foreach ($options as $item): ?>
                   <li class="assessment-answer-option flex items-center justify-between gap-3 min-h-12">
-                    <span class="assessment-answer-text flex items-center gap-2 min-w-0 py-2 text-pretty color-strong">
+                    <span class="assessment-answer-text flex items-center gap-2 min-w-0 py-2 leading-normal text-pretty
+                      color-strong">
                       <?php if ($item['flag'] !== ''): ?>
                         <?php // Hangs left of the option (icon 20px + gap 8px), so flagged and plain options align. ?>
                         <span class="assessment-answer-flag-wrap inline-flex shrink-0 -ml-7">

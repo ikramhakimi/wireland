@@ -36,7 +36,7 @@ $money       = static fn (float $amount): string => 'RM ' . number_format($amoun
         hover:underline focus-visible:outline-none"><?= e($name); ?></a>
     </h3>
     <?php if ($description !== ''): ?>
-      <p class="product-desc mt-1 mb-2 text-pretty color-muted line-clamp-2"><?= e($description); ?></p>
+      <p class="product-desc mt-1 mb-2 leading-normal text-pretty color-muted line-clamp-2"><?= e($description); ?></p>
     <?php endif; ?>
     <p class="product-price mt-0.5">
       <span class="product-price-current"><?= e($money($price)); ?></span>

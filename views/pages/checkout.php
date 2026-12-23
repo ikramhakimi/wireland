@@ -131,7 +131,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
     <?php endif; ?>
     <?php if ($errors !== []): ?>
       <div role="alert" class="checkout-errors mt-5 color-negative">
-        <p class="checkout-error-message">Check the highlighted fields before continuing.</p>
+        <p class="checkout-error-message leading-normal">Check the highlighted fields before continuing.</p>
         <ul class="checkout-error-list mt-2 pl-5 list-disc">
           <?php foreach ($errors as $key => $error): ?>
             <li class="checkout-error-item">
@@ -143,7 +143,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
     <?php endif; ?>
     <?php if ($store_lines === []): ?>
       <div class="checkout-empty grid justify-items-start gap-5 mt-10">
-        <p class="checkout-empty-message">Add a product to your cart before checking out.</p>
+        <p class="checkout-empty-message leading-normal">Add a product to your cart before checking out.</p>
         <?php component('button', ['label' => 'View Product', 'href' => asset_url('product/?id=PR-001')]); ?>
       </div>
     <?php else: ?>

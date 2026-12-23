@@ -17,7 +17,7 @@
 $checkins = $checkins ?? [];
 ?>
 <?php if ($checkins === []): ?>
-  <p class="assessment-checkins-empty text-base text-pretty color-muted">
+  <p class="assessment-checkins-empty text-base leading-normal text-pretty color-muted">
     No check-ins yet. They show here after the client checks in from their account.
   </p>
 <?php else: ?>
@@ -69,7 +69,8 @@ $checkins = $checkins ?? [];
               <div class="assessment-checkin-decision-details flex flex-wrap items-center gap-2 min-w-0">
                 <?php component('badge', $decision['badge']); ?>
                 <?php if ($decision['text'] !== ''): ?>
-                  <p class="assessment-checkin-decision-text text-sm color-muted"><?= e($decision['text']); ?></p>
+                  <p class="assessment-checkin-decision-text text-sm leading-normal
+                    color-muted"><?= e($decision['text']); ?></p>
                 <?php endif; ?>
               </div>
             <?php endif; ?>

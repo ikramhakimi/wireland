@@ -126,7 +126,7 @@ $faq_topics        = [
             <?= e($faq_topic['title']); ?>
           </h3>
           <div class="faq-topic-content sm:col-span-2">
-            <p class="faq-topic-description max-w-md pb-3 text-base color-muted text-pretty sm:pt-6">
+            <p class="faq-topic-description max-w-md pb-3 text-base leading-normal color-muted text-pretty sm:pt-6">
               <?= e($faq_topic['description']); ?>
             </p>
             <div class="faq-list grid divide-y divide-line pb-4 sm:pb-6">

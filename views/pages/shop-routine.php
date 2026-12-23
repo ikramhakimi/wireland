@@ -117,7 +117,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
                 <span class="routine-step-number color-muted tabular-nums"><?= $step_index + 1; ?></span>
                 <span class="routine-step-title font-medium color-strong text-title-sm"><?= e($step['title']); ?></span>
               </legend>
-              <p class="routine-step-text mt-1 color-muted text-pretty js-shop-routine-step-text">
+              <p class="routine-step-text mt-1 leading-normal color-muted text-pretty js-shop-routine-step-text">
                 <?= e($step['text']); ?>
               </p>
 
@@ -224,7 +224,8 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
             'js_hook'  => 'js-shop-routine-add',
           ]); ?>
           <p class="routine-summary-error mt-3 color-negative js-shop-routine-error" role="alert" hidden></p>
-          <p class="routine-summary-note hidden mt-3 color-muted lg:block">Free delivery in 1–2 working days.</p>
+          <p class="routine-summary-note hidden mt-3 leading-normal color-muted
+            lg:block">Free delivery in 1–2 working days.</p>
         </aside>
       </div>
 

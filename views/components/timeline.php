@@ -131,7 +131,8 @@ if ($items === []) {
             <?php endif; ?>
           </h3>
           <?php if (($item['text'] ?? '') !== ''): ?>
-            <p class="timeline-text <?= $style['text']; ?> text-sm text-pretty color-muted"><?= e($item['text']); ?></p>
+            <p class="timeline-text <?= $style['text']; ?> text-sm leading-normal text-pretty
+              color-muted"><?= e($item['text']); ?></p>
           <?php endif; ?>
         </div>
         <?php if ($gap !== ''): ?>

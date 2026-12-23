@@ -230,20 +230,21 @@ $hc_kit_config = [
             Here's where to start.
           </h2>
           <?php component('hero-quiz/summary', ['hook' => 'hc']); ?>
-          <p class="hc-done-text mt-2 text-pretty color-default">
+          <p class="hc-done-text mt-2 leading-normal text-pretty color-default">
             These everyday care products are a good place to start.
           </p>
-          <p class="hc-disclaimer mt-1 color-default">
+          <p class="hc-disclaimer mt-1 leading-normal color-default">
             This is not a diagnosis. Only a doctor can recommend treatment.
           </p>
           <div class="hc-kit-doctor mt-auto pt-3 js-component-hc-kit-doctor" hidden>
-            <p class="hc-kit-doctor-note mb-1 font-medium color-strong js-component-hc-note" hidden>
+            <p class="hc-kit-doctor-note mb-1 font-medium leading-normal color-strong js-component-hc-note" hidden>
               You mentioned changes over more than a year.
             </p>
             <?php foreach ($hc_doctor_steps as $goal => $doctor_step): ?>
               <div class="hc-kit-doctor-step flex flex-col items-start js-component-hc-doctor-step" data-goal="<?= e($goal); ?>" hidden>
                 <p class="hc-kit-doctor-title text-title-sm font-semibold color-strong"><?= e($doctor_step['title']); ?></p>
-                <p class="hc-kit-doctor-text mt-1 text-pretty color-default"><?= e($doctor_step['text']); ?></p>
+                <p class="hc-kit-doctor-text mt-1 leading-normal text-pretty
+                  color-default"><?= e($doctor_step['text']); ?></p>
                 <div class="hc-kit-doctor-action flex flex-wrap items-center gap-x-3 gap-y-1 mt-2">
                   <?php component('button', [
                     'label'   => 'Start Full Assessment',

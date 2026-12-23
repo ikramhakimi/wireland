@@ -261,7 +261,7 @@ $account_layout = [
     <div class="account-profile">
       <header class="account-header">
         <h1 class="account-title text-title-md font-semibold text-pretty color-strong">Profile</h1>
-        <p class="account-description mt-2 max-w-lg text-pretty color-muted">
+        <p class="account-description mt-2 max-w-lg leading-normal text-pretty color-muted">
           Keep your details up to date so your doctor and deliveries can reach you.
         </p>
       </header>
@@ -274,7 +274,8 @@ $account_layout = [
                 'id'    => $section['id'] . '-title',
                 'title' => $section['title'],
               ]); ?>
-              <p class="account-section-text mt-4 text-pretty color-muted"><?= e($section['description']); ?></p>
+              <p class="account-section-text mt-4 leading-normal text-pretty
+                color-muted"><?= e($section['description']); ?></p>
               <form id="<?= e($section['id']); ?>-form" method="post" action="#"
                 class="account-profile-form grid gap-y-4 gap-x-3 mt-5 sm:grid-cols-2">
                 <?php foreach ($section['fields'] as $field): ?>
@@ -294,7 +295,7 @@ $account_layout = [
               'id'    => 'profile-notifications-title',
               'title' => 'Notifications',
             ]); ?>
-            <p class="account-section-text mt-4 text-pretty color-muted">
+            <p class="account-section-text mt-4 leading-normal text-pretty color-muted">
               Choose how we contact you. Order and delivery updates are always sent.
             </p>
             <form id="profile-notifications-form" method="post" action="#"
@@ -308,7 +309,8 @@ $account_layout = [
                     'name'    => 'notifications[' . $option['key'] . ']',
                     'checked' => $client['notifications'][$option['key']] ?? false,
                   ]); ?>
-                  <p class="account-profile-option-text mt-1 text-pretty color-muted"><?= e($option['text']); ?></p>
+                  <p class="account-profile-option-text mt-1 leading-normal text-pretty
+                    color-muted"><?= e($option['text']); ?></p>
                 </div>
               <?php endforeach; ?>
             </form>
@@ -348,7 +350,7 @@ $account_layout = [
 
           <section class="account-privacy grid gap-3 pt-4 border-t border-line" aria-labelledby="profile-privacy-title">
             <h3 id="profile-privacy-title" class="account-privacy-title font-semibold color-strong">Your data</h3>
-            <p class="account-privacy-text text-pretty color-muted">
+            <p class="account-privacy-text leading-normal text-pretty color-muted">
               Your assessments and prescriptions are seen only by our clinical team and protected under Malaysia’s
               PDPA. Download a copy any time, or ask us to delete your account.
             </p>

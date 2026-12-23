@@ -82,7 +82,7 @@ $hero_marquee = [
         <h1 class="hero-title my-10 text-pretty font-semibold text-title-lg color-strong">
           <?= e($hero_title); ?>
         </h1>
-        <p class="hero-subtitle mt-5 text-base color-muted text-pretty"><?= e($hero_subtitle); ?></p>
+        <p class="hero-subtitle mt-5 text-base leading-normal color-muted text-pretty"><?= e($hero_subtitle); ?></p>
       </header>
 
       <div class="hero-aside lg:col-span-2">

@@ -247,7 +247,8 @@ $render_empty = static function (string $class, string $title, string $descripti
   ?>
   <div class="<?= e($class); ?> py-10 text-center rounded-control border border-dashed border-line-strong">
     <p class="<?= e($class); ?>-title text-base color-default"><?= e($title); ?></p>
-    <p class="<?= e($class); ?>-description mt-1 text-sm text-pretty color-muted"><?= e($description); ?></p>
+    <p class="<?= e($class); ?>-description mt-1 text-sm leading-normal text-pretty
+      color-muted"><?= e($description); ?></p>
   </div>
   <?php
 };
@@ -403,7 +404,8 @@ $prescriptions_card = [
             <?php foreach ($item['items'] as $product): ?>
               <li class="client-prescription-item text-base">
                 <span class="font-medium color-strong"><?= e($product['name']); ?></span>
-                <span class="block mt-0.5 text-xs text-pretty color-muted"><?= e($product['detail']); ?></span>
+                <span class="block mt-0.5 text-xs leading-normal text-pretty
+                  color-muted"><?= e($product['detail']); ?></span>
               </li>
             <?php endforeach; ?>
           </ul>

@@ -47,14 +47,14 @@ component('navbar');
             <span class="sr-only">Step </span><?= $index + 1; ?>
           </span>
           <h2 class="assessment-step-title mt-2 font-semibold color-strong"><?= e($step['title']); ?></h2>
-          <p class="assessment-step-description mt-1 color-muted"><?= e($step['description']); ?></p>
+          <p class="assessment-step-description mt-1 leading-normal color-muted"><?= e($step['description']); ?></p>
         </li>
       <?php endforeach; ?>
     </ol>
 
     <div class="assessment-actions flex flex-col items-center mt-10 text-center">
       <?php component('button', $start_button); ?>
-      <p class="assessment-note mt-3 color-muted">
+      <p class="assessment-note mt-3 leading-normal color-muted">
         A starting point, not a diagnosis. A clinician reviews your answers.
       </p>
     </div>

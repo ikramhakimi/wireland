@@ -87,7 +87,8 @@ $send_button    = [
 
   <div class="assessment-ask-header">
     <h4 id="assessment-ask-title" class="assessment-ask-title text-base font-medium color-strong">Ask the Client</h4>
-    <p class="assessment-ask-hint mt-1 text-sm text-pretty color-muted js-assessment-ask-hint" aria-live="polite">
+    <p class="assessment-ask-hint mt-1 text-sm leading-normal text-pretty color-muted
+      js-assessment-ask-hint" aria-live="polite">
       <?= e($selected === [] ? $hint_general : $hint_for(count($selected))); ?>
     </p>
   </div>

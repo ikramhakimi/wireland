@@ -180,7 +180,7 @@ if ($product !== null) {
                 'color' => 'secondary',
                 'class' => 'js-component-products-add-item',
               ]); ?>
-              <p role="status" class="product-combo-summary text-xs color-muted">
+              <p role="status" class="product-combo-summary text-xs leading-normal color-muted">
                 <span class="product-combo-count block js-component-products-combo-summary"></span>
                 <span class="product-combo-minimum block">Minimum 2 different products.</span>
               </p>

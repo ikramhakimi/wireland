@@ -75,7 +75,7 @@ $account_layout = [
       <header class="account-header flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div class="account-header-text">
           <h1 class="account-title text-title-md font-semibold text-pretty color-strong">Assessments</h1>
-          <p class="account-description mt-2 text-pretty color-muted">
+          <p class="account-description mt-2 leading-normal text-pretty color-muted">
             Your answers and what our doctor said about them.
           </p>
         </div>
@@ -115,7 +115,7 @@ $account_layout = [
                       <?php component('account/status-pill', $status); ?>
                     <?php endif; ?>
                   </div>
-                  <p class="account-assessment-note mt-4 max-w-lg text-pretty color-default">
+                  <p class="account-assessment-note mt-4 max-w-lg leading-normal text-pretty color-default">
                     <?= e($assessment['note']); ?>
                   </p>
                   <?php if ($assessment['status'] === 'needs_info'): ?>

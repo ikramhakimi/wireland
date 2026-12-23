@@ -165,7 +165,7 @@ $plan_preview = static function () use ($doctor_name): void {
     <?php if ($doctor_name !== ''): ?>
       <p class="assessment-preview-from text-sm color-muted">From <?= e($doctor_name); ?></p>
     <?php endif; ?>
-    <p class="assessment-preview-message text-base text-pretty whitespace-pre-line color-strong
+    <p class="assessment-preview-message text-base leading-normal text-pretty whitespace-pre-line color-strong
       js-assessment-preview-message" data-empty="Your message shows here."></p>
     <ul class="assessment-preview-items grid divide-y divide-line text-base js-assessment-preview-items"
       role="list" hidden></ul>
@@ -250,13 +250,13 @@ $plan_form = static function () use ($form, $action, $hidden_fields, $plan_outco
               <?php component('forms/field', $refills_field); ?>
               <?php component('forms/field', $months_field); ?>
             </div>
-            <p class="assessment-decision-helper text-sm text-pretty color-muted">
+            <p class="assessment-decision-helper text-sm leading-normal text-pretty color-muted">
               Includes the first order. Each refill needs a check-in and approval.
             </p>
           </div>
         </div>
       <?php elseif ($has_rx): ?>
-        <p class="assessment-plan-section px-4 py-4 text-sm text-pretty color-muted">
+        <p class="assessment-plan-section px-4 py-4 text-sm leading-normal text-pretty color-muted">
           Prescription <?= e($record['prescription']['id']); ?> is already issued with this plan.
         </p>
       <?php endif; ?>
@@ -288,7 +288,7 @@ $plan_form = static function () use ($form, $action, $hidden_fields, $plan_outco
           <p class="assessment-plan-products-empty text-base color-default js-assessment-product-empty" hidden>
             No product matches. Try another word.
           </p>
-          <p class="assessment-decision-helper text-sm text-pretty color-muted">
+          <p class="assessment-decision-helper text-sm leading-normal text-pretty color-muted">
             The client can buy these any time. No dosage or refills.
           </p>
         </div>
@@ -301,7 +301,7 @@ $plan_form = static function () use ($form, $action, $hidden_fields, $plan_outco
           <div class="assessment-plan-consultation hidden gap-3 px-4 pb-4
             group-has-[#assessment-plan-consultation:checked]/plan:grid">
             <?php component('forms/field', $consult_field); ?>
-            <p class="assessment-decision-helper text-sm text-pretty color-muted">
+            <p class="assessment-decision-helper text-sm leading-normal text-pretty color-muted">
               Record the outcome here afterwards.
             </p>
           </div>
@@ -310,7 +310,7 @@ $plan_form = static function () use ($form, $action, $hidden_fields, $plan_outco
     </div>
     <?php component('forms/field', $plan_message_field); ?>
     <div class="assessment-decision-footer grid gap-3 pt-4 border-t border-line">
-      <p class="assessment-decision-summary text-sm text-pretty color-strong js-assessment-plan-summary"
+      <p class="assessment-decision-summary text-sm leading-normal text-pretty color-strong js-assessment-plan-summary"
         aria-live="polite" hidden></p>
       <div class="assessment-decision-actions flex gap-2">
         <?php component('button', [
@@ -332,7 +332,8 @@ $plan_form = static function () use ($form, $action, $hidden_fields, $plan_outco
         ]); ?>
       </div>
       <?php if ($form === 'decide' && $close_helper !== ''): ?>
-        <p class="assessment-decision-helper text-sm text-pretty color-muted"><?= e($close_helper); ?></p>
+        <p class="assessment-decision-helper text-sm leading-normal text-pretty
+          color-muted"><?= e($close_helper); ?></p>
       <?php endif; ?>
     </div>
     <?php component('modal', [
@@ -373,7 +374,8 @@ $tab_items = [
             ]); ?>
           </div>
           <?php if ($close_helper !== ''): ?>
-            <p class="assessment-decision-helper text-sm text-pretty color-muted"><?= e($close_helper); ?></p>
+            <p class="assessment-decision-helper text-sm leading-normal text-pretty
+              color-muted"><?= e($close_helper); ?></p>
           <?php endif; ?>
         </div>
       </form>

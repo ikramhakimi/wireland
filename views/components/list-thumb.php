@@ -49,7 +49,7 @@ $list_columns_class = $columns === 2 ? 'gap-x-5 sm:grid-cols-2' : '';
             <span class="list-thumb-name font-semibold color-strong underline-offset-4
               group-hover:underline"><?= e($item['title'] ?? ''); ?></span>
             <?php if (!empty($item['text'])): ?>
-              <span class="list-thumb-text text-pretty"><?= e($item['text']); ?></span>
+              <span class="list-thumb-text leading-normal text-pretty"><?= e($item['text']); ?></span>
             <?php endif; ?>
           </span>
         </a>

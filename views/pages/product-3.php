@@ -310,10 +310,10 @@ $render_detail = static function (array $detail): void {
           <?php endforeach; ?>
         </ul>
       <?php else: ?>
-        <p class="product-detail-text whitespace-pre-line"><?= e($detail['text']); ?></p>
+        <p class="product-detail-text leading-normal whitespace-pre-line"><?= e($detail['text']); ?></p>
       <?php endif; ?>
       <?php if (($detail['note'] ?? '') !== ''): ?>
-        <p class="product-detail-note mt-3 color-muted"><?= e($detail['note']); ?></p>
+        <p class="product-detail-note mt-3 leading-normal color-muted"><?= e($detail['note']); ?></p>
       <?php endif; ?>
     </div>
   </div>
@@ -329,7 +329,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
     </div>
     <?php if ($product === null): ?>
       <h1 id="product-title" class="product-title text-title-md font-medium color-strong">Product Not Found</h1>
-      <p class="product-message mt-4">This product is not available. Please return to the home page.</p>
+      <p class="product-message mt-4 leading-normal">This product is not available. Please return to the home page.</p>
       <?php http_response_code(404); ?>
     <?php else: ?>
       <div class="product-layout grid gap-10
@@ -487,7 +487,8 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
                       </ul>
                     </div>
                   </div>
-                  <p class="product-suitability-note mt-4 color-muted bg-surface-muted py-3 px-5 rounded-control">
+                  <p class="product-suitability-note mt-4 leading-normal color-muted bg-surface-muted py-3 px-5
+                    rounded-control">
                     Not sure what suits your scalp?
                     <a href="<?= e(asset_url('assessment/')); ?>"
                       class="product-suitability-link link font-medium">Start Free Assessment</a>
@@ -610,7 +611,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
               <p class="product-duo-title font-medium color-strong">
                 Save <?= e(store_money((int) round($duo_saving * 100))); ?> with the <?= e($duo_product['name']); ?>
               </p>
-              <p class="product-duo-text mt-1 color-muted">
+              <p class="product-duo-text mt-1 leading-normal color-muted">
                 Shampoo and conditioner together for <?= e(store_money((int) round($duo_product['price'] * 100))); ?>,
                 instead of <?= e(store_money((int) round($duo_separate * 100))); ?> bought separately.
               </p>

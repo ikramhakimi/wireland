@@ -99,7 +99,7 @@ $hero_marquee = [
                 </span>
               </div>
             </div>
-            <figcaption class="result-caption">
+            <figcaption class="result-caption leading-normal">
               <span class="result-concern block font-medium color-strong"><?= e($data['concern']); ?></span>
               <span class="result-name block text-xs color-muted"><?= e($data['name']); ?></span>
             </figcaption>
@@ -110,7 +110,8 @@ $hero_marquee = [
         ?>
         <figure class="review flex flex-col justify-between gap-6 w-72 p-5
           rounded-panel bg-surface-muted"<?= $hidden; ?>>
-          <blockquote class="review-quote text-base text-pretty color-strong">“<?= e($data['quote']); ?>”</blockquote>
+          <blockquote class="review-quote text-base leading-normal text-pretty
+            color-strong">“<?= e($data['quote']); ?>”</blockquote>
           <figcaption class="review-author flex items-center gap-3">
             <?php component('thumbnail', ['type' => 'avatar', 'size' => '32', 'class' => 'review-image shrink-0']); ?>
             <span class="review-author-text flex flex-col">
@@ -133,7 +134,7 @@ $hero_marquee = [
         <h1 id="home-hero-5-title" class="hero-title mt-8 text-title-lg font-semibold text-balance color-strong">
           <?= e($hero_title); ?>
         </h1>
-        <p class="hero-subtitle mt-4 text-base text-pretty color-muted"><?= e($hero_eyebrow); ?></p>
+        <p class="hero-subtitle mt-4 text-base leading-normal text-pretty color-muted"><?= e($hero_eyebrow); ?></p>
         <div class="hero-actions flex flex-wrap gap-2 mt-6">
           <?php component('button', $hero_action); ?>
           <?php component('button', $hero_action_shop); ?>
@@ -174,7 +175,7 @@ $hero_marquee = [
     </div>
   </div>
   <?php component('marquee', $hero_marquee); ?>
-  <p class="hero-disclaimer container mt-4 color-muted">
+  <p class="hero-disclaimer container mt-4 leading-normal color-muted">
     Individual results vary. Photos shared with client consent.
   </p>
 </section>

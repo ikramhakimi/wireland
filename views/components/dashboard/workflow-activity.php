@@ -25,7 +25,7 @@
             <?php else: ?>
               <span class="activity-time w-20 shrink-0 color-muted" aria-hidden="true">–</span>
             <?php endif; ?>
-            <p class="activity-text min-w-0 flex-1 color-default">
+            <p class="activity-text min-w-0 flex-1 leading-normal color-default">
               <?= e($event['before']); ?><a class="activity-client link link-subtle font-medium"
                 href="<?= e($event['client']['href']); ?>"><?= e($event['client']['name']); ?></a><?= e($event['after']); ?>
             </p>

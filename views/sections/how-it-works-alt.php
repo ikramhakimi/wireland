@@ -103,7 +103,7 @@ $treatment_items = [
                         aria-hidden="true"></span>
                     </li>
                   </ul>
-                  <p class="assessment-note mt-auto pt-3 text-[10px] color-muted">
+                  <p class="assessment-note mt-auto pt-3 text-[10px] leading-normal color-muted">
                     Your answers help guide your doctor.
                   </p>
                 </div>
@@ -219,7 +219,8 @@ $treatment_items = [
                       <span class="delivery-stage-label">Delivered</span>
                     </li>
                   </ol>
-                  <p class="delivery-note mt-auto pt-3 text-[10px] color-muted border-t border-line-subtle">
+                  <p class="delivery-note mt-auto pt-3 text-[10px] leading-normal color-muted border-t
+                    border-line-subtle">
                     Your treatment is on the way to your door.
                   </p>
                 </div>
@@ -263,7 +264,7 @@ $treatment_items = [
                       Great! Let me know if you have any questions along the way.
                     </li>
                   </ol>
-                  <p class="chat-note mt-auto pt-3 text-[10px] color-muted border-t border-line-subtle">
+                  <p class="chat-note mt-auto pt-3 text-[10px] leading-normal color-muted border-t border-line-subtle">
                     Support throughout your treatment.
                   </p>
                 </div>

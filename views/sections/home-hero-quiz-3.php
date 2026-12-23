@@ -267,11 +267,12 @@ $hq3_continue     = [
               tabindex="-1">
               Let a doctor take a look
             </h2>
-            <p class="hq-result-reply mt-3 text-pretty color-default js-component-hq3-reply"><?= e($hq3_reply); ?></p>
+            <p class="hq-result-reply mt-3 leading-normal text-pretty color-default
+              js-component-hq3-reply"><?= e($hq3_reply); ?></p>
 
             <div class="hq-result-answers flex items-start gap-3 mt-6 p-4 rounded-control bg-surface">
               <?php svg('check-line', 'hq-result-answers-icon shrink-0 size-5 mt-px color-strong'); ?>
-              <p class="hq-result-answers-text flex-1 min-w-0">
+              <p class="hq-result-answers-text flex-1 min-w-0 leading-normal">
                 <span class="block font-medium color-strong js-component-hq3-answers"></span>
                 <span class="block color-muted">Saved for your assessment.</span>
               </p>
@@ -288,7 +289,7 @@ $hq3_continue     = [
             <?php component('hero-quiz/kit-strip', $hq3_strip_config); ?>
 
             <div class="hq-result-footer flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 mt-8">
-              <p class="hq-result-disclaimer color-muted">This is not a diagnosis.</p>
+              <p class="hq-result-disclaimer leading-normal color-muted">This is not a diagnosis.</p>
               <button type="button" class="<?= $hq3_link; ?> js-component-hq3-restart">Start again</button>
             </div>
           </div>

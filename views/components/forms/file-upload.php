@@ -86,7 +86,8 @@ $remove_button = [
         class="uploader-spacer col-start-1 row-start-1 invisible pointer-events-none js-component-file-upload-spacer"></ul>
       <div class="uploader-prompt col-start-1 row-start-1 flex flex-col items-center justify-center gap-3 p-5
         rounded-control border border-dashed border-line-strong">
-        <p class="uploader-message text-xs color-muted">No files selected. Drop files here or choose below.</p>
+        <p class="uploader-message text-xs leading-normal
+          color-muted">No files selected. Drop files here or choose below.</p>
         <div class="uploader-empty-action js-component-file-upload-empty-action"></div>
       </div>
     </div>

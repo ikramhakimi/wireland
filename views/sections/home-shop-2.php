@@ -172,7 +172,7 @@ $assessment_avatar = [
         <h2 class="assessment-title mt-7 mb-3 text-title-sm font-medium tracking-tighter">
           Good care starts<br>with one question.
         </h2>
-        <p class="assessment-description max-w-80 color-invert-muted">
+        <p class="assessment-description max-w-80 leading-normal color-invert-muted">
           A quick question to help us understand where you’re starting.
         </p>
         <div class="assessment-panels grid mt-6">
@@ -232,7 +232,7 @@ $assessment_avatar = [
             </div>
           </div>
         </div>
-        <p class="card-note mt-auto pt-5 color-invert-muted">
+        <p class="card-note mt-auto pt-5 leading-normal color-invert-muted">
           A starting point, not a diagnosis. No personal details needed.
         </p>
       </article>
@@ -267,7 +267,7 @@ $assessment_avatar = [
       <h3 class="headline-title font-semibold text-center color-strong text-2xl sm:text-4xl text-pretty">
         Everything that comes with your treatment
       </h3>
-      <p class="support-intro mt-5 text-center">Along with medication, if eligible, you get:</p>
+      <p class="support-intro mt-5 leading-normal text-center">Along with medication, if eligible, you get:</p>
       <ul class="support-benefits space-y-2 mt-5">
         <?php foreach ($support_benefits as $benefit): ?>
           <li class="support-benefit flex-split px-6 py-4 rounded-surface bg-surface-muted">

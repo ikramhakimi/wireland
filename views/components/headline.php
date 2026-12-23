@@ -38,7 +38,7 @@ $alignment_class = $alignment_classes[$alignment] ?? '';
     <h2 class="headline-title font-semibold color-strong <?= e($title_class); ?> text-pretty sm:max-w-2xl"><?= e($title); ?></h2>
   <?php endif; ?>
   <?php if ($subtitle !== ''): ?>
-    <div class="headline-subtitle text-pretty mt-4 sm:max-w-3xl"><?= e($subtitle); ?></div>
+    <div class="headline-subtitle leading-normal text-pretty mt-4 sm:max-w-3xl"><?= e($subtitle); ?></div>
   <?php endif; ?>
   <?php if ($actions !== []): ?>
     <div class="headline-action inline-flex items-center gap-2 mt-5">

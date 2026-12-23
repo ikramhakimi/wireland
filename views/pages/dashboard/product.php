@@ -91,7 +91,7 @@ $detail_value = static function (string $key) use ($product, $detail_values): vo
     <?php else: ?>
       <div class="product-description grid gap-4">
         <?php foreach ($paragraphs as $paragraph): ?>
-          <p class="product-paragraph"><?= e($paragraph); ?></p>
+          <p class="product-paragraph leading-normal"><?= e($paragraph); ?></p>
         <?php endforeach; ?>
       </div>
     <?php endif; ?>

@@ -89,7 +89,7 @@ $gate_privacy_note = 'Your answers stay private, are seen only by our clinical t
         <h1 id="quiz-gate-title" class="quiz-gate-title text-title-md font-semibold text-pretty color-strong">
           Send your answers to our doctor
         </h1>
-        <p class="quiz-gate-description mt-2 text-base text-pretty color-default">
+        <p class="quiz-gate-description mt-2 text-base leading-normal text-pretty color-default">
           Create a free account. A doctor will review your answers and reply within 24 hours.
         </p>
       </div>
@@ -112,7 +112,7 @@ $gate_privacy_note = 'Your answers stay private, are seen only by our clinical t
         Already have an account?
         <a href="<?= asset_url('login'); ?>" class="link font-medium">Log In</a>
       </p>
-      <p class="quiz-gate-privacy mt-6 pt-5 text-pretty border-t border-line color-muted">
+      <p class="quiz-gate-privacy mt-6 pt-5 leading-normal text-pretty border-t border-line color-muted">
         <?= e($gate_privacy_note); ?>
       </p>
     </section>

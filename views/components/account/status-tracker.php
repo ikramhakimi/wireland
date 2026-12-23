@@ -86,7 +86,7 @@ $look_attrs = static fn (string $look): string => $look === '' || $reply_for ===
       </li>
     <?php endforeach; ?>
   </ol>
-  <p class="account-tracker-summary flex flex-wrap items-center gap-x-1.5 mt-2.5 text-xs sm:hidden"
+  <p class="account-tracker-summary flex flex-wrap items-center gap-x-1.5 mt-2.5 text-xs leading-normal sm:hidden"
     aria-hidden="true">
     <span class="color-muted">Step <?= $active + 1; ?> of <?= $stage_count; ?> ·</span>
     <span class="font-semibold color-strong"><?= e($stages[$active]['label']); ?></span>

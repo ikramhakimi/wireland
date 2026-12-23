@@ -158,7 +158,8 @@ $preview_section = [
         <?= e($shop_url); ?><span class="js-component-categories-preview-slug"></span>/
       </p>
       <p class="category-preview-title font-medium color-strong wrap-anywhere js-component-categories-preview-title"></p>
-      <p class="category-preview-description text-base color-muted js-component-categories-preview-description"></p>
+      <p class="category-preview-description text-base leading-normal color-muted
+        js-component-categories-preview-description"></p>
       <p class="category-preview-status text-base color-muted js-component-categories-preview-status"></p>
     </div>
     <?php

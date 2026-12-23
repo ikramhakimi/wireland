@@ -43,7 +43,7 @@ $menu_drawer = [
     <div class="quiz-menu-actions flex flex-col gap-3 pb-[env(safe-area-inset-bottom)]">
       <?php component('button', $support_button); ?>
       <?php component('button', $exit_button); ?>
-      <p class="quiz-menu-note text-center color-muted">Exiting clears your answers.</p>
+      <p class="quiz-menu-note leading-normal text-center color-muted">Exiting clears your answers.</p>
     </div>
     <?php
   },

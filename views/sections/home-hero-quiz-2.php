@@ -157,8 +157,8 @@ $hq_kit_config = [
             Here's where to start.
           </h2>
           <?php component('hero-quiz/summary', ['hook' => 'hq']); ?>
-          <p class="hc-done-text mt-2 text-pretty color-default js-component-hq-reply"></p>
-          <p class="hc-disclaimer mt-1 color-default">
+          <p class="hc-done-text mt-2 leading-normal text-pretty color-default js-component-hq-reply"></p>
+          <p class="hc-disclaimer mt-1 leading-normal color-default">
             This is not a diagnosis. Only a doctor can recommend treatment.
           </p>
           <div class="hc-kit-doctor flex flex-wrap items-center gap-x-3 gap-y-1 pt-5">

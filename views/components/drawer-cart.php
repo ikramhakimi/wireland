@@ -121,7 +121,7 @@ $checkout_button = [
             </div>
             <template class="cart-item-undo-template js-component-cart-undo-template">
               <li class="cart-item-notice flex-split gap-4 py-5">
-                <p class="cart-item-notice-text color-muted" role="status">
+                <p class="cart-item-notice-text leading-normal color-muted" role="status">
                   <?= e($item['name']); ?> removed from your cart.
                 </p>
                 <button type="button"

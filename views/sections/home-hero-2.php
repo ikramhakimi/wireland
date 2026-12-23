@@ -67,7 +67,7 @@ $plan_card = [
 
     <div class="plan-note mt-5 pt-5 border-t border-dashed border-line">
       <h3 class="plan-note-title text-xs font-semibold uppercase tracking-wide color-muted">What I noticed</h3>
-      <p class="plan-note-text mt-2 text-pretty">
+      <p class="plan-note-text mt-2 leading-normal text-pretty">
         Your answers suggest gradual thinning at the crown over the past year. A gentle daily routine is a
         good place to start, and there is one prescription option we can discuss.
       </p>
@@ -97,7 +97,7 @@ $plan_card = [
         <?php component('badge', ['label' => 'Rx Required', 'tone' => 'attention']); ?>
       </div>
       <p class="plan-rx-name mt-3 font-medium color-strong"><?= e($plan_rx['name']); ?></p>
-      <p class="plan-rx-text mt-1 color-muted text-pretty">
+      <p class="plan-rx-text mt-1 leading-normal color-muted text-pretty">
         Only prescribed if suitable after your review. We will explain how it works and possible side effects first.
       </p>
     </div>
@@ -112,7 +112,7 @@ $plan_card = [
         <h1 class="hero-title text-title-lg font-semibold color-strong text-balance">
           This is what a doctor sends back.
         </h1>
-        <p class="hero-subtitle mt-4 text-pretty sm:max-w-lg">
+        <p class="hero-subtitle mt-4 leading-normal text-pretty sm:max-w-lg">
           Answer a few questions about your hair. A registered doctor reviews them and writes a plan like this
           one, and tells you honestly when medication is not the answer.
         </p>
@@ -129,11 +129,11 @@ $plan_card = [
               <span class="stat-value shrink-0 min-w-14 text-title-sm font-semibold color-strong tabular-nums sm:min-w-0">
                 <?= e($stat['value']); ?>
               </span>
-              <span class="stat-label text-xs color-muted text-pretty"><?= e($stat['label']); ?></span>
+              <span class="stat-label text-xs leading-normal color-muted text-pretty"><?= e($stat['label']); ?></span>
             </li>
           <?php endforeach; ?>
         </ul>
-        <p class="hero-disclaimer mt-4 color-muted text-pretty">
+        <p class="hero-disclaimer mt-4 leading-normal color-muted text-pretty">
           Free to start. You only pay for products you choose to buy.
         </p>
       </div>

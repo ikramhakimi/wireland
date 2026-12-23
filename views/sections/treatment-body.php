@@ -18,7 +18,7 @@ $block_class = 'body-block py-10 border-t border-line-strong first:pt-0 first:bo
       <?php if (!empty($blocks['suitability'])): $block = $blocks['suitability']; ?>
         <div id="suitability" class="<?= $block_class; ?>">
           <h2 class="block-title text-2xl capitalize font-semibold color-strong"><?= e($block['title']); ?></h2>
-          <p class="block-body mt-3 text-pretty lg:pr-30"><?= e($block['body'] ?? ''); ?></p>
+          <p class="block-body mt-3 leading-normal text-pretty lg:pr-30"><?= e($block['body'] ?? ''); ?></p>
           <div class="suitability-groups grid gap-8 mt-6">
             <div class="suitability-group">
               <h3 class="group-title text-base font-semibold color-strong">Recommended For</h3>
@@ -43,7 +43,7 @@ $block_class = 'body-block py-10 border-t border-line-strong first:pt-0 first:bo
       <?php if (!empty($blocks['benefits'])): $block = $blocks['benefits']; ?>
         <div id="benefits" class="<?= $block_class; ?>">
           <h2 class="block-title text-2xl capitalize font-semibold color-strong"><?= e($block['title']); ?></h2>
-          <p class="block-body mt-3 text-pretty lg:pr-30"><?= e($block['body'] ?? ''); ?></p>
+          <p class="block-body mt-3 leading-normal text-pretty lg:pr-30"><?= e($block['body'] ?? ''); ?></p>
           <ul class="group-list grid mt-6 divide-y divide-dashed divide-line">
             <?php foreach ($block['items'] ?? [] as $item): ?>
               <li class="flex gap-4 py-3">
@@ -104,14 +104,14 @@ $block_class = 'body-block py-10 border-t border-line-strong first:pt-0 first:bo
               ]])); ?>
             <?php endforeach; ?>
           </div>
-          <?php if (!empty($block['note'])): ?><p class="results-note color-muted"><?= e($block['note']); ?></p><?php endif; ?>
+          <?php if (!empty($block['note'])): ?><p class="results-note leading-normal color-muted"><?= e($block['note']); ?></p><?php endif; ?>
         </div>
       <?php endif; ?>
 
       <?php if (!empty($blocks['risks'])): $block = $blocks['risks']; ?>
         <div id="risks" class="<?= $block_class; ?>">
           <h2 class="block-title text-2xl font-semibold color-strong"><?= e($block['title']); ?></h2>
-          <p class="block-body mt-3 text-pretty lg:pr-30"><?= e($block['body'] ?? ''); ?></p>
+          <p class="block-body mt-3 leading-normal text-pretty lg:pr-30"><?= e($block['body'] ?? ''); ?></p>
           <div class="risks-groups grid gap-8 mt-6">
             <?php foreach ([
               ['label' => 'Common',      'items' => $block['common'] ?? [], 'icon' => 'information-line'],
@@ -133,7 +133,7 @@ $block_class = 'body-block py-10 border-t border-line-strong first:pt-0 first:bo
       <?php if (!empty($blocks['doctors'])): $block = $blocks['doctors']; ?>
         <div id="doctors" class="<?= $block_class; ?>">
           <h2 class="block-title text-2xl capitalize font-semibold color-strong"><?= e($block['title']); ?></h2>
-          <p class="block-body mt-3 text-pretty lg:pr-30"><?= e($block['body'] ?? ''); ?></p>
+          <p class="block-body mt-3 leading-normal text-pretty lg:pr-30"><?= e($block['body'] ?? ''); ?></p>
           <ul class="doctors-list grid mt-6 divide-y divide-dashed divide-line">
             <?php foreach ($block['items'] ?? [] as $doctor): ?>
               <li class="doctor-item flex gap-4 py-4">
@@ -152,7 +152,7 @@ $block_class = 'body-block py-10 border-t border-line-strong first:pt-0 first:bo
       <?php if (!empty($blocks['pricing'])): $block = $blocks['pricing']; ?>
         <div id="pricing" class="<?= $block_class; ?> scroll-mt-6">
           <h2 class="block-title text-2xl capitalize font-semibold color-strong"><?= e($block['title']); ?></h2>
-          <p class="block-body mt-3 text-pretty lg:pr-30"><?= e($block['body'] ?? ''); ?></p>
+          <p class="block-body mt-3 leading-normal text-pretty lg:pr-30"><?= e($block['body'] ?? ''); ?></p>
           <?php if (!empty($block['tiers'])): ?>
             <dl class="pricing-tiers bg-surface-muted rounded-panel px-5 py-3 grid mt-6 divide-y divide-dashed
               divide-line-strong">
@@ -181,7 +181,7 @@ $block_class = 'body-block py-10 border-t border-line-strong first:pt-0 first:bo
             </ul>
           <?php endif; ?>
           <?php if (!empty($block['note'])): ?>
-            <p class="pricing-note mt-6 text-pretty color-muted"><?= e($block['note']); ?></p>
+            <p class="pricing-note mt-6 leading-normal text-pretty color-muted"><?= e($block['note']); ?></p>
           <?php endif; ?>
           <?php if (!empty($block['actions'])): ?>
             <div class="pricing-actions flex flex-col gap-2 mt-6 sm:flex-row">
@@ -241,7 +241,7 @@ $block_class = 'body-block py-10 border-t border-line-strong first:pt-0 first:bo
           <?php endforeach; ?>
         </div>
         <?php if (!empty($summary['note'])): ?>
-          <p class="summary-note mt-4 text-pretty color-muted"><?= e($summary['note']); ?></p>
+          <p class="summary-note mt-4 leading-normal text-pretty color-muted"><?= e($summary['note']); ?></p>
         <?php endif; ?>
       </div>
     </aside>

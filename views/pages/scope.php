@@ -279,7 +279,7 @@ $scope_page_exists = static function (string $path): bool {
         <div class="mt-6 grid gap-8 sm:grid-cols-2">
           <div>
             <h3 class="text-lg font-semibold color-strong">Product Design</h3>
-            <p class="mt-2 text-pretty color-default">
+            <p class="mt-2 leading-normal text-pretty color-default">
               Bringing ideas into focus. From wireframes to interactive prototypes, shaping how a product feels and flows.
             </p>
             <p class="mt-3 color-default">Wireframing · Prototyping</p>
@@ -287,7 +287,7 @@ $scope_page_exists = static function (string $path): bool {
 
           <div>
             <h3 class="text-lg font-semibold color-strong">Design Systems</h3>
-            <p class="mt-2 text-pretty color-default">
+            <p class="mt-2 leading-normal text-pretty color-default">
               Creating a shared design language. Thoughtful, reusable components that keep every experience consistent.
             </p>
             <p class="mt-3 color-default">Design Systems · Figma · Sketch</p>
@@ -295,7 +295,7 @@ $scope_page_exists = static function (string $path): bool {
 
           <div>
             <h3 class="text-lg font-semibold color-strong">Frontend Development</h3>
-            <p class="mt-2 text-pretty color-default">
+            <p class="mt-2 leading-normal text-pretty color-default">
               Bringing design to the browser. Building responsive interfaces with care for structure, style, and interaction.
             </p>
             <p class="mt-3 color-default">HTML · CSS · JavaScript</p>
@@ -303,7 +303,7 @@ $scope_page_exists = static function (string $path): bool {
 
           <div>
             <h3 class="text-lg font-semibold color-strong">Version Control</h3>
-            <p class="mt-2 text-pretty color-default">
+            <p class="mt-2 leading-normal text-pretty color-default">
               Keeping progress clear. Tracking changes and collaborating through each iteration.
             </p>
             <p class="mt-3 color-default">Git</p>

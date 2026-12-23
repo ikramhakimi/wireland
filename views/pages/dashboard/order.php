@@ -75,7 +75,8 @@ if ($order !== null) {
     'content' => static function () use ($order_state, $client_id, $client, $ship_to): void {
       if ($ship_to === []) {
         ?>
-        <p class="order-ship-to-empty text-base text-pretty color-muted">No delivery address recorded.</p>
+        <p class="order-ship-to-empty text-base leading-normal text-pretty
+          color-muted">No delivery address recorded.</p>
         <?php
         return;
       }
@@ -272,7 +273,8 @@ if ($order !== null) {
           </div>
           <div class="order-update-actions grid gap-2">
             <?php if ($delivery_form['action'] === 'deliver'): ?>
-              <p class="order-update-note text-base color-muted">Opens the first follow-up for each item.</p>
+              <p class="order-update-note text-base leading-normal
+                color-muted">Opens the first follow-up for each item.</p>
             <?php endif; ?>
             <?php component('button', $delivery_form['button']); ?>
           </div>
@@ -335,7 +337,8 @@ if ($order !== null) {
                     ]); ?>
                     <?php if ($attempt['note'] !== ''): ?>
                       <p class="order-attempt-label mt-4 text-base color-muted">Note</p>
-                      <p class="order-attempt-note mt-1 text-base color-strong whitespace-pre-line wrap-anywhere">
+                      <p class="order-attempt-note mt-1 text-base leading-normal color-strong whitespace-pre-line
+                        wrap-anywhere">
                         <?= e($attempt['note']); ?>
                       </p>
                     <?php endif; ?>
@@ -411,7 +414,7 @@ if ($order !== null) {
         'title'   => 'Mark ' . $order_id . ' as delivered?',
         'content' => static function (): void {
           ?>
-          <p class="order-confirm-note">This delivery update cannot be undone.</p>
+          <p class="order-confirm-note leading-normal">This delivery update cannot be undone.</p>
           <?php
         },
         'actions' => static function () use ($delivery_form): void {

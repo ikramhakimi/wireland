@@ -71,7 +71,7 @@ if ($questions === []) {
   </p>
 
   <?php if ($hint !== ''): ?>
-    <p class="assessment-story-hint text-sm text-pretty color-muted"><?= e($hint); ?></p>
+    <p class="assessment-story-hint text-sm leading-normal text-pretty color-muted"><?= e($hint); ?></p>
   <?php endif; ?>
 
   <?php foreach ($flagged as $item): ?>

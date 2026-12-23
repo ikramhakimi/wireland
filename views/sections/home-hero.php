@@ -16,7 +16,7 @@ $hero_headline = [
 <section class="section js-component-home-hero">
   <div class="container">
     <?php component('headline', $hero_headline); ?>
-    <div class="color-muted text-xs mt-5 sm:text-center text-pretty">
+    <div class="color-muted text-xs leading-normal mt-5 sm:text-center text-pretty">
       Answer a few questions and share photos for an initial review.<br>
       No obligation · Your photos stay private
     </div>

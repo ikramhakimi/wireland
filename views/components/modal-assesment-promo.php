@@ -51,7 +51,7 @@ $hair_loss_options = [
       </div>
     </fieldset>
     <p aria-live="polite" aria-atomic="true"
-      class="mt-4 flex min-h-14 items-center rounded-surface border border-line bg-surface-subtle px-4
+      class="mt-4 flex min-h-14 items-center leading-normal rounded-surface border border-line bg-surface-subtle px-4
         color-muted js-component-modal-assesment-promo-summary">
       Please select an option above first
     </p>

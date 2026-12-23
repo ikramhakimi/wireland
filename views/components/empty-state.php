@@ -30,7 +30,8 @@ if ($title === '') {
     <?= e($title); ?>
   </h2>
   <?php if ($text !== ''): ?>
-    <p class="empty-state-text max-w-md mx-auto mt-2 text-sm text-pretty color-default"><?= e($text); ?></p>
+    <p class="empty-state-text max-w-md mx-auto mt-2 text-sm leading-normal text-pretty
+      color-default"><?= e($text); ?></p>
   <?php endif; ?>
   <?php if ($actions !== []): ?>
     <div class="empty-state-actions flex flex-col justify-center gap-3 mt-6 sm:flex-row">

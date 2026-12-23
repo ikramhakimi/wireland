@@ -46,12 +46,12 @@ $reply_id = $current['id'] ?? '';
       <h2 id="account-status-title" class="account-status-title text-title-sm font-semibold text-pretty
         color-strong"><?= e($section['title']); ?></h2>
       <?php if (isset($section['sent'])): ?>
-        <p class="account-status-text mt-2 max-w-lg text-pretty color-default"
+        <p class="account-status-text mt-2 max-w-lg leading-normal text-pretty color-default"
           data-reply-for="<?= e($reply_id); ?>" data-reply-show="open"><?= e($section['text']); ?></p>
-        <p class="account-status-text mt-2 max-w-lg text-pretty color-default"
+        <p class="account-status-text mt-2 max-w-lg leading-normal text-pretty color-default"
           data-reply-for="<?= e($reply_id); ?>" data-reply-show="sent" hidden><?= e($section['sent']); ?></p>
       <?php else: ?>
-        <p class="account-status-text mt-2 max-w-lg text-pretty color-default">
+        <p class="account-status-text mt-2 max-w-lg leading-normal text-pretty color-default">
           <?= e($section['text']); ?>
         </p>
       <?php endif; ?>
@@ -88,7 +88,7 @@ $reply_id = $current['id'] ?? '';
       <?php component('progress', $supply_progress); ?>
       <div class="account-checkins">
         <h3 class="account-checkins-title font-semibold color-strong">Your check-ins</h3>
-        <p class="account-checkins-text mt-1 text-pretty color-muted">
+        <p class="account-checkins-text mt-1 leading-normal text-pretty color-muted">
           Your doctor checks your progress and adjusts your plan if needed.
         </p>
         <?php component('timeline', [
@@ -124,7 +124,7 @@ $reply_id = $current['id'] ?? '';
       <?php component('alert', $plan_changes_alert); ?>
       <div class="account-checkins">
         <h3 class="account-checkins-title font-semibold color-strong">Your check-ins</h3>
-        <p class="account-checkins-text mt-1 text-pretty color-muted">
+        <p class="account-checkins-text mt-1 leading-normal text-pretty color-muted">
           Your doctor checks your progress and adjusts your plan if needed.
         </p>
         <?php component('timeline', [

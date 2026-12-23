@@ -99,7 +99,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
     <?php endif; ?>
     <?php if ($store_lines === []): ?>
       <div class="cart-empty grid justify-items-start gap-5 mt-10">
-        <p class="cart-empty-message">Your cart is empty. Explore a product to get started.</p>
+        <p class="cart-empty-message leading-normal">Your cart is empty. Explore a product to get started.</p>
         <?php component('button', $continue_button); ?>
       </div>
     <?php else: ?>
@@ -144,7 +144,8 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
                 'title'       => 'Remove this item?',
                 'description' => $item['name'] . ' will be removed from your cart.',
                 'content'     => static function (): void {
-                  echo '<p class="cart-remove-note">You can add it again any time from the product page.</p>';
+                  echo '<p class="cart-remove-note
+                    leading-normal">You can add it again any time from the product page.</p>';
                 },
                 'actions'     => static function () use ($remove_form): void {
                   component('button', [
@@ -192,7 +193,8 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
                     <?php endforeach; ?>
                   </ul>
                   <?php if (($item['short_description'] ?? '') !== ''): ?>
-                    <p class="cart-item-description mt-3 color-muted"><?= e($item['short_description']); ?></p>
+                    <p class="cart-item-description mt-3 leading-normal
+                      color-muted"><?= e($item['short_description']); ?></p>
                   <?php endif; ?>
                   <div class="cart-item-footer flex flex-wrap items-center gap-x-4 gap-y-3 mt-4">
                     <form method="post" class="cart-controls js-component-cart-autosubmit">
@@ -246,7 +248,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
             <div class="cart-follow-up flex items-start gap-5 mt-8">
               <div class="cart-follow-up-content min-w-0">
                 <p class="cart-follow-up-title font-medium color-strong"><?= e($cart_follow_up['title']); ?></p>
-                <p class="cart-follow-up-text mt-1 color-muted"><?= e($cart_follow_up['text']); ?></p>
+                <p class="cart-follow-up-text mt-1 leading-normal color-muted"><?= e($cart_follow_up['text']); ?></p>
               </div>
               <div class="cart-follow-up-badge flex-center size-12 shrink-0 aspect-square rounded-panel bg-tone-200">
                 <?php svg($cart_follow_up['icon'], 'cart-follow-up-icon size-5 shrink-0 color-muted'); ?>

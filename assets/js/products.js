@@ -419,7 +419,7 @@
           content.className = 'product-description grid gap-4';
           paragraphs.forEach((text) => {
             const paragraph = document.createElement('p');
-            paragraph.className = 'product-paragraph';
+            paragraph.className = 'product-paragraph leading-normal';
             paragraph.textContent = text;
             content.append(paragraph);
           });

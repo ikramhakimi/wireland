@@ -57,18 +57,19 @@ $render_bubbles = static function (array $questions): void {
     $abouts = array_values(array_filter((array) ($question['about'] ?? [])));
     if ($abouts !== []) {
       ?>
-      <p class="account-thread-about mt-1 text-xs text-pretty color-muted">
+      <p class="account-thread-about mt-1 text-xs leading-normal text-pretty color-muted">
         <?= e((count($abouts) === 1 ? 'About your answer: ' : 'About your answers: ') . implode('; ', $abouts)); ?>
       </p>
       <?php
     }
     ?>
-    <p class="account-thread-bubble mt-1 px-4 py-3 rounded-surface rounded-tl-inset bg-surface-muted
+    <p class="account-thread-bubble mt-1 px-4 py-3 leading-normal rounded-surface rounded-tl-inset bg-surface-muted
       text-pretty whitespace-pre-line color-strong"><?= e($question['text']); ?></p>
     <?php
     if (!empty($question['photo'])) {
       ?>
-      <p class="account-thread-photo mt-1 text-xs text-pretty color-muted">Please add a photo when you reply.</p>
+      <p class="account-thread-photo mt-1 text-xs leading-normal text-pretty
+        color-muted">Please add a photo when you reply.</p>
       <?php
     }
   }
@@ -94,7 +95,8 @@ $render_round = static function (array $round) use ($doctor, $render_bubbles): v
           <span class="font-medium color-strong">You</span> · <?= e($round['replied_at'] ?? ''); ?>
         </p>
         <?php if (($round['reply'] ?? '') !== ''): ?>
-          <p class="account-thread-bubble mt-1 px-4 py-3 rounded-surface rounded-tr-inset bg-surface-inverse
+          <p class="account-thread-bubble mt-1 px-4 py-3 leading-normal rounded-surface rounded-tr-inset
+            bg-surface-inverse
             text-pretty whitespace-pre-line color-invert-strong"><?= e($round['reply']); ?></p>
         <?php endif; ?>
         <?php if ($photos > 0): ?>
@@ -140,7 +142,8 @@ $render_round = static function (array $round) use ($doctor, $render_bubbles): v
         </p>
         <ul class="account-thread-images flex flex-wrap justify-end gap-2 mt-1 js-account-reply-images"
           role="list" hidden></ul>
-        <p class="account-thread-bubble mt-1 px-4 py-3 rounded-surface rounded-tr-inset bg-surface-inverse
+        <p class="account-thread-bubble mt-1 px-4 py-3 leading-normal rounded-surface rounded-tr-inset
+          bg-surface-inverse
           text-pretty whitespace-pre-line color-invert-strong js-account-reply-text" hidden></p>
       </div>
     </li>
@@ -153,7 +156,7 @@ $render_round = static function (array $round) use ($doctor, $render_bubbles): v
       <?php component('button', $reply_link); ?>
     <?php endif; ?>
   </div>
-  <p class="account-thread-sent mt-5 text-pretty color-muted" data-reply-for="<?= e($assessment_id); ?>"
+  <p class="account-thread-sent mt-5 leading-normal text-pretty color-muted" data-reply-for="<?= e($assessment_id); ?>"
     data-reply-show="sent" role="status" hidden>
     Reply sent and saved to your assessment. <?= e($doctor); ?> usually replies within <?= e($review_time); ?>.
     <?php if ($reply_url === ''): ?>

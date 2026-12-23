@@ -203,7 +203,7 @@ $action = [
           </p>
         <?php endif; ?>
       <?php else: ?>
-        <p class="queue-row-changes font-medium text-pretty color-strong"><?= e($item['changes']); ?></p>
+        <p class="queue-row-changes font-medium leading-normal text-pretty color-strong"><?= e($item['changes']); ?></p>
         <p class="queue-row-duration mt-0.5 text-sm color-muted"><?= e($item['duration']); ?></p>
         <?php if ($item['flags'] !== []): ?>
           <div class="queue-row-flags flex flex-wrap gap-1 mt-2">
@@ -233,7 +233,7 @@ $action = [
           <?= e($item['date_value']); ?>
         </p>
         <?php if ($item['date_hint'] !== ''): ?>
-          <p class="queue-row-hint mt-1 text-sm color-muted"><?= e($item['date_hint']); ?></p>
+          <p class="queue-row-hint mt-1 text-sm leading-normal color-muted"><?= e($item['date_hint']); ?></p>
         <?php endif; ?>
       </div>
     <?php endif; ?>

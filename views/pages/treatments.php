@@ -123,7 +123,7 @@ component('navbar');
         ]); ?>
       </div>
       <div class="intro-aside max-w-sm lg:col-span-4 lg:col-start-9 lg:justify-self-end">
-        <p class="intro-text text-pretty color-muted"><?= e($intro['text']); ?></p>
+        <p class="intro-text leading-normal text-pretty color-muted"><?= e($intro['text']); ?></p>
         <?php component('button', array_merge($intro['action'], ['class' => 'mt-6'])); ?>
       </div>
     </div>
@@ -164,7 +164,8 @@ component('navbar');
             ]); ?>
             <div class="row-body">
               <h3 class="row-title text-3xl font-semibold text-balance color-strong"><?= e($treatment['name']); ?></h3>
-              <p class="row-text max-w-md mt-3 text-pretty"><?= e($treatment['page']['intro']['subtitle']); ?></p>
+              <p class="row-text max-w-md mt-3 leading-normal
+                text-pretty"><?= e($treatment['page']['intro']['subtitle']); ?></p>
               <?php component('facts', [
                 'items'       => $treatment_facts($treatment),
                 'layout'      => 'rows',
@@ -201,7 +202,7 @@ component('navbar');
       <div class="cta-actions flex flex-col gap-2 mt-8 sm:flex-row">
         <?php foreach ($cta['actions'] as $action): ?><?php component('button', $action); ?><?php endforeach; ?>
       </div>
-      <p class="cta-note mt-6 color-muted"><?= e($cta['note']); ?></p>
+      <p class="cta-note mt-6 leading-normal color-muted"><?= e($cta['note']); ?></p>
     </div>
   </div>
 </section>

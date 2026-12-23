@@ -51,13 +51,13 @@ if ($label === '') {
 <?php if ($removable): ?>
 <button type="button" class="<?= e($chip_class); ?>" aria-label="<?= e($remove_label); ?>"
   <?php if ($value !== ''): ?>value="<?= e($value); ?>"<?php endif; ?>>
-  <span class="chip-label min-w-0 text-pretty"><?= e($label); ?></span>
+  <span class="chip-label min-w-0 leading-normal text-pretty"><?= e($label); ?></span>
   <span class="chip-icon flex-center shrink-0 size-5 rounded-full bg-tone-200" aria-hidden="true">
     <?php svg('close-line', 'size-3.5'); ?>
   </span>
 </button>
 <?php else: ?>
 <span class="<?= e($chip_class); ?>">
-  <span class="chip-label min-w-0 text-pretty"><?= e($label); ?></span>
+  <span class="chip-label min-w-0 leading-normal text-pretty"><?= e($label); ?></span>
 </span>
 <?php endif; ?>

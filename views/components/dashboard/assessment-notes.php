@@ -37,7 +37,7 @@ $note_field = [
           <p class="assessment-note-meta text-sm color-muted">
             <?= e(assessment_label_date($note['on'])); ?> · <?= e($doctors[$note['by'] ?? '']['name'] ?? 'Staff'); ?>
           </p>
-          <p class="assessment-note-text mt-1 text-base text-pretty whitespace-pre-line color-default"><?= e($note['text']); ?></p>
+          <p class="assessment-note-text mt-1 text-base leading-normal text-pretty whitespace-pre-line color-default"><?= e($note['text']); ?></p>
         </li>
       <?php endforeach; ?>
     </ul>

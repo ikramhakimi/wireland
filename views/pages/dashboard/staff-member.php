@@ -106,7 +106,7 @@ $clients_card  = [
   'content'     => static function () use ($doctor_clients, $assessment_tones, $format_date): void {
     if ($doctor_clients === []) {
       ?>
-      <p class="doctor-clients-empty text-base text-pretty color-muted">
+      <p class="doctor-clients-empty text-base leading-normal text-pretty color-muted">
         No clients assigned. They appear here once their assessment is assigned to this doctor.
       </p>
       <?php
@@ -185,7 +185,7 @@ $content_card  = [
       <?php endforeach; ?>
     </ol>
     <?php if ($doctor_pages === []): ?>
-      <p class="doctor-content-empty mt-3 text-base text-pretty color-muted">
+      <p class="doctor-content-empty mt-3 text-base leading-normal text-pretty color-muted">
         Not on any treatment page yet. Add this doctor in Treatments › Doctors.
       </p>
     <?php endif; ?>

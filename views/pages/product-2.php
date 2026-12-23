@@ -194,7 +194,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
         <?php component('breadcrumbs', ['items' => $breadcrumb_items]); ?>
       </div>
       <h1 id="product-title" class="product-title text-title-md font-medium color-strong">Product Not Found</h1>
-      <p class="product-message mt-4">This product is not available. Please return to the home page.</p>
+      <p class="product-message mt-4 leading-normal">This product is not available. Please return to the home page.</p>
       <?php http_response_code(404); ?>
     </div>
   </section>
@@ -313,7 +313,8 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
           <div id="<?= e($block['id']); ?>" class="<?= $block_class; ?>">
             <h2 class="block-title text-2xl font-semibold color-strong"><?= e($block['title']); ?></h2>
             <?php if ($block['type'] === 'text'): ?>
-              <p class="block-body mt-3 text-base text-pretty whitespace-pre-line"><?= e($block['text']); ?></p>
+              <p class="block-body mt-3 text-base leading-normal text-pretty
+                whitespace-pre-line"><?= e($block['text']); ?></p>
             <?php elseif ($block['type'] === 'steps'): ?>
               <ol class="steps-list grid mt-6 divide-y divide-dashed divide-line">
                 <?php foreach ($block['items'] as $index => $item): ?>
@@ -336,7 +337,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
               </ul>
             <?php endif; ?>
             <?php if (($block['note'] ?? '') !== ''): ?>
-              <p class="block-note mt-6 text-pretty color-muted"><?= e($block['note']); ?></p>
+              <p class="block-note mt-6 leading-normal text-pretty color-muted"><?= e($block['note']); ?></p>
             <?php endif; ?>
           </div>
         <?php endforeach; ?>

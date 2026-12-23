@@ -56,7 +56,7 @@ $money       = static fn (float $amount): string => 'RM ' . number_format($amoun
       <?php endif; ?>
     </p>
     <?php if ($description !== ''): ?>
-      <p class="product-desc mt-1 color-muted"><?= e($description); ?></p>
+      <p class="product-desc mt-1 leading-normal color-muted"><?= e($description); ?></p>
     <?php endif; ?>
   </div>
 </article>

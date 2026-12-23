@@ -160,7 +160,7 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
     </div>
     <?php if ($product === null): ?>
       <h1 id="product-title" class="product-title text-title-md font-medium color-strong">Product Not Found</h1>
-      <p class="product-message mt-4">This product is not available. Please return to the home page.</p>
+      <p class="product-message mt-4 leading-normal">This product is not available. Please return to the home page.</p>
       <?php http_response_code(404); ?>
     <?php else: ?>
       <div class="product-layout grid items-start gap-10
@@ -263,7 +263,8 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
             <div class="product-follow-up flex items-start gap-5 mt-10">
               <div class="product-follow-up-content min-w-0">
                 <p class="product-follow-up-title font-medium color-strong"><?= e($product_follow_up['title']); ?></p>
-                <p class="product-follow-up-text mt-1 color-muted"><?= e($product_follow_up['text']); ?></p>
+                <p class="product-follow-up-text mt-1 leading-normal
+                  color-muted"><?= e($product_follow_up['text']); ?></p>
               </div>
               <div class="rounded-panel bg-tone-200 size-12 aspect-square flex-center">
                 <?php svg($product_follow_up['icon'], 'product-follow-up-icon size-5 shrink-0 color-muted'); ?>
@@ -297,10 +298,10 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
                       <?php endforeach; ?>
                     </ul>
                   <?php else: ?>
-                    <p class="product-detail-text whitespace-pre-line"><?= e($detail['text']); ?></p>
+                    <p class="product-detail-text leading-normal whitespace-pre-line"><?= e($detail['text']); ?></p>
                   <?php endif; ?>
                   <?php if (($detail['note'] ?? '') !== ''): ?>
-                    <p class="product-detail-note mt-3 color-muted"><?= e($detail['note']); ?></p>
+                    <p class="product-detail-note mt-3 leading-normal color-muted"><?= e($detail['note']); ?></p>
                   <?php endif; ?>
                 </div>
               </div>

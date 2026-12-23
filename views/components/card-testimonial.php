@@ -48,7 +48,8 @@ if ($total === 0) {
             <?php endfor; ?>
           </span>
         <?php endif; ?>
-        <blockquote class="testimonial-quote flex-1 mb-9 text-title-sm font-medium tracking-tighter text-pretty">
+        <blockquote class="testimonial-quote flex-1 mb-9 text-title-sm font-medium leading-normal tracking-tighter
+          text-pretty">
           <?= e($testimonial['quote'] ?? ''); ?>
         </blockquote>
         <figcaption class="testimonial-author flex items-center gap-3 mt-auto">
@@ -56,7 +57,8 @@ if ($total === 0) {
           <div class="testimonial-identity">
             <p class="testimonial-name font-medium"><?= e($testimonial['name'] ?? ''); ?></p>
             <?php if (($testimonial['detail'] ?? '') !== ''): ?>
-              <p class="testimonial-detail mt-1 text-xs color-muted"><?= e($testimonial['detail']); ?></p>
+              <p class="testimonial-detail mt-1 text-xs leading-normal
+                color-muted"><?= e($testimonial['detail']); ?></p>
             <?php endif; ?>
           </div>
         </figcaption>

@@ -118,7 +118,7 @@ $summary_field = [
         Prescription
       </h3>
       <?php if ($prescription === null): ?>
-        <p class="queue-record-prescription-empty mt-3 text-base text-pretty color-muted">
+        <p class="queue-record-prescription-empty mt-3 text-base leading-normal text-pretty color-muted">
           No prescription on record for this product.
         </p>
       <?php else: ?>
@@ -135,7 +135,7 @@ $summary_field = [
                 <span class="font-medium color-strong">
                   <?= e($prescription['products'][$rx_item['product_id']]['name'] ?? $rx_item['product_id']); ?>
                 </span>
-                <span class="block mt-0.5 text-sm text-pretty color-muted">
+                <span class="block mt-0.5 text-sm leading-normal text-pretty color-muted">
                   <?= e($rx_item['dosage'] . ' ' . $rx_item['supply_days'] . ' days per order.'); ?>
                 </span>
               </li>
@@ -183,10 +183,10 @@ $summary_field = [
               <span><?= e(follow_up_label_date($entry['done_on'])); ?> · <?= e($entry['done_by']); ?></span>
             </p>
             <?php if ($entry['note'] !== ''): ?>
-              <p class="queue-record-history-note mt-2 text-base text-pretty whitespace-pre-line color-default"><?= e($entry['note']); ?></p>
+              <p class="queue-record-history-note mt-2 text-base leading-normal text-pretty whitespace-pre-line color-default"><?= e($entry['note']); ?></p>
             <?php endif; ?>
             <?php if ($entry['summary'] !== ''): ?>
-              <p class="queue-record-history-summary mt-2 text-base text-pretty color-default">
+              <p class="queue-record-history-summary mt-2 text-base leading-normal text-pretty color-default">
                 <span class="color-muted">For client:</span> <?= e($entry['summary']); ?>
               </p>
             <?php endif; ?>

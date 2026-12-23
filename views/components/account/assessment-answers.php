@@ -92,7 +92,7 @@ if ($questions === []) {
               <?= e($value); ?>
             <?php endif; ?>
             <?php if ($flag !== ''): ?>
-              <span class="account-answers-flag block mt-1 text-xs font-normal text-pretty color-muted">
+              <span class="account-answers-flag block mt-1 text-xs font-normal leading-normal text-pretty color-muted">
                 <?= e($flag); ?>
               </span>
             <?php endif; ?>

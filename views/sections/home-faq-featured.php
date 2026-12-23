@@ -166,7 +166,7 @@ foreach ($faq_groups as $group_key => $group_label) {
       <h3 class="faq-featured-question text-title-sm font-medium color-strong text-balance">
         <?= e($featured_faq['question']); ?>
       </h3>
-      <p class="faq-featured-answer color-muted text-pretty"><?= e($featured_faq['answer']); ?></p>
+      <p class="faq-featured-answer leading-normal color-muted text-pretty"><?= e($featured_faq['answer']); ?></p>
       <?php component('list-icon', ['items' => $faq_featured_facts]); ?>
       <?php component('button', [
         'label' => 'Start Hair Assessment',

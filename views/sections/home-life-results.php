@@ -52,7 +52,7 @@ $testimonials_marquee = [
             <div class="bg-tone-300 w-12 aspect-square rounded-control"></div>
           </div>
           <div>
-            <div class="text-pretty mt-10 sm:mt-20">The consultation gave me a clearer picture of my options and what to expect from treatment.</div>
+            <div class="text-pretty mt-10 leading-normal sm:mt-20">The consultation gave me a clearer picture of my options and what to expect from treatment.</div>
             <div class="mt-4 pt-4 border-t border-line">
               <div class="font-semibold   color-strong">Faizal Nordin</div>
               <div class="color-muted mt-0.5">Bangsar, Kuala Lumpur</div>

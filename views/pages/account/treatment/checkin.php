@@ -129,7 +129,7 @@ $questions = array_merge($checkin_questions, [$refill_question + ['type' => 'sin
               </span>
               <span class="checkin-photo-text grid gap-0.5 min-w-0">
                 <span class="font-medium color-strong"><?= e($photo['label']); ?></span>
-                <span class="text-pretty color-muted"><?= e($photo['hint']); ?></span>
+                <span class="text-pretty leading-normal color-muted"><?= e($photo['hint']); ?></span>
               </span>
               <span class="checkin-photo-status shrink-0 flex-center size-6 ml-auto
                 rounded-control border border-line-strong bg-surface text-white transition-colors
@@ -141,7 +141,7 @@ $questions = array_merge($checkin_questions, [$refill_question + ['type' => 'sin
           <?php endforeach; ?>
         </div>
 
-        <p class="checkin-photos-note mt-4 text-pretty color-muted">
+        <p class="checkin-photos-note mt-4 leading-normal text-pretty color-muted">
           Only your doctor sees your photos.
         </p>
         <div class="quiz-step-actions mt-10">

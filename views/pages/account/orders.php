@@ -99,7 +99,7 @@ $account_layout = [
     <div class="account-orders">
       <header class="account-header">
         <h1 class="account-title text-title-md font-semibold text-pretty color-strong">Orders</h1>
-        <p class="account-description mt-2 max-w-lg text-pretty color-muted">
+        <p class="account-description mt-2 max-w-lg leading-normal text-pretty color-muted">
           Track deliveries and buy your care products again.
         </p>
       </header>
@@ -126,7 +126,7 @@ $account_layout = [
                   </div>
                   <div class="account-order-status flex flex-col items-start gap-1 sm:items-end">
                     <?php component('account/status-pill', $status); ?>
-                    <p class="account-order-status-note color-muted"><?= e($order['status_note']); ?></p>
+                    <p class="account-order-status-note leading-normal color-muted"><?= e($order['status_note']); ?></p>
                   </div>
                 </div>
 
@@ -151,7 +151,7 @@ $account_layout = [
                       <?php component('button', $buy_again_button($order['buy_again'])); ?>
                     <?php endif; ?>
                     <?php if ($order['has_prescription']): ?>
-                      <p class="account-order-hint text-pretty color-muted">
+                      <p class="account-order-hint leading-normal text-pretty color-muted">
                         Prescription items from <?= e($order['prescription']); ?> need a valid prescription to reorder.
                       </p>
                     <?php endif; ?>

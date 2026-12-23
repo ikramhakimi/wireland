@@ -59,7 +59,7 @@ $kit_sum     = static fn (array $items): float => array_sum(array_map(
           </span>
           <span class="hc-kit-step-text flex flex-col gap-0.5">
             <span class="hc-kit-step-title font-semibold color-strong"><?= e($step['title']); ?></span>
-            <span class="hc-kit-step-description text-pretty color-muted"><?= e($step['text']); ?></span>
+            <span class="hc-kit-step-description leading-normal text-pretty color-muted"><?= e($step['text']); ?></span>
           </span>
         </li>
       <?php endforeach; ?>
