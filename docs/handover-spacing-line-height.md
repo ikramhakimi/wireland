@@ -1,6 +1,6 @@
 # Handover: Spacing system and UI line height
 
-Date: 2026-12-23. Status: **proposal, waiting for approval of S1–S4.** Nothing in the code has changed yet.
+Date: 2026-12-23. Status: **approved 2026-12-23 (S1–S4 as proposed), in progress.**
 
 Goal: one structured way to pick spacing (vertical and horizontal, between text, UI elements and media) and a
 base-4 line height for UI text, so components stop hardcoding `leading-*`. Scope: default UI, components and

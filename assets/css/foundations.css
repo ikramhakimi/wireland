@@ -156,24 +156,38 @@
   }
 }
 
-/* The app (dashboard and design reference) uses a denser type scale: lg 16px, base 14px (default text and
-   controls), sm 12px, xs 10px. */
+/* The app (dashboard and design reference) and the public site use a denser type scale: lg 16px,
+   base 14px (default text and controls), sm 12px, xs 10px.
+   Line heights are fixed on the 4px grid so UI text fits controls without leading-* overrides. Reading text
+   opts in to a ratio with leading-normal or leading-relaxed. Spec: docs/handover-spacing-line-height.md. */
 @layer base {
-  .app-body {
-    --text-lg:   1rem;
-    --text-base: 0.875rem;
-    --text-sm:   0.75rem;
-    --text-xs:   0.625rem;
-  }
-}
-
-/* The public site follows the same type scale as the app (see .app-body above). */
-@layer base {
+  .app-body,
   .site-body {
     --text-lg:   1rem;
     --text-base: 0.875rem;
     --text-sm:   0.75rem;
     --text-xs:   0.625rem;
+
+    --text-xs--line-height:       1rem;
+    --text-sm--line-height:       1rem;
+    --text-base--line-height:     1.25rem;
+    --text-lg--line-height:       1.5rem;
+    --text-xl--line-height:       1.75rem;
+    --text-2xl--line-height:      2rem;
+    --text-3xl--line-height:      2.25rem;
+    --text-4xl--line-height:      2.5rem;
+    --text-title-sm--line-height: 1.75rem;
+    --text-title-md--line-height: 2.25rem;
+    --text-title-lg--line-height: 2.75rem;
+  }
+
+  @media (min-width: 48rem) {
+    .app-body,
+    .site-body {
+      --text-title-sm--line-height: 2rem;
+      --text-title-md--line-height: 2.75rem;
+      --text-title-lg--line-height: 3.25rem;
+    }
   }
 }
 

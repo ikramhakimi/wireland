@@ -100,7 +100,6 @@
     --radius-lg: 0.5rem;
     --radius-xl: 0.75rem;
     --radius-2xl: 1rem;
-    --radius-3xl: 1.5rem;
     --ease-out: cubic-bezier(0, 0, 0.2, 1);
     --animate-spin: spin 1s linear infinite;
     --animate-ping: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
@@ -1854,9 +1853,6 @@
   .rounded-2xl {
     border-radius: var(--radius-2xl);
   }
-  .rounded-3xl {
-    border-radius: var(--radius-3xl);
-  }
   .rounded-control {
     border-radius: var(--radius-control);
   }
@@ -1866,29 +1862,14 @@
   .rounded-inset {
     border-radius: var(--radius-inset);
   }
-  .rounded-lg {
-    border-radius: var(--radius-lg);
-  }
   .rounded-mark {
     border-radius: var(--radius-mark);
-  }
-  .rounded-md {
-    border-radius: var(--radius-md);
   }
   .rounded-panel {
     border-radius: var(--radius-panel);
   }
-  .rounded-sm {
-    border-radius: var(--radius-sm);
-  }
   .rounded-surface {
     border-radius: var(--radius-surface);
-  }
-  .rounded-xl {
-    border-radius: var(--radius-xl);
-  }
-  .rounded-xs {
-    border-radius: var(--radius-xs);
   }
   .rounded-t-inset {
     border-top-left-radius: var(--radius-inset);
@@ -1897,10 +1878,6 @@
   .rounded-t-none {
     border-top-left-radius: 0;
     border-top-right-radius: 0;
-  }
-  .rounded-t-sm {
-    border-top-left-radius: var(--radius-sm);
-    border-top-right-radius: var(--radius-sm);
   }
   .rounded-t-surface {
     border-top-left-radius: var(--radius-surface);
@@ -1913,9 +1890,6 @@
   .rounded-tl-inset {
     border-top-left-radius: var(--radius-inset);
   }
-  .rounded-tl-sm {
-    border-top-left-radius: var(--radius-sm);
-  }
   .rounded-r-control {
     border-top-right-radius: var(--radius-control);
     border-bottom-right-radius: var(--radius-control);
@@ -1923,18 +1897,8 @@
   .rounded-tr-inset {
     border-top-right-radius: var(--radius-inset);
   }
-  .rounded-tr-sm {
-    border-top-right-radius: var(--radius-sm);
-  }
   .rounded-tr-surface {
     border-top-right-radius: var(--radius-surface);
-  }
-  .rounded-tr-xl {
-    border-top-right-radius: var(--radius-xl);
-  }
-  .rounded-b-lg {
-    border-bottom-right-radius: var(--radius-lg);
-    border-bottom-left-radius: var(--radius-lg);
   }
   .rounded-b-panel {
     border-bottom-right-radius: var(--radius-panel);
@@ -1944,15 +1908,8 @@
     border-bottom-right-radius: var(--radius-surface);
     border-bottom-left-radius: var(--radius-surface);
   }
-  .rounded-b-xl {
-    border-bottom-right-radius: var(--radius-xl);
-    border-bottom-left-radius: var(--radius-xl);
-  }
   .rounded-br-inset {
     border-bottom-right-radius: var(--radius-inset);
-  }
-  .rounded-br-sm {
-    border-bottom-right-radius: var(--radius-sm);
   }
   .border {
     border-style: var(--tw-border-style);
@@ -3524,12 +3481,6 @@
       border-top-right-radius: var(--radius-control);
     }
   }
-  .first\:rounded-t-md {
-    &:first-child {
-      border-top-left-radius: var(--radius-md);
-      border-top-right-radius: var(--radius-md);
-    }
-  }
   .first\:border-0 {
     &:first-child {
       border-style: var(--tw-border-style);
@@ -3561,12 +3512,6 @@
     &:last-child {
       border-bottom-right-radius: var(--radius-control);
       border-bottom-left-radius: var(--radius-control);
-    }
-  }
-  .last\:rounded-b-md {
-    &:last-child {
-      border-bottom-right-radius: var(--radius-md);
-      border-bottom-left-radius: var(--radius-md);
     }
   }
   .last\:pe-0 {
@@ -5390,11 +5335,6 @@
       border-radius: var(--radius-surface);
     }
   }
-  .lg\:rounded-xl {
-    @media (width >= 64rem) {
-      border-radius: var(--radius-xl);
-    }
-  }
   .lg\:border {
     @media (width >= 64rem) {
       border-style: var(--tw-border-style);
@@ -6122,19 +6062,29 @@
   }
 }
 @layer base {
-  .app-body {
+  .app-body, .site-body {
     --text-lg: 1rem;
     --text-base: 0.875rem;
     --text-sm: 0.75rem;
     --text-xs: 0.625rem;
+    --text-xs--line-height: 1rem;
+    --text-sm--line-height: 1rem;
+    --text-base--line-height: 1.25rem;
+    --text-lg--line-height: 1.5rem;
+    --text-xl--line-height: 1.75rem;
+    --text-2xl--line-height: 2rem;
+    --text-3xl--line-height: 2.25rem;
+    --text-4xl--line-height: 2.5rem;
+    --text-title-sm--line-height: 1.75rem;
+    --text-title-md--line-height: 2.25rem;
+    --text-title-lg--line-height: 2.75rem;
   }
-}
-@layer base {
-  .site-body {
-    --text-lg: 1rem;
-    --text-base: 0.875rem;
-    --text-sm: 0.75rem;
-    --text-xs: 0.625rem;
+  @media (min-width: 48rem) {
+    .app-body, .site-body {
+      --text-title-sm--line-height: 2rem;
+      --text-title-md--line-height: 2.75rem;
+      --text-title-lg--line-height: 3.25rem;
+    }
   }
 }
 .container {
