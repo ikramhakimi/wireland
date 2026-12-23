@@ -88,7 +88,7 @@ if ($item['approval'] !== []) {
       <?php if ($badges !== []): ?>
         <div class="queue-row-badges flex flex-wrap gap-1">
           <?php foreach ($badges as $badge): ?>
-            <?php component('badge', $badge + ['radius' => 'md']); ?>
+            <?php component('badge', $badge); ?>
           <?php endforeach; ?>
         </div>
       <?php endif; ?>

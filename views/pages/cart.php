@@ -187,7 +187,8 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
 
                   <ul class="cart-item-badges flex flex-wrap gap-1 mt-3" aria-label="Product details">
                     <?php foreach ([$item['format'], $item['size']] as $badge): ?>
-                      <li class="badge cart-item-badge inline-flex px-2 py-0.5 text-xs font-medium rounded-control border border-line-strong color-default">
+                      <li class="badge cart-item-badge inline-flex px-2 py-0.5 text-xs font-normal
+                        rounded-control border border-line-strong color-default">
                         <?= e($badge); ?>
                       </li>
                     <?php endforeach; ?>

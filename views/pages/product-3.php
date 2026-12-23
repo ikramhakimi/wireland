@@ -347,7 +347,8 @@ component('navbar', ['cart_href' => asset_url('cart/')]);
                   <ul class="product-format product-format-overlay absolute bottom-3 left-3 flex flex-wrap gap-1
                     md:top-3 md:right-3 md:bottom-auto md:left-auto" aria-label="Product format">
                     <?php foreach ($format_pills as $pill): ?>
-                      <li class="badge inline-flex px-2.5 py-0.5 text-xs font-medium rounded-full border border-line-strong bg-surface color-default">
+                      <li class="badge inline-flex px-2 py-0.5 text-xs font-normal
+                        rounded-control border border-line-strong bg-surface color-default">
                         <?= e($pill); ?>
                       </li>
                     <?php endforeach; ?>

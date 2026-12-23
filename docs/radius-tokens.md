@@ -37,7 +37,7 @@ Component contracts stay the same; only the classes behind them changed.
 
 - `thumbnail`: 24/32 `inset`, 40–64 `control`, 80/full `panel`.
 - `card` prop `radius`: `'default'` gives `rounded-panel`, `'small'` gives `rounded-control`.
-- `badge` prop `radius`: `'full'` gives `rounded-full`, `'md'` gives `rounded-control`.
+- `badge`: always `rounded-control`; the pill option was removed on 2026-12-23.
 
 ---
 

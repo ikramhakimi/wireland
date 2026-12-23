@@ -55,19 +55,6 @@ $design_badge_examples = [
     ],
   ],
   [
-    'title' => 'Radius',
-    'note'  => 'Full (pill) is the default for status. Use md for categories, tags and attributes, so they '
-      . 'read differently from status when both appear on one row. Keep one radius per role on a screen.',
-    'items' => [
-      ['label' => 'Awaiting review', 'tone' => 'neutral', 'icon' => 'time-line'],
-      ['label' => 'Skin care', 'radius' => 'md'],
-      ['label' => 'Subscription', 'tone' => 'info', 'radius' => 'md'],
-      ['label' => 'Bestseller', 'tone' => 'attention', 'radius' => 'md', 'icon' => 'star-s-fill'],
-      ['label' => 'In stock', 'tone' => 'positive', 'radius' => 'md', 'size' => 'md'],
-      ['label' => 'New', 'tone' => 'info', 'variant' => 'solid', 'radius' => 'md'],
-    ],
-  ],
-  [
     'title' => 'With Count',
     'note'  => 'A count after the label shows how many items the label covers, such as a filter option. '
       . 'Wrap the badge in a link or button when it filters; the badge itself stays a label.',
@@ -85,7 +72,7 @@ $design_badge_examples = [
     'items' => [
       ['label' => 'Prescription sent', 'tone' => 'positive', 'icon' => 'checkbox-circle-line'],
       ['label' => 'Shipped', 'tone' => 'info', 'icon' => 'arrow-right-up-line', 'icon_position' => 'trailing'],
-      ['label' => 'Next refill', 'icon' => 'arrow-right-line', 'icon_position' => 'trailing', 'radius' => 'md'],
+      ['label' => 'Next refill', 'icon' => 'arrow-right-line', 'icon_position' => 'trailing'],
       [
         'label'         => 'Ready to ship',
         'tone'          => 'positive',
@@ -104,7 +91,7 @@ $design_badge_examples = [
       ['label' => 'Packing', 'tone' => 'info', 'icon' => 'box-3-line', 'icon_only' => true],
       ['label' => 'Low stock', 'tone' => 'attention', 'icon' => 'error-warning-line', 'icon_only' => true],
       ['label' => 'Approved', 'tone' => 'positive', 'icon' => 'check-line', 'icon_only' => true],
-      ['label' => 'Expired', 'tone' => 'negative', 'icon' => 'close-line', 'icon_only' => true, 'radius' => 'md'],
+      ['label' => 'Expired', 'tone' => 'negative', 'icon' => 'close-line', 'icon_only' => true],
       [
         'label'     => 'Approved',
         'tone'      => 'positive',
@@ -125,8 +112,8 @@ $design_badge_examples = [
     'description' => 'Use badges for short category or status labels. Keep the wording brief and make the '
                    . 'meaning clear without relying on color: the label always names the status, and an icon '
                    . 'can support it. Outline is the default; Solid is for counts and labels that must stand '
-                   . 'out. Small and full radius are the defaults; Medium, md radius, trailing icons and '
-                   . 'icon-only badges are opt-in.',
+                   . 'out. Every badge uses rounded-control corners. Small is the default; Medium, Large, '
+                   . 'trailing icons and icon-only badges are opt-in.',
     'sources'     => ['views/components/badge.php'],
   ]); ?>
   <div class="section-content grid gap-10 mt-6 leading-relaxed">

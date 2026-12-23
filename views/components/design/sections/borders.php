@@ -23,7 +23,7 @@ $design_radius_steps = [
   [
     'title' => 'Use the component prop',
     'text'  => 'Components that change radius with size already do it: card radius (default or small), '
-             . 'thumbnail size, badge radius (full or md). Set the prop instead of adding a class.',
+             . 'thumbnail size. Set the prop instead of adding a class.',
   ],
   [
     'title' => 'Keep the role on every side',
@@ -37,7 +37,7 @@ $design_radius_rules = [
     'Pick rounded-mark, -inset, -control, -panel or -surface by role.',
     'Go one step down for each nested level.',
     'Use rounded-full only for pills and circles: chips, switches, avatars, dots.',
-    'Set the card, thumbnail or badge radius prop instead of overriding the class.',
+    'Set the card radius or thumbnail size prop instead of overriding the class.',
   ],
   'dont' => [
     'Use raw rounded, rounded-sm, -md, -lg or -xl. They bypass the tokens.',

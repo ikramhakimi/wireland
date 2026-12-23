@@ -10,7 +10,7 @@
  * Data: label, tone ('neutral' | 'info' | 'attention' | 'positive' | 'negative'; default 'neutral'),
  *       variant ('outline' | 'solid'; default 'outline'),
  *       size ('sm' = 20px, text-sm | 'md' = 24px, text-sm | 'lg' = 28px, text-base; default 'sm'),
- *       radius ('full' | 'md'; default 'full'), icon (registered SVG name, optional),
+ *       icon (registered SVG name, optional),
  *       icon_position ('leading' | 'trailing'; default 'leading'), icon_only (bool; needs icon; default false),
  *       count (int|string, optional; shown after the label with tabular numbers, for filter counts; muted on
  *       outline, label color on solid so it keeps contrast),
@@ -21,7 +21,6 @@ $icon          = $icon ?? '';
 $class         = $class ?? '';
 $variant       = ($variant ?? 'outline') === 'solid' ? 'solid' : 'outline';
 $size          = in_array($size ?? '', ['sm', 'md', 'lg'], true) ? $size : 'sm';
-$radius        = ($radius ?? 'full') === 'md' ? 'md' : 'full';
 $icon_position = ($icon_position ?? 'leading') === 'trailing' ? 'trailing' : 'leading';
 $icon_only     = !empty($icon_only) && $icon !== '';
 $count         = isset($count) && !$icon_only ? (string) $count : '';
@@ -69,10 +68,6 @@ $sizes         = [
     'only_icon' => 'size-5',
   ],
 ];
-$radii         = [
-  'full' => 'rounded-full',
-  'md'   => 'rounded-control',
-];
 $tone          = isset($tones['outline'][$tone ?? '']) ? $tone : 'neutral';
 $padding       = $icon_only ? $sizes[$size]['icon_only'] : $sizes[$size]['box'];
 $icon_size     = $icon_only ? $sizes[$size]['only_icon'] : $sizes[$size]['icon'];
@@ -83,7 +78,7 @@ if ($label === '') {
 }
 ?>
 <span class="badge badge-<?= $variant; ?> badge-<?= e($tone); ?> inline-flex items-center gap-1 <?= $padding; ?>
-  <?= $sizes[$size]['text']; ?> font-normal whitespace-nowrap <?= $radii[$radius]; ?> <?= $tones[$variant][$tone]; ?>
+  <?= $sizes[$size]['text']; ?> font-normal whitespace-nowrap rounded-control <?= $tones[$variant][$tone]; ?>
   <?= e($class); ?>">
   <?php if ($icon_only): ?>
     <?php svg($icon, $icon_class); ?>
