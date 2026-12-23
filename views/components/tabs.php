@@ -65,7 +65,7 @@ $render_trigger = static function (array $item) use ($count_variant, $count_hook
       <?php svg($icon_before, 'tabs-icon size-4 shrink-0'); ?>
     <?php endif; ?>
     <?php if ($marker !== ''): ?>
-      <span aria-hidden="true" class="tabs-marker size-2 shrink-0 rounded-xs <?= e($marker); ?>"></span>
+      <span aria-hidden="true" class="tabs-marker size-2 shrink-0 rounded-mark <?= e($marker); ?>"></span>
     <?php endif; ?>
     <span class="tabs-label"><?= e($item['label']); ?></span>
     <?php if ($icon_after !== ''): ?>

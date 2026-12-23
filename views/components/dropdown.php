@@ -52,7 +52,7 @@ if ($id === '' || $groups === []) {
   ] + ($trigger_class !== '' ? ['class' => $trigger_class] : [])); ?>
   <?php endif; ?>
   <div id="<?= e($id); ?>" popover="auto" role="menu" aria-label="<?= e($label); ?>"
-    class="dropdown-menu fixed inset-auto w-56 max-w-[calc(100vw-2rem)] m-0 p-1 rounded-lg border border-line bg-surface color-default overflow-y-auto overscroll-contain
+    class="dropdown-menu fixed inset-auto w-56 max-w-[calc(100vw-2rem)] m-0 p-1 rounded-panel border border-line bg-surface color-default overflow-y-auto overscroll-contain
       js-component-dropdown-menu">
     <?php foreach ($groups as $group_index => $group): ?>
       <div role="group" <?= !empty($group['label']) ? 'aria-label="' . e($group['label']) . '"' : ''; ?>
@@ -61,12 +61,12 @@ if ($id === '' || $groups === []) {
           <p aria-hidden="true" class="dropdown-heading px-3 py-2 text-sm color-muted"><?= e($group['label']); ?></p>
         <?php endif; ?>
         <?php foreach ($group['items'] as $item): ?>
-          <?php $item_class = 'dropdown-item flex items-center gap-3 w-full min-h-7 px-3 py-1 text-left rounded-sm cursor-pointer '
+          <?php $item_class = 'dropdown-item flex items-center gap-3 w-full min-h-7 px-3 py-1 text-left rounded-inset cursor-pointer '
             . (!empty($item['destructive']) ? 'color-negative ' : 'color-strong ')
             . 'hover:bg-surface-muted focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus '
             . 'disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent'; ?>
           <?php if (($item['type'] ?? '') === 'checkbox'): ?>
-            <div class="dropdown-option flex items-center justify-between gap-3 min-h-7 px-3 py-1 rounded-sm
+            <div class="dropdown-option flex items-center justify-between gap-3 min-h-7 px-3 py-1 rounded-inset
               hover:bg-surface-muted js-component-dropdown-option">
               <?php component('forms/choice', [
                 'id' => $id . '-option-' . md5($item['value']),

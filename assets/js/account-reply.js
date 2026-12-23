@@ -78,7 +78,7 @@
     images.replaceChildren(...reply.images.map((src, index) => {
       const entry = document.createElement('li');
       const image = document.createElement('img');
-      image.className = 'size-24 rounded-xl object-cover';
+      image.className = 'size-24 rounded-surface object-cover';
       image.src       = src;
       image.alt       = `Your photo ${index + 1}`;
       entry.append(image);

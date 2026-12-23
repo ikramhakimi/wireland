@@ -70,7 +70,7 @@ $sizes         = [
 ];
 $radii         = [
   'full' => 'rounded-full',
-  'md'   => 'rounded-md',
+  'md'   => 'rounded-control',
 ];
 $tone          = isset($tones['outline'][$tone ?? '']) ? $tone : 'neutral';
 $padding       = $icon_only ? $sizes[$size]['icon_only'] : $sizes[$size]['box'];

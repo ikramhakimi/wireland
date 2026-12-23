@@ -34,13 +34,13 @@ $icons = [
 $icon       = ($icon ?? '') !== '' ? $icon : $icons[$type];
 $icon_class = ($icon_class ?? '') !== '' ? ' ' . $icon_class : '';
 $sizes = [
-  '24'   => ['box' => 'size-6',  'icon' => 'size-3.5', 'radius' => 'rounded-sm'],
-  '32'   => ['box' => 'size-8',  'icon' => 'size-4',   'radius' => 'rounded-sm'],
-  '40'   => ['box' => 'size-10', 'icon' => 'size-5',   'radius' => 'rounded-md'],
-  '48'   => ['box' => 'size-12', 'icon' => 'size-5',   'radius' => 'rounded-md'],
-  '64'   => ['box' => 'size-16', 'icon' => 'size-5',   'radius' => 'rounded-md'],
-  '80'   => ['box' => 'size-20', 'icon' => 'size-5',   'radius' => 'rounded-lg'],
-  'full' => ['box' => 'w-full',  'icon' => 'size-5',   'radius' => 'rounded-lg'],
+  '24'   => ['box' => 'size-6',  'icon' => 'size-3.5', 'radius' => 'rounded-inset'],
+  '32'   => ['box' => 'size-8',  'icon' => 'size-4',   'radius' => 'rounded-inset'],
+  '40'   => ['box' => 'size-10', 'icon' => 'size-5',   'radius' => 'rounded-control'],
+  '48'   => ['box' => 'size-12', 'icon' => 'size-5',   'radius' => 'rounded-control'],
+  '64'   => ['box' => 'size-16', 'icon' => 'size-5',   'radius' => 'rounded-control'],
+  '80'   => ['box' => 'size-20', 'icon' => 'size-5',   'radius' => 'rounded-panel'],
+  'full' => ['box' => 'w-full',  'icon' => 'size-5',   'radius' => 'rounded-panel'],
 ];
 $size  = (string) ($size ?? '');
 $size  = isset($sizes[$size]) ? $size : '64';

@@ -172,6 +172,11 @@
     --color-chart-3: var(--color-blue-600);
     --color-chart-4: var(--color-amber-500);
     --color-chart-5: var(--color-emerald-600);
+    --radius-mark: var(--radius-xs);
+    --radius-inset: var(--radius-sm);
+    --radius-control: var(--radius-md);
+    --radius-panel: var(--radius-lg);
+    --radius-surface: var(--radius-xl);
   }
 }
 @layer base {
@@ -1849,27 +1854,38 @@
   .rounded-3xl {
     border-radius: var(--radius-3xl);
   }
+  .rounded-control {
+    border-radius: var(--radius-control);
+  }
   .rounded-full {
     border-radius: calc(infinity * 1px);
+  }
+  .rounded-inset {
+    border-radius: var(--radius-inset);
   }
   .rounded-lg {
     border-radius: var(--radius-lg);
   }
+  .rounded-mark {
+    border-radius: var(--radius-mark);
+  }
   .rounded-md {
     border-radius: var(--radius-md);
   }
+  .rounded-panel {
+    border-radius: var(--radius-panel);
+  }
   .rounded-sm {
     border-radius: var(--radius-sm);
+  }
+  .rounded-surface {
+    border-radius: var(--radius-surface);
   }
   .rounded-xl {
     border-radius: var(--radius-xl);
   }
   .rounded-xs {
     border-radius: var(--radius-xs);
-  }
-  .rounded-t-2xl {
-    border-top-left-radius: var(--radius-2xl);
-    border-top-right-radius: var(--radius-2xl);
   }
   .rounded-t-none {
     border-top-left-radius: 0;
@@ -1879,16 +1895,20 @@
     border-top-left-radius: var(--radius-sm);
     border-top-right-radius: var(--radius-sm);
   }
-  .rounded-l-md {
-    border-top-left-radius: var(--radius-md);
-    border-bottom-left-radius: var(--radius-md);
+  .rounded-t-surface {
+    border-top-left-radius: var(--radius-surface);
+    border-top-right-radius: var(--radius-surface);
+  }
+  .rounded-l-control {
+    border-top-left-radius: var(--radius-control);
+    border-bottom-left-radius: var(--radius-control);
   }
   .rounded-tl-sm {
     border-top-left-radius: var(--radius-sm);
   }
-  .rounded-r-md {
-    border-top-right-radius: var(--radius-md);
-    border-bottom-right-radius: var(--radius-md);
+  .rounded-r-control {
+    border-top-right-radius: var(--radius-control);
+    border-bottom-right-radius: var(--radius-control);
   }
   .rounded-tr-sm {
     border-top-right-radius: var(--radius-sm);
@@ -6099,7 +6119,7 @@
     cursor: pointer;
     align-items: center;
     justify-content: center;
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-control);
     padding-block: calc(var(--spacing) * 0);
     --tw-font-weight: var(--font-weight-medium);
     font-weight: var(--font-weight-medium);
@@ -6507,7 +6527,7 @@
   }
   .field .field-control {
     width: 100%;
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-control);
     border-style: var(--tw-border-style);
     border-width: 1px;
     border-color: var(--color-line-strong);
@@ -6694,7 +6714,7 @@
     content: "";
   }
   .choice-wrapper .checkbox-box {
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-control);
     color: transparent;
   }
   .choice-label .choice-icon {
@@ -6742,7 +6762,7 @@
     align-items: center;
     justify-content: center;
     gap: calc(var(--spacing) * 2);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-control);
     border-style: var(--tw-border-style);
     border-width: 2px;
     border-color: transparent;
@@ -6908,12 +6928,12 @@
   .tabs-segmented .tabs-list {
     width: fit-content;
     gap: calc(var(--spacing) * 1);
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius-panel);
     background-color: var(--color-tone-200);
     padding: calc(var(--spacing) * 1);
   }
   .tabs-segmented .tabs-trigger {
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-control);
   }
   .tabs-segmented .tabs-trigger:is([aria-selected="true"], [aria-pressed="true"], [aria-current="page"]) {
     background-color: var(--color-surface);
@@ -6925,7 +6945,7 @@
     gap: calc(var(--spacing) * 2);
   }
   .tabs-pill .tabs-trigger {
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-control);
     background-color: var(--color-tone-200);
   }
   .tabs-pill .tabs-trigger:is([aria-selected="true"], [aria-pressed="true"], [aria-current="page"]) {

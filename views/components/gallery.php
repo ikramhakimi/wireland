@@ -26,13 +26,13 @@ $video_modal    = [
   'content' => static function () use ($video): void {
     ?>
     <video controls playsinline preload="none" poster="<?= e($video['poster'] ?? ''); ?>"
-      class="gallery-video w-full aspect-video rounded-lg bg-surface-media js-component-gallery-video">
+      class="gallery-video w-full aspect-video rounded-panel bg-surface-media js-component-gallery-video">
       <source src="<?= e($video['src']); ?>" type="video/mp4">
     </video>
     <?php
   },
 ];
-$thumb_class = 'gallery-thumb relative flex-center shrink-0 size-16 rounded-lg border-2 border-transparent bg-surface
+$thumb_class = 'gallery-thumb relative flex-center shrink-0 size-16 rounded-panel border-2 border-transparent bg-surface
   overflow-hidden cursor-pointer
   hover:border-line-strong aria-[current=true]:border-selected
   focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus
@@ -43,7 +43,7 @@ $thumb_class = 'gallery-thumb relative flex-center shrink-0 size-16 rounded-lg b
   class="gallery group relative flex flex-col gap-3 min-w-0 <?= e($class); ?>
     lg:block
     js-component-gallery">
-  <div class="gallery-stage relative w-full aspect-square rounded-lg bg-surface overflow-hidden">
+  <div class="gallery-stage relative w-full aspect-square rounded-panel bg-surface overflow-hidden">
     <?php foreach ($images as $index => $image): ?>
       <img src="<?= e($image['src']); ?>" alt="<?= e($image['alt'] ?? ''); ?>" width="640" height="640"
         <?= $index > 0 ? 'loading="lazy" hidden' : ''; ?>

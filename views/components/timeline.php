@@ -52,7 +52,7 @@ $styles      = [
     'step'  => 'gap-x-4 ' . $align_class . '
       not-last:after:top-12 not-last:after:-bottom-8 not-last:after:left-6
       lg:not-last:after:top-6 lg:not-last:after:bottom-auto lg:not-last:after:border-l-0 lg:not-last:after:border-t',
-    'dot'   => 'size-12 text-lg rounded-lg',
+    'dot'   => 'size-12 text-lg rounded-panel',
     'body'  => 'pt-3 lg:pt-0',
     'title' => 'text-xl font-semibold lg:mt-6',
     'text'  => 'max-w-64 mt-2' . ($alignment === 'center' ? ' lg:mx-auto' : ''),
@@ -60,7 +60,7 @@ $styles      = [
   'compact' => [
     'list'  => 'gap-5',
     'step'  => 'gap-x-3 not-last:after:top-8 not-last:after:-bottom-5 not-last:after:left-4',
-    'dot'   => 'size-8 text-sm rounded-md',
+    'dot'   => 'size-8 text-sm rounded-control',
     'body'  => 'pt-1.5',
     'title' => 'text-sm font-semibold',
     'text'  => 'max-w-lg mt-0.5',

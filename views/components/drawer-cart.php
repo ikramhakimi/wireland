@@ -86,18 +86,19 @@ $checkout_button = [
                 <h3 class="cart-item-title min-w-0 font-medium color-strong"><?= e($item['name']); ?></h3>
                 <button type="button"
                   class="cart-item-remove-icon flex-center size-6 shrink-0 cursor-pointer
-                    rounded-md bg-surface-muted color-default focus-visible:outline-2 js-component-cart-remove"
+                    rounded-control bg-surface-muted color-default focus-visible:outline-2 js-component-cart-remove"
                   aria-label="Remove <?= e($item['name']); ?> from cart">
                   <?php svg('close-line', 'cart-item-remove-svg size-4'); ?>
                 </button>
               </div>
               <p class="cart-item-brief mt-1 color-muted"><?= e($item['brief']); ?></p>
               <div class="cart-item-actions mt-auto flex items-center gap-4 pt-3">
-                <div class="cart-item-stepper inline-flex items-center rounded-md border border-line-strong
+                <div class="cart-item-stepper inline-flex items-center rounded-control border border-line-strong
                   js-component-cart-stepper">
                   <button type="button"
-                    class="cart-item-decrease flex-center size-10 cursor-pointer rounded-l-md hover:bg-surface-muted
-                      focus-visible:outline-2 disabled:cursor-default disabled:opacity-40 js-component-cart-decrease"
+                    class="cart-item-decrease flex-center size-10 cursor-pointer rounded-l-control
+                      hover:bg-surface-muted focus-visible:outline-2 disabled:cursor-default disabled:opacity-40
+                      js-component-cart-decrease"
                     aria-label="Decrease quantity for <?= e($item['name']); ?>" disabled>−</button>
                   <input type="number" min="1" step="1" value="1" readonly tabindex="-1"
                     class="cart-item-quantity w-10 appearance-none bg-transparent text-center outline-none
@@ -106,8 +107,8 @@ $checkout_button = [
                       js-component-cart-quantity"
                     aria-label="Quantity for <?= e($item['name']); ?>">
                   <button type="button"
-                    class="cart-item-increase flex-center size-10 cursor-pointer rounded-r-md hover:bg-surface-muted
-                      focus-visible:outline-2 js-component-cart-increase"
+                    class="cart-item-increase flex-center size-10 cursor-pointer rounded-r-control
+                      hover:bg-surface-muted focus-visible:outline-2 js-component-cart-increase"
                     aria-label="Increase quantity for <?= e($item['name']); ?>">+</button>
                 </div>
                 <div class="cart-item-pricing shrink-0">
@@ -169,7 +170,7 @@ $checkout_button = [
             focus-visible:outline-offset-2 js-component-drawer-cart-track"
           role="group" aria-roledescription="carousel" aria-label="Recommended products" tabindex="0">
           <?php foreach ($paired_products as $product): ?>
-            <article class="cart-product flex min-w-0 snap-start flex-col rounded-lg bg-tone-200 p-3 text-center first:scroll-ml-5">
+            <article class="cart-product flex min-w-0 snap-start flex-col rounded-panel bg-tone-200 p-3 text-center first:scroll-ml-5">
               <?php component('thumbnail', [
                 'type'  => 'product',
                 'size'  => 'full',

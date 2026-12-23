@@ -17,7 +17,7 @@ $hair_loss_options = [
 ?>
 <dialog aria-labelledby="assessment-promo-title" aria-describedby="assessment-promo-description"
   class="modal-assesment-promo fixed inset-0 m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)]
-    max-w-[500px] overflow-y-auto rounded-3xl border-0 bg-surface-muted p-0 color-strong
+    max-w-[500px] overflow-y-auto rounded-surface border-0 bg-surface-muted p-0 color-strong
     backdrop:bg-overlay/50 backdrop:backdrop-blur-xs js-component-modal-assesment-promo">
   <div class="relative px-5 pb-4 pt-8 sm:px-11">
     <button type="button" aria-label="Close promotion"
@@ -51,7 +51,7 @@ $hair_loss_options = [
       </div>
     </fieldset>
     <p aria-live="polite" aria-atomic="true"
-      class="mt-4 flex min-h-14 items-center rounded-xl border border-line bg-surface-subtle px-4
+      class="mt-4 flex min-h-14 items-center rounded-surface border border-line bg-surface-subtle px-4
         color-muted js-component-modal-assesment-promo-summary">
       Please select an option above first
     </p>

@@ -45,7 +45,7 @@ $money       = static fn (float $amount): string => 'RM ' . number_format($amoun
 <article class="card card-product product-item group <?= $align_class; ?> relative flex flex-col min-w-0 snap-start
   has-[.product-link:focus-visible]:outline-2 has-[.product-link:focus-visible]:outline-offset-2
   has-[.product-link:focus-visible]:outline-focus">
-  <div class="product-image relative flex-center aspect-square rounded-lg overflow-hidden bg-tone-200 color-muted
+  <div class="product-image relative flex-center aspect-square rounded-panel overflow-hidden bg-tone-200 color-muted
     transition-colors duration-200 ease-out
     group-hover:bg-tone-300 group-active:bg-tone-300
     motion-reduce:transition-none">

@@ -41,7 +41,7 @@ $state_href    = static function (string $key) use ($group, $page_path): string 
     <?php svg('arrow-down-s-line', 'size-4 color-muted rotate-180 transition-transform group-open:rotate-0'); ?>
   </summary>
   <div class="preview-switcher-panel absolute bottom-full left-1/2 w-64 max-w-[calc(100vw-2rem)] mb-2 p-1.5
-    rounded-2xl bg-surface-inverse-strong shadow-xl ring-1 ring-white/10 -translate-x-1/2">
+    rounded-surface bg-surface-inverse-strong shadow-xl ring-1 ring-white/10 -translate-x-1/2">
     <p class="preview-switcher-title px-2.5 pt-1.5 pb-2 text-xs color-muted">
       Prototype · <?= e($config['title'] ?? 'Page state'); ?>
     </p>
@@ -50,7 +50,7 @@ $state_href    = static function (string $key) use ($group, $page_path): string 
         <?php $is_current = $key === $current; ?>
         <li class="preview-switcher-item">
           <a href="<?= e($state_href($key)); ?>"
-            class="preview-switcher-link flex items-center justify-between gap-3 px-2.5 py-2 rounded-xl
+            class="preview-switcher-link flex items-center justify-between gap-3 px-2.5 py-2 rounded-surface
               <?= $is_current ? 'bg-white/10' : 'hover:bg-white/5'; ?>"
             <?= $is_current ? 'aria-current="page"' : ''; ?>>
             <span class="preview-switcher-text">

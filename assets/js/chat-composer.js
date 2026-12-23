@@ -54,7 +54,7 @@
         const remove = document.createElement('button');
 
         item.className   = 'chat-composer-preview relative size-16';
-        image.className  = 'size-full rounded-lg object-cover';
+        image.className  = 'size-full rounded-panel object-cover';
         image.src        = src;
         image.alt        = `Photo ${index + 1}`;
         remove.type      = 'button';

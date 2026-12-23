@@ -50,7 +50,7 @@ if ($title === '') {
   return;
 }
 ?>
-<div class="alert alert-<?= e($tone); ?> flex items-start gap-3 px-5 py-4 rounded-md border <?= $style['box']; ?><?= $class !== '' ? ' ' . e($class) : ''; ?>"
+<div class="alert alert-<?= e($tone); ?> flex items-start gap-3 px-5 py-4 rounded-control border <?= $style['box']; ?><?= $class !== '' ? ' ' . e($class) : ''; ?>"
   <?= $role !== '' ? 'role="' . $role . '"' : ''; ?>>
   <?php svg($icon, 'alert-icon size-5 shrink-0 ' . $style['title']); ?>
   <div class="alert-content min-w-0">

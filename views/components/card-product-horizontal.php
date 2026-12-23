@@ -17,10 +17,11 @@ $base_price  = (float) ($base_price ?? 0);
 $money       = static fn (float $amount): string => 'RM ' . number_format($amount, 2);
 
 ?>
-<article class="card-product card-product-horizontal product-item relative flex items-start gap-4 min-w-0 p-1 rounded-lg
+<article class="card-product card-product-horizontal product-item relative flex items-start gap-4 min-w-0
+  p-1 rounded-panel
   has-[.product-link:focus-visible]:outline-2 has-[.product-link:focus-visible]:outline-offset-2
   has-[.product-link:focus-visible]:outline-focus">
-  <div class="product-image relative shrink-0 flex-center w-30 aspect-square rounded-lg bg-tone-300 color-muted"
+  <div class="product-image relative shrink-0 flex-center w-30 aspect-square rounded-panel bg-tone-300 color-muted"
     aria-hidden="true">
     <?php if ($image !== ''): ?>
       <img src="<?= e(asset_url($image)); ?>" alt="" width="96" height="96" loading="lazy"

@@ -17,7 +17,7 @@ $content     = $content ?? null;
 $actions     = $actions ?? null;
 $position    = ($position ?? 'right') === 'bottom' ? 'bottom' : 'right';
 $panel_class = $position === 'bottom'
-  ? 'drawer-bottom inset-x-0 top-auto bottom-0 w-full max-w-none h-auto max-h-[85dvh] rounded-t-2xl'
+  ? 'drawer-bottom inset-x-0 top-auto bottom-0 w-full max-w-none h-auto max-h-[85dvh] rounded-t-surface'
   : 'inset-y-0 left-auto right-0 w-full max-w-lg h-dvh max-h-none';
 
 if ($id === '' || $title === '') {
@@ -41,7 +41,7 @@ if ($id === '' || $title === '') {
         <?php endif; ?>
       </div>
       <button type="button" aria-label="Close drawer" autofocus
-        class="drawer-close flex shrink-0 items-center justify-center size-11 rounded-lg color-strong
+        class="drawer-close flex shrink-0 items-center justify-center size-11 rounded-panel color-strong
           hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus
           js-component-drawer-close">
         <?php svg('close-line', 'drawer-icon size-5'); ?>

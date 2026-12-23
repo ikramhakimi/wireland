@@ -25,7 +25,7 @@ $list_columns_class = $columns === 2 ? 'gap-x-5 sm:grid-cols-2' : '';
       <a href="<?= e($action['href'] ?? ''); ?>" class="list-thumb-action inline-flex items-center gap-1
         font-normal color-muted underline-offset-4 hover:underline">
         <?= e($action['label']); ?>
-        <span class="list-thumb-action-icon flex-center size-5 rounded-md bg-surface-muted" aria-hidden="true">
+        <span class="list-thumb-action-icon flex-center size-5 rounded-control bg-surface-muted" aria-hidden="true">
           <?php svg('arrow-right-up-line', 'size-4 shrink-0'); ?>
         </span>
       </a>

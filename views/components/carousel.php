@@ -65,18 +65,18 @@ if (!is_callable($render_items)) {
     --carousel-control-hover-background: <?= e($control_hover_background); ?>;">
   <?php if ($layout === 'simple'): ?>
     <div class="container mb-5">
-      <div class="carousel-header flex-split gap-4 bg-tone-200 px-5 py-3 rounded-lg">
+      <div class="carousel-header flex-split gap-4 bg-tone-200 px-5 py-3 rounded-panel">
         <?php if ($title !== ''): ?>
           <h2 id="<?= e($id); ?>-title" class="carousel-title text-base font-semibold color-strong"><?= e($title); ?></h2>
         <?php endif; ?>
         <div class="carousel-controls hidden items-center gap-1 ml-auto -mr-1
           md:flex
           js-component-carousel-controls" hidden>
-          <button type="button" class="carousel-prev bg-tone-300 rounded-md size-7 flex-center
+          <button type="button" class="carousel-prev bg-tone-300 rounded-control size-7 flex-center
             js-component-carousel-prev" aria-label="Previous slide" aria-controls="<?= e($track_id); ?>">
             <?php svg('arrow-left-line', 'size-5'); ?>
           </button>
-          <button type="button" class="carousel-next bg-tone-300 rounded-md size-7 flex-center
+          <button type="button" class="carousel-next bg-tone-300 rounded-control size-7 flex-center
             js-component-carousel-next" aria-label="Next slide" aria-controls="<?= e($track_id); ?>">
             <?php svg('arrow-right-line', 'size-5'); ?>
           </button>

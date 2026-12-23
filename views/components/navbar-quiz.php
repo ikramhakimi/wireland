@@ -60,7 +60,7 @@ $menu_drawer = [
 
     <div class="quiz-status flex items-center gap-2 min-w-0">
       <a href="<?= e($back_href); ?>"
-        class="quiz-back shrink-0 flex-center size-11 rounded-xl bg-tone-200/70 color-strong transition-colors
+        class="quiz-back shrink-0 flex-center size-11 rounded-surface bg-tone-200/70 color-strong transition-colors
           hover:bg-tone-200
           focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus
           js-quiz-back"
@@ -68,7 +68,7 @@ $menu_drawer = [
         <?php svg('arrow-left-line', 'size-5'); ?>
       </a>
       <div class="quiz-progress flex flex-1 items-center justify-between gap-3 min-w-0 h-11 px-4
-        rounded-xl bg-tone-200/70">
+        rounded-surface bg-tone-200/70">
         <p class="quiz-progress-step truncate color-muted">
           <span class="js-quiz-step-label"><?= e($step_label); ?></span>
         </p>
@@ -88,7 +88,7 @@ $menu_drawer = [
     </div>
 
     <a href="<?= e($whatsapp_href); ?>" target="_blank" rel="noopener"
-      class="quiz-help hidden justify-self-end items-center gap-1.5 h-11 px-2 font-medium color-strong rounded-xl
+      class="quiz-help hidden justify-self-end items-center gap-1.5 h-11 px-2 font-medium color-strong rounded-surface
         hover:bg-tone-200/70
         focus-visible:outline-2 focus-visible:outline-focus
         lg:flex">
@@ -98,7 +98,8 @@ $menu_drawer = [
     </a>
 
     <button type="button" aria-controls="<?= e($menu_id); ?>" aria-haspopup="dialog" aria-label="More options"
-      class="quiz-more flex items-center justify-center size-11 rounded-xl bg-tone-200/70 color-strong transition-colors
+      class="quiz-more flex items-center justify-center size-11 rounded-surface bg-tone-200/70 color-strong
+        transition-colors
         hover:bg-tone-200
         focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus
         lg:hidden

@@ -43,7 +43,7 @@ if ($items === []) {
         <?php if ($is_current): ?>
           <span aria-current="page" class="breadcrumbs-current <?= $current_class; ?> wrap-anywhere"><?= e($item['label']); ?></span>
         <?php elseif (!empty($item['href'])): ?>
-          <a href="<?= e($item['href']); ?>" class="breadcrumbs-link wrap-anywhere rounded-sm
+          <a href="<?= e($item['href']); ?>" class="breadcrumbs-link wrap-anywhere rounded-inset
             focus-visible:outline-2 focus-visible:outline-offset-2 <?= $link_tone; ?>"><?= e($item['label']); ?></a>
         <?php else: ?>
           <span class="breadcrumbs-label wrap-anywhere"><?= e($item['label']); ?></span>

@@ -31,7 +31,7 @@ $padding_y   = $size === 'large' ? 'py-5' : 'py-3';
 $label_class = $label_sizes[is_string($label_size ?? null) ? $label_size : ''] ?? '';
 $label_class = trim($label_class . ($icon === 'chevron-box' ? ' flex-1 min-w-0' : ''));
 $appearance  = $variant === 'filled'
-  ? 'px-4 ' . $padding_y . ' rounded-lg bg-tone-200'
+  ? 'px-4 ' . $padding_y . ' rounded-panel bg-tone-200'
   : $padding_y;
 
 ?>
@@ -47,7 +47,7 @@ $appearance  = $variant === 'filled'
   </span>
   <?php if ($icon === 'chevron-box'): ?>
     <span
-      class="toggle-collapse-details flex-center shrink-0 size-7 rounded-sm bg-tone-200
+      class="toggle-collapse-details flex-center shrink-0 size-7 rounded-inset bg-tone-200
         group-aria-[expanded=false]:-rotate-90"
     >
       <?php svg('arrow-down-s-line', 'toggle-collapse-icon size-4'); ?>
@@ -61,7 +61,7 @@ $appearance  = $variant === 'filled'
         <?php svg('add-line', 'toggle-collapse-icon size-4 group-aria-[expanded=true]:hidden'); ?>
         <?php svg('subtract-line', 'toggle-collapse-icon size-4 group-aria-[expanded=false]:hidden'); ?>
       <?php elseif ($icon === 'chevron-circle'): ?>
-        <span class="toggle-collapse-icon-circle flex-center size-7 rounded-md bg-tone-200">
+        <span class="toggle-collapse-icon-circle flex-center size-7 rounded-control bg-tone-200">
           <?php svg('arrow-right-s-line', 'toggle-collapse-icon size-4 group-aria-[expanded=true]:rotate-90'); ?>
         </span>
       <?php else: ?>

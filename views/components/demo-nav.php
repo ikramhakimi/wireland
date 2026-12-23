@@ -25,7 +25,7 @@ $demo_next = $demo_index !== false && $demo_index < count($demo_pages) - 1 ? $de
   data-next="<?= e($demo_next ? $demo_href($demo_next) : ''); ?>">
   <button type="button" aria-haspopup="dialog" aria-label="Open demo pages (\\)"
     class="demo-nav-toggle fixed bottom-4 left-4 z-[60] flex-center size-12 bg-surface-inverse-strong text-white
-      rounded-lg shadow-lg hover:bg-tone-700 focus-visible:outline-2 focus-visible:outline-offset-2
+      rounded-panel shadow-lg hover:bg-tone-700 focus-visible:outline-2 focus-visible:outline-offset-2
       focus-visible:outline-focus js-component-demo-nav-open">
     <?php svg('menu-line', 'size-5'); ?>
   </button>
@@ -53,7 +53,7 @@ $demo_next = $demo_index !== false && $demo_index < count($demo_pages) - 1 ? $de
             <?php $is_current = $page['path'] === $demo_current; ?>
             <li>
               <a href="<?= e($demo_href($page)); ?>" <?= $is_current ? 'aria-current="page"' : ''; ?>
-                class="demo-nav-link capitalize block px-3 py-1 rounded-md hover:bg-surface-muted
+                class="demo-nav-link capitalize block px-3 py-1 rounded-control hover:bg-surface-muted
                   focus-visible:outline-2 focus-visible:outline-focus aria-[current=page]:bg-selected
                   aria-[current=page]:text-white">
                 <?= e($page['label']); ?>

@@ -57,11 +57,11 @@
   }
 
   .tabs-segmented .tabs-list {
-    @apply gap-1 w-fit p-1 rounded-lg bg-tone-200;
+    @apply gap-1 w-fit p-1 rounded-panel bg-tone-200;
   }
 
   .tabs-segmented .tabs-trigger {
-    @apply rounded-md;
+    @apply rounded-control;
   }
 
   .tabs-segmented .tabs-trigger:is([aria-selected="true"], [aria-pressed="true"], [aria-current="page"]) {
@@ -73,7 +73,7 @@
   }
 
   .tabs-pill .tabs-trigger {
-    @apply rounded-md bg-tone-200;
+    @apply rounded-control bg-tone-200;
   }
 
   .tabs-pill .tabs-trigger:is([aria-selected="true"], [aria-pressed="true"], [aria-current="page"]) {

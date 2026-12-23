@@ -19,11 +19,11 @@ $price_label = $price_label ?? '';
 $money       = static fn (float $amount): string => 'RM ' . number_format($amount, 2);
 
 ?>
-<article class="card-product product-item relative flex flex-col min-w-0 rounded-lg bg-surface overflow-hidden
+<article class="card-product product-item relative flex flex-col min-w-0 rounded-panel bg-surface overflow-hidden
   snap-start
   has-[.product-link:focus-visible]:outline-2 has-[.product-link:focus-visible]:outline-offset-2
   has-[.product-link:focus-visible]:outline-focus">
-  <div class="product-image relative shrink-0 flex-center mb-0 aspect-square rounded-lg bg-tone-300 color-muted"
+  <div class="product-image relative shrink-0 flex-center mb-0 aspect-square rounded-panel bg-tone-300 color-muted"
     aria-hidden="true">
     <?php if ($image !== ''): ?>
       <img src="<?= e(asset_url($image)); ?>" alt="" width="400" height="400" loading="lazy"
@@ -35,7 +35,7 @@ $money       = static fn (float $amount): string => 'RM ' . number_format($amoun
   <div class="product-brief flex-1 flex flex-col pt-4 pl-1 pr-5">
     <?php if ($pill !== ''): ?>
       <p class="product-pill absolute top-3 left-3 inline-flex px-2.5 py-1.5 text-xs leading-3
-        rounded-md bg-surface-muted">
+        rounded-control bg-surface-muted">
         <?= e($pill); ?>
       </p>
     <?php endif; ?>

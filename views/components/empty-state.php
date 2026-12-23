@@ -19,7 +19,7 @@ if ($title === '') {
   return;
 }
 ?>
-<section class="empty-state px-5 py-10 rounded-xl border border-dashed border-line-strong text-center sm:px-10<?= $class !== '' ? ' ' . e($class) : ''; ?>"
+<section class="empty-state px-5 py-10 rounded-surface border border-dashed border-line-strong text-center sm:px-10<?= $class !== '' ? ' ' . e($class) : ''; ?>"
   <?= $id !== '' ? 'aria-labelledby="' . e($id) . '"' : ''; ?>>
   <?php if ($icon !== ''): ?>
     <span class="empty-state-icon flex-center size-12 mx-auto mb-4 rounded-full bg-surface-muted color-muted" aria-hidden="true">

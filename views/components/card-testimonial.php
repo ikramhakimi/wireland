@@ -20,7 +20,7 @@ if ($total === 0) {
   return;
 }
 ?>
-<article class="card card-testimonial flex flex-col min-w-0 p-6 rounded-xl bg-surface-muted color-strong
+<article class="card card-testimonial flex flex-col min-w-0 p-6 rounded-surface bg-surface-muted color-strong
   sm:p-8 <?= e($class); ?>
   js-component-testimonial" aria-label="<?= e($label); ?>" aria-roledescription="carousel">
   <header class="card-header flex items-center justify-between gap-4">
