@@ -94,6 +94,16 @@
   --color-chart-5: var(--color-emerald-600);
 }
 
+/* Radius tokens by role. Markup uses `rounded-<role>`, not raw xs–3xl. 12px (`surface`) is the ceiling.
+ * Pills and circles keep `rounded-full`. Roles and exceptions: docs/radius-tokens.md. */
+@theme {
+  --radius-mark:    var(--radius-xs);
+  --radius-inset:   var(--radius-sm);
+  --radius-control: var(--radius-md);
+  --radius-panel:   var(--radius-lg);
+  --radius-surface: var(--radius-xl);
+}
+
 /* Semantic text colors for light and dark surfaces. */
 @utility color-primary {
   color: var(--color-primary-ink);
