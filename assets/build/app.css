@@ -728,6 +728,9 @@
   .-mr-4 {
     margin-right: calc(var(--spacing) * -4);
   }
+  .mr-1 {
+    margin-right: calc(var(--spacing) * 1);
+  }
   .mr-2 {
     margin-right: calc(var(--spacing) * 2);
   }
@@ -1616,6 +1619,9 @@
   }
   .place-items-center {
     place-items: center;
+  }
+  .content-center {
+    align-content: center;
   }
   .content-start {
     align-content: flex-start;
@@ -2513,6 +2519,9 @@
   }
   .pr-1\.5 {
     padding-right: calc(var(--spacing) * 1.5);
+  }
+  .pr-2 {
+    padding-right: calc(var(--spacing) * 2);
   }
   .pr-2\.5 {
     padding-right: calc(var(--spacing) * 2.5);
@@ -3543,6 +3552,11 @@
   .last\:pe-0 {
     &:last-child {
       padding-inline-end: calc(var(--spacing) * 0);
+    }
+  }
+  .last\:pr-0 {
+    &:last-child {
+      padding-right: calc(var(--spacing) * 0);
     }
   }
   .last\:pb-0 {

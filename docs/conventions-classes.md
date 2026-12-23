@@ -109,6 +109,29 @@ Full guide: `/design` → Spacing & Layout.
 - Half steps (`0.5`, `1.5`, `2.5`, `3.5`) only for optical alignment inside a component.
 - `5` (20px) is for card padding and the container gutter, not for relations.
 
+## Grouping
+
+Full guide: `/design` → Borders & Radius → Layering & Grouping. Group with the weakest signal that works;
+move up one step only when the step below does not show which items belong together.
+
+| Step | Signal | Use when | Classes |
+|---|---|---|---|
+| 1 | Space | Default | Gap inside at least one tier below the gap between (`gap-3` in, `gap-6` between) |
+| 2 | Heading | Two or more groups of the same kind of item, scanned by name | `text-sm font-semibold color-strong` |
+| 3 | Divider | Groups of equal weight side by side; the gap alone does not split them | See Dividers |
+| 4 | Fill | A different kind of content: summary, read-only details, selected item; no action of its own | `p-4 rounded-control border border-line bg-surface-subtle` in a white panel |
+| 5 | Border box | A unit that stands alone: own name and action, or repeated in a list or grid | `card` / `p-5 rounded-panel border border-line bg-surface` |
+
+- One signal per boundary: never a divider, a border and a fill on the same edge. A heading may pair with space.
+- A box (fill or border) needs two or more items or its own action. Do not box a single line of text.
+- At most three boxes deep: page, panel, block. Inside a block, group with space or dividers only.
+- Repeated items get the same treatment: all boxed or none.
+- Keep 2–7 items in a group; split larger ones with headings or dividers.
+- Padding of a box is at least the gap inside it (`p-4` with `gap-3`).
+- A group's content shares the left edge with its heading; no indent without a reason.
+- Each layer in changes the surface and drops one radius role and one padding tier (surfaces: `/design` →
+  Surfaces; radius: [radius-tokens.md](radius-tokens.md)).
+
 ## Line Height
 
 - UI text takes its line height from the size (4px grid): xs/sm 16px, base 20px, lg 24px, xl 28px. Add nothing.
