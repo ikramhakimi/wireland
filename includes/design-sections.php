@@ -14,6 +14,7 @@ return [
     ['label' => 'Line Height', 'target' => 'design-line-height', 'file' => 'line-height'],
     ['label' => 'Spacing & Layout', 'target' => 'design-spacing', 'file' => 'spacing'],
     ['label' => 'Borders & Radius', 'target' => 'design-borders', 'file' => 'borders'],
+    ['label' => 'Dividers', 'target' => 'design-dividers', 'file' => 'dividers'],
     ['label' => 'Shadows', 'target' => null, 'file' => null],
     ['label' => 'Icons', 'target' => 'design-icons', 'file' => 'icons'],
     ['label' => 'Motion', 'target' => null, 'file' => null],
