@@ -10,7 +10,7 @@
 $card_config = [
   'title'         => $card['label'],
   'description'   => $card['description'],
-  'class'         => 'card-summary ring-1 ring-line shadow-sm shadow-tone-800/5',
+  'class'         => 'card-summary shadow-raised',
   'content'       => function () use ($card): void {
     ?>
     <div class="card-metrics grid gap-8 py-1">

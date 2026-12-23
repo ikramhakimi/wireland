@@ -22,7 +22,7 @@ if ($id === '' || $title === '') {
 ?>
 <dialog id="<?= e($id); ?>" aria-labelledby="<?= e($id); ?>-title"
   <?php if ($description !== ''): ?>aria-describedby="<?= e($id); ?>-description"<?php endif; ?>
-  class="modal fixed inset-0 w-[calc(100%-2rem)] max-w-lg max-h-[calc(100dvh-2rem)] m-auto p-0 rounded-panel border-0 bg-surface color-default overflow-hidden
+  class="modal fixed inset-0 w-[calc(100%-2rem)] max-w-lg max-h-[calc(100dvh-2rem)] m-auto p-0 rounded-panel border-0 bg-surface color-default shadow-modal overflow-hidden
     backdrop:bg-overlay/50 backdrop:backdrop-blur-xs
     js-component-modal">
   <div class="modal-panel flex flex-col max-h-[calc(100dvh-2rem)]">

@@ -16,7 +16,7 @@ $display_class = !empty($hide_mobile) ? 'hidden md:flex' : 'flex';
   class="whatsapp-button fixed bottom-6 right-5 z-40 <?= $display_class; ?> size-16 items-center justify-center rounded-full
     bg-surface-inverse bg-linear-to-br--from-tone-400--via-tone-600--to-tone-500
     ring-1 ring-inset ring-tone-900/50
-    shadow-xl shadow-tone-900/40
+    shadow-floating
     color-invert-strong transition-all duration-300 ease-out motion-reduce:transition-none
     hover:bg-tone-700 focus-visible:outline-2
     focus-visible:outline-offset-2 focus-visible:outline-focus js-component-button-whatsapp"

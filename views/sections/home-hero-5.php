@@ -149,7 +149,7 @@ $hero_marquee = [
           </div>
           <div class="video-footer absolute inset-x-0 bottom-0 flex items-center gap-3 p-4">
             <button type="button" aria-pressed="false" aria-label="Play intro video"
-              class="video-play flex-center shrink-0 size-12 rounded-full bg-surface color-strong shadow-sm
+              class="video-play flex-center shrink-0 size-12 rounded-full bg-surface color-strong shadow-raised
                 hover:bg-surface-muted
                 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus
                 js-component-home-hero-video-play">

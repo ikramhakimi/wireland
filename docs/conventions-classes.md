@@ -111,7 +111,7 @@ Full guide: `/design` → Spacing & Layout.
 
 ## Grouping
 
-Full guide: `/design` → Borders & Radius → Layering & Grouping. Group with the weakest signal that works;
+Full guide: `/design` → Layering & Grouping. Group with the weakest signal that works;
 move up one step only when the step below does not show which items belong together.
 
 | Step | Signal | Use when | Classes |

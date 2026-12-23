@@ -182,12 +182,12 @@ $assessment_avatar = [
               <?php component('thumbnail', $assessment_avatar); ?>
               <span class="assessment-speaker-name">Dr Rujhan</span>
             </div>
-            <p class="assessment-question w-fit max-w-9/10 mb-3 px-4 py-3 color-invert-default rounded-tl-inset rounded-tr-surface rounded-b-surface border border-white/16 bg-tone-700/30 shadow-sm backdrop-blur-xs backdrop-saturate-115 wrap-anywhere">
+            <p class="assessment-question w-fit max-w-9/10 mb-3 px-4 py-3 color-invert-default rounded-tl-inset rounded-tr-surface rounded-b-surface border border-white/16 bg-tone-700/30 shadow-raised backdrop-blur-xs backdrop-saturate-115 wrap-anywhere">
               When did you first notice hair thinning?
             </p>
             <div class="assessment-options grid gap-2" role="group" aria-label="When did you first notice hair thinning?">
               <?php foreach ($assessment_answers as $index => $answer): ?>
-                <button type="button" class="assessment-option flex items-center gap-3 w-full min-h-12 px-5 py-3 text-left color-invert-default rounded-panel border border-white/16 bg-tone-700/30 shadow-sm backdrop-blur-xs backdrop-saturate-115 cursor-pointer transition-transform duration-150
+                <button type="button" class="assessment-option flex items-center gap-3 w-full min-h-12 px-5 py-3 text-left color-invert-default rounded-panel border border-white/16 bg-tone-700/30 shadow-raised backdrop-blur-xs backdrop-saturate-115 cursor-pointer transition-transform duration-150
                   hover:border-tone-400 focus-visible:outline-2 focus-visible:outline-offset-4 active:scale-98 motion-reduce:transform-none motion-reduce:transition-none
                   js-component-assessment-option" data-label="<?= e($answer['label']); ?>">
                   <span class="assessment-letter grid shrink-0 place-items-center size-6 text-xs rounded-inset border border-tone-500 color-invert-default"
@@ -203,10 +203,10 @@ $assessment_avatar = [
               <?php component('thumbnail', $assessment_avatar); ?>
               <span class="assessment-speaker-name">Dr Rujhan</span>
             </div>
-            <p class="assessment-question w-fit max-w-9/10 mb-3 px-4 py-3 color-invert-default rounded-tl-inset rounded-tr-surface rounded-b-surface border border-white/16 bg-tone-700/30 shadow-sm backdrop-blur-xs backdrop-saturate-115 wrap-anywhere">
+            <p class="assessment-question w-fit max-w-9/10 mb-3 px-4 py-3 color-invert-default rounded-tl-inset rounded-tr-surface rounded-b-surface border border-white/16 bg-tone-700/30 shadow-raised backdrop-blur-xs backdrop-saturate-115 wrap-anywhere">
               When did you first notice hair thinning?
             </p>
-            <p class="assessment-selection w-fit max-w-9/10 ml-auto px-4 py-3 color-invert-default rounded-surface rounded-br-inset border border-white/16 bg-tone-500/45 shadow-sm backdrop-blur-xs backdrop-saturate-115 wrap-anywhere
+            <p class="assessment-selection w-fit max-w-9/10 ml-auto px-4 py-3 color-invert-default rounded-surface rounded-br-inset border border-white/16 bg-tone-500/45 shadow-raised backdrop-blur-xs backdrop-saturate-115 wrap-anywhere
               js-component-assessment-selection">In the last 6–12 months</p>
             <div class="assessment-reply-speaker mt-5">
               <div class="assessment-speaker flex items-center gap-2 mb-2 text-xs color-invert-muted">
@@ -214,7 +214,7 @@ $assessment_avatar = [
                 <span class="assessment-speaker-name">Dr Rujhan</span>
               </div>
             </div>
-            <div class="assessment-responses grid self-start w-fit max-w-9/10 px-4 py-3 color-invert-default rounded-tl-inset rounded-tr-surface rounded-b-surface border border-white/16 bg-tone-700/30 shadow-sm backdrop-blur-xs backdrop-saturate-115 wrap-anywhere
+            <div class="assessment-responses grid self-start w-fit max-w-9/10 px-4 py-3 color-invert-default rounded-tl-inset rounded-tr-surface rounded-b-surface border border-white/16 bg-tone-700/30 shadow-raised backdrop-blur-xs backdrop-saturate-115 wrap-anywhere
               focus:outline-none
               js-component-assessment-responses" tabindex="-1" role="status" aria-atomic="true">
               <?php foreach ($assessment_answers as $index => $answer): ?>

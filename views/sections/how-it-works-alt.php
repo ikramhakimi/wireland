@@ -70,7 +70,7 @@ $treatment_items = [
               rounded-control bg-tone-200 overflow-hidden select-none">
               <div class="assessment-preview flex items-center justify-center w-full pointer-events-none">
                 <div class="assessment-card flex flex-col w-full max-w-80 min-h-84 p-4
-                  rounded-panel bg-surface shadow-sm">
+                  rounded-panel bg-surface shadow-raised">
                   <div class="assessment-header flex items-center justify-between gap-2 text-[10px] font-medium">
                     <span class="assessment-label color-strong">Hair assessment</span>
                     <span class="assessment-count color-muted">Question 2 of 6</span>
@@ -113,7 +113,7 @@ $treatment_items = [
             <div class="step-image relative flex items-center justify-center min-h-92 aspect-4/3 mt-5 p-4
               rounded-control bg-tone-200 overflow-hidden select-none">
               <div class="plan-preview flex items-center justify-center w-full pointer-events-none">
-                <div class="plan-card flex flex-col w-full max-w-80 min-h-84 p-4 rounded-panel bg-surface shadow-sm">
+                <div class="plan-card flex flex-col w-full max-w-80 min-h-84 p-4 rounded-panel bg-surface shadow-raised">
                   <div class="plan-header flex items-start justify-between gap-2">
                     <div class="plan-heading">
                       <p class="plan-eyebrow text-[10px] font-medium tracking-wide uppercase color-muted">
@@ -165,7 +165,7 @@ $treatment_items = [
               rounded-control bg-tone-200 overflow-hidden select-none">
               <div class="delivery-preview flex items-center justify-center w-full pointer-events-none">
                 <div class="delivery-card flex flex-col w-full max-w-80 min-h-84 p-4
-                  rounded-panel bg-surface shadow-sm">
+                  rounded-panel bg-surface shadow-raised">
                   <div class="delivery-header flex items-center justify-between gap-2">
                     <p class="delivery-label text-[10px] font-medium tracking-wide uppercase color-muted">
                       Your order
@@ -230,7 +230,7 @@ $treatment_items = [
             <div class="step-image relative flex items-center justify-center min-h-92 aspect-4/3 mt-5 p-4
               rounded-control bg-tone-200 overflow-hidden select-none">
               <div class="chat-preview flex items-center justify-center w-full pointer-events-none">
-                <div class="chat-card flex flex-col w-full max-w-80 min-h-84 p-4 rounded-panel bg-surface shadow-sm">
+                <div class="chat-card flex flex-col w-full max-w-80 min-h-84 p-4 rounded-panel bg-surface shadow-raised">
                   <div class="chat-header flex items-center gap-2 pb-3 border-b border-line-subtle">
                     <?php component('thumbnail', [
                       'type'  => 'avatar',

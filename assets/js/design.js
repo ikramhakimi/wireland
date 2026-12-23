@@ -103,6 +103,22 @@
   });
 })();
 
+// Motion demos: flip a demo between its two states so its transitions play in both directions.
+// Required hooks: .js-component-design-motion (holds data-open) with a .js-component-design-motion-toggle button.
+(() => {
+  document.querySelectorAll('.js-component-design-motion').forEach((demo) => {
+    const toggle = demo.querySelector('.js-component-design-motion-toggle');
+    if (!toggle) return;
+
+    toggle.setAttribute('aria-pressed', 'false');
+    toggle.addEventListener('click', () => {
+      const open = demo.dataset.open !== 'true';
+      demo.dataset.open = String(open);
+      toggle.setAttribute('aria-pressed', String(open));
+    });
+  });
+})();
+
 // Dropdown demos report selections without mutating application data.
 // Required hook: .js-component-design-dropdown-status inside #design-dropdown.
 document.getElementById('design-dropdown')?.addEventListener('dropdown:select', (event) => {

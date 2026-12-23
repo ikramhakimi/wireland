@@ -31,7 +31,7 @@ $doctors_href = asset_url('#our-doctors');
           <?= e(t('site.menu.products.label')); ?>
           <?php svg('arrow-down-s-line', 'size-4 opacity-50 transition-transform group-open:rotate-180'); ?>
         </summary>
-        <div class="absolute left-0 top-full z-10 mt-3 w-56 rounded-panel border border-line bg-surface p-2 shadow-lg">
+        <div class="absolute left-0 top-full z-10 mt-3 w-56 rounded-panel border border-line bg-surface p-2 shadow-overlay">
           <a href="#" class="block rounded-control px-3 py-2  color-strong hover:bg-surface-muted"><?= e(t('site.menu.products.all')); ?></a>
           <a href="#" class="block rounded-control px-3 py-2  color-strong hover:bg-surface-muted"><?= e(t('site.menu.products.hair_growth')); ?></a>
           <a href="#" class="block rounded-control px-3 py-2  color-strong hover:bg-surface-muted"><?= e(t('site.menu.products.hair_loss_shampoo')); ?></a>
@@ -44,7 +44,7 @@ $doctors_href = asset_url('#our-doctors');
           <?= e(t('site.menu.hair_loss.label')); ?>
           <?php svg('arrow-down-s-line', 'size-4 opacity-50 transition-transform group-open:rotate-180'); ?>
         </summary>
-        <div class="absolute left-0 top-full z-10 mt-3 w-56 rounded-panel border border-line bg-surface p-2 shadow-lg">
+        <div class="absolute left-0 top-full z-10 mt-3 w-56 rounded-panel border border-line bg-surface p-2 shadow-overlay">
           <a href="#" class="block rounded-control px-3 py-2  color-strong hover:bg-surface-muted"><?= e(t('site.menu.hair_loss.male_pattern_baldness')); ?></a>
           <a href="#" class="block rounded-control px-3 py-2  color-strong hover:bg-surface-muted"><?= e(t('site.menu.hair_loss.female_hair_loss')); ?></a>
           <a href="#" class="block rounded-control px-3 py-2  color-strong hover:bg-surface-muted"><?= e(t('site.menu.hair_loss.receding_hairline')); ?></a>
@@ -59,7 +59,7 @@ $doctors_href = asset_url('#our-doctors');
           <?= e(t('site.menu.treatments.label')); ?>
           <?php svg('arrow-down-s-line', 'size-4 opacity-50 transition-transform group-open:rotate-180'); ?>
         </summary>
-        <div class="absolute left-0 top-full z-10 mt-3 w-56 rounded-panel border border-line bg-surface p-2 shadow-lg">
+        <div class="absolute left-0 top-full z-10 mt-3 w-56 rounded-panel border border-line bg-surface p-2 shadow-overlay">
           <a href="#" class="block rounded-control px-3 py-2  color-strong hover:bg-surface-muted"><?= e(t('site.menu.treatments.hair_transplant')); ?></a>
           <a href="#" class="block rounded-control px-3 py-2  color-strong hover:bg-surface-muted"><?= e(t('site.menu.treatments.sapphire_fue')); ?></a>
           <a href="#" class="block rounded-control px-3 py-2  color-strong hover:bg-surface-muted"><?= e(t('site.menu.treatments.prp_hair_treatment')); ?></a>
@@ -136,7 +136,7 @@ $doctors_href = asset_url('#our-doctors');
 
   <aside
     class="absolute inset-y-0 right-0 flex w-[min(24rem,calc(100%-2rem))] translate-x-full flex-col overflow-hidden bg-surface
-      shadow-xl transition-transform duration-300 ease-[cubic-bezier(0.2,0,0,1)]
+      shadow-modal transition-transform duration-300 ease-[cubic-bezier(0.2,0,0,1)]
       motion-reduce:transition-none js-component-navbar-drawer-panel"
     role="dialog"
     aria-modal="true"

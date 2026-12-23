@@ -52,7 +52,7 @@ if ($id === '' || $groups === []) {
   ] + ($trigger_class !== '' ? ['class' => $trigger_class] : [])); ?>
   <?php endif; ?>
   <div id="<?= e($id); ?>" popover="auto" role="menu" aria-label="<?= e($label); ?>"
-    class="dropdown-menu fixed inset-auto w-56 max-w-[calc(100vw-2rem)] m-0 p-1 rounded-panel border border-line bg-surface color-default overflow-y-auto overscroll-contain
+    class="dropdown-menu fixed inset-auto w-56 max-w-[calc(100vw-2rem)] m-0 p-1 rounded-panel border border-line bg-surface color-default shadow-overlay overflow-y-auto overscroll-contain
       js-component-dropdown-menu">
     <?php foreach ($groups as $group_index => $group): ?>
       <div role="group" <?= !empty($group['label']) ? 'aria-label="' . e($group['label']) . '"' : ''; ?>

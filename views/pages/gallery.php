@@ -411,7 +411,7 @@ $order_facts = [
   </div>
 
   <div class="gallery-backdrop fixed bottom-4 right-4 z-[60] flex gap-1 p-1 rounded-panel bg-surface-inverse-strong
-    shadow-lg"
+    shadow-floating"
     role="group" aria-label="Stage background">
     <?php foreach ($backdrops as $index => $backdrop): ?>
       <button type="button" aria-pressed="<?= $index === 0 ? 'true' : 'false'; ?>"

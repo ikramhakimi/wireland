@@ -33,7 +33,7 @@ usort($spotlight_products, function (array $left, array $right): int {
 $card_config = [
   'title'         => $title,
   'description'   => $description,
-  'class'         => 'card-ranking card-spotlight shadow-sm',
+  'class'         => 'card-ranking card-spotlight shadow-raised',
   'content_flush' => true,
   'content'       => function () use (
     $spotlight_products,

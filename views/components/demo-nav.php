@@ -25,14 +25,14 @@ $demo_next = $demo_index !== false && $demo_index < count($demo_pages) - 1 ? $de
   data-next="<?= e($demo_next ? $demo_href($demo_next) : ''); ?>">
   <button type="button" aria-haspopup="dialog" aria-label="Open demo pages (\\)"
     class="demo-nav-toggle fixed bottom-4 left-4 z-[60] flex-center size-12 bg-surface-inverse-strong text-white
-      rounded-panel shadow-lg hover:bg-tone-700 focus-visible:outline-2 focus-visible:outline-offset-2
+      rounded-panel shadow-floating hover:bg-tone-700 focus-visible:outline-2 focus-visible:outline-offset-2
       focus-visible:outline-focus js-component-demo-nav-open">
     <?php svg('menu-line', 'size-5'); ?>
   </button>
 
   <dialog aria-labelledby="demo-nav-title"
     class="demo-nav-drawer fixed inset-y-0 left-0 flex-col w-80 max-w-[85vw] h-full max-h-none m-0 p-0 bg-surface
-      text-sm color-default shadow-xl open:flex backdrop:bg-overlay/50 backdrop:backdrop-blur-xs
+      text-sm color-default shadow-modal open:flex backdrop:bg-overlay/50 backdrop:backdrop-blur-xs
       js-component-demo-nav-drawer">
     <div class="demo-nav-header flex items-center justify-between gap-2 px-5 py-4 border-b border-line">
       <p id="demo-nav-title" class="demo-nav-title font-medium color-strong">UI Design</p>

@@ -3,6 +3,9 @@
 The `/design` page is the source of truth for foundations and components. Each documented component has one
 demo file that shows its supported sizes, variants, and states, plus guidance on when to use it.
 
+For building UI, start with [DESIGN.md](../DESIGN.md), the compact summary of tokens and component options.
+This file covers how `/design` is structured and how to maintain it.
+
 ## Map
 
 | What | Where |
@@ -16,40 +19,16 @@ demo file that shows its supported sizes, variants, and states, plus guidance on
 Section files are named after the component they document: `components/badge.php` →
 `design/sections/badge.php`. Foundations use their topic name (`colors`, `font-size`, `spacing`).
 
-## Using the reference for new UI
+## Undocumented items
 
-| Component | Read first |
-|---|---|
-| Button | `views/components/design/sections/button.php` (`$button_sizes`, `$button_colors`) |
-| Dashboard Header | `views/components/design/sections/dashboard-header.php` (`component('dashboard/header', ...)`) |
-| Card | `views/components/design/sections/card.php` (`component('card', ...)`). `size`: `default` (24px padding), `medium` (20px, dashboard form sections), `compact` (16px, dense dashboard columns). |
-| Dashboard Queue Row | [Queue components](queue-components.md) and the Queue Row demo in `queue-row.php` (`dashboard/queue-list`, `dashboard/queue-sections`, `dashboard/follow-up-row`) |
-| Form Field | `views/components/design/sections/field.php` (`component('forms/field', ...)`) |
-| Form Section | `views/components/design/sections/form-section.php` (`component('forms/form-section', ...)`). Heading 1/3, fields 2/3 from `lg`; group sections in one card with `form-sections divide-y divide-line`. |
-| Description List | `views/components/design/sections/facts.php` (`component('facts', ...)`). Rows default to `text-sm`; pass `text_size => 'inherit'` to follow the parent. |
-| Headline | `views/components/headline.php` and `views/pages/shop.php` (`component('headline', ...)`) |
-| Link | `views/components/design/sections/link.php`. `link` + one variant + one color. Variant: default (underline on hover), `link-underline` (link sits mid-sentence or in legal text, so color alone does not mark it), `link-animated` (marketing pages only), `link-subtle` (repeated on every list row). Color: default primary; `link-neutral` (footer, legal); `link-positive`, `link-warning`, `link-negative` only inside a message of that tone. A prompt line followed by a link ("Already have an account? Log in") keeps `link font-medium`. |
-| Product Card / Grid | Demo `card.php` (`component('card-product', ...)`). For the grid, see `shop-grid` in `views/pages/shop.php`. |
-
-1. Start with the relevant index entry. For unlisted components, search `includes/design-sections.php`.
-   If there is no demo, check the source and an existing call site.
-2. Read the relevant demo header for usage guidance and examples for supported sizes and variants.
-3. Build with `component(...)` using only documented options. Do not invent a variant or override its
-   typography, padding, radius, or colors.
-   For colors, use the semantic tokens in [color-tokens.md](color-tokens.md), not raw palette shades.
-   For corners, use the radius roles in [radius-tokens.md](radius-tokens.md) (`rounded-control`, `rounded-panel`,
-   ...), not `rounded-md`/`rounded-lg`. 12px (`rounded-surface`) is the largest radius.
-   For spacing and line height, follow the tiers in Spacing & Layout and the rules in Line Height
-   (summary in [conventions-classes.md](conventions-classes.md)).
-4. If a pattern is missing, propose the smallest extension before implementing it (see AGENTS.md).
-
-Items with `'target' => null` in the registry are not documented yet: Shadows, Motion, Sidebar, Header,
-Toasts, Forms & Validation, Data Tables, Dashboard Summary. Ask before inventing a pattern for these.
+Items with `'target' => null` in the registry have no section yet. The current list lives in
+[DESIGN.md](../DESIGN.md) under "Not documented yet". When one gets a section, remove it from that list.
 
 ## Updating a section
 
-When a component's API, variants, or behavior change, update its section file in the same change.
-Update an index entry in the same change if its file path, search term, or example location changes.
+When a component's API, variants, or behavior change, update its section file and its row in
+[DESIGN.md](../DESIGN.md) in the same change.
+If a section file is renamed, update its `Demo` entry in DESIGN.md too.
 Keep demo data in the PHP block at the top of that file; `component()` isolates scope, so a section cannot
 read variables from `design.php` or from another section.
 

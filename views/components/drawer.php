@@ -27,7 +27,7 @@ if ($id === '' || $title === '') {
 ?>
 <dialog id="<?= e($id); ?>" aria-labelledby="<?= e($id); ?>-title"
   <?php if ($description !== ''): ?>aria-describedby="<?= e($id); ?>-description"<?php endif; ?>
-  class="drawer <?= $panel_class; ?> fixed m-0 p-0 border-0 bg-surface color-default overflow-hidden
+  class="drawer <?= $panel_class; ?> fixed m-0 p-0 border-0 bg-surface color-default shadow-modal overflow-hidden
     backdrop:bg-overlay/50 backdrop:backdrop-blur-xs
     js-component-drawer">
   <div class="drawer-panel flex flex-col h-full">

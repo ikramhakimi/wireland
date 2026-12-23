@@ -11,7 +11,7 @@ $card = $card ?? [];
 $card_config = [
   'title'         => $card['label'],
   'description'   => $card['description'],
-  'class'         => 'card-summary @container shadow-sm',
+  'class'         => 'card-summary @container shadow-raised',
   'content'       => function () use ($card): void {
     ?>
     <div class="card-metrics grid items-stretch gap-8

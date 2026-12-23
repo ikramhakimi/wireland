@@ -142,6 +142,14 @@ $design_card_compare = [
       <?php component('card', ['size' => 'compact', 'radius' => 'small'] + $design_card); ?>
     </div>
     <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
+      <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">Raised Card</h3>
+      <p class="section-demo-note -mt-6 mb-8 leading-relaxed">
+        Cards are flat by default. Pass <code>class: 'shadow-raised'</code> to lift a card off the page, such as
+        dashboard summary tiles. Do not raise a card inside another shadowed layer.
+      </p>
+      <?php component('card', ['class' => 'shadow-raised'] + $design_card); ?>
+    </div>
+    <div class="section-demo p-10 text-base rounded-control border border-line bg-surface">
       <h3 class="section-demo-title -ml-5 -mt-5 mb-10 text-xl font-semibold color-strong">Treatment Card</h3>
       <p class="section-demo-note -mt-6 mb-8 leading-relaxed">
         Left aligned (default) and <code>align: 'center'</code>. Hover or focus reveals the Learn more button

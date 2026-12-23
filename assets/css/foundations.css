@@ -104,6 +104,42 @@
   --radius-surface: var(--radius-xl);
 }
 
+/* Shadow tokens by elevation role. Markup uses `shadow-<role>`, not raw xs–2xl. Each role has a tight key
+ * shadow and a soft ambient one, tinted with tone-900 so a palette swap carries over.
+ * Roles, pairing rules and the migration map: docs/shadow-tokens.md. */
+@theme {
+  --shadow-raised:
+    0 1px 2px 0 color-mix(in oklab, var(--color-tone-900) 6%, transparent),
+    0 1px 3px 0 color-mix(in oklab, var(--color-tone-900) 4%, transparent);
+  --shadow-overlay:
+    0 2px 4px -1px color-mix(in oklab, var(--color-tone-900) 6%, transparent),
+    0 8px 16px -4px color-mix(in oklab, var(--color-tone-900) 10%, transparent);
+  --shadow-floating:
+    0 4px 8px -2px color-mix(in oklab, var(--color-tone-900) 10%, transparent),
+    0 12px 24px -6px color-mix(in oklab, var(--color-tone-900) 16%, transparent);
+  --shadow-modal:
+    0 8px 16px -4px color-mix(in oklab, var(--color-tone-900) 8%, transparent),
+    0 24px 48px -12px color-mix(in oklab, var(--color-tone-900) 20%, transparent);
+  --shadow-sticky:
+    0 -1px 2px 0 color-mix(in oklab, var(--color-tone-900) 4%, transparent),
+    0 -4px 16px 0 color-mix(in oklab, var(--color-tone-900) 6%, transparent);
+}
+
+/* Motion tokens. Markup uses `duration-<tier>` and `ease-<role>`; component CSS uses the same variables.
+ * Tailwind's ease-out stays for hover and fades. Bare `transition-*` utilities default to the fast tier.
+ * Tiers, roles, reduced-motion pattern and the migration map: docs/motion-tokens.md. */
+@theme {
+  --transition-duration-fast: 150ms;
+  --transition-duration-base: 200ms;
+  --transition-duration-slow: 300ms;
+
+  --ease-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ease-exit:  cubic-bezier(0.4, 0, 1, 1);
+  --ease-move:  cubic-bezier(0.4, 0, 0.2, 1);
+
+  --default-transition-duration: var(--transition-duration-fast);
+}
+
 /* Semantic text colors for light and dark surfaces. */
 @utility color-primary {
   color: var(--color-primary-ink);

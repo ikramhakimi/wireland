@@ -52,7 +52,7 @@ $after    = array_merge(['src' => '', 'alt' => '', 'label' => 'After'], $after);
     bg-tone-900/10" aria-hidden="true">
     <span class="absolute left-1/2 top-1/2 flex-center size-11 -translate-x-1/2 -translate-y-1/2
  rounded-full bg-surface   color-strong
-      shadow-lg shadow-tone-900/50 ring-4 ring-tone-900/50">
+      shadow-floating ring-4 ring-tone-900/50">
       <?php svg('expand-left-right-fill', 'size-6'); ?>
     </span>
   </div>

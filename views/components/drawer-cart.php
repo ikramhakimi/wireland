@@ -48,7 +48,7 @@ $checkout_button = [
 
   <aside
     class="cart-panel absolute inset-y-0 right-0 flex w-full max-w-lg translate-x-full flex-col overflow-hidden
-      bg-surface shadow-xl transition-transform duration-300 ease-[cubic-bezier(0.2,0,0,1)]
+      bg-surface shadow-modal transition-transform duration-300 ease-[cubic-bezier(0.2,0,0,1)]
       motion-reduce:transition-none js-component-navbar-drawer-panel"
     role="dialog"
     aria-modal="true"
@@ -191,7 +191,7 @@ $checkout_button = [
       </section>
     </div>
 
-    <div class="cart-footer relative z-10 shrink-0 shadow-[0_-4px_16px_rgba(0,0,0,0.08)] border-t border-tone-900/20 bg-surface px-5 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+    <div class="cart-footer relative z-10 shrink-0 shadow-sticky border-t border-tone-900/20 bg-surface px-5 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
       <div id="cart-breakdown" class="cart-breakdown hidden js-component-cart-breakdown">
         <dl class="cart-summary divide-y divide-dashed divide-line color-default border-b-2 border-line-strong pb-5 mb-5">
           <div class="cart-subtotal flex justify-between gap-4 py-2">

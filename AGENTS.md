@@ -17,7 +17,7 @@ Rules come in three tiers:
   For verification, run relevant checks only and report commands, results, and gaps.
 - No new dependencies unless asked.
 - Update reusable components in order: implementation, affected call sites,
-  relevant demos, then Tailwind config if required. Report what changed.
+  relevant demos, then Tailwind config if required, then `DESIGN.md`. Report what changed.
 
 ## Strict — CSS & JS File Management
 
@@ -42,8 +42,15 @@ Rules come in three tiers:
 ## Strict — Design System
 
 - `/design` and its source components are the source of truth. Reuse documented component sizes and variants.
-- Before building or changing UI, read `docs/design-reference.md`.
-  Demos live in `views/components/design/sections/<component>.php`, ordered by `includes/design-sections.php`.
+- Before building or changing UI, read `DESIGN.md` (tokens, layering, component options, demo file per component).
+  Then open only the section file you need: `views/components/design/sections/<file>.php`, ordered by
+  `includes/design-sections.php`. Open a deep doc (`docs/*-tokens.md`, `docs/conventions-classes.md`) only when
+  the task touches that topic.
+- Do not fetch or render `/design` (about 1.2 MB) or read all section files to learn the system. To verify one
+  section, use `curl` with a targeted `grep`.
+- To add or restructure a `/design` section, follow `docs/design-reference.md`.
+- Keep `DESIGN.md` in sync: update it in the same change when a token, a component's `Data:` options, or a
+  `/design` section changes.
 - Preserve component typography, padding, radius, and colors. Use font-size tokens only.
 - Propose the smallest extension before implementing a missing pattern.
 
